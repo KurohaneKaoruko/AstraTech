@@ -71,7 +71,12 @@ public final class ModContent {
         ITEMS.registerSimpleBlockItem(REDUCTION_KILN);
         TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.astratech"))
-                .icon(() -> REDUCTION_KILN.toStack())
+                .icon(() -> {
+                    // Only this transient stack selects the tab art. No collectible emblem or search entry.
+                    var icon = FIRED_LINING.toStack();
+                    icon.getOrCreateTag().putBoolean("AstraTechTab", true);
+                    return icon;
+                })
                 .displayItems((parameters, output) -> {
                     org.astratech.material.MaterialDisplay.addBatches(output);
                     output.accept(LINING_MIX);

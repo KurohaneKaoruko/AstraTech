@@ -1,4 +1,7 @@
 {
   "parent": "minecraft:item/generated",
-  "textures": { "layer0": "astratech:item/fired_lining" }
+  "textures": { "layer0": "astratech:item/fired_lining" },
+  "overrides": [
+    { "predicate": { "astratech:emblem": 1 }, "model": "astratech:item/astra_emblem" }
+  ]
 }

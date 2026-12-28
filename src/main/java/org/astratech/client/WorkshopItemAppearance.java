@@ -20,7 +20,7 @@ import org.astratech.registry.MaterialItems;
 import org.astratech.registry.ModContent;
 
 /** Only exposed material is tinted. Glass, graduations, labels and hardware retain their own palettes. */
-@EventBusSubscriber(modid = AstraTech.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = AstraTech.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class WorkshopItemAppearance {
     private static final Map<MaterialIdentity, Integer> COLORS = ElementCatalog.all().stream()
             .collect(Collectors.toUnmodifiableMap(e -> MaterialDefinitions.pureElement(e.materialId()),
@@ -49,6 +49,9 @@ public final class WorkshopItemAppearance {
 
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ItemProperties.register(ModContent.FIRED_LINING.get(),
+                ResourceLocation.fromNamespaceAndPath(AstraTech.MOD_ID, "emblem"),
+                (stack, level, entity, seed) -> stack.hasTag() && stack.getTag().getBoolean("AstraTechTab") ? 1F : 0F));
         event.enqueueWork(() -> ItemProperties.register(MaterialItems.MATERIAL_CANISTER.get(),
                 ResourceLocation.fromNamespaceAndPath(AstraTech.MOD_ID, "canister_fill"),
                 (stack, level, entity, seed) -> MaterialCanisterItem.contents(stack)
