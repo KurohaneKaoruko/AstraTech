@@ -1,0 +1,59 @@
+{
+  "name": "风轮动力",
+  "icon": "astratech:wind_turbine",
+  "category": "astratech:power",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "风力小册$(br2)本册：3纸＋1黏土球，$(br)无序合成。$(br2)制作风力涡轮机、$(br)专用轴承支座，$(br)再接原生传动轴$(br)与发电机。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "准备零件$(br2)I：铁锭$(br)P：铜板$(br)R：铜杆$(br).：空格$(br2)成形机加工铜锭：$(br)1锭→2板$(br)1锭→4杆。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "涡轮机配方$(br2)I R I$(br)P R P$(br)I . I$(br2)4铁锭、2铜板、2铜杆。$(br2)在工作台按图摆放，$(br)下排中间留空。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "轴承支座配方$(br2)I P I$(br)P R P$(br)I P I$(br2)4铁锭、4铜板、1铜杆。$(br2)支座紧贴涡轮机下方，$(br)普通方块不能代替。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "确定输出轴向$(br2)放置时正面朝向你。$(br)正面是机械输出端。$(br2)涡轮机→传动轴→$(br)发电机→缓冲器→$(br)用电机器。$(br2)各正面朝同一方向，$(br)轴须笔直，共1至16根。$(br)朝向不对就重新放置。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "转子净空$(br2)以涡轮机为中心，$(br)正上方第1至3层，$(br)每层3×3格全留空气。$(br)共27格不能有方块、$(br)水、积雪或植物。$(br2)中心上方必须直通天空，$(br)净空不能越过建筑上限。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "天气窗口$(br2)当前以世界雨天$(br)作为风力环境模型，$(br)尚未模拟真实风速$(br)或风向。$(br2)维度须有天空且无顶盖。$(br)晴天停止输出，$(br)屋顶遮挡也会停机。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "运行与产能$(br2)每20刻最多1份机械功。$(br)发电机每份转成12 FE，$(br)平均最多0.6 FE/刻。$(br2)停机不积攒机械功，$(br)离线时间也不会补算。$(br2)接收成功才计入冷却，$(br)拆放设备不刷新冷却。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "准备下游负载$(br2)发电机正面输出电力，$(br)接缓冲器或用电机器。$(br)缓冲器正面向外供电，$(br)其余面可接收。$(br2)给机器选配方、装原料，$(br)及时取走产物。$(br)下游拒收时不消耗脉冲。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "停机排查与边界$(br2)依次查天气、天空、$(br)27格净空、支座、$(br)轴向及下游空间。$(br)整条线路区块须已加载，$(br)设备不会强制加载区块。$(br2)雨不是物料输入，$(br)涡轮机不装水、不产水。$(br)拆下没有可携带储能。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:wind_turbine",
+      "title": "风轮"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:wind_turbine_bearing",
+      "title": "风轮轴承"
+    }
+  ],
+  "sortnum": 17,
+  "read_by_default": true
+}

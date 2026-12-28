@@ -1,0 +1,12 @@
+{
+  "type": "astratech:manual_forming",
+  "ingredient": {
+    "item": "astratech:gold_rod"
+  },
+  "input_count": 4,
+  "result": {
+    "count": 1,
+    "item": "minecraft:gold_ingot"
+  },
+  "strokes": 20
+}

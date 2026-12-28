@@ -1,0 +1,33 @@
+{
+  "name": "Lime kiln",
+  "icon": "astratech:calcite_lime_kiln",
+  "category": "astratech:chemistry",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Calcite → lime$(br2)Use vanilla calcite$(br)or a pure CaCO3$(br)batch$(br)in 100 g multiples.$(br2)Use the stonecutter$(br)to select a controller$(br)or hood. Each takes$(br)1 cobblestone."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Lime kiln: 3×3×4$(br2)22 cobblestone$(br)8 kiln lining blocks$(br)2 lit campfires$(br)1 controller$(br)1 gas hood$(br2)Maps: back to front;$(br)controller faces$(br)south. Rotate$(br)together."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Lower layers$(br)C cobblestone$(br)F campfire · X$(br)controller$(br). air$(br)Layer 0:$(br)C C C$(br)C C C$(br)C C C$(br2)Layer 1:$(br)C C C$(br)F . F$(br)C X C"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Upper layers$(br)R kiln lining block$(br)C cobblestone · H$(br)hood$(br). air$(br)Layer 2:$(br)R R R$(br)R . R$(br)R R R$(br2)Layer 3:$(br)C C C$(br)C H C$(br)C C C"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Heat and collect$(br2)Hold calcite or pure$(br)CaCO3; right-click C.$(br)Light both campfires.$(br2)Empty hand: status.$(br)Sneak-click: collect.$(br2)Products stay in C.$(br)Clear blocked$(br)outputs."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Reaction account$(br2)CaCO3 → CaO + CO2$(br)100 g → 56 g + 44 g$(br2)Collect lime and CO2$(br)as process batches.$(br2)Inputs stay until all$(br)products can fit."
+    }
+  ],
+  "sortnum": 4,
+  "read_by_default": true
+}

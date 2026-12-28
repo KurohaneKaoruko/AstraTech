@@ -1,0 +1,7 @@
+{
+  "type": "astratech:primitive_shaped",
+  "category": "misc",
+  "pattern": ["FF", " F"],
+  "key": {"F": {"item": "astratech:plant_fibre"}},
+  "result": {"item": "astratech:plant_cord"}
+}

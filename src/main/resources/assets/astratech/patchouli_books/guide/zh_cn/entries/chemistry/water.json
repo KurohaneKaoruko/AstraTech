@@ -1,0 +1,41 @@
+{
+  "name": "矿泉与净水",
+  "icon": "astratech:water_purification_controller",
+  "category": "astratech:chemistry",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "寻找矿泉$(br2)探索新生成的山地。$(br)在露出的石头、$(br)方解石或深板岩上$(br)寻找青绿顶面的矿泉。$(br2)矿泉稀少，每处$(br)储量为 64000 mB。$(br)原版水没有已知盐量。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "取一批矿泉水$(br2)空手右击矿泉：$(br)最多取 1000 mB 一罐。$(br)潜行右击只看状态。$(br2)各泉的取样可能不同；$(br)存好的批次内容不变。$(br)拆源只返还剩余水，$(br)不会掉出新泉源。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "批次罐合成$(br2)I P I$(br)P R P$(br)I P R$(br2)3 铁锭$(br)4 铜板$(br)2 铜杆$(br2)I/P/R 见前页$(br)动力部件图例。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "使用批次罐$(br2)持水罐右击投入；$(br)空手右击取一批，$(br)每罐最多 1000 mB。$(br)潜行空手右击：$(br)从相邻矿泉或批次罐$(br)抽取。$(br2)容量为 16000 mB。$(br)也可用水罐搬运。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "水净化机合成$(br2)I B I$(br)P W P$(br)R B R$(br2)2 铁锭$(br)2 铜板$(br)2 铜杆、1 铜线$(br)2 炉衬砖块$(br2)符号见动力部件图例。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "净化一批水$(br2)持矿泉水罐右击投入；$(br)空手右击施力，$(br)每批 20 次，$(br)间隔至少 4 tick。$(br)也可供电加工。$(br2)潜行空手右击$(br)收取全部产物。$(br)输出满时暂停，$(br)进料保留在机内。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "收齐每种产物$(br2)分别收取纯水罐、$(br)氯化钠晶体和方解石。$(br2)产量随矿泉取样变化。$(br)不足整份体积的余水$(br)也要一并收取。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "水处理边界$(br2)水料用水罐搬运。$(br)原版水桶与流体管$(br)不能搬运矿泉批次。$(br2)罐与净化机均为$(br)单块设备。搬迁时$(br)保留带存料的机体，$(br)内容物随机体保存。"
+    }
+  ],
+  "sortnum": 9,
+  "read_by_default": true
+}

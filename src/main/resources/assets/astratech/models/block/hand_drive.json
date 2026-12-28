@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"case": "astratech:block/hand_drive_case", "metal": "astratech:block/native_shaft_steel", "particle": "astratech:block/hand_drive_case"},
+  "elements": [
+    {"from": [1, 1, 1], "to": [15, 3, 15], "faces": {"down": {"texture": "#metal"}, "up": {"texture": "#metal"}, "north": {"texture": "#metal"}, "south": {"texture": "#metal"}, "west": {"texture": "#metal"}, "east": {"texture": "#metal"}}},
+    {"from": [3, 3, 5], "to": [6, 13, 12], "faces": {"down": {"texture": "#case"}, "up": {"texture": "#case"}, "north": {"texture": "#case"}, "south": {"texture": "#case"}, "west": {"texture": "#case"}, "east": {"texture": "#case"}}},
+    {"from": [10, 3, 5], "to": [13, 13, 12], "faces": {"down": {"texture": "#case"}, "up": {"texture": "#case"}, "north": {"texture": "#case"}, "south": {"texture": "#case"}, "west": {"texture": "#case"}, "east": {"texture": "#case"}}},
+    {"from": [3, 12, 5], "to": [13, 14, 12], "faces": {"down": {"texture": "#metal"}, "up": {"texture": "#metal"}, "north": {"texture": "#metal"}, "south": {"texture": "#metal"}, "west": {"texture": "#metal"}, "east": {"texture": "#metal"}}}
+  ]
+}

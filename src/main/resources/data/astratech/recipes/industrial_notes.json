@@ -1,0 +1,28 @@
+{
+  "type": "astratech:mass_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:brick"
+    }
+  ],
+  "result": {
+    "nbt": "{\"astratech:composition\":{\"aluminium\":108000000000L,\"silicon\":112000000000L,\"oxygen\":224240000000L,\"carbon\":216000000L,\"hydrogen\":30000000L},\"title\":\"卤水工艺手册 · Brine Works\",\"author\":\"AstraTech\",\"generation\":2,\"resolved\":true,\"pages\":[\"{\\\"translate\\\":\\\"book.astratech.industrial.start\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.scale\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.head\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.meter\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.line\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.water\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.lining\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.lining_use\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.parts\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.core\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.glass\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.glass_use\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.copper_cast\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.copper_use\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.brine\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.absorb\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.columns\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.recipes\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.heads\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.digestion\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.filter\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.industrial.recover\\\"}\"]}",
+    "item": "minecraft:written_book"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "patchouli"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "深层暗色岩与铁层",
+  "icon": "minecraft:deepslate",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "深层暗色岩$(br)Y -56 ~ 6$(br2)针镍矿$(br)钛铁矿$(br)铬铁矿$(br)斜锆石$(br)镍黄铁矿"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "条带状铁层$(br)Y -47 ~ 25$(br2)磁铁矿"
+    }
+  ],
+  "sortnum": 24,
+  "read_by_default": true
+}

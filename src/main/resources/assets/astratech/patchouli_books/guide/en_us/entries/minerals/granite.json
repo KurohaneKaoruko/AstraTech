@@ -1,0 +1,17 @@
+{
+  "name": "Granitic rocks",
+  "icon": "minecraft:granite",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Granite and diorite$(br)Y -14 ~ 76$(br2)Molybdenite$(br)Ferberite$(br)Bismuthinite$(br)Spodumene$(br)Beryl$(br)Native Bismuth$(br)Columbite-(Fe)$(br)Tantalite-(Fe)$(br)Monazite-(Nd)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "More granite ores$(br)Y -14 ~ 76$(br2)Thortveitite: Sc$(br)Rheniite: Re$(br)Thorianite: Th$(br2)Use the feed hint.$(br)Sc fluoride uses Ca.$(br)Re oxide uses H2."
+    }
+  ],
+  "sortnum": 21,
+  "read_by_default": true
+}

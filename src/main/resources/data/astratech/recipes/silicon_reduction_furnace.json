@@ -1,0 +1,26 @@
+{
+  "type": "astratech:mass_shaped",
+  "pattern": [
+    "PBP",
+    "RWR",
+    " R "
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "B": {
+      "item": "astratech:kiln_bricks"
+    },
+    "R": {
+      "item": "minecraft:iron_ingot"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:silicon_reduction_furnace"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "astratech:block/pottery_hearth_base"
+    },
+    "stage=1": {
+      "model": "astratech:block/pottery_hearth_mud"
+    },
+    "stage=2": {
+      "model": "astratech:block/pottery_hearth_wet_pot"
+    },
+    "stage=3": {
+      "model": "astratech:block/pottery_hearth_dry_pot"
+    },
+    "stage=4": {
+      "model": "astratech:block/pottery_hearth_wet_pipe"
+    },
+    "stage=5": {
+      "model": "astratech:block/pottery_hearth_dry_pipe"
+    },
+    "stage=6": {
+      "model": "astratech:block/pottery_hearth_pot"
+    },
+    "stage=7": {
+      "model": "astratech:block/pottery_hearth_hot_pot"
+    },
+    "stage=8": {
+      "model": "astratech:block/pottery_hearth_hot_pipe"
+    },
+    "stage=9": {
+      "model": "astratech:block/pottery_hearth_hot_retort"
+    },
+    "stage=10": {
+      "model": "astratech:block/pottery_hearth_pot"
+    },
+    "stage=11": {
+      "model": "astratech:block/pottery_hearth_pipe"
+    },
+    "stage=12": {
+      "model": "astratech:block/pottery_hearth_done"
+    },
+    "stage=13": {
+      "model": "astratech:block/pottery_hearth_ore"
+    },
+    "stage=14": {
+      "model": "astratech:block/pottery_hearth_broken"
+    },
+    "stage=15": {
+      "model": "astratech:block/pottery_hearth_sorted"
+    },
+    "stage=16": {
+      "model": "astratech:block/pottery_hearth_crucible"
+    },
+    "stage=17": {
+      "model": "astratech:block/pottery_hearth_mould"
+    },
+    "stage=18": {
+      "model": "astratech:block/pottery_hearth_smelt"
+    },
+    "stage=19": {
+      "model": "astratech:block/pottery_hearth_liquid"
+    },
+    "stage=20": {
+      "model": "astratech:block/pottery_hearth_cool"
+    },
+    "stage=21": {
+      "model": "astratech:block/pottery_hearth_cast"
+    }
+  }
+}

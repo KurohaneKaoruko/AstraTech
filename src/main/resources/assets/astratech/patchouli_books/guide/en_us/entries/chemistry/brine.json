@@ -1,0 +1,94 @@
+{
+  "name": "Brine and gases",
+  "icon": "astratech:brine_preparation_station",
+  "category": "astratech:chemistry",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Mineral lining$(br2)Crush and sort bauxite for gibbsite, then calcine for alumina. Keep all water and tailings.$(br2)Select Lining quartz and Lining alumina on the process scale: 525 kg quartz and 102 kg alumina per lining mix."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Empty the component station and select Mineral lining blend. Feed quartz in the main slot and alumina in the binder slot. No water is needed. Supply 1600 FE and collect one existing lining mix plus both excess mineral lots.$(br2)Use four for a vessel, then press, fire and water-check."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Brine works$(br2)Crush halite and$(br)purify water. Mix the$(br)brine, then split the$(br)cell outputs between$(br)two lines.$(br2)Collect every output$(br)before the next run."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Process scale$(br2)PPP$(br) R$(br)WCW$(br2)P iron plate$(br)R iron rod$(br)W copper wire$(br)C copper plate$(br2)Use a stack to weigh$(br)it. Cans show both net$(br) and gross weight."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Portioning unit$(br2)Shapeless crafting:$(br)2 iron ingots, 2$(br)copper ingots$(br)1 copper wire, 1 silica$(br) glass blank$(br2)Fit atop the scale."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Metering$(br2)Empty the scale. Use$(br)the head to select.$(br)Load the base. Use it$(br)empty-handed twice to$(br) dose and collect.$(br)Sneak-use to unload.$(br2)For Si, meter 60 g$(br)quartz and 24 g pure$(br) carbon separately."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Feed line$(br2)Drive the base from$(br)the rear. One stroke$(br)per dose. Draw the$(br)dose from below and$(br)coolant from the$(br)sides.$(br2)Comparator signal$(br)15 ready$(br)3 top up$(br)0 idle or blocked"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Bulk water$(br2)Feed 73 batches of$(br)distillate for a 72 kg$(br)vessel charge. Keep$(br)the excess. Firing$(br)returns the forming$(br)water.$(br2)For the flow test,$(br)switch to 1 kg and$(br)use the recovered$(br)water."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Component station$(br2)Sneak-use empty to$(br)cycle. Press one$(br)lining mix and 18 kg$(br)water for a path or$(br)diaphragm. Use four$(br)doses for a vessel.$(br)Fire, then test with 1$(br)kg water."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Electrodes$(br2)Press charcoal,$(br)sugar binder and 18$(br)g water. Bake for an$(br)anode. Form an iron$(br)plate for the cathode.$(br2)Hot-form the glass$(br)blank. Test with 1 kg$(br)water."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Quartz glass$(br2)Select Glass quartz on the process scale. Add separated quartz until 1620 kg is ready; dose, then sneak-use to recover the tail.$(br2)Empty the component station and sneak-use to select Quartz glass melting. Load quartz alone: 5120 FE per blank."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Make a cooler$(br2)Hot-form the blank for 3200 FE. Water-check the formed cooler with 1 kg water and 960 FE; all check water returns.$(br2)Craft the cooler between two ceramic gas paths for an absorber core."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Brine and cell$(br2)292.5 mg crushed$(br)halite + 666 mg water$(br)gives 900 mg brine$(br)and 58.5 mg gypsum$(br)cake.$(br2)Scale: combine two$(br)mother liquor vials$(br)for one brine batch.$(br2)Preheat 720 FE. Each$(br)run costs 1200 FE."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Absorption$(br2)Add both wet gases$(br)and 166.356 mg water.$(br) Sneak-use to add 1.5$(br) g coolant.$(br2)Pay 12 FE. Take acid$(br)and warm water.$(br)Reuse cooled water$(br)and meter solvent$(br)alone."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Build each column$(br2)Place kiln bricks$(br)under each body. Fit$(br)a manifold on the$(br)reactor, carbonator$(br)and condenser. Keep$(br)air above the latter.$(br)The filter uses a$(br)filter housing."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Body recipes$(br)P iron plate$(br)W copper wire$(br)V tested vessel$(br)G gas path$(br2)Reactor$(br)PGP / PVP / W W$(br)Flip vertically for$(br)carbonator. Swap G$(br)for diaphragm or$(br)cooler for filter or$(br)condenser."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Column heads$(br)P iron plate$(br)V tested vessel$(br)G gas path$(br)D diaphragm$(br)K cooler$(br2)Manifold$(br)GKG / P P$(br2)Filter housing$(br)PDP / middle V"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Two branches$(br2)Feed acid and calcite$(br)to the reactor. Keep$(br)the calcium chloride$(br)solution. Send the CO₂$(br) and cell liquor to the$(br) carbonator. Neither$(br)needs power."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Precipitation$(br2)Mix both solutions in$(br)the filter. Supply 480$(br)FE. Return 100 mg$(br)calcite to the$(br)reactor.$(br2)Concentrate the$(br)filtrate before$(br)electrolysis."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Recovery$(br2)Supply 2400 FE to$(br)recover 900 mg brine$(br) and 166.356 mg water$(br) for absorption.$(br2)Run warm coolant$(br)separately for 80 FE$(br)and reuse it."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:portioning_unit",
+      "title": "Portioning unit"
+    }
+  ],
+  "sortnum": 13,
+  "read_by_default": true
+}

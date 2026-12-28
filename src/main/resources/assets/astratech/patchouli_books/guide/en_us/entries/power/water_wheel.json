@@ -1,0 +1,54 @@
+{
+  "name": "Water-wheel power",
+  "icon": "astratech:water_wheel",
+  "category": "astratech:power",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Water power notes$(br2)Make these notes:$(br)2 paper + 1 clay ball.$(br2)Water wheel:$(br)PPP$(br)ISI$(br)PPP$(br)P: oak plank$(br)I: iron ingot$(br)S: copper shaft"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Face the axle$(br2)Place facing you.$(br)The axle points out.$(br2)Attach shafts, then$(br)a generator, then$(br)a press or crusher.$(br2)All face the same way.$(br)At most 16 shafts."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "High channel$(br2)Look along the axle.$(br)Upstream is its left.$(br)From the wheel hub:$(br)up 2, upstream 2:$(br)place a water source.$(br2)Let it flow one cell$(br)towards the hub, then$(br)fall down that side."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Side view$(br2)JH  y=+2$(br)#~ y=+1$(br)#~P y= 0$(br)O~  y=-1$(br)##  y=-2$(br2)J: source; H: inlet$(br)P: hub; ~: falling$(br)O: outflow; #: floor$(br)Water moves J to H."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Channel supports$(br2)Keep solid blocks$(br)below the source$(br)at heights +1 and 0.$(br)Block behind source$(br)and beyond the inlet$(br)at height +2.$(br2)Side walls contain$(br)the water, leaving$(br)the wheel plane clear."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Clear the wheel$(br2)Leave the eight cells$(br)around the hub free.$(br)Only air or flowing$(br)water may touch the$(br)3 by 3 wheel plane.$(br2)Keep channel walls$(br)one cell beside it.$(br)No source in the$(br)rotor."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Low channel$(br2)Three falling cells$(br)run down beside hub.$(br)Put a floor below.$(br)Tail water must flow$(br)away from the wheel$(br)towards upstream.$(br2)Keep inlet water level$(br)3 blocks above tail.$(br)Let the stream settle."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Continuous work$(br2)1 work per 4 ticks.$(br)Generator: 12$(br)FE/work.$(br)Average: up to 3 FE/t.$(br2)Choose a press$(br)recipe$(br)and load its material.$(br)The wheel supplies$(br)slow, steady power.$(br)Empty hand: status."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "When it stops$(br2)Check inlet direction,$(br)falling water, tail$(br)and the eight spaces.$(br)Check shaft direction,$(br)length and loaded$(br)area.$(br2)A full output pauses.$(br)No work is stored$(br)while the wheel stalls."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Water boundary$(br2)The stream stays in$(br)the world. The wheel$(br)never fills tanks or$(br)creates water cans.$(br2)Break it: one wheel.$(br)No saved energy.$(br)Wind and steam need$(br)separate machines."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:water_wheel",
+      "title": "Water wheel"
+    }
+  ],
+  "sortnum": 16,
+  "read_by_default": true
+}

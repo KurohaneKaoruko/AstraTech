@@ -1,0 +1,23 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "building",
+  "pattern": [
+    "P P",
+    "NR "
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:copper_plate"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "R": {
+      "item": "astratech:copper_rod"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:fine_chute"
+  }
+}

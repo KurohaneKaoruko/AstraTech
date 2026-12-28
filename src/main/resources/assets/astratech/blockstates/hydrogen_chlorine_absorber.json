@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astratech:block/hydrogen_chlorine_absorber"
+    },
+    "facing=east": {
+      "model": "astratech:block/hydrogen_chlorine_absorber",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astratech:block/hydrogen_chlorine_absorber",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astratech:block/hydrogen_chlorine_absorber",
+      "y": 270
+    }
+  }
+}

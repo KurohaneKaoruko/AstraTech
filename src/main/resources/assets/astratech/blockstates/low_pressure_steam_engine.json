@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "astratech:block/low_pressure_steam_engine"},
+    "facing=east": {"model": "astratech:block/low_pressure_steam_engine", "y": 90},
+    "facing=south": {"model": "astratech:block/low_pressure_steam_engine", "y": 180},
+    "facing=west": {"model": "astratech:block/low_pressure_steam_engine", "y": 270}
+  }
+}

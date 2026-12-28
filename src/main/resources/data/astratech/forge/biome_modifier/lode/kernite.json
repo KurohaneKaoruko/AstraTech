@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#astratech:lode/evaporite",
+  "features": "astratech:lode/kernite",
+  "step": "underground_ores"
+}

@@ -1,0 +1,23 @@
+{
+  "type": "astratech:mass_shaped",
+  "pattern": [
+    "III",
+    "BGB",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "astratech:kiln_bricks"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:steel_retort"
+  }
+}

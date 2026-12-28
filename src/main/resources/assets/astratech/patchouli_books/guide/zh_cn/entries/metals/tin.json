@@ -1,0 +1,49 @@
+{
+  "name": "锡与青铜",
+  "icon": "astratech:metallurgical_retort",
+  "category": "astratech:metals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "寻找锡石矿$(br2)勘探新生成的山地$(br)或石质海岸区块。$(br)花岗岩与石头接触面，$(br)高度－16至64。$(br)使用镐采集。$(br2)每格3014.2kg，$(br)锡石品位10%。$(br)颚破48次取得破碎料，$(br)矿脉采尽不再生。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "干式重选台$(br2)P P$(br)RIR$(br2)P 铁板，R 铜杆$(br)I 铁锭。$(br2)单块放置即可操作，$(br)持破碎料右击进料。$(br)原矿不能直接重选；$(br)本工序不消耗洗液。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "手工重选$(br2)空手右击16次，$(br)每次间隔4刻。$(br)潜行右击取回全部。$(br2)每批271.278kg锡石$(br)精矿及2742.922kg尾砂。$(br)90%锡石得到回收；$(br)全部石英和剩余锡石$(br)留在尾砂中。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "电热冶金炉$(br2)PPB$(br)RWR$(br) R$(br2)P 铁板，B 炉衬砖块$(br)R 铁锭，W 铜线。$(br2)先合成控制器，$(br)再搭建实际炉体。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "搭建冶金炉$(br2)3×3×3炉衬外壳，$(br)24个炉衬砖块。$(br)正面中央控制器，$(br)顶部中央集气罩，$(br)中心反应室留空。$(br2)集气罩复用石灰窑款。$(br)右击查看缺失位置。$(br)炉衬承温门槛1400℃。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "提供实际电力$(br2)16 FE/刻，400刻。$(br)每批6400 FE。$(br)电力提供热工预算，$(br)还原碳不再兼作燃料。$(br2)右击打开操作面板；$(br)持原料右击可快投。$(br)缺电或输出堵塞暂停，$(br)原料与进度保留。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "还原锡石精矿$(br2)271.278kg锡石＋$(br)408kg木炭产出：$(br)112kg锡锭$(br)101.678kg锡余料$(br)100.8kg捕集CO$(br)334.8kg未反应碳$(br)30kg二氧化硅灰分。$(br2)请收取全部五股产物，$(br)没有额外燃烧碳源。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "熔合后铸坯$(br2)左槽 1008 kg 铜，$(br)右槽 112 kg 锡。$(br)耗电 6400 FE 后产出$(br)4 个 252 kg 青铜杆坯，$(br)另有 112 kg 余青铜。$(br2)合金含锡 10%。$(br)余青铜攒够 252 kg$(br)可单独回炉铸坯。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "成形与传动$(br2)每坯压 10 次得 1 杆。$(br)传动轴摆法：$(br) R$(br)IRI$(br) R$(br)I 铁锭，R 青铜杆。$(br2)手摇机→轴→成形机$(br)或用电动机替代手摇机。$(br)最多直连 16 根轴。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "保留全部余料$(br2)Shift点击搬运原料$(br)或已产出的实际物品。$(br)潜行空手取回全部。$(br)拆台或拆炉掉落一个$(br)带完整存料的机体。$(br)异常数据原样封存。$(br2)青铜料保留合金身份；$(br)普通铜锡混料不能$(br)冒充已熔合青铜。"
+    }
+  ],
+  "sortnum": 12,
+  "read_by_default": true
+}

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#astratech:lode/oxidized",
+  "features": "astratech:lode/spherocobaltite",
+  "step": "underground_ores"
+}

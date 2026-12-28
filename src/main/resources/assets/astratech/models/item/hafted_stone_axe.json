@@ -1,0 +1,19 @@
+{
+  "textures": {"wood": "minecraft:block/stripped_oak_log", "rock": "minecraft:block/stone", "edge": "minecraft:block/smooth_stone", "cord": "minecraft:block/stripped_birch_log", "particle": "minecraft:block/stone"},
+  "elements": [
+    {"from": [8, 1, 7], "to": [10, 14, 9], "faces": {"up": {"texture": "#wood"}, "down": {"texture": "#wood"}, "north": {"texture": "#wood"}, "south": {"texture": "#wood"}, "east": {"texture": "#wood"}, "west": {"texture": "#wood"}}},
+    {"from": [3, 10, 6], "to": [11, 14, 10], "faces": {"up": {"texture": "#rock"}, "down": {"texture": "#rock"}, "north": {"texture": "#rock"}, "south": {"texture": "#rock"}, "east": {"texture": "#rock"}, "west": {"texture": "#edge"}}},
+    {"from": [1, 11, 7], "to": [3, 14, 9], "faces": {"up": {"texture": "#edge"}, "down": {"texture": "#edge"}, "north": {"texture": "#edge"}, "south": {"texture": "#edge"}, "west": {"texture": "#edge"}}},
+    {"from": [7.5, 9.5, 5.5], "to": [10.5, 11, 10.5], "faces": {"up": {"texture": "#cord"}, "down": {"texture": "#cord"}, "north": {"texture": "#cord"}, "south": {"texture": "#cord"}, "east": {"texture": "#cord"}, "west": {"texture": "#cord"}}},
+    {"from": [7.5, 12, 5.5], "to": [10.5, 13.5, 10.5], "faces": {"up": {"texture": "#cord"}, "down": {"texture": "#cord"}, "north": {"texture": "#cord"}, "south": {"texture": "#cord"}, "east": {"texture": "#cord"}, "west": {"texture": "#cord"}}}
+  ],
+  "display": {
+    "gui": {"rotation": [0, -20, -35], "translation": [0, 0, 0], "scale": [0.85, 0.85, 0.85]},
+    "ground": {"rotation": [90, 0, 0], "translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
+    "fixed": {"rotation": [0, 0, -45], "scale": [0.8, 0.8, 0.8]},
+    "firstperson_righthand": {"rotation": [0, -90, 25], "translation": [1.5, 1, 0], "scale": [0.65, 0.65, 0.65]},
+    "firstperson_lefthand": {"rotation": [0, 90, -25], "translation": [1.5, 1, 0], "scale": [0.65, 0.65, 0.65]},
+    "thirdperson_righthand": {"rotation": [0, -90, 0], "translation": [0, 2, 0], "scale": [0.6, 0.6, 0.6]},
+    "thirdperson_lefthand": {"rotation": [0, 90, 0], "translation": [0, 2, 0], "scale": [0.6, 0.6, 0.6]}
+  }
+}

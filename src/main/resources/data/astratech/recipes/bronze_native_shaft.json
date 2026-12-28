@@ -1,0 +1,21 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "redstone",
+  "pattern": [
+    " R ",
+    "IRI",
+    " R "
+  ],
+  "key": {
+    "R": {
+      "item": "astratech:bronze_rod"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:bronze_native_shaft"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "PWR",
+    "IWI"
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:copper_plate"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "R": {
+      "item": "astratech:copper_rod"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:forming_crank"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "Wind-turbine power",
+  "icon": "astratech:wind_turbine",
+  "category": "astratech:power",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Wind Power Notes$(br2)Craft this booklet:$(br)3 paper + 1 clay ball$(br)(shapeless).$(br2)Build a turbine, its$(br)bearing, and a native$(br)shaft power line."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Prepare the parts$(br2)I iron ingot$(br)P copper plate$(br)R copper rod$(br). empty cell$(br2)Form copper ingots:$(br)1 -> 2 plates$(br)1 -> 4 rods."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Turbine recipe$(br2)I R I$(br)P R P$(br)I . I$(br2)4 iron ingots$(br)2 copper plates$(br)2 copper rods$(br2)Use a crafting table."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Bearing recipe$(br2)I P I$(br)P R P$(br)I P I$(br2)4 iron ingots$(br)4 copper plates$(br)1 copper rod$(br2)Place below turbine."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Build a straight line$(br2)Turbine front faces$(br)you on placement.$(br)Front -> shaft(s)$(br)-> generator ->$(br)buffer$(br)-> powered machine.$(br2)All fronts face along$(br)the line; 1-16 shafts.$(br)Re-place to turn."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Rotor clearance$(br2)Above the turbine:$(br)3 layers of 3x3 air,$(br)centred on its body.$(br)All 27 cells stay air.$(br2)Keep the centre open$(br)to the sky. Rotor$(br)space must fit within$(br)world build height."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Weather window$(br2)Rainy world weather$(br)models wind for now.$(br)No wind-speed or$(br)direction simulation.$(br2)Needs a sky dimension$(br)without a ceiling.$(br)Clear weather stops$(br)output."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Run the turbine$(br2)At most 1 work unit$(br)every 20 ticks.$(br)A generator turns it$(br)into 12 FE: average$(br)0.6 FE/t at best.$(br2)No work stockpile or$(br)offline catch-up.$(br)Replacing cannot$(br)reset cooldown."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Prepare the load$(br2)Generator front$(br)feeds$(br)a buffer or machine.$(br)Buffer front supplies;$(br)other faces receive.$(br2)Select a machine$(br)recipe, insert feed,$(br)and clear its output.$(br)Full loads stop work."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Check a stopped line$(br2)Check weather, sky,$(br)27 air cells, bearing,$(br)shaft direction, and$(br)downstream space.$(br)All chunks must load.$(br2)Rain is no material$(br)feed. The turbine$(br)stores no energy or$(br)water when moved."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:wind_turbine",
+      "title": "Wind turbine"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:wind_turbine_bearing",
+      "title": "Turbine bearing"
+    }
+  ],
+  "sortnum": 17,
+  "read_by_default": true
+}

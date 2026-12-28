@@ -1,0 +1,17 @@
+{
+  "name": "稀有元素矿源",
+  "icon": "astratech:roquesite_ore",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "裂隙中的稀有矿$(br)Y -28 ~ 55$(br2)铜镓矿供镓。$(br)锗铜矿供锗。$(br)斜方硫铟铜矿供铟。$(br2)先破碎和重选。$(br)配氧气焙烧，$(br)再用碳还原氧化物。$(br)铜、铁和尾气均回收。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "其他新增来源$(br2)深层暗色岩$(br)Y -56 ~ 6：钒硫矿$(br2)山地变质带$(br)Y -28 ~ 80：硫砷铊矿$(br2)河床海滩 Y 30 ~ 92$(br)溴银矿、碘银矿$(br)和硫钌矿。"
+    }
+  ],
+  "sortnum": 31,
+  "read_by_default": true
+}

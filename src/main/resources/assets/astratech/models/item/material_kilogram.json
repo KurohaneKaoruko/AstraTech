@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "astratech:item/material_kilogram",
+    "layer1": "astratech:item/kilogram_sample"
+  }
+}

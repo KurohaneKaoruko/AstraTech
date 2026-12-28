@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model":"astratech:block/process_scale"},
+    "facing=east": {"model":"astratech:block/process_scale","y":90},
+    "facing=south": {"model":"astratech:block/process_scale","y":180},
+    "facing=west": {"model":"astratech:block/process_scale","y":270}
+  }
+}

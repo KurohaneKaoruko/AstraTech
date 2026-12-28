@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#astratech:lode/metamorphic",
+  "features": "astratech:lode/andradite",
+  "step": "underground_ores"
+}

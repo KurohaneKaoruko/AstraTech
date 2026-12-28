@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="astratech"
+version="${mod_version}"
+displayName="${mod_name}"
+description='''从打制石器和烧制陶器开始，冶炼金属、铺设电网、光刻芯片，向轨道发射第一颗卫星。
+Start with stone and clay. Smelt metals, build a power grid, pattern chips and launch your first satellite.'''
+
+[[dependencies.astratech]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.32,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.astratech]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"

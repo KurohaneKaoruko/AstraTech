@@ -1,0 +1,30 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "redstone",
+  "pattern": [
+    "TIT",
+    "PIP",
+    "BSB"
+  ],
+  "key": {
+    "T": {
+      "item": "astratech:forged_steel_frame"
+    },
+    "I": {
+      "item": "astratech:iron_plate"
+    },
+    "P": {
+      "item": "astratech:copper_plate"
+    },
+    "B": {
+      "item": "astratech:kiln_bricks"
+    },
+    "S": {
+      "item": "astratech:native_shaft"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:low_pressure_steam_engine"
+  }
+}

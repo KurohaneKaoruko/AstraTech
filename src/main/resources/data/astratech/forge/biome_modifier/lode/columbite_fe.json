@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#astratech:lode/granite",
+  "features": "astratech:lode/columbite_fe",
+  "step": "underground_ores"
+}

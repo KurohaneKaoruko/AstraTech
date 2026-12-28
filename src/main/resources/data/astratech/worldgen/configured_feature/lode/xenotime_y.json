@@ -1,0 +1,8 @@
+{
+  "type": "astratech:mineral_lode",
+  "config": {
+    "state": {
+      "Name": "astratech:xenotime_y_ore"
+    }
+  }
+}

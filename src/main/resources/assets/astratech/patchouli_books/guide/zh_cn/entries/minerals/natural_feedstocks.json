@@ -1,0 +1,21 @@
+{
+  "name": "天然原料回用",
+  "icon": "minecraft:dirt",
+  "category": "astratech:minerals",
+  "sortnum": 8,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "泥土、砂砾、砂土和泥巴都能为工坊供料。$(br2)把一块原料送入$(l:minerals/jaw_crusher)颚式破碎机$(/l)，施力48次后再施力一次提交；供电时每批消耗980 FE。收取混合批次。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "将混合批次送入$(l:minerals/impurities)物料分离器$(/l)。空手操作，潜行空手收取。$(br2)石英供硅电炉；氧化铁配木炭送入炼钢反应炉。砂砾和砂土还能分出方解石，送石灰窑。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "回收的高岭石在矿物电炉煅烧，得到偏高岭土和水。偏高岭土再烧结，得到莫来石和石英。$(br2)泥巴中的水保留在混合产物中。机器停止时先清理全部出口。分装不会把化合物直接变成元素。"
+    }
+  ]
+}

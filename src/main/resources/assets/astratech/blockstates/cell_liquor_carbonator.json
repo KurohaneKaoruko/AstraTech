@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astratech:block/cell_liquor_carbonator"
+    },
+    "facing=east": {
+      "model": "astratech:block/cell_liquor_carbonator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astratech:block/cell_liquor_carbonator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astratech:block/cell_liquor_carbonator",
+      "y": 270
+    }
+  }
+}

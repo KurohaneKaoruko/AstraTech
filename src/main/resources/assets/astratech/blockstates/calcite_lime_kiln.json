@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "astratech:block/calcite_lime_kiln" },
+    "facing=east": { "model": "astratech:block/calcite_lime_kiln", "y": 90 },
+    "facing=south": { "model": "astratech:block/calcite_lime_kiln", "y": 180 },
+    "facing=west": { "model": "astratech:block/calcite_lime_kiln", "y": 270 }
+  }
+}

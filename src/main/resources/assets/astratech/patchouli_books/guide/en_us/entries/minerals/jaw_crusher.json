@@ -1,0 +1,134 @@
+{
+  "name": "Jaw crusher",
+  "icon": "astratech:hand_jaw_crusher",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:multiblock",
+      "name": "Jaw crusher",
+      "multiblock": {
+        "pattern": [
+          [
+            "     ",
+            "   C ",
+            "   F ",
+            "   C ",
+            "     "
+          ],
+          [
+            "CCCCC",
+            "   CC",
+            "  B C",
+            "   CC",
+            "CCCCC"
+          ],
+          [
+            "CCCCC",
+            "G D C",
+            "0H  C",
+            "A E C",
+            "CCCCC"
+          ],
+          [
+            "IIIII",
+            "IIIII",
+            "IIIII",
+            "IIIII",
+            "IIIII"
+          ]
+        ],
+        "mapping": {
+          "A": "astratech:coarse_chute",
+          "B": "astratech:crusher_drive",
+          "C": "astratech:crusher_frame",
+          "D": "astratech:crusher_jaw[facing=east]",
+          "E": "astratech:crusher_jaw[facing=west]",
+          "F": "astratech:feed_hopper",
+          "G": "astratech:fine_chute",
+          "H": "astratech:sizing_screen",
+          "I": "minecraft:cobblestone",
+          "0": "astratech:hand_jaw_crusher[facing=north]"
+        }
+      },
+      "enable_visualize": true
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Mineral processing$(br2)Build a 5×5×3 jaw$(br)crusher on a 5×5$(br)cobblestone base.$(br)See the next pages.$(br2)Craft five paper$(br)and one clay ball$(br)for Mineral Notes.$(br)Calcite goes straight$(br)to the lime kiln."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Crusher parts$(br)F frame; J inward jaw$(br)S screen; D drive$(br)f fine; c coarse chute$(br)h hopper; C$(br)controller$(br). = air$(br2)Base: 5×5$(br)cobblestone.$(br)Craft frames from it;$(br)frames and jaws$(br)have$(br)conversion recipes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Assembly symbols$(br)P copper plate · R$(br)rod$(br)W wire · N iron nugget$(br)I iron ingot · F frame$(br)J jaw · K forming$(br)crank$(br). empty$(br2)Each pattern makes$(br)one part; all inputs$(br)stay in it. Keep an$(br)extra offhand crank."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sizing screen$(br2)R W R$(br)W W W$(br)N . N$(br2)2 copper rods$(br)4 copper wires$(br)2 iron nuggets$(br2)Form the copper$(br)parts at the manual$(br)press; split iron$(br)ingots into nuggets."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Crusher drive$(br2)I J I$(br). K .$(br2)1 jaw + 1 forming$(br)crank$(br)+ 2 iron ingots.$(br2)The crank becomes$(br)part of the drive.$(br)Keep another crank$(br)in your offhand to$(br)operate the crusher."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Feed hopper$(br2)P . P$(br)N P N$(br). F .$(br2)3 copper plates$(br)2 iron nuggets$(br)1 frame$(br2)Craft its frame from$(br)cobblestone. No$(br)crusher product is$(br)needed."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fine chute$(br2)P . P$(br)N R .$(br2)2 copper plates$(br)1 iron nugget$(br)1 copper rod$(br2)Place beside the$(br)controller as shown$(br)in layer 0."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Coarse chute$(br2)P . P$(br)N P N$(br). R .$(br2)3 copper plates$(br)2 iron nuggets$(br)1 copper rod$(br2)The fine and coarse$(br)chutes are separate$(br)parts. Follow the$(br)layer map."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Crusher controller$(br2). J .$(br)I F I$(br). P .$(br2)1 jaw + 1 frame$(br)2 iron ingots + 1$(br)plate$(br2)Build the base, frames$(br) and two working jaws$(br) separately."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Layer 0, back to$(br)front$(br2)F F F F F$(br)F . . . F$(br)F J . J F$(br)F . S . F$(br)F f C c F$(br2)C faces south; J face$(br) in.$(br)Dots = air. Rotate$(br)together."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Layer 1, back to$(br)front (5×5)$(br2)F F F F F$(br)F F . F F$(br)F . D . F$(br)F . . . F$(br)F . . . F$(br2)D = drive. Leave the$(br)marked cells open."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Layer 2, back to$(br)front (5×5)$(br2). . . . .$(br). F h F .$(br). . . . .$(br). . . . .$(br). . . . .$(br2)Center the feed$(br)hopper above the$(br)rear of the jaws. All$(br)other cells remain air."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Crusher outlets$(br2)Right-click with ore.$(br)Send crushed tin ore$(br)to the gravity bench$(br)and crushed halite to$(br) the brine station.$(br2)Leave space for all$(br)products or the$(br)crusher will wait."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Offhand the Forming$(br)Crank. Empty-hand$(br)right-click to work: 48$(br) strokes per batch,$(br)+2 per accepted click$(br) with the crank. No$(br)fuel or energy.$(br2)Sneak + empty-hand$(br)right-click returns$(br)feed and products$(br)and cancels work."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Process batches$(br2)Batches keep the$(br)actual mineral and$(br)gangue. Each batch$(br)keeps its identity and$(br)full mass.$(br2)All products must fit$(br)before feed is spent.$(br)Quantities follow. No$(br)size streams are$(br)simulated."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Quartz ore route$(br2)One block contains:$(br)2120 kg quartz$(br)+ 530 kg calcite.$(br2)Collect the crystals$(br)and fragments from$(br)separate slots."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Halite route$(br2)Each ore contains:$(br)1728 kg salt$(br)+ 432 kg gypsum.$(br2)Crush to mixed feed.$(br)Pure water dissolves$(br)salt; filter gypsum.$(br)Keep all excess.$(br)Ideal binary model;$(br)no industrial purity$(br)qualification."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Check the structure$(br2)A structure error$(br)identifies the$(br)expected part and its$(br) coordinates. Inspect$(br)that position first.$(br)The controller is at$(br)the front center of$(br)layer 0; the$(br)structure rotates$(br)with its facing."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Status and fixes$(br2)Check missing parts,$(br)valid ore and the$(br)offhand crank. Clear$(br)blocked outputs.$(br2)States: incomplete,$(br)needs$(br)feed/process/crank,$(br)invalid material,$(br)ready/running, output$(br) blocked."
+    }
+  ],
+  "sortnum": 5,
+  "read_by_default": true
+}

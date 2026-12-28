@@ -1,0 +1,98 @@
+{
+  "name": "Sorting and roasting",
+  "icon": "astratech:malachite_calciner_controller",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:multiblock",
+      "name": "Mineral furnace",
+      "multiblock": {
+        "pattern": [
+          [
+            "AAA",
+            "ABA",
+            "AAA"
+          ],
+          [
+            "AAA",
+            "A A",
+            "AAA"
+          ],
+          [
+            "AAA",
+            "0AA",
+            "AAA"
+          ]
+        ],
+        "mapping": {
+          "A": "astratech:kiln_bricks",
+          "B": "astratech:lime_kiln_gas_hood",
+          "0": "astratech:malachite_calciner_controller[facing=north]"
+        }
+      },
+      "enable_visualize": true
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Sorting bench",
+      "multiblock": {
+        "pattern": [
+          [
+            "  ",
+            "C ",
+            "  "
+          ],
+          [
+            "B ",
+            "0D",
+            "A "
+          ]
+        ],
+        "mapping": {
+          "A": "astratech:coarse_chute",
+          "B": "astratech:fine_chute",
+          "C": "astratech:sizing_screen",
+          "D": "minecraft:iron_block",
+          "0": "astratech:residue_sorting_bench[facing=north]"
+        }
+      },
+      "enable_visualize": true
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Mineral Notes$(br2)Explore new chunks.$(br)Use a stone pick$(br)or better. Hover for$(br)grade, host and Y.$(br2)Start with the jaw$(br)crusher. Check the$(br)product for the next$(br)processing step."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Separator recipe$(br2)P W P$(br)I R I$(br). W .$(br2)P iron plate$(br)W copper wire$(br)I iron ingot$(br)R iron rod$(br). empty"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Stand at the front.$(br)Fine chute on your$(br)right, coarse on$(br)your left. Put the$(br)screen on top and$(br)an iron block behind.$(br2)Feed crushed ore.$(br)Supply 16 FE/tick.$(br)Collect concentrate$(br)and tailings."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Mineral furnace$(br2)B W B$(br)I I I$(br). W .$(br2)B kiln lining bricks$(br)I iron ingot$(br)W copper wire$(br). empty$(br2)Also craft 24 B$(br)and a lime gas hood."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Build a 3×3×3 cube.$(br)Base front centre$(br)holds the furnace,$(br)facing out. Leave$(br)the core empty.$(br)Top centre holds$(br)the gas hood. Fill$(br)the rest with kiln$(br)lining bricks.$(br2)Supply 32 FE/tick."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Insert feed first.$(br)Use a stick to$(br)choose a route.$(br)Then add reagent.$(br)An active batch$(br)keeps its route.$(br2)Empty hand collects.$(br)Sneak with an empty$(br)hand to cancel and$(br)unload everything.$(br)Clear blocked slots."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:residue_sorting_bench",
+      "title": "Sorting bench"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:malachite_calciner_controller",
+      "title": "Mineral furnace"
+    }
+  ],
+  "sortnum": 18,
+  "read_by_default": true
+}

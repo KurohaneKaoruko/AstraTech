@@ -1,0 +1,17 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "building",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:cobblestone"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:stone_structure_block"
+  }
+}

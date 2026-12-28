@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "ashlar": "astratech:block/workshop_ashlar",
+    "casting": "astratech:block/hand_jaw_crusher_side",
+    "flue": "astratech:block/lime_kiln_gas_hood",
+    "hoop": "astratech:block/workshop_hoop",
+    "iron": "minecraft:block/anvil",
+    "lid": "astratech:block/calcite_lime_kiln_top",
+    "rock": "minecraft:block/andesite",
+    "stone": "astratech:block/manual_forming_base",
+    "particle": "astratech:block/lime_kiln_gas_hood"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        27,
+        212,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    }
+  },
+  "elements": [
+    {"name": "apron", "from": [0, 0, 0], "to": [16, 3, 16], "faces": {"down": {"texture": "#rock", "uv": [0, 0, 16, 16], "cullface": "down"}, "up": {"texture": "#lid", "uv": [0, 0, 16, 16]}, "north": {"texture": "#rock", "uv": [0, 13, 16, 16], "cullface": "north"}, "south": {"texture": "#rock", "uv": [0, 13, 16, 16], "cullface": "south"}, "east": {"texture": "#rock", "uv": [0, 13, 16, 16], "cullface": "east"}, "west": {"texture": "#rock", "uv": [0, 13, 16, 16], "cullface": "west"}}},
+    {"name": "gathering hood", "from": [2, 3, 2], "to": [14, 6, 14], "faces": {"up": {"texture": "#stone", "uv": [2, 2, 14, 14]}, "north": {"texture": "#flue", "uv": [2, 6, 14, 9]}, "south": {"texture": "#flue", "uv": [2, 6, 14, 9]}, "east": {"texture": "#flue", "uv": [2, 6, 14, 9]}, "west": {"texture": "#flue", "uv": [2, 6, 14, 9]}}},
+    {"name": "flue", "from": [4, 6, 4], "to": [12, 11, 12], "faces": {"up": {"texture": "#flue", "uv": [4, 4, 12, 12]}, "north": {"texture": "#iron", "uv": [4, 5, 12, 10]}, "south": {"texture": "#iron", "uv": [4, 5, 12, 10]}, "east": {"texture": "#iron", "uv": [4, 5, 12, 10]}, "west": {"texture": "#iron", "uv": [4, 5, 12, 10]}}},
+    {"name": "cowl post", "from": [4, 11, 4], "to": [6, 14, 6], "faces": {"north": {"texture": "#casting", "uv": [10, 2, 12, 5]}, "south": {"texture": "#casting", "uv": [4, 2, 6, 5]}, "east": {"texture": "#casting", "uv": [10, 2, 12, 5]}, "west": {"texture": "#casting", "uv": [4, 2, 6, 5]}}},
+    {"name": "cowl post", "from": [4, 11, 10], "to": [6, 14, 12], "faces": {"north": {"texture": "#casting", "uv": [10, 2, 12, 5]}, "south": {"texture": "#casting", "uv": [4, 2, 6, 5]}, "east": {"texture": "#casting", "uv": [4, 2, 6, 5]}, "west": {"texture": "#casting", "uv": [10, 2, 12, 5]}}},
+    {"name": "cowl post", "from": [10, 11, 4], "to": [12, 14, 6], "faces": {"north": {"texture": "#casting", "uv": [4, 2, 6, 5]}, "south": {"texture": "#casting", "uv": [10, 2, 12, 5]}, "east": {"texture": "#casting", "uv": [10, 2, 12, 5]}, "west": {"texture": "#casting", "uv": [4, 2, 6, 5]}}},
+    {"name": "cowl post", "from": [10, 11, 10], "to": [12, 14, 12], "faces": {"north": {"texture": "#casting", "uv": [4, 2, 6, 5]}, "south": {"texture": "#casting", "uv": [10, 2, 12, 5]}, "east": {"texture": "#casting", "uv": [4, 2, 6, 5]}, "west": {"texture": "#casting", "uv": [10, 2, 12, 5]}}},
+    {"name": "rain cap", "from": [2, 14, 2], "to": [14, 16, 14], "faces": {"down": {"texture": "#iron", "uv": [2, 2, 14, 14]}, "up": {"texture": "#ashlar", "uv": [2, 2, 14, 14], "cullface": "up"}, "north": {"texture": "#hoop", "uv": [2, 7, 14, 9]}, "south": {"texture": "#hoop", "uv": [2, 7, 14, 9]}, "east": {"texture": "#hoop", "uv": [2, 7, 14, 9]}, "west": {"texture": "#hoop", "uv": [2, 7, 14, 9]}}}
+  ]
+}

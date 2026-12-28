@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "astratech:block/hand_jaw_crusher" },
+    "facing=east": { "model": "astratech:block/hand_jaw_crusher", "y": 90 },
+    "facing=south": { "model": "astratech:block/hand_jaw_crusher", "y": 180 },
+    "facing=west": { "model": "astratech:block/hand_jaw_crusher", "y": 270 }
+  }
+}

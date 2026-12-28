@@ -1,0 +1,7 @@
+{
+  "parent": "astratech:block/pottery_hearth_pot",
+  "textures": {
+    "body": "minecraft:block/packed_mud",
+    "foot": "minecraft:block/mud"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "building",
+  "pattern": [
+    "IBI",
+    "PWP",
+    "RBR"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "astratech:copper_plate"
+    },
+    "R": {
+      "item": "astratech:copper_rod"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "B": {
+      "item": "astratech:kiln_bricks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:water_purification_controller"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Rock fissures",
+  "icon": "astratech:chalcopyrite_ore",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Rock fissures$(br)Y -28 ~ 55$(br2)Chalcopyrite$(br)Chalcocite$(br)Bornite$(br)Pyrite$(br)Acanthite$(br)Stibnite$(br)Native Copper$(br)Native Silver$(br)Cinnabar"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Rock fissures$(br)Y -28 ~ 55$(br2)Alabandite$(br)Linnaeite$(br)Manganite$(br)Native Tellurium$(br)Native Antimony$(br)Native Arsenic"
+    }
+  ],
+  "sortnum": 20,
+  "read_by_default": true
+}

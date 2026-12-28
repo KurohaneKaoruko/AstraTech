@@ -1,0 +1,132 @@
+{
+  "textures": {
+    "cast": "astratech:block/manual_forming_frame",
+    "clamp": "astratech:block/workshop_clamp",
+    "iron": "minecraft:block/anvil",
+    "lens": "astratech:block/workshop_lens",
+    "plate": "astratech:block/manual_forming_platen",
+    "ribs": "astratech:block/workshop_canister_ribs",
+    "scale": "astratech:block/workshop_graduations",
+    "steel": "astratech:block/workshop_steel",
+    "particle": "astratech:block/workshop_steel",
+    "load": "astratech:item/material_canister"
+  },
+  "display": {
+    "ground": {
+      "rotation": [
+        0,
+        28,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.49,
+        0.49,
+        0.49
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        5,
+        -11,
+        -6
+      ],
+      "translation": [
+        -0.85,
+        3.8,
+        -2.35
+      ],
+      "scale": [
+        0.43,
+        0.43,
+        0.43
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        70,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        -3,
+        1
+      ],
+      "scale": [
+        0.63,
+        0.63,
+        0.63
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        5,
+        -11,
+        -6
+      ],
+      "translation": [
+        -0.85,
+        3.8,
+        -2.35
+      ],
+      "scale": [
+        0.43,
+        0.43,
+        0.43
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        70,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        -3,
+        1
+      ],
+      "scale": [
+        0.63,
+        0.63,
+        0.63
+      ]
+    }
+  },
+  "elements": [
+    {"name": "iron shell", "from": [3, 2, 4], "to": [13, 10, 12], "faces": {"north": {"texture": "#ribs", "uv": [3, 6, 13, 14]}, "south": {"texture": "#ribs", "uv": [3, 6, 13, 14]}, "east": {"texture": "#ribs", "uv": [4, 6, 12, 14]}, "west": {"texture": "#ribs", "uv": [4, 6, 12, 14]}}},
+    {"name": "rolled seam", "from": [2, 1, 3], "to": [14, 2, 13], "faces": {"down": {"texture": "#cast", "uv": [2, 3, 14, 13]}, "up": {"texture": "#cast", "uv": [2, 3, 14, 13]}, "north": {"texture": "#cast", "uv": [2, 14, 14, 15]}, "south": {"texture": "#cast", "uv": [2, 14, 14, 15]}, "east": {"texture": "#cast", "uv": [3, 14, 13, 15]}, "west": {"texture": "#cast", "uv": [3, 14, 13, 15]}}},
+    {"name": "rolled seam", "from": [2, 10, 3], "to": [14, 11, 13], "faces": {"down": {"texture": "#cast", "uv": [2, 3, 14, 13]}, "up": {"texture": "#cast", "uv": [2, 3, 14, 13]}, "north": {"texture": "#cast", "uv": [2, 5, 14, 6]}, "south": {"texture": "#cast", "uv": [2, 5, 14, 6]}, "east": {"texture": "#cast", "uv": [3, 5, 13, 6]}, "west": {"texture": "#cast", "uv": [3, 5, 13, 6]}}},
+    {"name": "foot", "from": [4, 0, 5], "to": [12, 1, 11], "faces": {"down": {"texture": "#steel", "uv": [4, 5, 12, 11]}, "north": {"texture": "#steel", "uv": [4, 15, 12, 16]}, "south": {"texture": "#steel", "uv": [4, 15, 12, 16]}, "east": {"texture": "#steel", "uv": [5, 15, 11, 16]}, "west": {"texture": "#steel", "uv": [5, 15, 11, 16]}}},
+    {"name": "shoulder", "from": [4, 11, 5], "to": [12, 12, 11], "faces": {"up": {"texture": "#plate", "uv": [4, 5, 12, 11]}, "north": {"texture": "#plate", "uv": [4, 4, 12, 5]}, "south": {"texture": "#plate", "uv": [4, 4, 12, 5]}, "east": {"texture": "#plate", "uv": [5, 4, 11, 5]}, "west": {"texture": "#plate", "uv": [5, 4, 11, 5]}}},
+    {"name": "cap", "from": [6, 12, 6], "to": [10, 13, 10], "faces": {"up": {"texture": "#clamp", "uv": [6, 6, 10, 10]}, "north": {"texture": "#cast", "uv": [6, 3, 10, 4]}, "south": {"texture": "#cast", "uv": [6, 3, 10, 4]}, "east": {"texture": "#cast", "uv": [6, 3, 10, 4]}, "west": {"texture": "#cast", "uv": [6, 3, 10, 4]}}},
+    {"name": "bail", "from": [4, 12, 7], "to": [5, 15, 9], "faces": {"north": {"texture": "#steel", "uv": [11, 1, 12, 4]}, "south": {"texture": "#steel", "uv": [4, 1, 5, 4]}, "east": {"texture": "#steel", "uv": [7, 1, 9, 4]}, "west": {"texture": "#steel", "uv": [7, 1, 9, 4]}}},
+    {"name": "bail", "from": [11, 12, 7], "to": [12, 15, 9], "faces": {"north": {"texture": "#steel", "uv": [4, 1, 5, 4]}, "south": {"texture": "#steel", "uv": [11, 1, 12, 4]}, "east": {"texture": "#steel", "uv": [7, 1, 9, 4]}, "west": {"texture": "#steel", "uv": [7, 1, 9, 4]}}},
+    {"name": "grip", "from": [4, 15, 7], "to": [12, 16, 9], "faces": {"down": {"texture": "#iron", "uv": [4, 7, 12, 9]}, "up": {"texture": "#iron", "uv": [4, 7, 12, 9]}, "north": {"texture": "#iron", "uv": [4, 7, 12, 8]}, "south": {"texture": "#iron", "uv": [4, 7, 12, 8]}, "east": {"texture": "#iron", "uv": [7, 7, 9, 8]}, "west": {"texture": "#iron", "uv": [7, 7, 9, 8]}}},
+    {"name": "glass", "from": [5, 3, 12], "to": [11, 9, 13], "faces": {"down": {"texture": "#cast", "uv": [5, 3, 11, 4]}, "up": {"texture": "#cast", "uv": [5, 12, 11, 13]}, "south": {"texture": "#lens", "uv": [5, 5, 11, 11]}, "east": {"texture": "#cast", "uv": [3, 7, 4, 13]}}},
+    {"name": "measure", "from": [3, 3, 12], "to": [5, 9, 13], "faces": {"down": {"texture": "#steel", "uv": [3, 3, 5, 4]}, "up": {"texture": "#steel", "uv": [3, 12, 5, 13]}, "south": {"texture": "#scale", "uv": [7, 5, 9, 11]}, "west": {"texture": "#steel", "uv": [12, 7, 13, 13]}}},
+    {"name": "powder", "from": [5.5, 3.5, 13], "to": [10.5, 8.5, 13.025], "faces": {"south": {"texture": "#load", "uv": [5, 7, 10, 12], "tintindex": 1}}}
+  ]
+}

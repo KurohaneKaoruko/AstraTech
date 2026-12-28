@@ -1,0 +1,14 @@
+{
+  "type": "astratech:contact_vein",
+  "config": {
+    "ore_state": { "Name": "minecraft:calcite" },
+    "host_tag": "astratech:calcite_hosts",
+    "contact_tag": "astratech:calcite_contacts",
+    "search_radius": 4,
+    "min_y_offset": -2,
+    "max_y_offset": 2,
+    "length": 12,
+    "thickness": 1,
+    "drift": 1
+  }
+}

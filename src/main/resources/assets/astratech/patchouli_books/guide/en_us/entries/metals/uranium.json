@@ -1,0 +1,89 @@
+{
+  "name": "Uranium processing",
+  "icon": "astratech:uraninite_ore",
+  "category": "astratech:metals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Uranium ore route$(br)Mining > jaw crushing$(br)> gravity separation.$(br)This is a game$(br)physical liberation$(br)model. Concentrate is$(br)further-process$(br)feed; no chemical$(br)purity, isotope assay$(br)or fuel grade is$(br)implied."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Craft this booklet with$(br) 4 paper + 1 clay$(br)ball, shapeless.$(br)Materials are$(br)accounted per$(br)complete batch.$(br)Kilograms describe$(br)batch mass, not item$(br)stack counts."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Search granite$(br)touching stone in$(br)mountain biomes or$(br)stony shores, Y -32$(br)to 32.$(br)Veins are rare. The$(br)placement-attempt$(br)setting is not a$(br)guarantee of one$(br)vein per 64 chunks."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "One ore block is a$(br)calibrated 3,000 kg$(br)batch: 30 kg ideal UO2$(br) mineral + 2,970 kg$(br)quartz.$(br)This fixed$(br)game-source assay$(br)does not describe$(br)every natural$(br)uraninite deposit."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Mine one ore block,$(br)then jaw-crush it.$(br)The crushed batch$(br)retains all 3,000 kg.$(br)Load that batch into$(br)the uranium$(br)separation bench.$(br)Keep both$(br)concentrate and$(br)uranium-bearing$(br)tailings."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Jaw crusher: 30$(br)frames F, 2 jaws J,$(br)one each of screen$(br)S, drive D, fine chute$(br)f, coarse chute c,$(br)hopper h and$(br)controller C.$(br)Add 25 cobblestone$(br)for a solid 5x5 base;$(br)cured lime mortar$(br)also works."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Controller faces$(br)south. Read top views$(br)back to front (north$(br)to south).$(br)Layer 0, above base:$(br)FFFFF$(br)F...F$(br)FJ.JF$(br)F.S.F$(br)FfCcF$(br)Jaws face inward.$(br)Dots stay air. Rotate$(br)the entire layout$(br)together."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Layer 1:$(br)FFFFF$(br)FF.FF$(br)F.D.F$(br)F...F$(br)F...F$(br2)F = frame$(br)D = drive$(br)Every dot is required$(br) air."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Layer 2:$(br).....$(br).FhF.$(br).....$(br).....$(br).....$(br2)h = feed hopper$(br)F = frame$(br)Finish every layer,$(br)then check the$(br)controller."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Load ore at the$(br)controller. Hold a$(br)forming crank$(br)offhand and use with$(br)an empty main hand.$(br)24 uses reach 48$(br)work; feed remains.$(br)Use a 25th time to$(br)commit. Sneak-use$(br)empty-handed to$(br)collect crushed ore."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Crushing retains the$(br)full assay: 30 kg UO2$(br)mineral + 2,970 kg$(br)quartz.$(br)Ore, crushed feed,$(br)concentrate and$(br)tailings have distinct$(br)material identities.$(br)Equal element totals$(br)do not make them$(br)interchangeable."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Separation bench$(br)recipe:$(br)plate / air / plate$(br)rod / ingot / rod$(br2)Use 2 iron plates, 2$(br)copper rods and 1$(br)iron ingot. Place the$(br)bench; no$(br)surrounding$(br)multiblock is required."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use crushed ore to$(br)load. Make 16$(br)empty-mainhand$(br)strokes, at least 4$(br)game ticks apart.$(br)The full feed remains$(br)until the final stroke.$(br)Item pipes can load$(br)feed and extract$(br)products; they do not$(br) supply manual work."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The game model$(br)assigns 90% UO2$(br)mineral recovery: 27$(br)kg of UO2 mineral$(br)enters concentrate.$(br)This is not 27 kg$(br)uranium metal. The$(br)model does not$(br)establish real$(br)process purity or$(br)fuel grade."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Tailings retain 3 kg$(br)unrecovered UO2$(br)mineral plus all 2,970$(br)kg quartz, totaling$(br)2,973 kg.$(br)Keep this$(br)uranium-bearing$(br)output. No element,$(br)gangue or mass is$(br)silently discarded."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "3,000 kg feed = 27 kg$(br) concentrate + 2,973$(br)kg tailings.$(br)Uranium, oxygen and$(br)silicon balance in$(br)integer micrograms.$(br)UO2 is partitioned$(br)from one source$(br)ledger into$(br)complementary$(br)outputs."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "If either output$(br)cannot fit its complete$(br) product, the whole$(br)batch waits.$(br)Clear space to$(br)resume. Sneak-use$(br)cancels uncommitted$(br)work and returns all$(br)unconsumed feed plus$(br) stored products."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Saves retain feed,$(br)work, stroke cooldown$(br) and process$(br)definition.$(br)Dismantling releases$(br)one saved machine$(br)body. Place it again to$(br) restore its contents$(br)and work. Stored feed$(br) is not also dropped$(br)loose."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Only the registered$(br)complete crushed$(br)batch is accepted.$(br)Element samples,$(br)uncrushed ore and$(br)tailings are not feed.$(br)Unknown saved state$(br)is quarantined intact$(br)and cannot process."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "This route ends with$(br)concentrate and$(br)uranium-bearing$(br)tailings for later$(br)study and processing.$(br)It covers game mining$(br)and physical$(br)separation only; it$(br)defines no chemical$(br)purification, isotope$(br)separation or fuel$(br)recipe."
+    }
+  ],
+  "sortnum": 15,
+  "read_by_default": true
+}

@@ -1,0 +1,17 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "building",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "astratech:fired_lining"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:kiln_bricks"
+  }
+}

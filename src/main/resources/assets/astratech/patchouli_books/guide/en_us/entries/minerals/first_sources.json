@@ -1,0 +1,21 @@
+{
+  "name": "First mineral sources",
+  "icon": "minecraft:quartz",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Calcite for lime$(br2)Mine vanilla calcite.$(br2)One block is 2710 kg$(br)of pure CaCO3.$(br2)Put it straight into$(br)the lime kiln; no$(br)crusher is needed."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Find quartz ore$(br2)Mountains / stony$(br)shores.$(br)Near Y -32 to 64,$(br)inspect granite$(br)touching stone.$(br2)Veins are rare; not$(br)all contacts carry$(br)ore. Use AstraTech$(br)Quartz Ore in the$(br)crusher."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Find halite ore$(br2)Deserts / badlands.$(br)Look near Y 15 to 62$(br)under sandstone or$(br)terracotta.$(br2)Rare horizontal beds$(br)have host rock$(br)between them. Suitable$(br) terrain is required; a$(br) search may find$(br)none."
+    }
+  ],
+  "sortnum": 3,
+  "read_by_default": true
+}

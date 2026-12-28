@@ -1,0 +1,31 @@
+{
+  "type": "astratech:mass_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "astratech:iron_rod"
+    },
+    {
+      "item": "astratech:iron_rod"
+    },
+    {
+      "item": "astratech:iron_rod"
+    },
+    {
+      "item": "astratech:iron_rod"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "astratech:crusher_jaw"
+    },
+    {
+      "item": "astratech:forming_crank"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "astratech:crusher_drive"
+  }
+}

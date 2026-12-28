@@ -1,0 +1,27 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "PKP",
+    "PVP",
+    "W W"
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "V": {
+      "item": "astratech:ceramic_vessel_prototype"
+    },
+    "K": {
+      "item": "astratech:glass_cooler"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:condenser"
+  }
+}

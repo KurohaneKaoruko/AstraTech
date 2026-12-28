@@ -1,0 +1,12 @@
+{
+  "type": "astratech:manual_forming",
+  "ingredient": {
+    "item": "minecraft:iron_ingot"
+  },
+  "input_count": 1,
+  "result": {
+    "count": 2,
+    "item": "astratech:iron_plate"
+  },
+  "strokes": 20
+}

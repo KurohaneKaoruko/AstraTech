@@ -1,0 +1,15 @@
+{
+  "type": "astratech:evaporite_lens",
+  "config": {
+    "ore_state": { "Name": "astratech:halite_ore" },
+    "host_tag": "astratech:halite_hosts",
+    "contact_tag": "astratech:halite_contacts",
+    "radius_x": 5,
+    "radius_z": 4,
+    "layers": 3,
+    "thickness": 2,
+    "layer_gap": 2,
+    "drift": 1,
+    "cover": 2
+  }
+}

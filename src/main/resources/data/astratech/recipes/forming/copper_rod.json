@@ -1,0 +1,12 @@
+{
+  "type": "astratech:manual_forming",
+  "ingredient": {
+    "tag": "astratech:forming_copper_ingots"
+  },
+  "input_count": 1,
+  "result": {
+    "count": 4,
+    "item": "astratech:copper_rod"
+  },
+  "strokes": 10
+}

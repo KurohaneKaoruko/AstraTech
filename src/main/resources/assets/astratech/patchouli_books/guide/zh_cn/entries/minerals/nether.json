@@ -1,0 +1,13 @@
+{
+  "name": "下界热泉",
+  "icon": "minecraft:basalt",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "下界热泉沉积$(br)Y 16 ~ 116$(br2)自然硫"
+    }
+  ],
+  "sortnum": 29,
+  "read_by_default": true
+}

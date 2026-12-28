@@ -1,0 +1,17 @@
+{
+  "name": "Rare-element ores",
+  "icon": "astratech:roquesite_ore",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Rare fissure ores$(br)Y -28 ~ 55$(br2)Gallite: gallium$(br)Germanite: germanium$(br)Roquesite: indium$(br2)Crush and sort.$(br)Roast with oxygen.$(br)Reduce oxides with C.$(br)Keep Cu, Fe and gas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "More sources$(br2)Deep dark rocks$(br)Y -56 ~ 6: patronite$(br2)Mountain belts$(br)Y -28 ~ 80:$(br)lorandite$(br2)River and beach$(br)Y 30 ~ 92: laurite,$(br)bromargyrite and$(br)iodargyrite."
+    }
+  ],
+  "sortnum": 31,
+  "read_by_default": true
+}

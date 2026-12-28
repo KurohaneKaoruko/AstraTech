@@ -1,0 +1,23 @@
+{
+  "type": "astratech:mass_shaped",
+  "pattern": [
+    "P P",
+    "PCP",
+    "R R"
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "C": {
+      "item": "astratech:copper_plate"
+    },
+    "R": {
+      "item": "astratech:iron_rod"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:chemical_vessel"
+  }
+}

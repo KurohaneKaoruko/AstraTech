@@ -1,0 +1,8 @@
+{
+  "type": "astratech:mineral_lode",
+  "config": {
+    "state": {
+      "Name": "astratech:graphite_ore"
+    }
+  }
+}

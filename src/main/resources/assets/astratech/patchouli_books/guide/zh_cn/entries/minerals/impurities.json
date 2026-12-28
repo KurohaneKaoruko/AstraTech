@@ -1,0 +1,25 @@
+{
+  "name": "杂质分离器",
+  "icon": "astratech:impurity_separator",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "物料分离器$(br2)用切石机将 1 炉衬砖块加$(br)工成控制器。$(br2)另备 3 木桶、1 橡木栅栏$(br)、1 炼药锅、1 橡木台阶。$(br2)后两图的控制器 C 朝向你$(br)，每行向后延伸。可整体旋$(br)转。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "控制器同层$(br)C 控制器 · F 橡木栅栏$(br). 未检查格$(br2). C .$(br). F .$(br). . .$(br). . .$(br2)C 朝向你。点号处不要求空$(br)气。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "控制器下一层$(br)B 木桶 · T 炼药锅$(br)S 橡木台阶 · . 未检查格$(br2). . .$(br). B .$(br)B T B$(br). S .$(br2)支撑件须按图逐格放置。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "分离物料批次$(br2)持料右击投入；$(br)空手右击操作；$(br)潜行空手右击收取。$(br)成功间隔 20 tick。$(br2)元素分为 g/kg 单位。$(br)其他批次分别取出，$(br)混合物仍为混合物。$(br)输出满时保留进料。"
+    }
+  ],
+  "sortnum": 7,
+  "read_by_default": true
+}

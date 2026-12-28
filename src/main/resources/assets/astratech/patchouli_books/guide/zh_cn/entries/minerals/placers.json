@@ -1,0 +1,17 @@
+{
+  "name": "河床与海滩",
+  "icon": "minecraft:gravel",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "河床与海滩$(br)Y 30 ~ 92$(br2)金红石$(br)锆石$(br)自然金$(br)自然铂$(br)自然钯$(br)自然锇$(br)锐钛矿$(br)独居石（铈）$(br)磷钇矿"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "河床与海滩$(br)Y 30 ~ 92$(br2)自然铱$(br)自然铑"
+    }
+  ],
+  "sortnum": 28,
+  "read_by_default": true
+}

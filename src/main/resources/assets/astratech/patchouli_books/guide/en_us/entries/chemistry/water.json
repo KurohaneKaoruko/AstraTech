@@ -1,0 +1,45 @@
+{
+  "name": "Water purification",
+  "icon": "astratech:water_purification_controller",
+  "category": "astratech:chemistry",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Find a mineral spring$(br2)Explore new terrain.$(br)Search mountain rock:$(br)stone, calcite or$(br)deepslate; a teal top$(br)marks a rare spring.$(br2)Each holds 64000 mB.$(br)Vanilla water has no$(br)known salt content."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Take a water batch$(br2)Empty-hand$(br)right-click$(br)the spring: ≤1000 mB.$(br)Sneak-click: read$(br)only.$(br2)Samples vary by$(br)spring;$(br)stored batches keep$(br)the same contents.$(br)Breaking returns only$(br)remaining water,"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "never a new spring."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Batch tank recipe$(br2)I P I$(br)P R P$(br)I P R$(br2)3 iron ingots$(br)4 copper plates$(br)2 copper rods$(br2)I/P/R: power parts$(br)legend on prior$(br)pages."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use the batch tank$(br2)Hold a water can;$(br)right-click to insert.$(br)Empty hand: take a$(br)can of ≤1000 mB.$(br)Sneak + empty hand:$(br)pull from an adjacent$(br)spring or batch tank.$(br2)Capacity: 16000 mB.$(br)Cans also work."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Water purifier recipe$(br2)I B I$(br)P W P$(br)R B R$(br2)2 iron ingots$(br)2 copper plates$(br)2 copper rods, 1 wire$(br)2 kiln lining blocks$(br2)Use the power parts$(br)legend for symbols."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Purify a batch$(br2)Hold a spring can;$(br)right-click to insert.$(br)Empty-hand$(br)right-click:$(br)20 actions per batch,$(br)at least 4 ticks apart.$(br)Or supply electricity.$(br2)Sneak + empty hand:$(br)collect all products.$(br)Full outputs pause;$(br)feed stays stored."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Keep every product$(br2)Collect pure water,$(br)salt crystals and$(br)calcite separately.$(br2)Yield depends on the$(br)spring sample. Take$(br)the last can of water$(br)even if partly full."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Water route limits$(br2)Move spring batches$(br)in cans. Buckets$(br)and pipes cannot$(br)carry their contents.$(br2)Both machines work$(br)as single blocks.$(br)Moving: keep the body;$(br)it holds the contents."
+    }
+  ],
+  "sortnum": 9,
+  "read_by_default": true
+}

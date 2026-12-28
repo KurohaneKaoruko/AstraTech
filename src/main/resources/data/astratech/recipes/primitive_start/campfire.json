@@ -1,0 +1,10 @@
+{
+  "type": "astratech:primitive_shaped",
+  "category": "misc",
+  "pattern": [" S ", "S S", "LLL"],
+  "key": {
+    "S": {"item": "minecraft:stick"},
+    "L": {"tag": "astratech:primitive_firewood"}
+  },
+  "result": {"item": "minecraft:campfire"}
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Weathering and strata",
+  "icon": "minecraft:terracotta",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Sedimentary beds$(br)Y -5 ~ 49$(br2)Siderite$(br)Pyrolusite$(br)Dolomite$(br)Fluorapatite$(br)Cattierite"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Weathered uplands$(br)Y 48 ~ 125$(br2)Goethite$(br)Bauxite$(br)Boehmite$(br)Kaolinite$(br)Lepidocrocite$(br)Diaspore"
+    }
+  ],
+  "sortnum": 26,
+  "read_by_default": true
+}

@@ -1,0 +1,37 @@
+{
+  "type": "astratech:mass_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "astratech:kiln_bricks"
+    },
+    {
+      "item": "astratech:kiln_bricks"
+    },
+    {
+      "item": "astratech:kiln_bricks"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "astratech:manual_forming_press"
+  }
+}

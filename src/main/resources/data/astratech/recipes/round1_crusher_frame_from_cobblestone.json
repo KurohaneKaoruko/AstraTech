@@ -1,0 +1,16 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "building",
+  "pattern": [
+    "C"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:cobblestone"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:crusher_frame"
+  }
+}

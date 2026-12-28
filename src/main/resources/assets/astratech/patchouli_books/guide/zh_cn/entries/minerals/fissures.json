@@ -1,0 +1,17 @@
+{
+  "name": "石质裂隙",
+  "icon": "astratech:chalcopyrite_ore",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "石质裂隙$(br)Y -28 ~ 55$(br2)黄铜矿$(br)辉铜矿$(br)斑铜矿$(br)黄铁矿$(br)螺状硫银矿$(br)辉锑矿$(br)自然铜$(br)自然银$(br)辰砂"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "石质裂隙$(br)Y -28 ~ 55$(br2)硫锰矿$(br)硫钴尖晶石$(br)水锰矿$(br)自然碲$(br)自然锑$(br)自然砷"
+    }
+  ],
+  "sortnum": 20,
+  "read_by_default": true
+}

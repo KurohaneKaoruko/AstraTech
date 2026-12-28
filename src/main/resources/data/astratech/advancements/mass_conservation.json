@@ -1,0 +1,21 @@
+{
+  "parent": "astratech:root",
+  "display": {
+    "icon": {
+      "item": "minecraft:calcite"
+    },
+    "title": {
+      "translate": "advancement.astratech.mass_conservation.title"
+    },
+    "description": {
+      "translate": "advancement.astratech.mass_conservation.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

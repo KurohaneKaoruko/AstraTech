@@ -1,0 +1,45 @@
+{
+  "name": "动力网络",
+  "icon": "astratech:hand_drive",
+  "category": "astratech:power",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "传动与供电$(br2)手摇动力机或电动机$(br)接同向直轴，可直接驱动成$(br)形机和标准化分装机。$(br2)需要供电时，轴末端$(br)接发电机，前方接$(br)缓冲器或用电设备。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "动力部件图例$(br2)I 铁锭$(br)B 炉衬砖块$(br)P/R/W 铜板/杆/线$(br). 空格$(br2)铜件用成形机制作：$(br)1 锭 → 2 板或 4 杆$(br)1 杆 → 2 线。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "手摇动力机$(br2)P . R$(br)I R I$(br)P . W$(br2)2 铁锭$(br)2 铜板$(br)2 铜杆$(br)1 铜线$(br2)注意图中的空格。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "传动轴$(br2). R .$(br)I R I$(br). R .$(br2)2 铁锭$(br)3 铜杆$(br2)每段都朝向受力设备。$(br)最多连接 16 段直轴。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "机械发电机$(br2)P W P$(br)W I W$(br)B I B$(br2)2 铁锭$(br)2 铜板$(br)3 铜线$(br)2 炉衬砖块$(br2)后方受力，前方供电。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "电力缓冲器$(br2)P W P$(br)W B W$(br)P I P$(br2)1 铁锭$(br)4 铜板$(br)3 铜线$(br)1 炉衬砖块$(br2)前方供电，其他面受电。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "电动机$(br2)P W P$(br)R I R$(br)B I B$(br2)2 铁锭$(br)2 铜板$(br)2 铜杆、1 铜线$(br)2 炉衬砖块$(br2)用电力代替手摇，$(br)带动前方传动轴。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "放置传动线$(br2)前方为输出方向。$(br)放置时向线路后方看；$(br)空手右击检查方向。$(br2)朝向错误时重新放置。$(br)传动轴须笔直且同向，$(br)不能拐弯或分叉。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "运行动力线$(br2)空手右击手摇机供力；$(br)潜行右击只看状态。$(br2)发电机前方接缓冲器，$(br)缓冲器前方接用电机。$(br)输出堵塞时先取产物。$(br2)拆除会失去储存动力。"
+    }
+  ],
+  "sortnum": 8,
+  "read_by_default": true
+}

@@ -1,0 +1,24 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "building",
+  "pattern": [
+    "HSH",
+    "SCS",
+    "HSH"
+  ],
+  "key": {
+    "H": {
+      "item": "astratech:high_strength_structure_block"
+    },
+    "S": {
+      "item": "astratech:steel_structure_block"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:fusion_containment_block"
+  }
+}

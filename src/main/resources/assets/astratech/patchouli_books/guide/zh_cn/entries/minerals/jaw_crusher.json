@@ -1,0 +1,138 @@
+{
+  "name": "颚式破碎机",
+  "icon": "astratech:hand_jaw_crusher",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:multiblock",
+      "name": "颚式破碎机",
+      "multiblock": {
+        "pattern": [
+          [
+            "     ",
+            "   C ",
+            "   F ",
+            "   C ",
+            "     "
+          ],
+          [
+            "CCCCC",
+            "   CC",
+            "  B C",
+            "   CC",
+            "CCCCC"
+          ],
+          [
+            "CCCCC",
+            "G D C",
+            "0H  C",
+            "A E C",
+            "CCCCC"
+          ],
+          [
+            "IIIII",
+            "IIIII",
+            "IIIII",
+            "IIIII",
+            "IIIII"
+          ]
+        ],
+        "mapping": {
+          "A": "astratech:coarse_chute",
+          "B": "astratech:crusher_drive",
+          "C": "astratech:crusher_frame",
+          "D": "astratech:crusher_jaw[facing=east]",
+          "E": "astratech:crusher_jaw[facing=west]",
+          "F": "astratech:feed_hopper",
+          "G": "astratech:fine_chute",
+          "H": "astratech:sizing_screen",
+          "I": "minecraft:cobblestone",
+          "0": "astratech:hand_jaw_crusher[facing=north]"
+        }
+      },
+      "enable_visualize": true
+    },
+    {
+      "type": "patchouli:text",
+      "text": "矿物加工$(br2)在 5×5 圆石基础上$(br)搭建 5×5×3 颚式$(br)破碎机。层图见后页。$(br2)用五张纸和一团黏土$(br)合成矿物手册，查看$(br)矿床、选矿与冶炼。$(br)方解石可直接入窑。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "破碎机部件$(br2)F = 机架 · J = 颚板，工$(br)作面朝内$(br)S = 筛网 · D = 驱动组件$(br)f = 细料溜槽 · c = 粗料溜$(br)槽$(br)h = 后部料斗 · C = 控制$(br)器$(br). = 必须留空$(br2)5×5 基础需 25 块圆石。$(br)合成配方可由圆石制作机架$(br)，并在机架与颚板间转换。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "六种部件的合成图$(br2)P 铜板 · R 铜杆 · W 铜线$(br)N 铁粒 · I 铁锭$(br)F 机架 · J 颚板 · K 手摇$(br)组件$(br). 表示空格。$(br2)以下每图产出 1 件；投入$(br)全部成为部件。驱动用掉的$(br)手摇组件之外，还需另备一$(br)件副手工具。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "筛网合成$(br2)R W R$(br)W W W$(br)N . N$(br2)2 铜杆 + 4 铜线 + 2 铁粒$(br)。$(br2)铜件先用手动成形机加工，$(br)铁粒用铁锭拆分。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "驱动组件合成$(br2)I J I$(br). K .$(br2)1 颚板 + 1 手摇组件 + 2$(br)铁锭。$(br2)组件成为驱动的一部分；操$(br)作破碎机仍需另持副手手摇$(br)组件。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "进料斗合成$(br2)P . P$(br)N P N$(br). F .$(br2)3 铜板 + 2 铁粒 + 1 机架$(br)。$(br2)由圆石先合成机架，不需要$(br)破碎机产物。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "细料溜槽合成$(br2)P . P$(br)N R .$(br2)2 铜板 + 1 铁粒 + 1 铜杆$(br)。$(br2)按第 0 层图放在控制器一$(br)侧。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "粗料溜槽合成$(br2)P . P$(br)N P N$(br). R .$(br2)3 铜板 + 2 铁粒 + 1 铜杆$(br)。$(br2)与细料溜槽是不同部件，按$(br)布局分别摆放。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "破碎机控制器合成$(br2). J .$(br)I F I$(br). P .$(br2)1 颚板 + 1 机架 + 2 铁锭$(br) + 1 铜板。$(br2)只产出控制器；基础、机架$(br)和两片工作颚板仍要按图手$(br)动搭建。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "第 0 层，由后向前（5×5$(br)）$(br2)F F F F F$(br)F . . . F$(br)F J . J F$(br)F . S . F$(br)F f C c F$(br2)F 机架 · J 朝内颚板 · S$(br)筛网 · f/c 溜槽 · C 控制$(br)器$(br2)图中控制器朝南。整套布局"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "可旋转；所有点号位置必须$(br)为空气。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "第 1 层，由后向前（5×5$(br)）$(br2)F F F F F$(br)F F . F F$(br)F . D . F$(br)F . . . F$(br)F . . . F$(br2)D = 驱动组件。点号位置留$(br)空。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "第 2 层，由后向前（5×5$(br)）$(br2). . . . .$(br). F h F .$(br). . . . .$(br). . . . .$(br). . . . .$(br2)料斗位于颚板后上方中央，$(br)其余位置留空。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "破碎机输入与输出$(br2)手持矿石右键控制器。$(br)破碎锡石矿送干式重选台，$(br)破碎岩盐送配卤站。$(br2)留出全部产物的空间，$(br)否则机器会等待。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "启动一批$(br2)副手持手摇成形组件，空手$(br)右击控制器施力。每批需$(br)48 次施力；组件使每次有$(br)效操作推进 2 次。$(br2)不使用能量或燃料物品。潜$(br)行空手右击可取回进料与产$(br)物并取消加工。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "完整工艺批次$(br2)批次保存实际$(br)矿物、脉石及其$(br)身份与全部质量。$(br2)全部产物放得下$(br)才扣除进料。$(br)各路线数量见后页。$(br)当前不模拟粒径分流。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "石英矿路线$(br2)每块含：$(br)2120 kg 石英$(br)+ 530 kg 方解石。$(br2)破碎后分别收取$(br)石英晶簇和方解石碎块。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "岩盐矿路线$(br2)每块含：$(br)1728 kg 岩盐$(br)＋432 kg 石膏。$(br2)破碎后仍为混合料。$(br)加纯水溶解并过滤：$(br)盐进入模型卤水，$(br)石膏进入干滤饼。$(br)保留全部余料。$(br)二元理想分离；$(br)不代表工业纯度。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "检查结构$(br2)结构提示会指出期望部件及$(br)其坐标，优先检查该位置。$(br)控制器位于第 0 层正面中$(br)央；结构随控制器朝向旋转$(br)。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "读取状态$(br2)检查结构、有效矿料$(br)和副手手摇组件；$(br)堵塞时清理输出槽。$(br2)状态含等待进料、$(br)无工艺、材料无效、$(br)缺手摇组件、就绪、$(br)加工及输出堵塞。"
+    }
+  ],
+  "sortnum": 5,
+  "read_by_default": true
+}

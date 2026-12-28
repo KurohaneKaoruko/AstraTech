@@ -1,0 +1,21 @@
+{
+  "name": "Natural feedstock recovery",
+  "icon": "minecraft:dirt",
+  "category": "astratech:minerals",
+  "sortnum": 8,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Dirt, coarse dirt, gravel and mud can supply your workshop.$(br2)Run one block in the $(l:minerals/jaw_crusher)jaw crusher$(/l): 48 work steps and one final commit, or 980 FE. Collect the mixed batch."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Insert the batch into the $(l:minerals/impurities)material separator$(/l). Use an empty hand to work; sneak-use to collect.$(br2)Quartz feeds the silicon kiln. Iron oxide with charcoal feeds the steel retort. Gravel and coarse dirt also provide calcite for the lime kiln."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Calcine recovered kaolinite in the mineral furnace for metakaolin and water. Fire metakaolin again for mullite and quartz.$(br2)Mud retains its water in the mixed output. Clear all output slots if processing stops. Separation does not turn compounds into free elements."
+    }
+  ]
+}

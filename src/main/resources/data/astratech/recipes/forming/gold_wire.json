@@ -1,0 +1,12 @@
+{
+  "type": "astratech:manual_forming",
+  "ingredient": {
+    "item": "astratech:gold_rod"
+  },
+  "input_count": 1,
+  "result": {
+    "count": 2,
+    "item": "astratech:gold_wire"
+  },
+  "strokes": 10
+}

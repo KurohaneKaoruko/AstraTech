@@ -1,0 +1,14 @@
+{
+  "type": "astratech:contact_vein",
+  "config": {
+    "ore_state": { "Name": "astratech:uraninite_ore" },
+    "host_tag": "astratech:uraninite_hosts",
+    "contact_tag": "astratech:uraninite_contacts",
+    "search_radius": 4,
+    "min_y_offset": -2,
+    "max_y_offset": 2,
+    "length": 10,
+    "thickness": 1,
+    "drift": 1
+  }
+}

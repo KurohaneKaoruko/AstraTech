@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#astratech:calcite_biomes",
+  "features": "astratech:calcite_geode_rim_contact_vein",
+  "step": "underground_ores"
+}

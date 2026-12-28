@@ -1,0 +1,33 @@
+{
+  "name": "石灰窑",
+  "icon": "astratech:calcite_lime_kiln",
+  "category": "astratech:chemistry",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "方解石煅烧$(br2)原版方解石或纯$(br)CaCO3 物料入窑。$(br)须凑足 100 g 的倍数。$(br2)将圆石放入切石机，$(br)选择控制器或集气罩。$(br)每件耗 1 圆石。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "石灰窑用料$(br2)3×3 占地，共 4 层。$(br2)22 圆石$(br)8 炉衬砖块$(br)2 营火，均须点燃$(br)1 石灰窑控制器$(br)1 石灰窑集气罩$(br2)后两页从后向前画层图，控$(br)制器朝南；可整体旋转。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "窑体下两层$(br2)C 圆石 · F 营火$(br)X 控制器 · . 留空$(br2)第 0 层：$(br)C C C$(br)C C C$(br)C C C$(br2)第 1 层：$(br)C C C$(br)F . F$(br)C X C"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "窑体上两层$(br2)R 炉衬砖块 · C 圆石$(br)H 集气罩 · . 留空$(br2)第 2 层：$(br)R R R$(br)R . R$(br)R R R$(br2)第 3 层：$(br)C C C$(br)C H C$(br)C C C"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "加热与取料$(br2)持方解石或纯 CaCO3$(br)右击控制器投入。$(br)结构完整且两侧$(br)营火点燃后加热。$(br2)空手右击看状态；$(br)潜行空手右击收取。$(br)产物存在控制器内。$(br)堵塞时先取走产物。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "煅烧完整账本$(br2)CaCO3 → CaO + CO2$(br)100 g → 56 g + 44 g$(br2)收取石灰与 CO2$(br)两个工艺批次。$(br2)全部产物放得下$(br)才扣除进料。"
+    }
+  ],
+  "sortnum": 4,
+  "read_by_default": true
+}

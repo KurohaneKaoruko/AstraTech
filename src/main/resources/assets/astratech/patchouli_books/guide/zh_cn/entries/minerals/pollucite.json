@@ -1,0 +1,13 @@
+{
+  "name": "铯榴石",
+  "icon": "astratech:pollucite_ore",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "铯榴石$(br)花岗质侵入岩$(br)Y -14 ~ 76$(br2)先破碎，再重选。$(br)精矿与氯化氢浸取。$(br)收取铯、铷、钠、铝$(br)氯化物及石英、水。$(br2)氯化铯或氯化铷$(br)配钙制取金属。"
+    }
+  ],
+  "sortnum": 30,
+  "read_by_default": true
+}

@@ -1,0 +1,13 @@
+{
+  "type": "astratech:mass_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:glass"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "astratech:silica_glass_blank"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "astratech:stone_structure_block",
+    "astratech:steel_structure_block",
+    "astratech:high_strength_structure_block",
+    "astratech:fusion_containment_block"
+  ]
+}

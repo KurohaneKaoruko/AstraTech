@@ -1,0 +1,24 @@
+package org.astratech.platform.forge.registry;
+
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class DeferredBlock<T extends Block> extends DeferredHolder<Block, T> implements net.minecraft.world.level.ItemLike {
+    DeferredBlock(RegistryObject<T> object) {
+        super(object);
+    }
+
+    public Item asItem() {
+        return get().asItem();
+    }
+
+    public ItemStack toStack() {
+        return new ItemStack(asItem());
+    }
+
+    public ItemStack toStack(int count) {
+        return new ItemStack(asItem(), count);
+    }
+}

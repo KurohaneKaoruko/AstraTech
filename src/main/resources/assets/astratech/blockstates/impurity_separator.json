@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "astratech:block/impurity_separator" },
+    "facing=east": { "model": "astratech:block/impurity_separator", "y": 90 },
+    "facing=south": { "model": "astratech:block/impurity_separator", "y": 180 },
+    "facing=west": { "model": "astratech:block/impurity_separator", "y": 270 }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "building",
+  "pattern": [
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "astratech:kiln_bricks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:standardization_machine"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": ["PWP", "PVP", " W "],
+  "key": {
+    "P": {"item": "astratech:iron_plate"},
+    "W": {"item": "astratech:copper_wire"},
+    "V": {"item": "astratech:ceramic_vessel_prototype"}
+  },
+  "result": {"item": "astratech:brine_preparation_station", "count": 1}
+}

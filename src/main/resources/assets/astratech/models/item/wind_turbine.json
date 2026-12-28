@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "forge:composite",
+  "textures": {"particle": "astratech:block/native_shaft_steel"},
+  "children": {
+    "tower": {"parent": "astratech:block/wind_turbine"},
+    "blades": {"parent": "astratech:block/wind_turbine_rotor_quarter"}
+  },
+  "display": {
+    "gui": {"rotation": [15, 25, 0], "translation": [0, -3.4, 0], "scale": [0.47, 0.47, 0.47]},
+    "ground": {"translation": [0, 2, 0], "scale": [0.3, 0.3, 0.3]}
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "花岗质侵入岩",
+  "icon": "minecraft:granite",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "花岗质侵入岩$(br)Y -14 ~ 76$(br2)辉钼矿$(br)钨铁矿$(br)辉铋矿$(br)锂辉石$(br)绿柱石$(br)自然铋$(br)铌铁矿$(br)钽铁矿$(br)独居石（钕）"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "其他花岗质矿源$(br)Y -14 ~ 76$(br2)钪钇石供钪。$(br)二硫化铼矿供铼。$(br)二氧化钍矿供钍。$(br2)按精矿提示加试剂。$(br)钪盐转氟化物后$(br)用钙还原。铼氧化物$(br)用氢气还原。"
+    }
+  ],
+  "sortnum": 21,
+  "read_by_default": true
+}

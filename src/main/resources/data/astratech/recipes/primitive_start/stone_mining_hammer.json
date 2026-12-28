@@ -1,0 +1,11 @@
+{
+  "type": "astratech:primitive_shaped",
+  "category": "equipment",
+  "pattern": ["EC", " S"],
+  "key": {
+    "E": {"item": "astratech:knapping_core"},
+    "C": {"item": "astratech:plant_cord"},
+    "S": {"item": "minecraft:stick"}
+  },
+  "result": {"item": "astratech:stone_mining_hammer"}
+}

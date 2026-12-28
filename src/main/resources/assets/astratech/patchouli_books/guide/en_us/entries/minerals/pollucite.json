@@ -1,0 +1,13 @@
+{
+  "name": "Pollucite",
+  "icon": "astratech:pollucite_ore",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Pollucite$(br)Granite and diorite$(br)Y -14 ~ 76$(br2)Crush and sort.$(br)Leach with HCl.$(br)Collect Cs, Rb, Na$(br)and Al chlorides,$(br)quartz and water.$(br2)Use Ca on CsCl$(br)or RbCl for metal."
+    }
+  ],
+  "sortnum": 30,
+  "read_by_default": true
+}

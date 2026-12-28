@@ -1,0 +1,12 @@
+{
+  "type": "astratech:manual_forming",
+  "ingredient": {
+    "item": "astratech:iron_wire"
+  },
+  "input_count": 8,
+  "result": {
+    "count": 1,
+    "item": "minecraft:iron_ingot"
+  },
+  "strokes": 20
+}

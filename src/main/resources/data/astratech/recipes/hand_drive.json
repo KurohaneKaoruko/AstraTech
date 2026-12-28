@@ -1,0 +1,27 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "redstone",
+  "pattern": [
+    "P R",
+    "IRI",
+    "P W"
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:copper_plate"
+    },
+    "R": {
+      "item": "astratech:copper_rod"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:hand_drive"
+  }
+}

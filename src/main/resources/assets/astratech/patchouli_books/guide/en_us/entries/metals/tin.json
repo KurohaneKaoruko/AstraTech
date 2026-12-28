@@ -1,0 +1,49 @@
+{
+  "name": "Tin and bronze",
+  "icon": "astratech:metallurgical_retort",
+  "category": "astratech:metals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Find tin ore$(br2)Explore new mountain$(br)or stony-shore$(br)chunks.$(br)Look at granite/stone$(br)contacts, Y -16..64.$(br)Use a pickaxe.$(br2)One finite ore batch:$(br)3014.2 kg, 10% SnO2.$(br)Crush it in the jaw$(br)crusher: 48 strokes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Dry gravity bench$(br2)P P$(br)RIR$(br2)P = iron plate$(br)R = copper rod$(br)I = iron ingot$(br2)Place the single$(br)bench.$(br)Insert crushed ore.$(br)Raw ore is rejected."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Work the dry feed$(br2)Empty-hand$(br)right-click$(br)16 times, 4 ticks$(br)apart.$(br)Sneak-click: take all.$(br2)One batch produces:$(br)271.278 kg SnO2$(br)2742.922 kg tailings.$(br)All quartz stays in$(br)the tails; 90% of the$(br)SnO2 is recovered."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Metallurgical retort$(br2)PPB$(br)RWR$(br) R$(br2)P = iron plate$(br)B = kiln bricks$(br)R = iron ingot$(br)W = copper wire$(br2)Craft the controller."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Build the retort$(br2)3x3x3 lined shell.$(br)24 kiln-brick blocks.$(br)Front centre: control.$(br)Top centre: gas hood.$(br)Centre chamber: air.$(br2)Use the lime-kiln hood.$(br)Right-click shows$(br)missing positions.$(br)Lining limit: 1400 C."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Supply real FE$(br2)16 FE/t, 400 ticks.$(br)6400 FE per batch.$(br)FE supplies heat work.$(br)Carbon only reduces$(br)the ore in this model.$(br2)Right-click: interface.$(br)Hold feed: insert.$(br)No FE or output room:$(br)work pauses safely."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Reduce the$(br)concentrate$(br2)271.278 kg SnO2 +$(br)408 kg charcoal$(br)gives:$(br)112 kg tin ingot$(br)101.678 kg tin tail$(br)100.8 kg captured CO$(br)334.8 kg carbon tail$(br)30 kg silica ash.$(br2)Collect all 5 streams.$(br)No extra carbon fuel."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Melt, then cast$(br2)Left 1008 kg copper$(br)Right 112 kg tin$(br)6400 FE yields four$(br)252 kg blanks and$(br)112 kg bronze heel.$(br2)The alloy is 10% tin.$(br)Save 252 kg of heel$(br)to cast a new blank."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Shape and drive$(br2)10 strokes per rod.$(br)Shaft layout$(br) R$(br)IRI$(br) R$(br)I = iron, R = bronze.$(br2)Hand drive or motor$(br)-> shaft -> press.$(br)Align up to 16 shafts."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Keep all tails$(br2)Shift-click: move feed$(br)or actual products.$(br)Sneak empty: take all.$(br)Break a$(br)bench/retort:$(br)keep one saved body.$(br)Bad saves stay$(br)sealed.$(br2)Bronze keeps its$(br)alloy identity. Loose$(br)Cu/Sn is not bronze."
+    }
+  ],
+  "sortnum": 12,
+  "read_by_default": true
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Rivers and beaches",
+  "icon": "minecraft:gravel",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "River and beach$(br)gravel$(br)Y 30 ~ 92$(br2)Rutile$(br)Zircon$(br)Native Gold$(br)Native Platinum$(br)Native Palladium$(br)Native Osmium$(br)Anatase$(br)Monazite-(Ce)$(br)Xenotime-(Y)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "River and beach$(br)gravel$(br)Y 30 ~ 92$(br2)Native Iridium$(br)Native Rhodium"
+    }
+  ],
+  "sortnum": 28,
+  "read_by_default": true
+}

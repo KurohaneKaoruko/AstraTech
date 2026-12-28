@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "astratech:block/steel_forging_furnace"},
+    "facing=east": {"model": "astratech:block/steel_forging_furnace", "y": 90},
+    "facing=south": {"model": "astratech:block/steel_forging_furnace", "y": 180},
+    "facing=west": {"model": "astratech:block/steel_forging_furnace", "y": 270}
+  }
+}

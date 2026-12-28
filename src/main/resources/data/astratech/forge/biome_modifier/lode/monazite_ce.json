@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#astratech:lode/placer",
+  "features": "astratech:lode/monazite_ce",
+  "step": "underground_ores"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "WBW",
+    "PBB"
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "B": {
+      "item": "astratech:kiln_bricks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:component_workstation"
+  }
+}

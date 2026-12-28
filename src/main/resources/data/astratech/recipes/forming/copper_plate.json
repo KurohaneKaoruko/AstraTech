@@ -1,0 +1,12 @@
+{
+  "type": "astratech:manual_forming",
+  "ingredient": {
+    "tag": "astratech:forming_copper_ingots"
+  },
+  "input_count": 1,
+  "result": {
+    "count": 2,
+    "item": "astratech:copper_plate"
+  },
+  "strokes": 20
+}

@@ -1,0 +1,19 @@
+{
+  "type": "astratech:mass_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "tag": "astratech:lining_sands"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "astratech:lining_mix"
+  }
+}

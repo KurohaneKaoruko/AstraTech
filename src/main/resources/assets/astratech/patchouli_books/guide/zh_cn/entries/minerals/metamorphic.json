@@ -1,0 +1,17 @@
+{
+  "name": "山地变质带",
+  "icon": "astratech:almandine_ore",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "山地变质带$(br)Y -28 ~ 80$(br2)红锌矿$(br)刚玉$(br)水镁石$(br)蓝晶石$(br)石墨$(br)板钛矿$(br)红柱石$(br)矽线石$(br)自然铅"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "新增石榴石$(br)Y -28 ~ 80$(br)山地变质带$(br2)铁铝、镁铝、锰铝$(br)钙铝、钙铁、黄榴石$(br2)先破碎，再重选。$(br)精矿加硫酸浸取，$(br)回收硫酸盐与石英。"
+    }
+  ],
+  "sortnum": 25,
+  "read_by_default": true
+}

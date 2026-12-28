@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:stone",
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:terracotta"
+  ]
+}

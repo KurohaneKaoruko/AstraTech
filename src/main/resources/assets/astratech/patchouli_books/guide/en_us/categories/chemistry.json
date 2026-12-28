@@ -1,0 +1,6 @@
+{
+  "name": "Chemistry and fluids",
+  "description": "Purify water, process lime and brine, and recover reagents.",
+  "icon": "astratech:fluid_tank",
+  "sortnum": 2
+}

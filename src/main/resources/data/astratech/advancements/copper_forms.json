@@ -1,0 +1,70 @@
+{
+  "parent": "astratech:manual_forming",
+  "display": {
+    "icon": {
+      "item": "astratech:copper_wire"
+    },
+    "title": {
+      "translate": "advancement.astratech.copper_forms.title"
+    },
+    "description": {
+      "translate": "advancement.astratech.copper_forms.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "plate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "astratech:copper_plate"
+            ]
+          }
+        ]
+      }
+    },
+    "rod": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "astratech:copper_rod"
+            ]
+          }
+        ]
+      }
+    },
+    "wire": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "astratech:copper_wire"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "plate"
+    ],
+    [
+      "rod"
+    ],
+    [
+      "wire"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "astratech:forming_crank"
+    ],
+    "experience": 5
+  }
+}

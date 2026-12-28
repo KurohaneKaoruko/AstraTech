@@ -1,0 +1,23 @@
+{
+  "type": "astratech:kiln_reduction",
+  "ingredient": {
+    "item": "minecraft:raw_copper"
+  },
+  "input_count": 4,
+  "reductant": {
+    "item": "minecraft:charcoal"
+  },
+  "reductant_count": 1,
+  "result": {
+    "count": 4,
+    "item": "minecraft:copper_ingot"
+  },
+  "byproduct": {
+    "item": "astratech:copper_slag"
+  },
+  "emissions": {
+    "carbon": 378000000000,
+    "oxygen": 1008000000000
+  },
+  "duration": 400
+}

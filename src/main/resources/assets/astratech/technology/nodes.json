@@ -1,0 +1,818 @@
+{
+  "version": 1,
+  "scope": "AstraTech按历史发展脉络分层的分支能力DAG；103个稳定节点ID/15分支。era用于纵向分组与推荐，stage表示设施/能力档位；二者都不添加全局解锁门。能力可用性只由各节点有依据的requiresAll/requiresAny决定。节点不是已注册物品或配方。物料回收环不写成前置回边。",
+  "dependencySemantics": "requiresAll全部满足，requiresAny中的每一组至少满足一项，各组之间为AND；OR只表示该能力真实可替代的材料、动力或控制路线，仍须满足其它真实前置。历史时代之间没有全局门；高科技仍须沿具体依赖逐步取得。",
+  "eraOrder": ["early_foundations", "metallurgy", "mechanical_power", "electricity_chemistry", "precision_high_purity", "semiconductor_ic", "digital_automation", "optional_research"],
+  "eras": [
+    {"id": "early_foundations", "name": "早期石器、生存、火工、陶器与基础矿物/石灰", "name_en": "Early Stone-Age Survival, Fire, Pottery, Basic Minerals, and Lime"},
+    {"id": "metallurgy", "name": "铜、青铜与早期铁冶金", "name_en": "Copper, Bronze, and Early Iron Metallurgy"},
+    {"id": "mechanical_power", "name": "机械化、水风动力与蒸汽工业", "name_en": "Mechanization, Water and Wind Power, and Steam Industry"},
+    {"id": "electricity_chemistry", "name": "电力、电工、电化学与基础化工", "name_en": "Electricity, Electrical Engineering, Electrochemistry, and Basic Chemistry"},
+    {"id": "precision_high_purity", "name": "精密制造、真空与高纯材料", "name_en": "Precision Manufacturing, Vacuum, and High-Purity Materials"},
+    {"id": "semiconductor_ic", "name": "半导体与集成电路", "name_en": "Semiconductors and Integrated Circuits"},
+    {"id": "digital_automation", "name": "数字控制与高级自动化", "name_en": "Digital Control and Advanced Automation"},
+    {"id": "optional_research", "name": "可选远期研究", "name_en": "Optional Long-Term Research"}
+  ],
+  "structures": [
+    {
+      "id": "pottery_hearth", "name": "营火与烧陶台", "name_en": "Campfire and Pottery Hearth",
+      "layers": [["F"], ["0"], ["."]], "mapping": {"F": "minecraft:campfire[lit=true]", "0": "astratech:pottery_hearth", ".": "minecraft:air"}
+    },
+    {
+      "id": "reduction_kiln", "name": "木炭还原炉", "name_en": "Charcoal Reduction Kiln",
+      "layers": [["AAA", "AAA", "AAA"], ["AAA", "A A", "A0A"], ["AAA", "A A", "AAA"]],
+      "mapping": {"A": "astratech:kiln_bricks", "0": "astratech:reduction_kiln[facing=north]"}
+    },
+    {
+      "id": "residue_sorting_bench", "name": "矿物分选台", "name_en": "Mineral Sorting Bench",
+      "layers": [[" D ", "f0c"], [" S ", "   "]],
+      "mapping": {"D": "minecraft:iron_block", "f": "astratech:fine_chute", "c": "astratech:coarse_chute", "S": "astratech:sizing_screen", "0": "astratech:residue_sorting_bench[facing=north]"}
+    },
+    {
+      "id": "jaw_crusher", "name": "颚式破碎机", "name_en": "Jaw Crusher",
+      "layers": [
+        ["=====", "=   =", "=L R=", "= S =", "=f0c="],
+        ["IIIII", "II.II", "I.D.I", "I...I", "I...I"],
+        [".....", ".IhI.", ".....", ".....", "....."]
+      ],
+      "mapping": {"=": "minecraft:cobblestone", "I": "astratech:crusher_frame", "L": "astratech:crusher_jaw[facing=east]", "R": "astratech:crusher_jaw[facing=west]", "S": "astratech:sizing_screen", "f": "astratech:fine_chute", "c": "astratech:coarse_chute", "D": "astratech:crusher_drive", "h": "astratech:feed_hopper", "0": "astratech:hand_jaw_crusher[facing=north]", ".": "minecraft:air"}
+    },
+    {
+      "id": "mineral_furnace", "name": "矿物焙烧电炉", "name_en": "Mineral Roasting Furnace",
+      "layers": [["BBB", "BBB", "B0B"], ["BBB", "B B", "BBB"], ["BBB", "BHB", "BBB"]],
+      "mapping": {"B": "astratech:kiln_bricks", "H": "astratech:lime_kiln_gas_hood", "0": "astratech:malachite_calciner_controller[facing=north]"}
+    },
+    {
+      "id": "metallurgical_retort", "name": "电热冶金炉", "name_en": "Electrically Heated Metallurgical Retort",
+      "layers": [["AAA", "AAA", "A0A"], ["AAA", "A A", "AAA"], ["AAA", "AHA", "AAA"]],
+      "mapping": {"A": "astratech:kiln_bricks", "H": "astratech:lime_kiln_gas_hood", "0": "astratech:metallurgical_retort[facing=north]"}
+    },
+    {
+      "id": "silicon_furnace", "name": "硅还原炉", "name_en": "Silicon Reduction Furnace",
+      "layers": [["AAA", "AAA", "A0A"], ["AAA", "A A", "AAA"], ["AAA", "AHA", "AAA"]],
+      "mapping": {"A": "astratech:high_strength_structure_block", "H": "astratech:lime_kiln_gas_hood", "0": "astratech:silicon_reduction_furnace[facing=north]"}
+    }
+  ],
+  "runtimeExport": "科技树和教程共用本文件。配方 ID 应与实际配方一致，结构图应与机器检查一致。",
+  "nodes": [
+    {
+      "id": "survival_basics", "name": "生存起步", "name_en": "Starting a Workshop", "era": "early_foundations", "branch": "foundations", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": [], "requiresAny": [],
+      "primitiveStart": {
+        "inputs": ["砂砾、草、树叶、岩石、原木"], "outputs": ["石刃、石片、绑柄石斧、营火"], "equipment": ["石核、植物绳、取火钻"],
+        "recipes": ["astratech:primitive_start/plant_cord", "astratech:primitive_start/hafted_stone_axe", "astratech:primitive_start/campfire", "astratech:primitive_start/fire_drill"],
+        "notes": "空手潜行右击砂砾、草和树叶。双手各持石核，对石块敲四下。用绳和木棍绑斧伐木。做营火，持取火钻对准它按住5秒。留两份石片搭烧陶台。",
+        "en": {"inputs": ["Gravel, grass, leaves, stone and logs"], "outputs": ["Cutting edge, flakes, axe and campfire"], "equipment": ["Cores, cord and hand drill"], "notes": "Sneak and use an empty hand on gravel, grass and leaves. Hold a core in each hand and strike stone four times. Bind the edge to a stick, cut logs, then use the drill on a campfire for 5 seconds. Save two flakes."}
+      },
+      "inputs": ["木材、圆石、黏土球、沙"], "outputs": ["石镐、木炭、营火"], "equipment": ["工作台、熔炉"],
+      "compatibility": ["vanilla_boundary"], "notes": "先收集黏土和沙。用木头烧木炭，留一部分搭营火。",
+      "en": {"inputs": ["Wood, cobblestone, clay balls and sand"], "outputs": ["Stone pickaxe, charcoal and campfire"], "equipment": ["Crafting table and furnace"], "notes": "Collect clay and sand. Smelt logs into charcoal and save some for a campfire."}
+    },
+    {
+      "id": "hearth_pottery", "name": "阴干与烧陶", "name_en": "Drying and Firing Clay", "era": "early_foundations", "branch": "thermal", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
+      "requiresAll": ["survival_basics"], "requiresAny": [], "inputs": ["石片×2、泥巴、原木"], "outputs": ["陶罐或陶风嘴、混合砂料、水、烟气"], "equipment": ["营火、石片烧陶台"],
+      "recipes": ["astratech:primitive_start/pottery_hearth"], "structures": ["pottery_hearth"], "compatibility": ["exact_material_contract"],
+      "notes": "石片横放合成烧陶台，架在营火上。放入红树林沼泽的泥巴，空手捏罐或用木棍制风嘴。台顶留空、避雨阴干10秒。点燃营火，加一根原木烧18秒，空手取出。保留砂料。",
+      "en": {"inputs": ["2 flakes, mud, log"], "outputs": ["Retort or tuyere, grit, water and flue gas"], "equipment": ["Campfire and pottery hearth"], "notes": "Place two flakes side by side. Set the hearth above a campfire and load mangrove mud. Use an empty hand for a pot or a stick for a tuyere. Leave air above. Dry under shelter for 10s. Light the fire, add one log and fire for 18s. Collect by hand. Keep the grit."}
+    },
+    {
+      "id": "clay_retort_charcoal", "name": "隔火炭化与送风", "name_en": "Charcoal and Forced Draft", "era": "early_foundations", "branch": "thermal", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
+      "requiresAll": ["hearth_pottery"], "requiresAny": [], "inputs": ["烧陶分出的混合砂料、原木×3"], "outputs": ["木炭、余砂、铁质尾料、冷凝水、混合气"], "equipment": ["烧陶台、带盖炭化陶罐、陶风嘴（可选）"],
+      "structures": ["pottery_hearth"], "compatibility": ["exact_material_contract"],
+      "notes": "放回陶罐，加砂料，再手持三根原木右击。两根在罐内炭化，一根在罐外供热。保持营火点燃24秒，陶风嘴每次加速3秒。空手收取，陶罐和余砂可复用。潜行空手取回未加工的料。",
+      "en": {"inputs": ["Grit from drying, 3 logs"], "outputs": ["Charcoal, unused grit, iron fines, water and gas"], "equipment": ["Hearth, retort, optional tuyere"], "notes": "Load the pot, grit and three logs together in that order. Two logs char inside. One heats the pot from outside. Keep the fire lit for 24s. Each draft lasts 3s. Collect by hand. Reuse the pot and grit. Sneak empty-handed to reclaim unprocessed inputs."}
+    },
+    {
+      "id": "hand_copper_sorting", "name": "矿锤与手选铜矿", "name_en": "Hammering and Sorting Copper Ore", "era": "early_foundations", "branch": "foundations", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
+      "requiresAll": ["hearth_pottery"], "requiresAny": [], "inputs": ["石核、植物绳、木棍", "赤铜矿×6 或自然铜矿×11"], "outputs": ["重矿粒、尾矿"], "equipment": ["矿锤、石片烧陶台"],
+      "recipes": ["astratech:primitive_start/stone_mining_hammer"], "structures": ["pottery_hearth"], "compatibility": ["exact_material_contract"],
+      "notes": "用整块石核绑矿锤。找 Y 32 至 94 的赤铜矿，或 Y -28 至 55 的自然铜矿。将一批同种矿放上空台，用石矿锤敲三下，再空手簸选。留下重矿粒接着熔炼，或潜行空手取回。",
+      "en": {"inputs": ["Core, cord, stick", "6 cuprite or 11 native copper ore"], "outputs": ["Heavy grains and tailings"], "equipment": ["Mining hammer and pottery hearth"], "notes": "Bind a whole stone core. Mine cuprite at Y 32 to 94 or native copper at Y -28 to 55. Load one batch on the empty hearth. Strike three times with a stone hammer and sort by hand. Leave the grains for melting or sneak empty-handed to take them back."}
+    },
+    {
+      "id": "first_copper_cast", "name": "鼓风熔铜与砂型浇铸", "name_en": "Crucible Copper and Sand Casting", "era": "early_foundations", "branch": "thermal", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
+      "requiresAll": ["hand_copper_sorting", "clay_retort_charcoal"], "requiresAny": [], "inputs": ["分选出的重矿粒、木炭、混合砂料"], "outputs": ["铜锭、余铜、余碳、灰分、炉气"], "equipment": ["烧陶台、陶罐、陶风嘴、木棍"],
+      "recipes": ["astratech:primitive_start/copper_mining_hammer"], "structures": ["pottery_hearth"], "compatibility": ["exact_material_contract"],
+      "notes": "在分选后的台上依次放陶罐、混合砂料和一块木炭。营火上方用陶风嘴送风四次，每次3秒。赤铜矿由碳还原，自然铜直接熔化。用木棍撬罐浇铸，等5秒空手取出。用铜锭、绳和木棍制铜锤，一击碎矿。",
+      "en": {"inputs": ["Heavy grains, charcoal and grit"], "outputs": ["Copper ingot, excess copper, carbon, ash and gas"], "equipment": ["Hearth, pot, tuyere and stick"], "notes": "After sorting, add a pot, grit and one charcoal. Keep the fire lit. Blow four times for 3s each. Carbon reduces cuprite. Native copper melts directly. Tip the pot with a stick. Wait 5s and collect by hand. Bind the ingot with cord and a stick to crush ore in one blow."}
+    },
+    {
+      "id": "material_accounting", "name": "材料质量与成分", "name_en": "Mass and Composition", "era": "early_foundations", "branch": "foundations", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": [], "requiresAny": [],
+      "inputs": ["有质量记录的物品"], "outputs": ["单件质量、整组质量和元素组成"], "equipment": ["物品提示、工艺秤"],
+      "compatibility": ["exact_material_contract"], "notes": "查看金属块、锭和粒的质量、体积与密度。分装后记得收取余料。",
+      "en": {"inputs": ["Items with known mass"], "outputs": ["Unit mass, stack mass and elemental composition"], "equipment": ["Item tooltips and process scale"], "notes": "Inspect metal blocks, ingots and nuggets for mass, volume and density. Collect the remainder after portioning."}
+    },
+    {
+      "id": "element_identity", "name": "元素周期表", "name_en": "Periodic Table", "era": "early_foundations", "branch": "foundations", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": [], "requiresAny": [],
+      "inputs": ["118 种元素"], "outputs": ["原子序数、符号与名称"], "equipment": ["元素目录"],
+      "compatibility": ["reference_samples_only"], "notes": "按符号查找元素。铁、铜和金直接使用原版锭。按质量分装时，固体各有独立物品，液体和气体分别装瓶。",
+      "en": {"inputs": ["118 elements"], "outputs": ["Atomic numbers, symbols and names"], "equipment": ["Element reference"], "notes": "Look up an element by symbol. Use vanilla iron, copper and gold ingots. Weighed solids have individual items. Liquids come in flasks and gases in cylinders."}
+    },
+    {
+      "id": "field_guidance", "name": "工坊手册与科技树", "name_en": "Workshop Guides", "era": "early_foundations", "branch": "foundations", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["survival_basics", "material_accounting"], "requiresAny": [],
+      "inputs": ["纸、黏土球或红砖"], "outputs": ["入门手册、卤水工艺手册"], "equipment": ["工作台、科技树"],
+      "recipes": ["astratech:field_notes", "astratech:mineral_notes", "astratech:industrial_notes"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "默认按 K 打开科技树，无需手册。安装帕秋莉时，纸加黏土球可合成入门手册，三张纸加红砖可合成卤水工艺手册。",
+      "en": {"inputs": ["Paper, clay balls or bricks"], "outputs": ["Field notes and brine handbook"], "equipment": ["Crafting table and technology tree"], "notes": "Press K to open the tree without a book. With Patchouli installed, craft paper with a clay ball for field notes or three sheets with a brick for the brine handbook."}
+    },
+    {
+      "id": "vanilla_iron_supply", "name": "铁锭与铁粒", "name_en": "Iron Ingots and Nuggets", "era": "metallurgy", "branch": "foundations", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["survival_basics"], "requiresAny": [],
+      "inputs": ["粗铁、燃料"], "outputs": ["铁锭、铁粒"], "equipment": ["熔炉、工作台"],
+      "compatibility": ["vanilla_boundary", "exact_material_contract"], "notes": "用熔炉冶炼粗铁，留 4 个铁锭做成形机。多余的铁锭每个可拆成 9 个铁粒。粗铜送入木炭还原炉。",
+      "en": {"inputs": ["Raw iron and fuel"], "outputs": ["Iron ingots and nuggets"], "equipment": ["Furnace and crafting table"], "notes": "Smelt raw iron and save 4 ingots for the press. Each spare ingot makes 9 nuggets. Process raw copper in the charcoal reduction kiln."}
+    },
+    {
+      "id": "clay_refractories", "name": "烧制炉衬", "name_en": "Kiln Linings", "era": "early_foundations", "branch": "thermal", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["survival_basics", "material_accounting"], "requiresAny": [],
+      "inputs": ["2 个黏土球、1 份沙或红沙"], "outputs": ["4 块砖坯，烧制后可合成一个炉衬砖块"], "equipment": ["工作台、点燃的营火"],
+      "recipes": ["astratech:lining_mix", "astratech:fired_lining", "astratech:kiln_bricks"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "在营火上烧制砖坯 10 秒，再把四块烧制炉衬砖排成方形。",
+      "en": {"inputs": ["2 clay balls and 1 sand or red sand"], "outputs": ["4 wet bricks for one lining block"], "equipment": ["Crafting table and lit campfire"], "notes": "Fire the bricks on a campfire for 10 seconds. Arrange four fired bricks in a square."}
+    },
+    {
+      "id": "charcoal_copper_reduction", "name": "木炭还原铜", "name_en": "Charcoal Copper Reduction", "era": "metallurgy", "branch": "thermal", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["clay_refractories", "survival_basics"], "requiresAny": [],
+      "inputs": ["4 粗铜、1 木炭"], "outputs": ["4 铜锭、1 铜炉渣、尾气"], "equipment": ["木炭还原炉"],
+      "recipes": ["astratech:reduction_kiln"], "structures": ["reduction_kiln"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "用 24 个炉衬砖块围出炉体，另用 8 个和熔炉合成控制器。留空内腔和顶孔，每炉 20 秒。",
+      "en": {"inputs": ["4 raw copper and 1 charcoal"], "outputs": ["4 copper ingots, copper slag and exhaust"], "equipment": ["Reduction kiln"], "notes": "Use 24 lining blocks for the shell and 8 around a furnace for the controller. Keep the chamber and vent clear. Each batch takes 20 seconds."}
+    },
+    {
+      "id": "kiln_interface", "name": "还原炉操作与排障", "name_en": "Kiln Controls", "era": "early_foundations", "branch": "thermal", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["charcoal_copper_reduction"], "requiresAny": [],
+      "inputs": ["粗铜、木炭"], "outputs": ["炉况、进度与出料"], "equipment": ["还原炉控制器"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "空手右键打开面板。堵料时清空铜锭和炉渣槽。潜行空手右键可取消并取回存料。",
+      "en": {"inputs": ["Raw copper and charcoal"], "outputs": ["Kiln status, progress and products"], "equipment": ["Kiln controller"], "notes": "Right-click empty-handed to open the panel. Clear both ingot and slag slots. Sneak and right-click empty-handed to cancel and recover the contents."}
+    },
+    {
+      "id": "glass_ceramics", "name": "玻璃与工程陶瓷", "name_en": "Glass and Engineering Ceramics", "era": "early_foundations", "branch": "thermal", "stage": "workshop", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["water_treatment", "electrical_distribution", "basic_metrology"], "requiresAny": [],
+      "inputs": ["分离石英、氧化铝或既有炉衬砖坯、玻璃、纯水、电力"], "outputs": ["炉衬砖坯、玻璃坯、陶瓷隔膜、气路、容器、玻璃冷却器"], "equipment": ["工程零件加工台、工艺秤与定量分装单元"],
+      "recipes": ["astratech:component_workstation", "astratech:portioning_unit", "astratech:silica_glass_blank", "astratech:brine_preparation_station", "astratech:controlled_absorber_core"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "工艺秤分出525 kg石英和102 kg氧化铝。加工台选矿物炉衬配料，石英进主料槽、氧化铝进黏结料槽，不加水，1600 FE得一份砖坯。四份加72 kg水压容器，再烧成并用1 kg水检查；水全部回收。石英玻璃档用1620 kg石英和5120 FE制坯，再热成形、水检得冷却器。",
+      "en": {"inputs": ["Separated quartz, alumina or lining mix, glass, pure water and power"], "outputs": ["Lining mix, glass blanks, ceramic diaphragms, gas paths, vessels and coolers"], "equipment": ["Component workstation and process scale with portioning head"], "notes": "Meter 525 kg quartz and 102 kg alumina. Select Mineral lining blend: quartz in feed, alumina in binder, no water, 1600 FE per lining mix. Press four with 72 kg water for a vessel, fire, then check with 1 kg water; all water returns. Quartz glass melting takes 1620 kg quartz and 5120 FE per blank, followed by hot forming and a water check for a cooler."}
+    },
+    {
+      "id": "controlled_heat", "name": "可测温与可调的工业热工", "name_en": "Measured and Adjustable Industrial Heating", "era": "early_foundations", "branch": "thermal", "stage": "workshop", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["clay_refractories", "vanilla_iron_supply", "basic_metrology"], "requiresAny": [],
+      "inputs": ["热源、测温元件"], "outputs": ["可调炉温"], "equipment": ["温控炉"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "按温度安排加热和保温。",
+      "en": {"inputs": ["Heat source and sensors"], "outputs": ["Adjustable furnace temperature"], "equipment": ["Temperature-controlled furnace"], "notes": "Set heating and holding stages by temperature."}
+    },
+    {
+      "id": "process_atmospheres", "name": "干燥、惰性与还原工艺气氛", "name_en": "Dry, Inert, and Reducing Process Atmospheres", "era": "electricity_chemistry", "branch": "thermal", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["gas_capture", "atmospheric_gases", "controlled_heat"], "requiresAny": [],
+      "inputs": ["工艺气体"], "outputs": ["干燥或惰性气氛"], "equipment": ["净气与供气装置"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "为高纯材料加工提供稳定的炉内环境。",
+      "en": {"inputs": ["Process gases"], "outputs": ["Dry or inert atmospheres"], "equipment": ["Gas conditioning system"], "notes": "Maintain a stable furnace environment for high-purity materials."}
+    },
+    {
+      "id": "finite_ore_sources", "name": "寻找矿脉", "name_en": "Finding Ore Veins", "era": "early_foundations", "branch": "resources", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["survival_basics"], "requiresAny": [],
+      "inputs": ["山地、石岸和岩层接触面"], "outputs": ["石英矿、岩盐矿、锡石矿、赤铁矿"], "equipment": ["镐、入门手册"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "在花岗岩与石头交界处找锡石矿，推荐高度 Y −16 至 64。采尽后需要继续勘探。",
+      "en": {"inputs": ["Mountain, shore and rock contacts"], "outputs": ["Quartz, halite, cassiterite and hematite ores"], "equipment": ["Pickaxe and field notes"], "notes": "Look for cassiterite where granite meets stone between Y −16 and 64. Explore further once a vein is exhausted."}
+    },
+    {
+      "id": "crushing_screening", "name": "颚式破碎与筛分", "name_en": "Jaw Crushing and Screening", "era": "early_foundations", "branch": "resources", "stage": "workshop", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["finite_ore_sources", "forming_crank"], "requiresAny": [],
+      "inputs": ["石英矿、铝土矿、岩盐矿、锡石矿，或泥土、砂砾、砂土、泥巴"], "outputs": ["分离矿物或待分选混合批次"], "equipment": ["手摇颚式破碎机、物料分离器、矿物分选台"],
+      "recipes": ["astratech:round1_hand_jaw_crusher_assembly"], "structures": ["jaw_crusher"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "在5×5基础搭三层颚破。每批48步后提交；电驱共980 FE。泥土、砂砾、砂土、泥巴的混料送物料分离器。铝土矿等碎矿送矿物分选台。破碎岩盐送配卤站分离石膏。",
+      "en": {"inputs": ["Quartz, bauxite, halite or cassiterite ore; dirt, gravel, coarse dirt or mud"], "outputs": ["Separated minerals or mixed batches for sorting"], "equipment": ["Jaw crusher, material separator and mineral sorting bench"], "notes": "Build three layers on a 5x5 foundation. Each batch needs 48 work steps and a final commit, or 980 FE. Send crushed dirt, gravel, coarse dirt and mud to the material separator. Send bauxite and other crushed ores to the mineral sorting bench. Crushed halite goes to brine preparation to remove gypsum."}
+    },
+    {
+      "id": "gravity_magnetic_separation", "name": "干式重选与磁选", "name_en": "Gravity and Magnetic Separation", "era": "early_foundations", "branch": "resources", "stage": "workshop", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["crushing_screening"], "requiresAny": [],
+      "inputs": ["破碎锡石矿"], "outputs": ["锡石精矿、含锡尾砂"], "equipment": ["干式重选台"],
+      "recipes": ["astratech:gravity_separation_bench"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "目前可干选锡石。空手右键 16 次，间隔至少 4 刻，回收 90% 的锡石。无需洗矿水。",
+      "en": {"inputs": ["Crushed cassiterite ore"], "outputs": ["Cassiterite concentrate and tin-bearing tailings"], "equipment": ["Dry gravity bench"], "notes": "Dry separation is available for cassiterite. Right-click empty-handed 16 times at least 4 ticks apart to recover 90% of the cassiterite without wash water."}
+    },
+    {
+      "id": "brine_resources", "name": "配卤与日晒结晶", "name_en": "Brine and Solar Crystallization", "era": "early_foundations", "branch": "resources", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["water_treatment", "glass_ceramics"], "requiresAny": [],
+      "inputs": ["234 mg 盐或 292.5 mg 破碎岩盐、666 mg 纯水"], "outputs": ["900 mg 卤水，岩盐路线另得 58.5 mg 石膏滤饼"], "equipment": ["配卤站、日晒结晶盘"],
+      "recipes": ["astratech:brine_preparation_station", "astratech:solar_crystallization_tray"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "净化矿泉水可得盐和纯水。卤水可直接电解，或在晴天露天日晒，收取 117 mg 盐晶和 450 mg 母液。工艺秤选“合并母液”，装入两支黄盖小瓶可得 900 mg 卤水。",
+      "en": {"inputs": ["234 mg salt or 292.5 mg crushed halite, plus 666 mg pure water"], "outputs": ["900 mg brine, plus 58.5 mg gypsum cake when using halite"], "equipment": ["Brine preparation station and solar crystallization tray"], "notes": "Purify spring water for salt and water. Electrolyze brine or sun-dry it for 117 mg salt and 450 mg mother liquor. Select Combine mother liquor on a process scale and load two yellow-capped vials for 900 mg brine."}
+    },
+    {
+      "id": "atmospheric_gases", "name": "空气与天然气体分离", "name_en": "Air and Natural Gas Separation", "era": "electricity_chemistry", "branch": "resources", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["gas_capture", "electrical_distribution", "inorganic_chemistry"], "requiresAny": [],
+      "inputs": ["空气与电力"], "outputs": ["分离气体"], "equipment": ["空气分离装置"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "分别收集不同气体供后续工艺使用。",
+      "en": {"inputs": ["Air and power"], "outputs": ["Separated gases"], "equipment": ["Air separation unit"], "notes": "Collect gas streams for subsequent processes."}
+    },
+    {
+      "id": "industrial_mineral_groups", "name": "石英、方解石与石灰", "name_en": "Quartz, Calcite and Lime", "era": "early_foundations", "branch": "resources", "stage": "workshop", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["clay_refractories"], "requiresAny": [],
+      "inputs": ["石英矿、铝土矿、原版方解石或分离天然原料"], "outputs": ["石英、氧化铝、生石灰、二氧化碳与保留的水和尾矿"], "equipment": ["颚式破碎机、矿物分选台、矿物电炉、石灰窑、集气罩"],
+      "recipes": ["astratech:malachite_calciner_controller"], "structures": ["mineral_furnace"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "原版方解石可进石灰窑，每100 g得56 g生石灰和44 g二氧化碳。铝土矿在花岗岩风化层Y48至125，破碎、分选得三水铝石，矿物电炉煅烧为氧化铝和水；保留全部尾矿。氧化铝和分离石英可送工程零件加工台配炉衬。",
+      "en": {"inputs": ["Quartz ore, bauxite, vanilla calcite or separated natural feedstock"], "outputs": ["Quartz, alumina, quicklime, carbon dioxide and retained water/tailings"], "equipment": ["Jaw crusher, mineral sorter, mineral furnace, lime kiln and gas hood"], "notes": "Feed vanilla calcite to the lime kiln: 100 g yields 56 g quicklime and 44 g CO2. Find bauxite in weathered granite at Y48 to 125. Crush, sort for gibbsite, then calcine in the mineral furnace for alumina and water; keep all tailings. Alumina and separated quartz feed the component station's lining blend."}
+    },
+    {
+      "id": "specialty_metal_sources", "name": "有色、贵金属与特种金属来源组", "name_en": "Nonferrous, Precious, and Specialty Metal Sources", "era": "electricity_chemistry", "branch": "resources", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["finite_ore_sources", "gravity_magnetic_separation"], "requiresAny": [],
+      "inputs": ["分选后的矿物"], "outputs": ["有色与贵金属精矿"], "equipment": ["选矿设备"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "按矿物种类分流精矿与尾料。",
+      "en": {"inputs": ["Separated minerals"], "outputs": ["Nonferrous and precious metal concentrates"], "equipment": ["Beneficiation equipment"], "notes": "Route concentrates and tailings by mineral species."}
+    },
+    {
+      "id": "garnet_pollucite_minerals", "name": "石榴石与铯榴石选冶", "name_en": "Garnet and Pollucite Processing", "era": "electricity_chemistry", "branch": "resources", "stage": "workshop", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["finite_ore_sources", "gravity_magnetic_separation"], "requiresAny": [],
+      "inputs": ["石榴石族矿石、铯榴石、盐酸或硫酸、还原剂"], "outputs": ["铁、铝、钙、镁、锰、铯、铷及硅质尾料"], "equipment": ["颚式破碎机、干式选矿台、矿物电炉"],
+      "recipes": ["astratech:residue_sorting_bench"], "structures": ["residue_sorting_bench"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "新增矿床和配方已登记；实际批次守恒及完整原料获取仍需运行验证，未完成的分离路线不视为已交付。",
+      "en": {"inputs": ["Garnet-group ore, pollucite, hydrochloric or sulfuric acid, and reductants"], "outputs": ["Iron, aluminium, calcium, magnesium, manganese, caesium, rubidium and siliceous residues"], "equipment": ["Jaw crusher, dry separator and mineral furnace"], "notes": "Deposit and recipe data are registered. Batch conservation and complete feedstock acquisition still require runtime validation; unfinished separation routes are not treated as delivered."}
+    },
+    {
+      "id": "nuclear_feedstocks", "name": "天然矿物取样", "name_en": "Natural Mineral Sampling", "era": "optional_research", "branch": "resources", "stage": "optional_research", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["crushing_screening"], "requiresAny": [],
+      "inputs": ["有限矿脉中的原矿"], "outputs": ["精矿与含矿尾砂"], "equipment": ["颚式破碎机、专用重选台"],
+      "compatibility": ["future_nuclear", "exact_material_contract"], "notes": "目前可采矿、破碎和干式重选。保留尾砂，后续燃料加工尚未开放。",
+      "en": {"inputs": ["Ore from finite deposits"], "outputs": ["Concentrate and mineral-bearing tailings"], "equipment": ["Jaw crusher and dedicated gravity bench"], "notes": "Mining, crushing and dry separation are available. Keep the tailings. Further fuel processing is planned."}
+    },
+    {
+      "id": "tin_reduction", "name": "锡石还原", "name_en": "Tin Reduction", "era": "metallurgy", "branch": "metallurgy", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["gravity_magnetic_separation", "electrical_distribution"], "requiresAny": [],
+      "inputs": ["271.278 kg 锡石精矿、408 kg 木炭、6,400 FE"], "outputs": ["112 kg 锡锭、101.678 kg 余锡、一氧化碳、余碳与灰分"], "equipment": ["电热冶金炉、集气罩"],
+      "recipes": ["astratech:metallurgical_retort"], "structures": ["metallurgical_retort"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "搭建 3×3×3 炉体，中心留空，顶面中央放集气罩。每刻 16 FE，连续加工 400 刻。",
+      "en": {"inputs": ["271.278 kg cassiterite concentrate, 408 kg charcoal and 6,400 FE"], "outputs": ["112 kg tin ingot, 101.678 kg residual tin, carbon monoxide, carbon and ash"], "equipment": ["Metallurgical retort and gas hood"], "notes": "Build a 3×3×3 retort with a clear center and a hood in the top center. Supply 16 FE per tick for 400 ticks."}
+    },
+    {
+      "id": "bronze_alloying", "name": "青铜熔铸与传动轴", "name_en": "Bronze Casting and Shafts", "era": "metallurgy", "branch": "metallurgy", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["tin_reduction", "copper_forms"], "requiresAny": [],
+      "inputs": ["1,008 kg 铜、112 kg 锡、6,400 FE"], "outputs": ["4 个 252 kg 青铜杆坯、112 kg 余青铜"], "equipment": ["电热冶金炉、成形机"],
+      "recipes": ["astratech:bronze_native_shaft", "astratech:forming/bronze_rod"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "左槽放铜，右槽放锡。每个杆坯压 10 次得一根青铜杆，再用三根杆和两个铁锭装配传动轴。",
+      "en": {"inputs": ["1,008 kg copper, 112 kg tin and 6,400 FE"], "outputs": ["4 bronze rod blanks of 252 kg each and 112 kg residual bronze"], "equipment": ["Metallurgical retort and press"], "notes": "Feed copper on the left and tin on the right. Press each blank for 10 strokes. Combine three rods and two iron ingots for a shaft."}
+    },
+    {
+      "id": "bloomery_steel", "name": "炼铁、渗碳与热锻", "name_en": "Iron, Carbon Steel and Forging", "era": "metallurgy", "branch": "metallurgy", "stage": "workshop", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["finite_ore_sources", "electrical_distribution"], "requiresAny": [],
+      "inputs": ["赤铁矿、木炭、电力"], "outputs": ["海绵铁、碳钢锭、锻钢构件"], "equipment": ["炼钢反应炉、钢材热锻炉"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "还原与渗碳每批各需 6,400 FE。锻造 875 kg 钢锭需 400 步，每步 16 FE，接轴后每步 12 FE 加 1 单位机械功。",
+      "en": {"inputs": ["Hematite, charcoal and power"], "outputs": ["Sponge iron, steel ingots and forged frames"], "equipment": ["Steel retort and forging furnace"], "notes": "Reduction and carburizing each cost 6,400 FE. Forge an 875 kg ingot in 400 steps at 16 FE each, or 12 FE plus one shaft work unit per step."}
+    },
+    {
+      "id": "electrorefining", "name": "有色金属电解精炼", "name_en": "Electrorefining of Nonferrous Metals", "era": "electricity_chemistry", "branch": "metallurgy", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["electrical_distribution", "wet_extraction", "gas_capture"], "requiresAny": [],
+      "inputs": ["粗金属、电解液"], "outputs": ["精炼金属与阳极泥"], "equipment": ["精炼电解槽"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "将金属沉积到阴极，另行回收杂质。",
+      "en": {"inputs": ["Crude metal and electrolyte"], "outputs": ["Refined metal and anode sludge"], "equipment": ["Refining cell"], "notes": "Deposit metal at the cathode and recover impurities separately."}
+    },
+    {
+      "id": "light_metals", "name": "铝镁等轻金属提取", "name_en": "Extraction of Aluminium, Magnesium, and Other Light Metals", "era": "electricity_chemistry", "branch": "metallurgy", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["industrial_mineral_groups", "electrochemistry", "controlled_heat"], "requiresAny": [],
+      "inputs": ["轻金属矿物"], "outputs": ["铝、镁及副产物"], "equipment": ["高温电解设备"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "先制备适合电解的原料。",
+      "en": {"inputs": ["Light metal minerals"], "outputs": ["Aluminium, magnesium and byproducts"], "equipment": ["High-temperature cell"], "notes": "Prepare suitable feedstocks before electrolysis."}
+    },
+    {
+      "id": "engineering_alloys", "name": "耐蚀、刀具与特种工程材料", "name_en": "Corrosion-Resistant, Tool, and Specialty Engineering Materials", "era": "precision_high_purity", "branch": "metallurgy", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["bloomery_steel", "specialty_metal_sources", "wet_extraction", "electrorefining"], "requiresAny": [],
+      "inputs": ["钢与合金元素"], "outputs": ["工程合金"], "equipment": ["合金炉、热处理炉"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "根据构件用途选择配比和热处理方式。",
+      "en": {"inputs": ["Steel and alloying elements"], "outputs": ["Engineering alloys"], "equipment": ["Alloy and heat treatment furnaces"], "notes": "Choose composition and heat treatment for each part."}
+    },
+    {
+      "id": "high_purity_feedstocks", "name": "受控高纯金属与功能元素原料", "name_en": "Controlled High-Purity Metals and Functional Feedstocks", "era": "precision_high_purity", "branch": "metallurgy", "stage": "precision", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["electrorefining", "distillation", "process_atmospheres", "precision_metrology"], "requiresAny": [],
+      "inputs": ["精炼原料"], "outputs": ["分级高纯原料"], "equipment": ["纯化与检测设备"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "按实测杂质含量划分可用工艺。",
+      "en": {"inputs": ["Refined materials"], "outputs": ["Graded high-purity feedstocks"], "equipment": ["Purification and inspection equipment"], "notes": "Use measured impurity levels to qualify feedstock."}
+    },
+    {
+      "id": "manual_forming", "name": "手动成形", "name_en": "Manual Forming", "era": "metallurgy", "branch": "mechanics", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["vanilla_iron_supply", "charcoal_copper_reduction"], "requiresAny": [],
+      "inputs": ["铁锭、铜锭、金属杆或铁粒"], "outputs": ["金属板、杆、线及空罐"], "equipment": ["工作台、手动成形机"],
+      "recipes": ["astratech:manual_forming_press", "astratech:forming/copper_plate", "astratech:forming/copper_rod", "astratech:forming/copper_wire", "astratech:forming/material_canister"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "用 4 铁锭、2 铜锭、3 炉衬砖块合成成形机。装料后选择配方，反复施力。取出成品再换配方。用铁粒压制空固体物料罐。",
+      "en": {"inputs": ["Iron or copper ingots, metal rods or iron nuggets"], "outputs": ["Plates, rods, wire and empty canisters"], "equipment": ["Crafting table and manual forming press"], "notes": "Craft the press with 4 iron ingots, 2 copper ingots and 3 kiln lining blocks. Load stock, select a recipe and work the press. Collect products before switching recipes. Use iron nuggets for empty canisters."}
+    },
+    {
+      "id": "copper_forms", "name": "铜板、铜杆与铜线", "name_en": "Copper Forms", "era": "metallurgy", "branch": "mechanics", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["manual_forming"], "requiresAny": [],
+      "inputs": ["铜锭、铜杆或明确分离的回收铜"], "outputs": ["铜锭、铜板、铜杆、铜线及余铜"], "equipment": ["手动成形机、工艺秤、工程零件加工台"],
+      "recipes": ["astratech:forming/copper_plate", "astratech:forming/copper_rod", "astratech:forming/copper_wire", "astratech:native_shaft"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "一锭压20次得2板，或压10次得4杆，每杆压10次得2线。赤铜矿在浅部氧化带Y32至94，经颚破、重选、加木炭矿物还原得到铜。六块矿得1036.8 kg铜；工艺秤铸锭铜档分1008 kg，加工台选回收铜浇铸，只装主料，2560 FE得一原版锭，余铜取回。三杆与两铁锭装传动轴。",
+      "en": {"inputs": ["Copper ingot, rod or explicitly separated recovered copper"], "outputs": ["Copper ingots, plates, rods, wire and excess copper"], "equipment": ["Manual forming press, process scale and component workstation"], "notes": "One ingot gives 2 plates in 20 strokes or 4 rods in 10; each rod gives 2 wires in another 10. Find cuprite at Y32 to 94 in oxidized outcrops. Crush, gravity-sort and reduce with charcoal in the mineral furnace. Six ores yield 1036.8 kg copper. Meter 1008 kg with Casting copper. Select Recovered copper casting, feed only, 2560 FE per vanilla ingot; recover the tail. Three rods and two iron ingots make a shaft."}
+    },
+    {
+      "id": "forming_crank", "name": "手摇成形组件", "name_en": "Forming Crank", "era": "metallurgy", "branch": "mechanics", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["copper_forms", "vanilla_iron_supply"], "requiresAny": [],
+      "inputs": ["铜板、铜杆、铜线、铁锭"], "outputs": ["每次施力推进两步"], "equipment": ["手动成形机、手摇颚式破碎机"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "将组件拿在副手。装配破碎机驱动组件会消耗一个，手动操作时记得再做一个。",
+      "en": {"inputs": ["Copper plates, rods, wire and iron ingots"], "outputs": ["Two strokes per action"], "equipment": ["Forming press and jaw crusher"], "notes": "Hold the crank in your off hand. The crusher drive consumes a crank during assembly, so make a spare for manual use."}
+    },
+    {
+      "id": "bearing_choices", "name": "风轮轴承与支座", "name_en": "Wind Bearings and Supports", "era": "metallurgy", "branch": "mechanics", "stage": "workshop", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["copper_forms"], "requiresAny": [],
+      "inputs": ["铁锭、铜杆、铜板"], "outputs": ["风力涡轮机轴承支座"], "equipment": ["工作台、风力涡轮机"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "支座紧贴风轮底部。普通直轴可独立传动。",
+      "en": {"inputs": ["Iron ingots, copper rods and plates"], "outputs": ["Wind turbine bearing"], "equipment": ["Crafting table and wind turbine"], "notes": "Fit the bearing directly below the turbine. Straight shafts can run independently."}
+    },
+    {
+      "id": "rotary_transmission", "name": "手摇动力与直轴传动", "name_en": "Hand Drive and Shafts", "era": "mechanical_power", "branch": "mechanics", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["copper_forms"], "requiresAny": [],
+      "inputs": ["铜板、铜杆、铜线、铁锭"], "outputs": ["机械功"], "equipment": ["手摇动力机、传动轴"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "空手右键手摇动力机，每次提供 4 单位机械功，间隔 8 刻。沿输出方向直连最多 16 根同向轴。",
+      "en": {"inputs": ["Copper plates, rods, wire and iron ingots"], "outputs": ["Mechanical work"], "equipment": ["Hand drive and shafts"], "notes": "Right-click empty-handed for 4 units of work every 8 ticks. Align up to 16 shafts in a straight line in front of the drive."}
+    },
+    {
+      "id": "mechanized_forming", "name": "轴驱动成形", "name_en": "Shaft-Driven Forming", "era": "mechanical_power", "branch": "mechanics", "stage": "industrial", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["rotary_transmission", "manual_forming"], "requiresAny": [],
+      "inputs": ["待加工金属、机械功"], "outputs": ["板、杆、线、空固体物料罐"], "equipment": ["手动成形机、传动轴"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "从成形机背面接入同向轴。手摇动力机即可带动，持续生产可换用水轮或电动机。",
+      "en": {"inputs": ["Metal stock and mechanical work"], "outputs": ["Plates, rods, wire and empty canisters"], "equipment": ["Forming press and shaft"], "notes": "Connect an aligned shaft at the back of the press. Start with a hand drive and switch to a water wheel or motor for continuous operation."}
+    },
+    {
+      "id": "machine_workshop", "name": "基础车铣钻与机械工作坊", "name_en": "Basic Turning, Milling, Drilling, and Machine Workshop", "era": "mechanical_power", "branch": "mechanics", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["rotary_transmission", "basic_metrology", "bloomery_steel"], "requiresAny": [["water_wind_power", "steam_power", "electric_motors"]],
+      "inputs": ["钢坯、刀具、机械功"], "outputs": ["机加工零件与切屑"], "equipment": ["车床、铣床、钻床"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "加工轴、孔和平面，回收切屑。",
+      "en": {"inputs": ["Steel blanks, tools and work"], "outputs": ["Machined parts and chips"], "equipment": ["Lathe, mill and drill"], "notes": "Machine shafts, bores and faces. Collect chips for recovery."}
+    },
+    {
+      "id": "electrical_materials", "name": "线圈、触点、无源件与绝缘", "name_en": "Coils, Contacts, Passive Components, and Insulation", "era": "electricity_chemistry", "branch": "electrical", "stage": "workshop", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["copper_forms", "glass_ceramics"], "requiresAny": [],
+      "inputs": ["铜线、金属片、绝缘材料"], "outputs": ["线圈、触点和无源元件"], "equipment": ["绕线与装配工位"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "首台发电机可以直接用铜板和铜线装配。",
+      "en": {"inputs": ["Copper wire, metal sheet and insulation"], "outputs": ["Coils, contacts and passive parts"], "equipment": ["Winding and assembly stations"], "notes": "The first generator can already be assembled from copper plate and wire."}
+    },
+    {
+      "id": "electromechanical_generation", "name": "第一台发电机", "name_en": "First Generator", "era": "electricity_chemistry", "branch": "electrical", "stage": "industrial", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["rotary_transmission", "clay_refractories"], "requiresAny": [],
+      "inputs": ["机械功、铜板、铜线、铁锭、炉衬砖块"], "outputs": ["每单位机械功产生 12 FE"], "equipment": ["手摇动力机、铜传动轴、机械发电机"],
+      "compatibility": ["standalone", "energy_contract"], "notes": "将手摇动力机、轴、发电机同向直排。发电机正面紧贴用电设备，手摇一次可发 48 FE。",
+      "en": {"inputs": ["Mechanical work, copper plates, wire, iron ingots and kiln bricks"], "outputs": ["12 FE per unit of work"], "equipment": ["Hand drive, copper shaft and mechanical generator"], "notes": "Align the hand drive, shaft and generator. Place a load against the generator front. One turn supplies up to 48 FE."}
+    },
+    {
+      "id": "electrical_distribution", "name": "储电与定向供电", "name_en": "Power Storage and Distribution", "era": "electricity_chemistry", "branch": "electrical", "stage": "industrial", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["electromechanical_generation"], "requiresAny": [],
+      "inputs": ["发电机或相邻 FE 电源"], "outputs": ["最多储存 16,000 FE"], "equipment": ["电力缓冲器"],
+      "compatibility": ["standalone", "energy_contract"], "notes": "前面输出，其他面输入。比较器读取电量。拆机前先用完储电。",
+      "en": {"inputs": ["Generator or adjacent FE source"], "outputs": ["Up to 16,000 FE of storage"], "equipment": ["Power buffer"], "notes": "The front supplies power and the other faces accept it. Read the charge with a comparator. Use up stored power before dismantling."}
+    },
+    {
+      "id": "electric_motors", "name": "电动机", "name_en": "Electric Motors", "era": "electricity_chemistry", "branch": "electrical", "stage": "industrial", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["electrical_distribution", "rotary_transmission"], "requiresAny": [],
+      "inputs": ["电力"], "outputs": ["每 20 FE 输出 1 单位机械功"], "equipment": ["电动机、传动轴"],
+      "compatibility": ["standalone", "energy_contract"], "notes": "将轴接在电动机正面，末端连接需要机械功的设备。清空下游出料口可恢复供力。",
+      "en": {"inputs": ["Electrical power"], "outputs": ["1 work unit per 20 FE"], "equipment": ["Electric motor and shaft"], "notes": "Connect the shaft to the front of the motor and a mechanical load at its end. Clear blocked outputs to resume work."}
+    },
+    {
+      "id": "electrochemistry", "name": "隔膜电解", "name_en": "Diaphragm Electrolysis", "era": "electricity_chemistry", "branch": "electrical", "stage": "industrial", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["brine_resources", "electrical_distribution"], "requiresAny": [],
+      "inputs": ["900 mg 卤水、电力"], "outputs": ["槽碱液、湿氢、湿氯"], "equipment": ["隔膜电解槽、隔膜电极芯"],
+      "recipes": ["astratech:diaphragm_electrolyzer", "astratech:diaphragm_cell_core"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "首次预热用 720 FE，随后每批 1,200 FE。两种湿气送吸收器，槽碱液留给碳酸化塔。",
+      "en": {"inputs": ["900 mg brine and power"], "outputs": ["Cell liquor, wet hydrogen and wet chlorine"], "equipment": ["Diaphragm electrolyzer and electrode core"], "notes": "Supply 720 FE for the initial warm-up and 1,200 FE per batch. Send both wet gases to the absorber and keep the liquor for carbonation."}
+    },
+    {
+      "id": "batteries_power_conditioning", "name": "储能与电源调理", "name_en": "Energy Storage and Power Conditioning", "era": "electricity_chemistry", "branch": "electrical", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["electrochemistry", "electrical_materials", "basic_acids_bases"], "requiresAny": [],
+      "inputs": ["电极、隔膜、电解液"], "outputs": ["电池与稳定电源"], "equipment": ["电池装配和测试设备"],
+      "compatibility": ["standalone", "energy_contract", "exact_material_contract"], "notes": "早期储电可先使用电力缓冲器。",
+      "en": {"inputs": ["Electrodes, separators and electrolyte"], "outputs": ["Cells and conditioned power"], "equipment": ["Cell assembly and testing equipment"], "notes": "Use the power buffer for early energy storage."}
+    },
+    {
+      "id": "water_capture", "name": "采集矿泉水", "name_en": "Collecting Spring Water", "era": "early_foundations", "branch": "fluids", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["survival_basics"], "requiresAny": [],
+      "inputs": ["山地矿泉"], "outputs": ["矿泉水罐"], "equipment": ["矿泉、批次罐"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "每处泉源储量 64,000 mB。空手右键每次取至多 1,000 mB，潜行右键查看剩余量。",
+      "en": {"inputs": ["Mountain spring"], "outputs": ["Spring water canister"], "equipment": ["Mineral spring and batch tank"], "notes": "Each spring holds 64,000 mB. Right-click empty-handed for up to 1,000 mB. Sneak and right-click to check the remaining volume."}
+    },
+    {
+      "id": "pumps_tanks", "name": "水泵与批次罐", "name_en": "Pumps and Batch Tanks", "era": "mechanical_power", "branch": "fluids", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["water_capture", "rotary_transmission"], "requiresAny": [],
+      "inputs": ["矿泉或罐中原水、机械功"], "outputs": ["原水批次转移"], "equipment": ["机械批次水泵、批次罐、水净化机"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "泵放在泉源或罐上方，背面接轴，正面接罐或水净化机。每 20 单位机械功输送至多 1,000 mB。每罐可存 16,000 mB。",
+      "en": {"inputs": ["Spring or tank water and mechanical work"], "outputs": ["Transferred raw water batches"], "equipment": ["Mechanical water pump, batch tank and purifier"], "notes": "Place a pump above a spring or tank. Connect a shaft behind it and a tank or purifier in front. Move up to 1,000 mB per 20 work units. A tank holds 16,000 mB."}
+    },
+    {
+      "id": "gas_capture", "name": "集气与气体转移", "name_en": "Gas Collection", "era": "electricity_chemistry", "branch": "fluids", "stage": "workshop", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["industrial_mineral_groups"], "requiresAny": [],
+      "inputs": ["石灰窑煅烧产物"], "outputs": ["二氧化碳批次"], "equipment": ["石灰窑、集气罩"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "把集气罩放在窑顶中央。取出二氧化碳，可送去碳酸化或制备石灰砂浆。",
+      "en": {"inputs": ["Lime kiln products"], "outputs": ["Carbon dioxide batch"], "equipment": ["Lime kiln and gas hood"], "notes": "Place a hood at the top center of the kiln. Collect carbon dioxide for carbonation or lime mortar."}
+    },
+    {
+      "id": "fluid_networks", "name": "多流体管路、阀与换热", "name_en": "Multi-Fluid Piping, Valves, and Heat Exchange", "era": "electricity_chemistry", "branch": "fluids", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["pumps_tanks", "rotary_transmission", "glass_ceramics"], "requiresAny": [],
+      "inputs": ["流体、管件与密封件"], "outputs": ["分流、调节和换热"], "equipment": ["管道、阀门、换热器"],
+      "compatibility": ["standalone", "exact_material_contract", "energy_contract"], "notes": "矿泉水可先用批次罐和机械水泵转移。",
+      "en": {"inputs": ["Fluids, fittings and seals"], "outputs": ["Flow routing, control and heat exchange"], "equipment": ["Pipes, valves and heat exchangers"], "notes": "Use batch tanks and mechanical pumps for spring water today."}
+    },
+    {
+      "id": "distillation", "name": "蒸发与冷凝", "name_en": "Evaporation and Condensation", "era": "electricity_chemistry", "branch": "fluids", "stage": "industrial", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["glass_ceramics", "electrical_distribution"], "requiresAny": [],
+      "inputs": ["回流卤水或温水、电力"], "outputs": ["浓缩卤水、蒸馏水、冷却水"], "equipment": ["卤水浓缩冷凝器、化学汇流管"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "底部放炉衬砖块，主机上方接汇流管，管顶留空。浓缩一批卤水需 2,400 FE，冷却一份温水需 80 FE。",
+      "en": {"inputs": ["Return brine or warm water and power"], "outputs": ["Concentrated brine, distillate and cold coolant"], "equipment": ["Brine condenser and chemical manifold"], "notes": "Place a lining block below the condenser and a manifold above it. Leave the top clear. Concentrating brine costs 2,400 FE. Cooling one tank of warm water costs 80 FE."}
+    },
+    {
+      "id": "basic_acids_bases", "name": "酸碱与受控吸收", "name_en": "Acids, Bases and Absorption", "era": "electricity_chemistry", "branch": "chemistry", "stage": "industrial", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["electrochemistry"], "requiresAny": [],
+      "inputs": ["电解湿气、166.356 mg 吸收水、1.5 g 冷却水"], "outputs": ["盐酸、温水"], "equipment": ["氯氢合成吸收器、工艺秤"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "选吸收与冷却用水档。底部出吸收水，侧面出冷却水。潜行右键把冷却水装入独立入口，每批消耗 12 FE。",
+      "en": {"inputs": ["Wet cell gases, 166.356 mg solvent water and 1.5 g coolant"], "outputs": ["Aqueous acid and warm water"], "equipment": ["Controlled absorber and process scale"], "notes": "Select the dual water dose. Collect solvent below and coolant from the side. Sneak and right-click to load the coolant port. Each batch uses 12 FE."}
+    },
+    {
+      "id": "inorganic_chemistry", "name": "酸解、碳酸化与沉淀", "name_en": "Digestion, Carbonation and Precipitation", "era": "electricity_chemistry", "branch": "chemistry", "stage": "industrial", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["basic_acids_bases", "industrial_mineral_groups"], "requiresAny": [],
+      "inputs": ["盐酸、方解石、槽碱液"], "outputs": ["氯化钙溶液、含盐碳酸钠溶液、沉淀和回流卤水"], "equipment": ["方解石酸解釜、槽液碳酸化塔、沉淀过滤器"],
+      "recipes": ["astratech:calcite_acid_reactor", "astratech:cell_liquor_carbonator"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "把酸解产生的二氧化碳通入槽碱液。将两路溶液送入过滤器，每批消耗 480 FE，回收 100 mg 碳酸钙。",
+      "en": {"inputs": ["Aqueous acid, calcite and cell liquor"], "outputs": ["Calcium chloride solution, carbonated liquor, precipitate and return brine"], "equipment": ["Calcite reactor, carbonator and precipitation filter"], "notes": "Send carbon dioxide from digestion to the cell liquor. Filter both solutions together for 480 FE to recover 100 mg of calcium carbonate."}
+    },
+    {
+      "id": "wet_extraction", "name": "浸出、萃取与金属分离", "name_en": "Leaching, Extraction, and Metal Separation", "era": "electricity_chemistry", "branch": "chemistry", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["basic_acids_bases", "pumps_tanks", "gravity_magnetic_separation"], "requiresAny": [],
+      "inputs": ["精矿与浸出液"], "outputs": ["含金属溶液和残渣"], "equipment": ["浸出槽与分离器"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "分离溶液中的目标金属并回收试剂。",
+      "en": {"inputs": ["Concentrate and leach solution"], "outputs": ["Metal-bearing solution and residue"], "equipment": ["Leaching tank and separator"], "notes": "Separate dissolved metals and recover reagents."}
+    },
+    {
+      "id": "biomass_chemistry", "name": "生物质炭化与基础有机来源", "name_en": "Biomass Carbonization and Basic Organic Feedstocks", "era": "electricity_chemistry", "branch": "chemistry", "stage": "workshop", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["survival_basics", "distillation", "gas_capture"], "requiresAny": [],
+      "inputs": ["木材与植物原料"], "outputs": ["炭、冷凝液和气体"], "equipment": ["炭化炉与冷凝器"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "把挥发物分开回收。",
+      "en": {"inputs": ["Wood and plant matter"], "outputs": ["Char, condensate and gas"], "equipment": ["Carbonizer and condenser"], "notes": "Collect volatile products separately."}
+    },
+    {
+      "id": "petrochemical_feedstocks", "name": "石油天然气采出与初级分馏", "name_en": "Oil and Natural Gas Extraction and Primary Fractionation", "era": "electricity_chemistry", "branch": "chemistry", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["finite_ore_sources", "pumps_tanks", "distillation", "gas_capture"], "requiresAny": [],
+      "inputs": ["原油与天然气"], "outputs": ["不同沸程的馏分"], "equipment": ["采集与分馏设备"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "按馏分分配后续加工路线。",
+      "en": {"inputs": ["Crude oil and natural gas"], "outputs": ["Fractions by boiling range"], "equipment": ["Extraction and distillation equipment"], "notes": "Route each fraction to further processing."}
+    },
+    {
+      "id": "organic_intermediates", "name": "有机溶剂与反应中间体", "name_en": "Organic Solvents and Reaction Intermediates", "era": "electricity_chemistry", "branch": "chemistry", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["distillation", "basic_acids_bases"], "requiresAny": [["biomass_chemistry", "petrochemical_feedstocks"]],
+      "inputs": ["有机馏分与试剂"], "outputs": ["溶剂与反应中间体"], "equipment": ["反应器与精馏塔"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "回收未反应原料与溶剂。",
+      "en": {"inputs": ["Organic fractions and reagents"], "outputs": ["Solvents and intermediates"], "equipment": ["Reactor and distillation column"], "notes": "Recover unused feed and solvent."}
+    },
+    {
+      "id": "polymers_elastomers", "name": "树脂、聚合物与弹性密封", "name_en": "Resins, Polymers, and Elastomeric Seals", "era": "electricity_chemistry", "branch": "chemistry", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["organic_intermediates", "controlled_heat", "gas_capture"], "requiresAny": [],
+      "inputs": ["单体和添加剂"], "outputs": ["树脂与弹性密封件"], "equipment": ["聚合与成形设备"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "为管路和电气部件提供密封和绝缘材料。",
+      "en": {"inputs": ["Monomers and additives"], "outputs": ["Resins and flexible seals"], "equipment": ["Polymer reactor and forming equipment"], "notes": "Make seals for pipes and insulation for electrical parts."}
+    },
+    {
+      "id": "electronic_reagents", "name": "电子工艺试剂与污染控制", "name_en": "Electronic-Grade Process Reagents and Contamination Control", "era": "precision_high_purity", "branch": "chemistry", "stage": "precision", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["inorganic_chemistry", "distillation", "high_purity_water", "gas_capture"], "requiresAny": [],
+      "inputs": ["高纯水与精制试剂"], "outputs": ["电子工艺试剂"], "equipment": ["洁净分装工位"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "按用途区分含水量和杂质要求。",
+      "en": {"inputs": ["High-purity water and refined chemicals"], "outputs": ["Electronic process reagents"], "equipment": ["Clean filling station"], "notes": "Match moisture and impurity limits to the process."}
+    },
+    {
+      "id": "photoresist_chemistry", "name": "光敏胶与显影去胶材料", "name_en": "Photoresist, Developer, and Stripping Materials", "era": "semiconductor_ic", "branch": "chemistry", "stage": "semiconductor", "status": "planned", "designState": "research_pending",
+      "requiresAll": ["organic_intermediates", "polymers_elastomers", "electronic_reagents"], "requiresAny": [],
+      "inputs": ["树脂与溶剂"], "outputs": ["光刻胶、显影液和去胶液"], "equipment": ["配制与过滤工位"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "为涂胶和图形转移提供配套材料。",
+      "en": {"inputs": ["Resin and solvents"], "outputs": ["Resist, developer and stripper"], "equipment": ["Blending and filtration station"], "notes": "Prepare matched materials for coating and pattern transfer."}
+    },
+    {
+      "id": "catalysts_consumables", "name": "催化剂、过滤介质与再生", "name_en": "Catalysts, Filter Media, and Regeneration", "era": "electricity_chemistry", "branch": "chemistry", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["inorganic_chemistry", "specialty_metal_sources", "controlled_heat"], "requiresAny": [],
+      "inputs": ["载体、活性材料和滤料"], "outputs": ["催化剂与可更换滤芯"], "equipment": ["制备与再生工位"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "回收耗材并区分可再生与废弃部分。",
+      "en": {"inputs": ["Supports, active materials and filter media"], "outputs": ["Catalysts and replaceable filters"], "equipment": ["Preparation and regeneration station"], "notes": "Separate reusable media from spent material."}
+    },
+    {
+      "id": "basic_metrology", "name": "工艺秤与定量分装", "name_en": "Process Scale and Dosing", "era": "early_foundations", "branch": "precision", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["copper_forms"], "requiresAny": [],
+      "inputs": ["铁板、铁杆、铜板、铜线、铁锭、铜锭和玻璃坯"], "outputs": ["整组重量、罐重与净重、18档定量分装"], "equipment": ["工艺秤、定量分装单元、普通工作台"],
+      "recipes": ["astratech:process_scale", "astratech:portioning_unit"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "手持物品右键称重。普通工作台无序合成分装单元：2铁锭、2铜锭、1铜线、1玻璃坯，装在秤顶。清空后空手右键顶部选档；底部取主料，潜行空手取回余料。末尾四档为1620 kg玻璃石英、525 kg炉衬石英、102 kg炉衬氧化铝、1008 kg铸锭铜。",
+      "en": {"inputs": ["Iron plates/rods, copper plates/wire, iron/copper ingots and glass blank"], "outputs": ["Stack mass, tare, net mass and 18 dose settings"], "equipment": ["Process scale, portioning unit and ordinary crafting table"], "notes": "Right-click with an item to weigh it. Craft the portioning unit shapelessly: 2 iron ingots, 2 copper ingots, 1 copper wire and 1 glass blank. Fit it above the scale; empty it and use the head to select a dose. Collect below; sneak-empty to recover tails. The last four settings meter 1620 kg glass quartz, 525 kg lining quartz, 102 kg lining alumina and 1008 kg casting copper."}
+    },
+    {
+      "id": "precision_metrology", "name": "比较计量、显微观察与校准", "name_en": "Comparative Metrology, Microscopy, and Calibration", "era": "precision_high_purity", "branch": "precision", "stage": "precision", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["machine_workshop", "basic_metrology", "optical_components"], "requiresAny": [],
+      "inputs": ["基准件、光学组件"], "outputs": ["尺寸与表面检测结果"], "equipment": ["比较仪与显微镜"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "检查零件是否满足装配公差。",
+      "en": {"inputs": ["Standards and optics"], "outputs": ["Dimensional and surface readings"], "equipment": ["Comparator and microscope"], "notes": "Check parts against assembly tolerances."}
+    },
+    {
+      "id": "precision_machine_tools", "name": "精密导轨、丝杆与表面加工", "name_en": "Precision Ways, Leadscrews, and Surface Finishing", "era": "precision_high_purity", "branch": "precision", "stage": "precision", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["machine_workshop", "precision_metrology"], "requiresAny": [["bloomery_steel", "engineering_alloys"], ["steam_power", "electric_motors"]],
+      "inputs": ["机床构件、精密量具"], "outputs": ["精密导轨和丝杆"], "equipment": ["精密加工与研磨机床"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "加工并检测运动部件的配合面。",
+      "en": {"inputs": ["Machine parts and gauges"], "outputs": ["Precision ways and leadscrews"], "equipment": ["Precision tools and grinders"], "notes": "Finish and inspect mating surfaces."}
+    },
+    {
+      "id": "optical_components", "name": "光学玻璃、透镜与照明光路", "name_en": "Optical Glass, Lenses, and Illumination Paths", "era": "precision_high_purity", "branch": "precision", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["glass_ceramics", "basic_metrology", "machine_workshop"], "requiresAny": [],
+      "inputs": ["光学玻璃坯料"], "outputs": ["透镜与照明组件"], "equipment": ["研磨、抛光和装调工位"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "为显微观察与曝光提供光路。",
+      "en": {"inputs": ["Optical glass blanks"], "outputs": ["Lenses and illumination assemblies"], "equipment": ["Grinding, polishing and alignment tools"], "notes": "Build optical paths for inspection and exposure."}
+    },
+    {
+      "id": "vacuum_systems", "name": "真空获得、密封与检漏", "name_en": "Vacuum Generation, Sealing, and Leak Testing", "era": "precision_high_purity", "branch": "precision", "stage": "precision", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["machine_workshop", "gas_capture", "precision_metrology"], "requiresAny": [["water_wind_power", "steam_power", "electric_motors"]],
+      "inputs": ["泵件、密封件与机械功"], "outputs": ["低压环境与检漏结果"], "equipment": ["真空泵和真空室"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "控制腔体压力并检查密封。",
+      "en": {"inputs": ["Pump parts, seals and mechanical power"], "outputs": ["Low pressure and leak measurements"], "equipment": ["Vacuum pump and chamber"], "notes": "Control pressure and check chamber seals."}
+    },
+    {
+      "id": "industrial_containment", "name": "副产物收集", "name_en": "Byproduct Collection", "era": "electricity_chemistry", "branch": "environment", "stage": "industrial", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["gas_capture", "standard_item_logistics"], "requiresAny": [],
+      "inputs": ["炉渣、灰分、可收集气体"], "outputs": ["分开存放的副产物"], "equipment": ["集气罩、炉体输出槽、储物箱"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "检查各个出口是否有空间。铜还原炉的尾气直接排出，石灰窑的二氧化碳可另行收取。",
+      "en": {"inputs": ["Slag, ash and captured gases"], "outputs": ["Separate byproduct streams"], "equipment": ["Gas hood, furnace outlets and chests"], "notes": "Reserve space for every outlet. Copper kiln exhaust is vented. Lime kiln carbon dioxide can be collected separately."}
+    },
+    {
+      "id": "water_treatment", "name": "矿泉水净化", "name_en": "Spring Water Purification", "era": "electricity_chemistry", "branch": "environment", "stage": "industrial", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["water_capture", "copper_forms"], "requiresAny": [],
+      "inputs": ["矿泉水罐"], "outputs": ["纯水罐、氯化钠晶体、方解石碎块、余水"], "equipment": ["水净化机"],
+      "recipes": ["astratech:water_purification_controller_assembly"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "每批空手施力 20 次，或供给 400 FE。潜行空手右键收齐各项产物。蒸馏水可用于锅炉、配卤和制陶。",
+      "en": {"inputs": ["Spring water canister"], "outputs": ["Pure water canister, salt crystals, calcite fragments and residual water"], "equipment": ["Water purifier"], "notes": "Work the purifier 20 times by hand or supply 400 FE. Sneak and right-click empty-handed to collect all outputs. Use the distillate for steam, brine and ceramics."}
+    },
+    {
+      "id": "high_purity_water", "name": "高纯工艺水", "name_en": "High-Purity Process Water", "era": "precision_high_purity", "branch": "environment", "stage": "precision", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["water_treatment", "distillation", "electrical_distribution", "inorganic_chemistry"], "requiresAny": [],
+      "inputs": ["蒸馏水、过滤介质"], "outputs": ["高纯工艺水"], "equipment": ["深度净化与检测工位"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "为晶圆清洗提供分级用水。",
+      "en": {"inputs": ["Distillate and filter media"], "outputs": ["High-purity process water"], "equipment": ["Polishing and inspection station"], "notes": "Supply qualified water for wafer cleaning."}
+    },
+    {
+      "id": "controlled_clean_environment", "name": "受控空气与洁净工位", "name_en": "Controlled Air and Clean Work Areas", "era": "precision_high_purity", "branch": "environment", "stage": "precision", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["fluid_networks", "water_treatment", "precision_metrology", "electrical_distribution"], "requiresAny": [],
+      "inputs": ["过滤空气和洁净水"], "outputs": ["洁净加工空间"], "equipment": ["过滤与循环设备"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "降低晶圆加工时的颗粒污染。",
+      "en": {"inputs": ["Filtered air and clean water"], "outputs": ["Clean work area"], "equipment": ["Filtration and circulation equipment"], "notes": "Reduce particle contamination in wafer processing."}
+    },
+    {
+      "id": "material_recovery", "name": "卤水与试剂回用", "name_en": "Brine and Reagent Recovery", "era": "electricity_chemistry", "branch": "environment", "stage": "industrial", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["inorganic_chemistry", "distillation"], "requiresAny": [],
+      "inputs": ["回流卤水、沉淀、温水"], "outputs": ["900 mg 电解卤水、166.356 mg 蒸馏水、可回用的碳酸钙和冷却水"], "equipment": ["沉淀过滤器、卤水浓缩冷凝器"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "将沉淀送回酸解釜，浓缩卤水送回电解槽。蒸馏水和冷却水分别接入吸收器。",
+      "en": {"inputs": ["Return brine, precipitate and warm water"], "outputs": ["900 mg cell brine, 166.356 mg distillate, reusable calcite and coolant"], "equipment": ["Precipitation filter and brine condenser"], "notes": "Return precipitate to digestion and concentrated brine to electrolysis. Feed distilled water and coolant to separate absorber ports."}
+    },
+    {
+      "id": "metallurgical_silicon", "name": "石英碳热还原制硅", "name_en": "Silicon from Quartz", "era": "electricity_chemistry", "branch": "semiconductors", "stage": "industrial", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["crushing_screening", "electrical_distribution", "gas_capture"], "requiresAny": [],
+      "inputs": ["石英、木炭或纯碳、12,800 FE"], "outputs": ["硅料、一氧化碳瓶、尾料"], "equipment": ["硅碳热还原电炉、标准化分装机"],
+      "recipes": ["astratech:silicon_reduction_furnace"], "structures": ["silicon_furnace"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "用 24 个耐火复合结构块围成 3×3×3 炉体，中心留空，正面中央装控制器，顶部中央放石灰窑集气罩。破碎一块石英矿，取石英晶簇入炉。每炉用一块木炭，每刻 32 FE，持续 400 刻。把剩余石英放回左槽，三炉共得 989.324 kg 硅。",
+      "en": {"inputs": ["Quartz, charcoal or carbon and 12,800 FE"], "outputs": ["Silicon, a carbon monoxide cylinder and residual feed"], "equipment": ["Silicon reduction furnace and standardization machine"], "notes": "Build a hollow 3×3×3 shell with 24 Refractory Composite Structure Blocks. Center the controller on the front and a Lime Kiln Gas Hood on top. Crush one quartz ore and load the crystals. Use one charcoal and 32 FE/t for 400 ticks per batch. Reload spare quartz on the left for a total of 989.324 kg of silicon in three batches."}
+    },
+    {
+      "id": "silicon_purification", "name": "电子级硅提纯", "name_en": "Electronic-Grade Silicon Purification", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "research_pending",
+      "requiresAll": ["metallurgical_silicon", "distillation", "electronic_reagents", "process_atmospheres", "industrial_containment"], "requiresAny": [],
+      "inputs": ["冶金硅、合格干燥试剂"], "outputs": ["高纯硅原料"], "equipment": ["提纯和检验设备"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "普通硅可先用电炉制取。电子级路线还需要独立的干燥试剂来源。",
+      "en": {"inputs": ["Metallurgical silicon and qualified dry reagents"], "outputs": ["High-purity silicon feedstock"], "equipment": ["Purification and inspection equipment"], "notes": "The furnace supplies ordinary silicon. Electronic-grade processing still needs a dry reagent source."}
+    },
+    {
+      "id": "single_crystal_growth", "name": "硅单晶生长", "name_en": "Silicon Single-Crystal Growth", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["silicon_purification", "controlled_heat", "vacuum_systems", "precision_machine_tools"], "requiresAny": [["relay_control", "analog_control"]],
+      "inputs": ["高纯硅与晶种"], "outputs": ["单晶硅棒"], "equipment": ["单晶炉"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "控制熔体温度和晶体生长速度。",
+      "en": {"inputs": ["High-purity silicon and seed crystal"], "outputs": ["Single-crystal silicon ingot"], "equipment": ["Crystal growth furnace"], "notes": "Control melt temperature and crystal growth rate."}
+    },
+    {
+      "id": "wafer_preparation", "name": "切片、研磨、抛光与清洗", "name_en": "Wafer Slicing, Grinding, Polishing, and Cleaning", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["single_crystal_growth", "precision_machine_tools", "high_purity_water", "electronic_reagents"], "requiresAny": [],
+      "inputs": ["单晶硅棒、磨料与高纯水"], "outputs": ["抛光晶圆与切割余料"], "equipment": ["切片、研磨和清洗设备"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "切片后检查厚度与表面质量。",
+      "en": {"inputs": ["Silicon ingot, abrasives and pure water"], "outputs": ["Polished wafers and kerf waste"], "equipment": ["Slicing, polishing and cleaning equipment"], "notes": "Check thickness and surface finish after slicing."}
+    },
+    {
+      "id": "discrete_diodes", "name": "首代分立二极管", "name_en": "First-Generation Discrete Diodes", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "precision", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["high_purity_feedstocks", "controlled_heat", "basic_metrology"], "requiresAny": [],
+      "inputs": ["功能材料与触点"], "outputs": ["整流器件"], "equipment": ["结形成与测试工位"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "测量正反向导电特性。",
+      "en": {"inputs": ["Functional materials and contacts"], "outputs": ["Rectifying devices"], "equipment": ["Junction and test bench"], "notes": "Measure forward and reverse conduction."}
+    },
+    {
+      "id": "discrete_transistors", "name": "首代分立晶体管", "name_en": "First-Generation Discrete Transistors", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "precision", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["discrete_diodes", "high_purity_feedstocks", "precision_machine_tools", "electronic_reagents", "process_atmospheres"], "requiresAny": [],
+      "inputs": ["分级半导体材料、电极"], "outputs": ["分立晶体管"], "equipment": ["器件加工和测试工位"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "筛选适用于开关和放大的器件。",
+      "en": {"inputs": ["Graded semiconductor materials and electrodes"], "outputs": ["Discrete transistors"], "equipment": ["Device fabrication and test bench"], "notes": "Grade devices for switching and amplification."}
+    },
+    {
+      "id": "thermal_oxidation", "name": "晶圆氧化与表面介质", "name_en": "Wafer Oxidation and Surface Dielectrics", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["wafer_preparation", "process_atmospheres", "controlled_heat", "electronic_reagents"], "requiresAny": [],
+      "inputs": ["洁净晶圆与工艺气氛"], "outputs": ["带氧化层晶圆"], "equipment": ["氧化炉"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "形成表面介质层并检查厚度。",
+      "en": {"inputs": ["Clean wafers and process atmosphere"], "outputs": ["Oxidized wafers"], "equipment": ["Oxidation furnace"], "notes": "Grow a dielectric layer and check its thickness."}
+    },
+    {
+      "id": "dopant_diffusion", "name": "可控掺杂与扩散", "name_en": "Controlled Doping and Diffusion", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["wafer_preparation", "controlled_heat", "process_atmospheres", "electronic_reagents", "high_purity_feedstocks"], "requiresAny": [],
+      "inputs": ["晶圆与掺杂源"], "outputs": ["掺杂区域"], "equipment": ["扩散炉"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "按图形控制掺杂区域。",
+      "en": {"inputs": ["Wafers and dopant sources"], "outputs": ["Doped regions"], "equipment": ["Diffusion furnace"], "notes": "Define doped regions through patterned openings."}
+    },
+    {
+      "id": "thin_film_deposition", "name": "薄膜沉积与靶/前驱体供给", "name_en": "Thin-Film Deposition and Target/Precursor Supply", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["wafer_preparation", "vacuum_systems", "process_atmospheres", "electronic_reagents", "high_purity_feedstocks", "electrical_distribution"], "requiresAny": [],
+      "inputs": ["晶圆与成膜材料"], "outputs": ["薄膜晶圆"], "equipment": ["沉积腔"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "控制薄膜厚度与均匀性。",
+      "en": {"inputs": ["Wafers and film materials"], "outputs": ["Coated wafers"], "equipment": ["Deposition chamber"], "notes": "Control film thickness and uniformity."}
+    },
+    {
+      "id": "mask_fabrication", "name": "掩模原版、复制与检测", "name_en": "Photomask Mastering, Replication, and Inspection", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["optical_components", "precision_metrology", "electronic_reagents", "vacuum_systems", "high_purity_feedstocks"], "requiresAny": [],
+      "inputs": ["图形原版与透明基片"], "outputs": ["光掩模"], "equipment": ["制版与检查工位"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "检查图形缺陷与对准标记。",
+      "en": {"inputs": ["Pattern master and transparent substrate"], "outputs": ["Photomasks"], "equipment": ["Mask fabrication and inspection tools"], "notes": "Check defects and alignment marks."}
+    },
+    {
+      "id": "resist_coating_development", "name": "涂胶、烘胶与显影工位", "name_en": "Resist Coating, Baking, and Development", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["wafer_preparation", "photoresist_chemistry", "high_purity_water", "controlled_clean_environment", "controlled_heat"], "requiresAny": [],
+      "inputs": ["晶圆、光刻胶、显影液"], "outputs": ["涂胶或显影后的晶圆"], "equipment": ["涂胶机、烘台与显影槽"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "曝光前涂胶，曝光后显影。",
+      "en": {"inputs": ["Wafers, resist and developer"], "outputs": ["Coated or developed wafers"], "equipment": ["Coater, hotplate and development tank"], "notes": "Coat before exposure and develop afterwards."}
+    },
+    {
+      "id": "photolithography", "name": "对准与粗线宽曝光", "name_en": "Alignment and Coarse-Linewidth Exposure", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["resist_coating_development", "mask_fabrication", "optical_components", "precision_machine_tools"], "requiresAny": [["relay_control", "analog_control"]],
+      "inputs": ["涂胶晶圆与掩模"], "outputs": ["已曝光晶圆"], "equipment": ["对准曝光机"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "对准掩模和晶圆，再转移图形。",
+      "en": {"inputs": ["Coated wafers and masks"], "outputs": ["Exposed wafers"], "equipment": ["Mask aligner"], "notes": "Align the mask and wafer before exposing the pattern."}
+    },
+    {
+      "id": "etch_strip_clean", "name": "图形显影、刻蚀、去胶与清洗", "name_en": "Pattern Development, Etching, Resist Stripping, and Cleaning", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["photolithography", "electronic_reagents", "high_purity_water", "industrial_containment"], "requiresAny": [],
+      "inputs": ["已显影晶圆和工艺试剂"], "outputs": ["图形化晶圆与废液"], "equipment": ["刻蚀、去胶与清洗工位"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "去除暴露区域的薄膜，清洗残胶。",
+      "en": {"inputs": ["Developed wafers and process chemicals"], "outputs": ["Patterned wafers and waste liquid"], "equipment": ["Etch, strip and clean stations"], "notes": "Remove exposed film and clean residual resist."}
+    },
+    {
+      "id": "junction_activation_anneal", "name": "结形成、退火与电性确认", "name_en": "Junction Formation, Annealing, and Electrical Checks", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["dopant_diffusion", "controlled_heat", "process_atmospheres"], "requiresAny": [],
+      "inputs": ["掺杂晶圆"], "outputs": ["经退火的器件区域"], "equipment": ["退火炉和检测台"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "退火后测量结的电学特性。",
+      "en": {"inputs": ["Doped wafers"], "outputs": ["Annealed device regions"], "equipment": ["Annealing furnace and test bench"], "notes": "Check junction properties after annealing."}
+    },
+    {
+      "id": "device_wafer_integration", "name": "平面器件与首个集成电路工艺卡", "name_en": "Planar Devices and the First Integrated-Circuit Process", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["thermal_oxidation", "thin_film_deposition", "photolithography", "etch_strip_clean", "junction_activation_anneal", "precision_metrology", "discrete_logic"], "requiresAny": [["relay_control", "analog_control"]],
+      "inputs": ["工艺卡、掩模与晶圆"], "outputs": ["带器件结构的晶圆"], "equipment": ["平面工艺线"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "按层执行图形、掺杂与成膜工序。",
+      "en": {"inputs": ["Process card, masks and wafers"], "outputs": ["Device wafers"], "equipment": ["Planar fabrication line"], "notes": "Apply patterning, doping and film steps layer by layer."}
+    },
+    {
+      "id": "interconnect_passivation", "name": "接触、互连与钝化", "name_en": "Contacts, Interconnects, and Passivation", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["device_wafer_integration", "thin_film_deposition", "high_purity_feedstocks", "electronic_reagents"], "requiresAny": [],
+      "inputs": ["器件晶圆与导体材料"], "outputs": ["完成互连和保护层的晶圆"], "equipment": ["金属化与成膜设备"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "连接器件，留出焊盘窗口。",
+      "en": {"inputs": ["Device wafers and conductors"], "outputs": ["Interconnected and passivated wafers"], "equipment": ["Metallization and coating tools"], "notes": "Connect devices and open bond pads."}
+    },
+    {
+      "id": "wafer_probe_dicing", "name": "晶圆测试、分档与切割", "name_en": "Wafer Probing, Binning, and Dicing", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["interconnect_passivation", "precision_metrology", "precision_machine_tools", "discrete_logic"], "requiresAny": [["relay_control", "analog_control"]],
+      "inputs": ["完成互连的晶圆"], "outputs": ["分档裸片和切割损耗"], "equipment": ["探针台与划片机"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "逐片测试，再按结果分档。",
+      "en": {"inputs": ["Finished wafers"], "outputs": ["Graded dies and cutting waste"], "equipment": ["Probe station and dicing saw"], "notes": "Test each die and sort by result."}
+    },
+    {
+      "id": "packaging_final_test", "name": "封装、引线连接与成品测试", "name_en": "Packaging, Wire Bonding, and Final Test", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["wafer_probe_dicing", "electrical_materials", "precision_machine_tools", "discrete_logic"], "requiresAny": [["glass_ceramics", "polymers_elastomers"]],
+      "inputs": ["裸片、引线和封装材料"], "outputs": ["通过测试的芯片"], "equipment": ["封装与测试台"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "完成引线连接和封装后复测。",
+      "en": {"inputs": ["Dies, bond wires and packaging materials"], "outputs": ["Tested chips"], "equipment": ["Packaging and test station"], "notes": "Retest after bonding and encapsulation."}
+    },
+    {
+      "id": "relay_control", "name": "红石联锁与顺序控制", "name_en": "Redstone Interlocks", "era": "electricity_chemistry", "branch": "control", "stage": "industrial", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["electrical_distribution"], "requiresAny": [],
+      "inputs": ["红石信号、储电"], "outputs": ["按信号接通或断开供电"], "equipment": ["电力缓冲器、比较器、红石粉"],
+      "compatibility": ["standalone", "energy_contract"], "notes": "潜行空手右键缓冲器启用联锁。信号至少 8 持续两刻接通，至多 4 持续两刻断开。可由工艺秤控制电动机。",
+      "en": {"inputs": ["Redstone signal and stored power"], "outputs": ["Switched power output"], "equipment": ["Power buffer, comparator and redstone dust"], "notes": "Sneak and right-click the buffer empty-handed. A signal of 8 or more for two ticks enables output. A signal of 4 or less for two ticks stops it. A scale can control the motor."}
+    },
+    {
+      "id": "analog_control", "name": "分立模拟测量与反馈控制", "name_en": "Discrete Analog Measurement and Feedback Control", "era": "semiconductor_ic", "branch": "control", "stage": "precision", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["discrete_transistors", "basic_metrology", "electrical_distribution"], "requiresAny": [],
+      "inputs": ["传感器与分立器件"], "outputs": ["连续反馈信号"], "equipment": ["模拟控制模块"],
+      "compatibility": ["standalone", "energy_contract"], "notes": "比较测量值和设定值，调节设备输出。",
+      "en": {"inputs": ["Sensors and discrete devices"], "outputs": ["Continuous feedback signal"], "equipment": ["Analog control module"], "notes": "Compare measurements with a setpoint and adjust output."}
+    },
+    {
+      "id": "discrete_logic", "name": "离散逻辑、计数与首片设计", "name_en": "Discrete Logic, Counting, and First-Chip Design", "era": "semiconductor_ic", "branch": "control", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["electrical_distribution"], "requiresAny": [["relay_control", "discrete_transistors"]],
+      "inputs": ["继电器或晶体管"], "outputs": ["门电路与计数器"], "equipment": ["逻辑装配和测试台"],
+      "compatibility": ["standalone", "energy_contract"], "notes": "组合开关和计数功能，控制工序顺序。",
+      "en": {"inputs": ["Relays or transistors"], "outputs": ["Logic gates and counters"], "equipment": ["Logic assembly and test bench"], "notes": "Combine switching and counting to sequence operations."}
+    },
+    {
+      "id": "process_instrumentation", "name": "液位、压力、温度与过程仪表", "name_en": "Level, Pressure, Temperature, and Process Instrumentation", "era": "electricity_chemistry", "branch": "control", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["pumps_tanks", "electrical_distribution", "basic_metrology"], "requiresAny": [["relay_control", "analog_control"]],
+      "inputs": ["传感器、工艺接口和电力"], "outputs": ["液位、压力和温度读数"], "equipment": ["过程仪表"],
+      "compatibility": ["standalone", "energy_contract"], "notes": "监控工况并向控制器提供信号。",
+      "en": {"inputs": ["Sensors, process ports and power"], "outputs": ["Level, pressure and temperature readings"], "equipment": ["Process instruments"], "notes": "Monitor operating conditions and signal controllers."}
+    },
+    {
+      "id": "digital_controllers", "name": "芯片组合逻辑与数字控制器", "name_en": "Integrated Logic and Digital Controllers", "era": "digital_automation", "branch": "control", "stage": "automation", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["packaging_final_test", "discrete_logic", "electrical_distribution"], "requiresAny": [],
+      "inputs": ["芯片和输入输出接口"], "outputs": ["可编排的控制信号"], "equipment": ["数字控制器"],
+      "compatibility": ["standalone", "energy_contract"], "notes": "读取传感器并控制多步工艺。",
+      "en": {"inputs": ["Chips and input and output ports"], "outputs": ["Programmable control signals"], "equipment": ["Digital controller"], "notes": "Read sensors and direct multistep processes."}
+    },
+    {
+      "id": "industrial_automation", "name": "多线工业自动化与协同生产", "name_en": "Multi-Line Industrial Automation and Coordinated Production", "era": "digital_automation", "branch": "control", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["fluid_networks", "process_instrumentation", "bulk_logistics"], "requiresAny": [["relay_control", "analog_control", "digital_controllers"]],
+      "inputs": ["仪表、控制信号和物料"], "outputs": ["多条产线联动"], "equipment": ["控制器、物流与流体设备"],
+      "compatibility": ["standalone", "energy_contract", "exact_material_contract"], "notes": "协调上下游设备和物料缓冲。",
+      "en": {"inputs": ["Instruments, control signals and materials"], "outputs": ["Coordinated production lines"], "equipment": ["Controllers, logistics and fluid equipment"], "notes": "Coordinate equipment and buffers across lines."}
+    },
+    {
+      "id": "industrial_intelligence", "name": "游戏内工业调度、诊断与优化", "name_en": "In-Game Industrial Scheduling, Diagnostics, and Optimization", "era": "digital_automation", "branch": "control", "stage": "automation", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["industrial_automation", "digital_controllers", "factory_telemetry"], "requiresAny": [],
+      "inputs": ["库存、订单与运行记录"], "outputs": ["排产和瓶颈诊断"], "equipment": ["工厂调度台"],
+      "compatibility": ["standalone", "bounded_control"], "notes": "结合实际产能与库存调整生产顺序。",
+      "en": {"inputs": ["Inventory, orders and operating records"], "outputs": ["Schedules and bottleneck diagnostics"], "equipment": ["Factory scheduling console"], "notes": "Adjust production order to available capacity and stock."}
+    },
+    {
+      "id": "standard_item_logistics", "name": "箱子与漏斗", "name_en": "Chests and Hoppers", "era": "early_foundations", "branch": "logistics", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["survival_basics", "material_accounting"], "requiresAny": [],
+      "inputs": ["待加工物品"], "outputs": ["自动进料和分开出料"], "equipment": ["箱子、漏斗、木桶"],
+      "compatibility": ["vanilla_boundary", "exact_material_contract"], "notes": "用漏斗向还原炉送入粗铜和木炭。给铜锭和炉渣都留出收取空间。",
+      "en": {"inputs": ["Feed items"], "outputs": ["Automatic input and product collection"], "equipment": ["Chests, hoppers and barrels"], "notes": "Feed raw copper and charcoal into the kiln with hoppers. Leave storage for both ingots and slag."}
+    },
+    {
+      "id": "bulk_logistics", "name": "固体物料罐与批量分装", "name_en": "Canisters and Bulk Packing", "era": "mechanical_power", "branch": "logistics", "stage": "industrial", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["standard_item_logistics", "manual_forming"], "requiresAny": [],
+      "inputs": ["空罐、同批次元素物料"], "outputs": ["每罐最多 64 kg，卸料后返还空罐"], "equipment": ["成形机、标准化分装机、物料分离器"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "空罐放入分装机第九格，前八格放同批固体元素标准料。投入已装料的罐可卸料。分离器按批次分出物料，保留化合物和混合物的成分。",
+      "en": {"inputs": ["Empty canister and one lot of elemental material"], "outputs": ["Up to 64 kg per canister, with the shell returned on unloading"], "equipment": ["Press, standardization machine and material separator"], "notes": "Put the empty canister in slot nine and solid units of one lot in the first eight slots. Feed a loaded canister to unload it. The separator preserves compounds and mixtures."}
+    },
+    {
+      "id": "warehouse_dispatch", "name": "仓储目标与生产派工", "name_en": "Warehouse Targets and Production Dispatch", "era": "digital_automation", "branch": "logistics", "stage": "industrial", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["bulk_logistics"], "requiresAny": [["relay_control", "digital_controllers"]],
+      "inputs": ["库存目标与生产需求"], "outputs": ["补货任务"], "equipment": ["仓储调度器"],
+      "compatibility": ["standalone", "bounded_control"], "notes": "按可用库存计算缺口。",
+      "en": {"inputs": ["Stock targets and demand"], "outputs": ["Restocking tasks"], "equipment": ["Warehouse dispatcher"], "notes": "Calculate shortages from available stock."}
+    },
+    {
+      "id": "factory_telemetry", "name": "工厂状态网络与运行记录", "name_en": "Factory Status Networks and Operating Records", "era": "digital_automation", "branch": "logistics", "stage": "automation", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["warehouse_dispatch", "process_instrumentation", "digital_controllers"], "requiresAny": [],
+      "inputs": ["设备读数和运行事件"], "outputs": ["产线状态和历史记录"], "equipment": ["状态采集网络"],
+      "compatibility": ["standalone", "bounded_control"], "notes": "定位停机和物料积压的工位。",
+      "en": {"inputs": ["Machine readings and events"], "outputs": ["Line status and operating history"], "equipment": ["Telemetry network"], "notes": "Locate idle stations and material backlogs."}
+    },
+    {
+      "id": "ae2_material_bridge", "name": "可选 AE2 材料存取", "name_en": "Optional AE2 Storage", "era": "digital_automation", "branch": "logistics", "stage": "bootstrap", "status": "in_progress", "designState": "partial_implementation",
+      "requiresAll": ["material_accounting", "element_identity", "standard_item_logistics"], "requiresAny": [],
+      "inputs": ["已安装 AE2 时的工艺批次和标准料"], "outputs": ["保留物品数据的存取"], "equipment": ["AE2 存储网络"],
+      "compatibility": ["ae2_optional", "exact_material_contract"], "notes": "可选整合。取出物料后检查成分和批次。普通硅可在本模组内独立制取和分装。",
+      "en": {"inputs": ["Process batches and standard units with AE2 installed"], "outputs": ["Storage with item data preserved"], "equipment": ["AE2 storage network"], "notes": "Check the composition and lot after retrieval. Silicon can be made and packed independently of this optional integration."}
+    },
+    {
+      "id": "water_wind_power", "name": "水轮与风力涡轮机", "name_en": "Water and Wind Power", "era": "mechanical_power", "branch": "energy", "stage": "industrial", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["rotary_transmission"], "requiresAny": [],
+      "inputs": ["落水或露天雨天环境"], "outputs": ["持续机械功"], "equipment": ["上击式水轮、风力涡轮机、轴承支座"],
+      "compatibility": ["standalone", "energy_contract"], "notes": "水轮进水和退水至少相差 3 格。风轮下需支座，上方留 3×3×3 空间，雨天每 20 刻最多提供 1 单位机械功。",
+      "en": {"inputs": ["Falling water or rain under open sky"], "outputs": ["Sustained mechanical work"], "equipment": ["Overshot wheel, wind turbine and bearing"], "notes": "Allow a drop of at least 3 blocks between inlet and outlet. Put a bearing below the turbine and leave 3×3×3 air above it. Rain yields up to 1 work unit every 20 ticks."}
+    },
+    {
+      "id": "steam_power", "name": "低压蒸汽动力", "name_en": "Low-Pressure Steam", "era": "mechanical_power", "branch": "energy", "stage": "industrial", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["bloomery_steel", "water_treatment", "rotary_transmission"], "requiresAny": [],
+      "inputs": ["每批 7.2 g 纯水、2.176 g 木炭"], "outputs": ["最多 4 单位机械功、冷凝水、烟气和灰分"], "equipment": ["低压蒸汽机组、传动轴"],
+      "compatibility": ["standalone", "energy_contract", "exact_material_contract"], "notes": "接好输出轴，清空产物槽。加热 20 刻后开始供力。为冷凝水留出空间，收回后可再次装料。",
+      "en": {"inputs": ["7.2 g pure water and 2.176 g charcoal per charge"], "outputs": ["Up to 4 work units, condensate, flue gas and ash"], "equipment": ["Low-pressure steam engine and shaft"], "notes": "Connect the output shaft and clear the product slots. Heating takes 20 ticks. Leave room for condensate and reuse it in the next charge."}
+    },
+    {
+      "id": "solar_electric", "name": "可选光伏与分布式可再生供电", "name_en": "Optional Photovoltaics and Distributed Renewable Power", "era": "semiconductor_ic", "branch": "energy", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",
+      "requiresAll": ["wafer_preparation", "dopant_diffusion", "electrical_materials"], "requiresAny": [],
+      "inputs": ["晶圆、电极与封装材料"], "outputs": ["光伏电力"], "equipment": ["太阳能电池组件"],
+      "compatibility": ["standalone", "energy_contract", "exact_material_contract"], "notes": "按光照条件提供补充电力。",
+      "en": {"inputs": ["Wafers, electrodes and packaging"], "outputs": ["Photovoltaic power"], "equipment": ["Solar panels"], "notes": "Supplement power according to sunlight."}
+    },
+    {
+      "id": "radiochemistry", "name": "放射化学、同位素记录与屏蔽测量", "name_en": "Radiochemistry, Isotope Records, and Shielded Measurement", "era": "optional_research", "branch": "nuclear", "stage": "optional_research", "status": "planned", "designState": "research_pending",
+      "requiresAll": ["nuclear_feedstocks", "wet_extraction", "electrochemistry", "industrial_containment", "precision_metrology"], "requiresAny": [],
+      "inputs": ["研究样品"], "outputs": ["样品测量记录"], "equipment": ["研究工位"],
+      "compatibility": ["future_nuclear", "exact_material_contract"], "notes": "记录样品随时间的变化。",
+      "en": {"inputs": ["Research samples"], "outputs": ["Sample measurements"], "equipment": ["Research station"], "notes": "Track changes in samples over time."}
+    },
+    {
+      "id": "nuclear_fission", "name": "可选裂变核热与燃料循环", "name_en": "Optional Fission Heat and Fuel-Cycle Research", "era": "optional_research", "branch": "nuclear", "stage": "optional_research", "status": "planned", "designState": "research_pending",
+      "requiresAll": ["radiochemistry", "engineering_alloys", "steam_power", "process_instrumentation", "water_treatment"], "requiresAny": [["relay_control", "analog_control"]],
+      "inputs": ["研究成果、工程材料"], "outputs": ["热能研究数据"], "equipment": ["能源研究设施"],
+      "compatibility": ["future_nuclear", "energy_contract"], "notes": "探索与蒸汽发电系统的衔接。",
+      "en": {"inputs": ["Research results and engineering materials"], "outputs": ["Thermal energy research data"], "equipment": ["Energy research facility"], "notes": "Explore integration with steam generation."}
+    },
+    {
+      "id": "synthetic_element_research", "name": "短寿命与合成元素研究边界", "name_en": "Short-Lived and Synthetic Element Research Boundaries", "era": "optional_research", "branch": "nuclear", "stage": "optional_research", "status": "planned", "designState": "research_pending",
+      "requiresAll": ["radiochemistry", "vacuum_systems", "precision_metrology", "electrical_distribution", "digital_controllers"], "requiresAny": [],
+      "inputs": ["研究样品与仪器"], "outputs": ["短寿命元素观测记录"], "equipment": ["研究设施"],
+      "compatibility": ["future_nuclear", "reference_samples_only"], "notes": "记录短寿命元素的观测结果。",
+      "en": {"inputs": ["Research samples and instruments"], "outputs": ["Short-lived element observations"], "equipment": ["Research facility"], "notes": "Record observations of short-lived elements."}
+    }
+  ]
+}

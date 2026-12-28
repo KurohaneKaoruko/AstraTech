@@ -1,0 +1,29 @@
+{
+  "name": "Ordinary silicon",
+  "icon": "astratech:silicon_reduction_furnace",
+  "category": "astratech:metals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Silicon from quartz$(br2)One quartz ore in$(br)the jaw crusher$(br)gives$(br)2120 kg of quartz$(br)and 530 kg of calcite.$(br2)Load quartz at left,$(br)charcoal or carbon$(br)at right. Each 60 g$(br)of quartz and 24 g$(br)of carbon yield 28 g$(br)of Si and 56 g of CO."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Electric furnace$(br2)PBP$(br)RWR$(br) R$(br2)P = iron plate$(br)B = kiln bricks$(br)R = iron ingot$(br)W = copper wire$(br2)Craft the controller."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Build the furnace$(br2)Use 24 Refractory$(br)Composite Structure$(br)Blocks for a hollow$(br)3×3×3 shell. Center$(br)the controller on$(br)the front and a Lime$(br)Kiln Gas Hood on top.$(br2)Right-click with an$(br)empty hand to check$(br)for missing parts."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Power the furnace$(br2)32 FE/t × 400 ticks$(br)uses 12800 FE. Full$(br)outputs or low power$(br)pause work.$(br2)Gram stacks supply$(br)24 or 48 g of carbon.$(br)Top-ups wait a batch.$(br)Removing feed resets$(br)progress. Sneak and$(br)right-click empty$(br)to unload."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "One ore, three runs$(br2)Add one charcoal$(br)per run. Collect all$(br)outputs and reload$(br)the spare quartz.$(br2)The three runs yield$(br)441 kg, 441 kg and$(br)107.324 kg of Si with$(br)20 g of quartz left.$(br)Use the standardizer$(br)to pack Si in kg or g."
+    }
+  ],
+  "sortnum": 11,
+  "read_by_default": true
+}

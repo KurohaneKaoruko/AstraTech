@@ -1,0 +1,17 @@
+{
+  "name": "Metamorphic belts",
+  "icon": "astratech:almandine_ore",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Mountain belts$(br)Y -28 ~ 80$(br2)Zincite$(br)Corundum$(br)Brucite$(br)Kyanite$(br)Graphite$(br)Brookite$(br)Andalusite$(br)Sillimanite$(br)Native Lead"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "New garnet lodes$(br)Y -28 ~ 80$(br2)Almandine, pyrope$(br)and spessartine.$(br)Grossular, andradite$(br)and yellow garnet.$(br2)Crush, then sort.$(br)Use sulfuric acid$(br)for salts and quartz."
+    }
+  ],
+  "sortnum": 25,
+  "read_by_default": true
+}

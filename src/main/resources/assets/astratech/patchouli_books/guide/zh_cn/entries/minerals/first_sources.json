@@ -1,0 +1,21 @@
+{
+  "name": "基础矿源",
+  "icon": "minecraft:quartz",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "方解石制石灰$(br2)开采原版方解石。$(br)每块为 2710 kg$(br)纯 CaCO3。$(br2)直接投入石灰窑，$(br)无需破碎或分选。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "寻找石英矿$(br2)山地或石岸生境。$(br)在 Y -32 至 64 附近，检$(br)查花岗岩与石头接触的边缘$(br)。$(br2)接触脉较稀少，并非处处有$(br)矿。开采石英矿后$(br)送入破碎机。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "寻找岩盐矿$(br2)沙漠或恶地生境。$(br)在 Y 15 至 62 附近，寻$(br)找砂岩或陶瓦下方的分层矿$(br)体。$(br2)稀少的近水平盐层间保留宿$(br)主岩层；地层条件不合时不$(br)会生成，探索不保证有矿。"
+    }
+  ],
+  "sortnum": 3,
+  "read_by_default": true
+}

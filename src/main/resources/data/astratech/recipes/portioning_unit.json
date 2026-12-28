@@ -1,0 +1,28 @@
+{
+  "type": "astratech:mass_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "astratech:copper_wire"
+    },
+    {
+      "item": "astratech:silica_glass_blank"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "astratech:portioning_unit"
+  }
+}

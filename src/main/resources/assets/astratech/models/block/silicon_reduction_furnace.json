@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "astratech:block/silicon_reduction_furnace_front",
+    "side": "astratech:block/silicon_reduction_furnace_side",
+    "top": "astratech:block/silicon_reduction_furnace_top"
+  }
+}

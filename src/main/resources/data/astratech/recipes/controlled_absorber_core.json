@@ -1,0 +1,19 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "GCG"
+  ],
+  "key": {
+    "G": {
+      "item": "astratech:ceramic_gas_path"
+    },
+    "C": {
+      "item": "astratech:glass_cooler"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:controlled_absorber_core"
+  }
+}

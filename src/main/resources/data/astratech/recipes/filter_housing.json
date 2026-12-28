@@ -1,0 +1,23 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "PDP",
+    " V "
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "V": {
+      "item": "astratech:ceramic_vessel_prototype"
+    },
+    "D": {
+      "item": "astratech:ceramic_diaphragm"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:filter_housing"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Lime and mortar",
+  "icon": "minecraft:calcite",
+  "category": "astratech:chemistry",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Lime vessel$(br2)P P$(br)PCP$(br)R R$(br2)P = iron plate$(br)C = copper plate$(br)R = iron rod$(br2)Right-click to load.$(br)Empty hand: products.$(br)Sneak: recover all."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Slake quicklime$(br2)Lime kiln: CaO.$(br)Purifier: pure H2O.$(br)Use exact batches.$(br2)56 g CaO + 18 g H2O$(br)-> 74 g Ca(OH)2.$(br2)One batch: 10 s.$(br)No fuel needed.$(br)Excess is returned."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Cure lime mortar$(br2)Use the vessel:$(br)740 kg Ca(OH)2$(br)440 kg captured CO2$(br)1800 kg quartz$(br2)-> one 2800 kg block$(br)+ 180 kg pure water.$(br)Cure: 30 s (scaled).$(br)Use as crusher base.$(br)Full outputs pause."
+    }
+  ],
+  "sortnum": 10,
+  "read_by_default": true
+}

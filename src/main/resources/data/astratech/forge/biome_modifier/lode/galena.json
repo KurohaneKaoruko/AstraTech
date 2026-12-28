@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#astratech:lode/carbonate",
+  "features": "astratech:lode/galena",
+  "step": "underground_ores"
+}

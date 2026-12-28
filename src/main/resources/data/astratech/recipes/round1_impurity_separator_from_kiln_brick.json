@@ -1,0 +1,8 @@
+{
+  "type": "astratech:mass_stonecutting",
+  "ingredient": {
+    "item": "astratech:kiln_bricks"
+  },
+  "result": "astratech:impurity_separator",
+  "count": 1
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "astratech:unfired_lining",
+  "display": {
+    "icon": {
+      "item": "astratech:fired_lining"
+    },
+    "title": {
+      "translate": "advancement.astratech.fired_lining.title"
+    },
+    "description": {
+      "translate": "advancement.astratech.fired_lining.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "fired_lining": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "astratech:fired_lining"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "astratech:kiln_bricks"
+    ],
+    "experience": 2
+  }
+}

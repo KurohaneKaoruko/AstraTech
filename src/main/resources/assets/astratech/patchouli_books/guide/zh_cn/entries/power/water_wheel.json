@@ -1,0 +1,54 @@
+{
+  "name": "水轮动力",
+  "icon": "astratech:water_wheel",
+  "category": "astratech:power",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "水力小册$(br2)本册：2纸＋1黏土球。$(br2)水轮：$(br)PPP$(br)ISI$(br)PPP$(br)P：橡木板$(br)I：铁锭$(br)S：原生铜传动轴"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "确定轴向$(br2)放置时轴头朝向你。$(br)轴头是机械输出端。$(br2)依次接传动轴、发电机、$(br)成形机或颚式破碎机。$(br)轴与发电机朝向相同。$(br)最多连接16根轴。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "高位引水$(br2)顺着输出轴看，$(br)上游在轴向左手侧。$(br)以轮心为原点：$(br)向上2格、上游2格，$(br)放置水源并铺槽底。$(br2)让水向轮心流1格，$(br)再沿轮侧向下跌落。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "从轴端看轮盘$(br2)JH  高度+2$(br)#~ 高度+1$(br)#~P 高度 0$(br)O~  高度-1$(br)##  高度-2$(br2)J水源，H横流入水$(br)P轮心，~下落水$(br)O退水，#槽底$(br)水由J流向H。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "水槽支撑$(br2)水源下方高度+1、0$(br)都放实心支撑方块。$(br)在水源背后和入水$(br)前方的高度+2封边。$(br2)水槽侧壁约束水流，$(br)轮盘平面仍须留空。$(br)退水槽底向外延伸，$(br)让尾水继续流走。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "轮盘留空$(br2)轮心周围3×3平面中，$(br)其余8格须是空气$(br)或非水源的流动水。$(br)方块、水草、含水块$(br)和水源都会堵转。$(br2)槽壁放在轮盘侧面，$(br)不要侵入轮盘平面。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "低位退水$(br2)轮侧须有连续3格落水。$(br)落水末端下方铺槽底，$(br)退水向上游一侧流走，$(br)远离轮心，避免回流。$(br2)入水与退水的水面$(br)高度差至少3格。$(br)等原版水流稳定后$(br)再检查水轮。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "持续作业$(br2)每4刻最多1份机械功。$(br)发电机每份转成12 FE，$(br)平均最多3 FE/刻。$(br2)先给机器选择配方$(br)并装入加工材料。$(br)水轮可持续缓慢供能。$(br)空手右击水轮看状态。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "停机排查$(br2)检查入水方向、落水、$(br)退水和轮盘8格空间。$(br)再查轴向、轴长、$(br)区块及机器输出空间。$(br2)堵转时不积攒机械功。$(br)恢复后从当前机会$(br)继续供能。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "水力边界$(br2)水流保留在世界中。$(br)水轮不装水、不产水，$(br)也不会生成水罐。$(br2)拆下只回收一台水轮。$(br)没有可携带的储能。$(br)风力和蒸汽动力$(br)需要各自的设备。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:water_wheel",
+      "title": "水轮"
+    }
+  ],
+  "sortnum": 16,
+  "read_by_default": true
+}

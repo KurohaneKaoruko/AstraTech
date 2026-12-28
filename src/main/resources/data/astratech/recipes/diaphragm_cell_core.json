@@ -1,0 +1,27 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "GAG",
+    " D ",
+    " C "
+  ],
+  "key": {
+    "G": {
+      "item": "astratech:ceramic_gas_path"
+    },
+    "A": {
+      "item": "astratech:baked_carbon_anode"
+    },
+    "D": {
+      "item": "astratech:ceramic_diaphragm"
+    },
+    "C": {
+      "item": "astratech:iron_cathode"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:diaphragm_cell_core"
+  }
+}

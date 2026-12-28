@@ -1,0 +1,28 @@
+{
+  "type": "astratech:mass_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    }
+  ],
+  "result": {
+    "nbt": "{\"astratech:composition\":{\"aluminium\":108000000000L,\"silicon\":112000000000L,\"oxygen\":224240000000L,\"carbon\":216000000L,\"hydrogen\":30000000L},\"title\":\"Wind Power Notes\",\"author\":\"AstraTech\",\"generation\":2,\"resolved\":true,\"pages\":[\"{\\\"translate\\\":\\\"book.astratech.wind_power.start\\\",\\\"fallback\\\":\\\"Wind Power Notes\\\\n\\\\nCraft this booklet:\\\\n3 paper + 1 clay ball\\\\n(shapeless).\\\\n\\\\nBuild a turbine, its\\\\nbearing, and a native\\\\nshaft power line.\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.wind_power.parts\\\",\\\"fallback\\\":\\\"Prepare the parts\\\\n\\\\nI iron ingot\\\\nP copper plate\\\\nR copper rod\\\\n. empty cell\\\\n\\\\nForm copper ingots:\\\\n1 -> 2 plates\\\\n1 -> 4 rods.\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.wind_power.turbine\\\",\\\"fallback\\\":\\\"Turbine recipe\\\\n\\\\nI R I\\\\nP R P\\\\nI . I\\\\n\\\\n4 iron ingots\\\\n2 copper plates\\\\n2 copper rods\\\\n\\\\nUse a crafting table.\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.wind_power.bearing\\\",\\\"fallback\\\":\\\"Bearing recipe\\\\n\\\\nI P I\\\\nP R P\\\\nI P I\\\\n\\\\n4 iron ingots\\\\n4 copper plates\\\\n1 copper rod\\\\n\\\\nPlace below turbine.\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.wind_power.axis\\\",\\\"fallback\\\":\\\"Build a straight line\\\\n\\\\nTurbine front faces\\\\nyou on placement.\\\\nFront -> shaft(s)\\\\n-> generator -> buffer\\\\n-> powered machine.\\\\n\\\\nAll fronts face along\\\\nthe line; 1-16 shafts.\\\\nRe-place to turn.\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.wind_power.clearance\\\",\\\"fallback\\\":\\\"Rotor clearance\\\\n\\\\nAbove the turbine:\\\\n3 layers of 3x3 air,\\\\ncentred on its body.\\\\nAll 27 cells stay air.\\\\n\\\\nKeep the centre open\\\\nto the sky. Rotor\\\\nspace must fit within\\\\nworld build height.\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.wind_power.weather\\\",\\\"fallback\\\":\\\"Weather window\\\\n\\\\nRainy world weather\\\\nmodels wind for now.\\\\nNo wind-speed or\\\\ndirection simulation.\\\\n\\\\nNeeds a sky dimension\\\\nwithout a ceiling.\\\\nClear weather stops\\\\noutput.\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.wind_power.output\\\",\\\"fallback\\\":\\\"Run the turbine\\\\n\\\\nAt most 1 work unit\\\\nevery 20 ticks.\\\\nA generator turns it\\\\ninto 12 FE: average\\\\n0.6 FE/t at best.\\\\n\\\\nNo work stockpile or\\\\noffline catch-up.\\\\nReplacing cannot\\\\nreset cooldown.\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.wind_power.demand\\\",\\\"fallback\\\":\\\"Prepare the load\\\\n\\\\nGenerator front feeds\\\\na buffer or machine.\\\\nBuffer front supplies;\\\\nother faces receive.\\\\n\\\\nSelect a machine\\\\nrecipe, insert feed,\\\\nand clear its output.\\\\nFull loads stop work.\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.wind_power.limits\\\",\\\"fallback\\\":\\\"Check a stopped line\\\\n\\\\nCheck weather, sky,\\\\n27 air cells, bearing,\\\\nshaft direction, and\\\\ndownstream space.\\\\nAll chunks must load.\\\\n\\\\nRain is no material\\\\nfeed. The turbine\\\\nstores no energy or\\\\nwater when moved.\\\"}\"],\"display\":{\"Name\":\"{\\\"translate\\\":\\\"item.astratech.wind_power_notes\\\",\\\"fallback\\\":\\\"Wind Power Notes\\\"}\"}}",
+    "item": "minecraft:written_book"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "patchouli"
+    }
+  ]
+}

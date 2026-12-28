@@ -1,0 +1,41 @@
+{
+  "parent": "astratech:build_kiln",
+  "display": {
+    "icon": {
+      "item": "astratech:copper_slag"
+    },
+    "title": {
+      "translate": "advancement.astratech.copper_and_slag.title"
+    },
+    "description": {
+      "translate": "advancement.astratech.copper_and_slag.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "copper_and_slag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:copper_ingot"
+            ],
+            "count": {
+              "min": 4
+            }
+          },
+          {
+            "items": [
+              "astratech:copper_slag"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 10
+  }
+}

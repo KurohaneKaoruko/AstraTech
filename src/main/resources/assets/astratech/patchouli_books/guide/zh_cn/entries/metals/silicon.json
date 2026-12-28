@@ -1,0 +1,29 @@
+{
+  "name": "普通硅",
+  "icon": "astratech:silicon_reduction_furnace",
+  "category": "astratech:metals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "从石英矿制硅$(br2)用颚式破碎机处理$(br)一块石英矿，得到$(br)2120 kg 石英和$(br)530 kg 方解石。$(br2)石英晶簇放入电炉左槽，$(br)右槽放木炭或纯碳。$(br)每 60 g 石英消耗$(br)24 g 碳，产出 28 g 硅$(br)和 56 g 一氧化碳。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "电炉控制器$(br2)PBP$(br)RWR$(br) R$(br2)P 铁板，B 炉衬砖块$(br)R 铁锭，W 铜线。$(br2)先合成控制器，$(br)再建实际炉体。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "建造还原电炉$(br2)用 24 个耐火复合结构块$(br)围成 3×3×3 炉体。$(br)中间一格留空。$(br2)正面中央安装控制器，$(br)顶面中央放置$(br)石灰窑集气罩。$(br2)空手右击控制器，$(br)查看缺失部件的位置。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "给电炉供电$(br2)控制器每刻用 32 FE，$(br)400 刻共用 12800 FE。$(br)缺电或出口满时暂停。$(br2)克装碳每次取 24 g$(br)或 48 g，余量留在槽内。$(br)开工后补料留给下批。$(br2)取回原料会取消进度。$(br)潜行空手右击可清空。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "一块矿石，连炼三炉$(br2)每炉加一块木炭。$(br)取出所有产物，把$(br)未反应的石英放回左槽。$(br2)前两炉各得 441 kg 硅，$(br)第三炉得 107.324 kg，$(br)还剩 20 g 石英。$(br2)硅料送入标准化分装机，$(br)分成千克和克装物料。"
+    }
+  ],
+  "sortnum": 11,
+  "read_by_default": true
+}

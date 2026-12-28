@@ -1,0 +1,9 @@
+{
+  "parent": "astratech:block/pottery_hearth_pipe",
+  "textures": {
+    "body": "astratech:block/hearth_ceramic",
+    "foot": "minecraft:block/red_terracotta",
+    "core": "minecraft:block/magma",
+    "slate": "minecraft:block/magma"
+  }
+}

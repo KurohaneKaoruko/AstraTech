@@ -1,0 +1,21 @@
+{
+  "name": "消石灰与砂浆",
+  "icon": "minecraft:calcite",
+  "category": "astratech:chemistry",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "石灰反应罐$(br2)P P$(br)PCP$(br)R R$(br2)P 铁板，C 铜板$(br)R 铁杆。$(br2)持料右击投入；$(br)空手收取产物；$(br)潜行空手取回全部。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "消化生石灰$(br2)石灰窑产出生石灰，$(br)净化机产出纯水。$(br)投入石灰和纯水罐。$(br2)56g CaO＋18g H₂O$(br)→74g Ca(OH)₂。$(br2)每批10秒，无需燃料。$(br)余料与不足整摩尔$(br)的尾量全部返还。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "石灰砂浆固化$(br2)反应罐投入：$(br)740kg 熟石灰$(br)440kg 捕集CO₂$(br)1800kg 石英$(br2)得到2800kg砂浆块$(br)与180kg纯水。$(br)30秒固化为游戏缩时。$(br)砂浆块可作破碎机地基。$(br)输出满时暂停。"
+    }
+  ],
+  "sortnum": 10,
+  "read_by_default": true
+}

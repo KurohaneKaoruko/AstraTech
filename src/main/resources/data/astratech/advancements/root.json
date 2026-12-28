@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "item": "astratech:lining_mix"
+    },
+    "title": {
+      "translate": "advancement.astratech.root.title"
+    },
+    "description": {
+      "translate": "advancement.astratech.root.description"
+    },
+    "background": "minecraft:textures/block/bricks.png",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "clay": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:clay_ball"
+            ]
+          }
+        ]
+      }
+    },
+    "sand": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "astratech:lining_sands"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "clay",
+      "sand"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "astratech:lining_mix",
+      "astratech:kiln_bricks",
+      "astratech:reduction_kiln",
+      "astratech:field_notes"
+    ]
+  }
+}

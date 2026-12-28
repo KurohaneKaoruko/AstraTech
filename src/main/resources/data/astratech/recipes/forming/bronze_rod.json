@@ -1,0 +1,12 @@
+{
+  "type": "astratech:manual_forming",
+  "ingredient": {
+    "tag": "astratech:bronze_rod_blanks"
+  },
+  "input_count": 1,
+  "result": {
+    "count": 1,
+    "item": "astratech:bronze_rod"
+  },
+  "strokes": 10
+}

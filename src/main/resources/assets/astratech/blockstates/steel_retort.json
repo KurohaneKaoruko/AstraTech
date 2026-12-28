@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "astratech:block/steel_retort", "y": 0 },
+    "facing=east": { "model": "astratech:block/steel_retort", "y": 90 },
+    "facing=south": { "model": "astratech:block/steel_retort", "y": 180 },
+    "facing=west": { "model": "astratech:block/steel_retort", "y": 270 }
+  }
+}

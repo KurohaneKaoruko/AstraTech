@@ -1,0 +1,21 @@
+{
+  "name": "标准化与分装",
+  "icon": "astratech:portioning_unit",
+  "category": "astratech:start",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "标准化分装机$(br2)1 炉衬砖块合成。$(br)右击投入，空手分装，潜行$(br)空手取出。$(br2)空罐放第 9 格，加入同批$(br)标准料装罐。投入装料罐可$(br)卸料返壳。$(br2)背面接轴，每 4 刻最多分$(br)装一次。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "分装与余料$(br2)每锭铁 / 铜 / 金：$(br)873 / 1008 / 2160 kg$(br)。$(br2)化合物、混合物$(br)保留为工艺批次。$(br)元素子克余料留存。$(br2)输出满时不扣料。$(br)拆机时有效余料$(br)随之掉出。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "无法读取的余量$(br2)机器停止分装，$(br)进料仍保留。$(br2)保存时保留原数据。$(br)拆机后数据随机体；$(br)放回仍会锁定。$(br2)请留存机体供恢复。"
+    }
+  ],
+  "sortnum": 6,
+  "read_by_default": true
+}

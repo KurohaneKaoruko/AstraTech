@@ -1,0 +1,17 @@
+{
+  "name": "蒸发岩与硝石",
+  "icon": "astratech:niter_ore",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "干旱蒸发岩层$(br)Y 14 ~ 65$(br2)石膏$(br)硬石膏$(br)钾石盐$(br)天青石$(br)天然碱$(br)天然小苏打$(br)泡碱$(br)硼砂$(br)斜方硼砂"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "硝石与钾盐$(br)干旱蒸发岩层$(br)Y 14 ~ 65$(br2)硝石配硫酸制硝酸$(br)和硫酸钾。$(br2)钾石盐或氯化钾$(br)配钠进行还原蒸馏，$(br)收取钾和氯化钠。$(br)用木棍选择工艺。"
+    }
+  ],
+  "sortnum": 27,
+  "read_by_default": true
+}

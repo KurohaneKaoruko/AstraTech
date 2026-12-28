@@ -1,0 +1,27 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "building",
+  "pattern": [
+    " J ",
+    "IFI",
+    " P "
+  ],
+  "key": {
+    "J": {
+      "item": "astratech:crusher_jaw"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "F": {
+      "item": "astratech:crusher_frame"
+    },
+    "P": {
+      "item": "astratech:copper_plate"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:hand_jaw_crusher"
+  }
+}

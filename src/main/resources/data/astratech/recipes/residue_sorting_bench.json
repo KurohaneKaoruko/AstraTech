@@ -1,0 +1,26 @@
+{
+  "type": "astratech:mass_shaped",
+  "pattern": [
+    "PWP",
+    "IRI",
+    " W "
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "R": {
+      "item": "astratech:iron_rod"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:residue_sorting_bench"
+  }
+}

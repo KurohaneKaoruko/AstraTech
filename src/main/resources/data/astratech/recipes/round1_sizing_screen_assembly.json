@@ -1,0 +1,24 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "building",
+  "pattern": [
+    "RWR",
+    "WWW",
+    "N N"
+  ],
+  "key": {
+    "R": {
+      "item": "astratech:copper_rod"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:sizing_screen"
+  }
+}

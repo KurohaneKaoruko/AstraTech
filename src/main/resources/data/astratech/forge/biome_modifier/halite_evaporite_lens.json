@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#astratech:halite_biomes",
+  "features": "astratech:halite_evaporite_lens",
+  "step": "underground_ores"
+}

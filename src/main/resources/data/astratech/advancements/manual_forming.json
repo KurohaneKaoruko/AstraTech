@@ -1,0 +1,32 @@
+{
+  "parent": "astratech:first_reduction",
+  "display": {
+    "icon": {
+      "item": "astratech:manual_forming_press"
+    },
+    "title": {
+      "translate": "advancement.astratech.manual_forming.title"
+    },
+    "description": {
+      "translate": "advancement.astratech.manual_forming.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "astratech:manual_forming_press"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 5
+  }
+}

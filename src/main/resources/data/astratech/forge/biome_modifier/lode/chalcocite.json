@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#astratech:lode/vein",
+  "features": "astratech:lode/chalcocite",
+  "step": "underground_ores"
+}

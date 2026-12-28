@@ -1,0 +1,6 @@
+{
+  "name": "找矿与选矿",
+  "description": "查看地层、矿源、破碎分选与精炼路线。",
+  "icon": "astratech:malachite_ore",
+  "sortnum": 1
+}

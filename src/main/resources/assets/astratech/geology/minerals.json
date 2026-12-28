@@ -1,0 +1,5825 @@
+{
+  "compounds": {
+    "azurite": {
+      "formula": "Cu3(CO3)2(OH)2",
+      "atoms": {
+        "copper": 3,
+        "carbon": 2,
+        "oxygen": 8,
+        "hydrogen": 2
+      },
+      "masses": {
+        "copper": 192000000,
+        "carbon": 24000000,
+        "oxygen": 128000000,
+        "hydrogen": 2000000
+      }
+    },
+    "cuprite": {
+      "formula": "Cu2O",
+      "atoms": {
+        "copper": 2,
+        "oxygen": 1
+      },
+      "masses": {
+        "copper": 128000000,
+        "oxygen": 16000000
+      }
+    },
+    "chalcopyrite": {
+      "formula": "CuFeS2",
+      "atoms": {
+        "copper": 1,
+        "iron": 1,
+        "sulfur": 2
+      },
+      "masses": {
+        "copper": 64000000,
+        "iron": 56000000,
+        "sulfur": 64000000
+      }
+    },
+    "chalcocite": {
+      "formula": "Cu2S",
+      "atoms": {
+        "copper": 2,
+        "sulfur": 1
+      },
+      "masses": {
+        "copper": 128000000,
+        "sulfur": 32000000
+      }
+    },
+    "bornite": {
+      "formula": "Cu5FeS4",
+      "atoms": {
+        "copper": 5,
+        "iron": 1,
+        "sulfur": 4
+      },
+      "masses": {
+        "copper": 320000000,
+        "iron": 56000000,
+        "sulfur": 128000000
+      }
+    },
+    "magnetite": {
+      "formula": "Fe3O4",
+      "atoms": {
+        "iron": 3,
+        "oxygen": 4
+      },
+      "masses": {
+        "iron": 168000000,
+        "oxygen": 64000000
+      }
+    },
+    "goethite": {
+      "formula": "FeO(OH)",
+      "atoms": {
+        "iron": 1,
+        "oxygen": 2,
+        "hydrogen": 1
+      },
+      "masses": {
+        "iron": 56000000,
+        "oxygen": 32000000,
+        "hydrogen": 1000000
+      }
+    },
+    "siderite": {
+      "formula": "FeCO3",
+      "atoms": {
+        "iron": 1,
+        "carbon": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "iron": 56000000,
+        "carbon": 12000000,
+        "oxygen": 48000000
+      }
+    },
+    "pyrite": {
+      "formula": "FeS2",
+      "atoms": {
+        "iron": 1,
+        "sulfur": 2
+      },
+      "masses": {
+        "iron": 56000000,
+        "sulfur": 64000000
+      }
+    },
+    "sphalerite": {
+      "formula": "ZnS",
+      "atoms": {
+        "zinc": 1,
+        "sulfur": 1
+      },
+      "masses": {
+        "zinc": 65380000,
+        "sulfur": 32000000
+      }
+    },
+    "smithsonite": {
+      "formula": "ZnCO3",
+      "atoms": {
+        "zinc": 1,
+        "carbon": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "zinc": 65380000,
+        "carbon": 12000000,
+        "oxygen": 48000000
+      }
+    },
+    "zincite": {
+      "formula": "ZnO",
+      "atoms": {
+        "zinc": 1,
+        "oxygen": 1
+      },
+      "masses": {
+        "zinc": 65380000,
+        "oxygen": 16000000
+      }
+    },
+    "galena": {
+      "formula": "PbS",
+      "atoms": {
+        "lead": 1,
+        "sulfur": 1
+      },
+      "masses": {
+        "lead": 207040000,
+        "sulfur": 32000000
+      }
+    },
+    "cerussite": {
+      "formula": "PbCO3",
+      "atoms": {
+        "lead": 1,
+        "carbon": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "lead": 207040000,
+        "carbon": 12000000,
+        "oxygen": 48000000
+      }
+    },
+    "acanthite": {
+      "formula": "Ag2S",
+      "atoms": {
+        "silver": 2,
+        "sulfur": 1
+      },
+      "masses": {
+        "silver": 215736400,
+        "sulfur": 32000000
+      }
+    },
+    "millerite": {
+      "formula": "NiS",
+      "atoms": {
+        "nickel": 1,
+        "sulfur": 1
+      },
+      "masses": {
+        "nickel": 58693400,
+        "sulfur": 32000000
+      }
+    },
+    "spherocobaltite": {
+      "formula": "CoCO3",
+      "atoms": {
+        "cobalt": 1,
+        "carbon": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "cobalt": 58933194,
+        "carbon": 12000000,
+        "oxygen": 48000000
+      }
+    },
+    "pyrolusite": {
+      "formula": "MnO2",
+      "atoms": {
+        "manganese": 1,
+        "oxygen": 2
+      },
+      "masses": {
+        "manganese": 54938043,
+        "oxygen": 32000000
+      }
+    },
+    "rhodochrosite": {
+      "formula": "MnCO3",
+      "atoms": {
+        "manganese": 1,
+        "carbon": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "manganese": 54938043,
+        "carbon": 12000000,
+        "oxygen": 48000000
+      }
+    },
+    "gibbsite": {
+      "formula": "Al(OH)3",
+      "atoms": {
+        "aluminium": 1,
+        "oxygen": 3,
+        "hydrogen": 3
+      },
+      "masses": {
+        "aluminium": 27000000,
+        "oxygen": 48000000,
+        "hydrogen": 3000000
+      }
+    },
+    "boehmite": {
+      "formula": "AlO(OH)",
+      "atoms": {
+        "aluminium": 1,
+        "oxygen": 2,
+        "hydrogen": 1
+      },
+      "masses": {
+        "aluminium": 27000000,
+        "oxygen": 32000000,
+        "hydrogen": 1000000
+      }
+    },
+    "rutile": {
+      "formula": "TiO2",
+      "atoms": {
+        "titanium": 1,
+        "oxygen": 2
+      },
+      "masses": {
+        "titanium": 47867000,
+        "oxygen": 32000000
+      }
+    },
+    "ilmenite": {
+      "formula": "FeTiO3",
+      "atoms": {
+        "iron": 1,
+        "titanium": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "iron": 56000000,
+        "titanium": 47867000,
+        "oxygen": 48000000
+      }
+    },
+    "chromite": {
+      "formula": "FeCr2O4",
+      "atoms": {
+        "iron": 1,
+        "chromium": 2,
+        "oxygen": 4
+      },
+      "masses": {
+        "iron": 56000000,
+        "chromium": 103992200,
+        "oxygen": 64000000
+      }
+    },
+    "molybdenite": {
+      "formula": "MoS2",
+      "atoms": {
+        "molybdenum": 1,
+        "sulfur": 2
+      },
+      "masses": {
+        "molybdenum": 95950000,
+        "sulfur": 64000000
+      }
+    },
+    "ferberite": {
+      "formula": "FeWO4",
+      "atoms": {
+        "iron": 1,
+        "tungsten": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "iron": 56000000,
+        "tungsten": 183840000,
+        "oxygen": 64000000
+      }
+    },
+    "scheelite": {
+      "formula": "CaWO4",
+      "atoms": {
+        "calcium": 1,
+        "tungsten": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "calcium": 40000000,
+        "tungsten": 183840000,
+        "oxygen": 64000000
+      }
+    },
+    "stibnite": {
+      "formula": "Sb2S3",
+      "atoms": {
+        "antimony": 2,
+        "sulfur": 3
+      },
+      "masses": {
+        "antimony": 243520000,
+        "sulfur": 96000000
+      }
+    },
+    "bismuthinite": {
+      "formula": "Bi2S3",
+      "atoms": {
+        "bismuth": 2,
+        "sulfur": 3
+      },
+      "masses": {
+        "bismuth": 417960800,
+        "sulfur": 96000000
+      }
+    },
+    "magnesite": {
+      "formula": "MgCO3",
+      "atoms": {
+        "magnesium": 1,
+        "carbon": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "magnesium": 24305500,
+        "carbon": 12000000,
+        "oxygen": 48000000
+      }
+    },
+    "dolomite": {
+      "formula": "CaMg(CO3)2",
+      "atoms": {
+        "calcium": 1,
+        "magnesium": 1,
+        "carbon": 2,
+        "oxygen": 6
+      },
+      "masses": {
+        "calcium": 40000000,
+        "magnesium": 24305500,
+        "carbon": 24000000,
+        "oxygen": 96000000
+      }
+    },
+    "brucite": {
+      "formula": "Mg(OH)2",
+      "atoms": {
+        "magnesium": 1,
+        "oxygen": 2,
+        "hydrogen": 2
+      },
+      "masses": {
+        "magnesium": 24305500,
+        "oxygen": 32000000,
+        "hydrogen": 2000000
+      }
+    },
+    "fluorite": {
+      "formula": "CaF2",
+      "atoms": {
+        "calcium": 1,
+        "fluorine": 2
+      },
+      "masses": {
+        "calcium": 40000000,
+        "fluorine": 37996806
+      }
+    },
+    "sylvite": {
+      "formula": "KCl",
+      "atoms": {
+        "potassium": 1,
+        "chlorine": 1
+      },
+      "masses": {
+        "potassium": 39098300,
+        "chlorine": 35500000
+      }
+    },
+    "baryte": {
+      "formula": "BaSO4",
+      "atoms": {
+        "barium": 1,
+        "sulfur": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "barium": 137327000,
+        "sulfur": 32000000,
+        "oxygen": 64000000
+      }
+    },
+    "celestine": {
+      "formula": "SrSO4",
+      "atoms": {
+        "strontium": 1,
+        "sulfur": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "strontium": 87620000,
+        "sulfur": 32000000,
+        "oxygen": 64000000
+      }
+    },
+    "strontianite": {
+      "formula": "SrCO3",
+      "atoms": {
+        "strontium": 1,
+        "carbon": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "strontium": 87620000,
+        "carbon": 12000000,
+        "oxygen": 48000000
+      }
+    },
+    "spodumene": {
+      "formula": "LiAlSi2O6",
+      "atoms": {
+        "lithium": 1,
+        "aluminium": 1,
+        "silicon": 2,
+        "oxygen": 6
+      },
+      "masses": {
+        "lithium": 6967500,
+        "aluminium": 27000000,
+        "silicon": 56000000,
+        "oxygen": 96000000
+      }
+    },
+    "kaolinite": {
+      "formula": "Al2Si2O5(OH)4",
+      "atoms": {
+        "aluminium": 2,
+        "silicon": 2,
+        "oxygen": 9,
+        "hydrogen": 4
+      },
+      "masses": {
+        "aluminium": 54000000,
+        "silicon": 56000000,
+        "oxygen": 144000000,
+        "hydrogen": 4000000
+      }
+    },
+    "kyanite": {
+      "formula": "Al2SiO5",
+      "atoms": {
+        "aluminium": 2,
+        "silicon": 1,
+        "oxygen": 5
+      },
+      "masses": {
+        "aluminium": 54000000,
+        "silicon": 28000000,
+        "oxygen": 80000000
+      }
+    },
+    "zircon": {
+      "formula": "ZrSiO4",
+      "atoms": {
+        "zirconium": 1,
+        "silicon": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "zirconium": 91222000,
+        "silicon": 28000000,
+        "oxygen": 64000000
+      }
+    },
+    "baddeleyite": {
+      "formula": "ZrO2",
+      "atoms": {
+        "zirconium": 1,
+        "oxygen": 2
+      },
+      "masses": {
+        "zirconium": 91222000,
+        "oxygen": 32000000
+      }
+    },
+    "fluorapatite": {
+      "formula": "Ca5(PO4)3F",
+      "atoms": {
+        "calcium": 5,
+        "phosphorus": 3,
+        "oxygen": 12,
+        "fluorine": 1
+      },
+      "masses": {
+        "calcium": 200000000,
+        "phosphorus": 92921286,
+        "oxygen": 192000000,
+        "fluorine": 18998403
+      }
+    },
+    "beryl": {
+      "formula": "Be3Al2Si6O18",
+      "atoms": {
+        "beryllium": 3,
+        "aluminium": 2,
+        "silicon": 6,
+        "oxygen": 18
+      },
+      "masses": {
+        "beryllium": 27036549,
+        "aluminium": 54000000,
+        "silicon": 168000000,
+        "oxygen": 288000000
+      }
+    },
+    "chalcanthite": {
+      "formula": "CuSO4·5H2O",
+      "atoms": {
+        "copper": 1,
+        "sulfur": 1,
+        "oxygen": 9,
+        "hydrogen": 10
+      },
+      "masses": {
+        "copper": 64000000,
+        "sulfur": 32000000,
+        "oxygen": 144000000,
+        "hydrogen": 10000000
+      }
+    },
+    "brochantite": {
+      "formula": "Cu4SO4(OH)6",
+      "atoms": {
+        "copper": 4,
+        "sulfur": 1,
+        "oxygen": 10,
+        "hydrogen": 6
+      },
+      "masses": {
+        "copper": 256000000,
+        "sulfur": 32000000,
+        "oxygen": 160000000,
+        "hydrogen": 6000000
+      }
+    },
+    "hydrozincite": {
+      "formula": "Zn5(CO3)2(OH)6",
+      "atoms": {
+        "zinc": 5,
+        "carbon": 2,
+        "oxygen": 12,
+        "hydrogen": 6
+      },
+      "masses": {
+        "zinc": 326900000,
+        "carbon": 24000000,
+        "oxygen": 192000000,
+        "hydrogen": 6000000
+      }
+    },
+    "anglesite": {
+      "formula": "PbSO4",
+      "atoms": {
+        "lead": 1,
+        "sulfur": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "lead": 207040000,
+        "sulfur": 32000000,
+        "oxygen": 64000000
+      }
+    },
+    "cinnabar": {
+      "formula": "HgS",
+      "atoms": {
+        "mercury": 1,
+        "sulfur": 1
+      },
+      "masses": {
+        "mercury": 200592000,
+        "sulfur": 32000000
+      }
+    },
+    "greenockite": {
+      "formula": "CdS",
+      "atoms": {
+        "cadmium": 1,
+        "sulfur": 1
+      },
+      "masses": {
+        "cadmium": 112414000,
+        "sulfur": 32000000
+      }
+    },
+    "alabandite": {
+      "formula": "MnS",
+      "atoms": {
+        "manganese": 1,
+        "sulfur": 1
+      },
+      "masses": {
+        "manganese": 54938043,
+        "sulfur": 32000000
+      }
+    },
+    "pentlandite": {
+      "formula": "Fe5Ni4S8",
+      "atoms": {
+        "iron": 5,
+        "nickel": 4,
+        "sulfur": 8
+      },
+      "masses": {
+        "iron": 280000000,
+        "nickel": 234773600,
+        "sulfur": 256000000
+      }
+    },
+    "cattierite": {
+      "formula": "CoS2",
+      "atoms": {
+        "cobalt": 1,
+        "sulfur": 2
+      },
+      "masses": {
+        "cobalt": 58933194,
+        "sulfur": 64000000
+      }
+    },
+    "linnaeite": {
+      "formula": "Co3S4",
+      "atoms": {
+        "cobalt": 3,
+        "sulfur": 4
+      },
+      "masses": {
+        "cobalt": 176799582,
+        "sulfur": 128000000
+      }
+    },
+    "lepidocrocite": {
+      "formula": "FeO(OH)",
+      "atoms": {
+        "iron": 1,
+        "oxygen": 2,
+        "hydrogen": 1
+      },
+      "masses": {
+        "iron": 56000000,
+        "oxygen": 32000000,
+        "hydrogen": 1000000
+      }
+    },
+    "manganite": {
+      "formula": "MnO(OH)",
+      "atoms": {
+        "manganese": 1,
+        "oxygen": 2,
+        "hydrogen": 1
+      },
+      "masses": {
+        "manganese": 54938043,
+        "oxygen": 32000000,
+        "hydrogen": 1000000
+      }
+    },
+    "diaspore": {
+      "formula": "AlO(OH)",
+      "atoms": {
+        "aluminium": 1,
+        "oxygen": 2,
+        "hydrogen": 1
+      },
+      "masses": {
+        "aluminium": 27000000,
+        "oxygen": 32000000,
+        "hydrogen": 1000000
+      }
+    },
+    "anatase": {
+      "formula": "TiO2",
+      "atoms": {
+        "titanium": 1,
+        "oxygen": 2
+      },
+      "masses": {
+        "titanium": 47867000,
+        "oxygen": 32000000
+      }
+    },
+    "brookite": {
+      "formula": "TiO2",
+      "atoms": {
+        "titanium": 1,
+        "oxygen": 2
+      },
+      "masses": {
+        "titanium": 47867000,
+        "oxygen": 32000000
+      }
+    },
+    "powellite": {
+      "formula": "CaMoO4",
+      "atoms": {
+        "calcium": 1,
+        "molybdenum": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "calcium": 40000000,
+        "molybdenum": 95950000,
+        "oxygen": 64000000
+      }
+    },
+    "stolzite": {
+      "formula": "PbWO4",
+      "atoms": {
+        "lead": 1,
+        "tungsten": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "lead": 207040000,
+        "tungsten": 183840000,
+        "oxygen": 64000000
+      }
+    },
+    "wulfenite": {
+      "formula": "PbMoO4",
+      "atoms": {
+        "lead": 1,
+        "molybdenum": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "lead": 207040000,
+        "molybdenum": 95950000,
+        "oxygen": 64000000
+      }
+    },
+    "columbite_fe": {
+      "formula": "FeNb2O6",
+      "atoms": {
+        "iron": 1,
+        "niobium": 2,
+        "oxygen": 6
+      },
+      "masses": {
+        "iron": 56000000,
+        "niobium": 185812740,
+        "oxygen": 96000000
+      }
+    },
+    "tantalite_fe": {
+      "formula": "FeTa2O6",
+      "atoms": {
+        "iron": 1,
+        "tantalum": 2,
+        "oxygen": 6
+      },
+      "masses": {
+        "iron": 56000000,
+        "tantalum": 361895760,
+        "oxygen": 96000000
+      }
+    },
+    "monazite_ce": {
+      "formula": "CePO4",
+      "atoms": {
+        "cerium": 1,
+        "phosphorus": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "cerium": 140116000,
+        "phosphorus": 30973762,
+        "oxygen": 64000000
+      }
+    },
+    "monazite_nd": {
+      "formula": "NdPO4",
+      "atoms": {
+        "neodymium": 1,
+        "phosphorus": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "neodymium": 144242000,
+        "phosphorus": 30973762,
+        "oxygen": 64000000
+      }
+    },
+    "xenotime_y": {
+      "formula": "YPO4",
+      "atoms": {
+        "yttrium": 1,
+        "phosphorus": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "yttrium": 88905838,
+        "phosphorus": 30973762,
+        "oxygen": 64000000
+      }
+    },
+    "trona": {
+      "formula": "Na3H(CO3)2·2H2O",
+      "atoms": {
+        "sodium": 3,
+        "hydrogen": 5,
+        "carbon": 2,
+        "oxygen": 8
+      },
+      "masses": {
+        "sodium": 69000000,
+        "hydrogen": 5000000,
+        "carbon": 24000000,
+        "oxygen": 128000000
+      }
+    },
+    "nahcolite": {
+      "formula": "NaHCO3",
+      "atoms": {
+        "sodium": 1,
+        "hydrogen": 1,
+        "carbon": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "sodium": 23000000,
+        "hydrogen": 1000000,
+        "carbon": 12000000,
+        "oxygen": 48000000
+      }
+    },
+    "natron": {
+      "formula": "Na2CO3·10H2O",
+      "atoms": {
+        "sodium": 2,
+        "carbon": 1,
+        "oxygen": 13,
+        "hydrogen": 20
+      },
+      "masses": {
+        "sodium": 46000000,
+        "carbon": 12000000,
+        "oxygen": 208000000,
+        "hydrogen": 20000000
+      }
+    },
+    "borax": {
+      "formula": "Na2B4O7·10H2O",
+      "atoms": {
+        "sodium": 2,
+        "boron": 4,
+        "oxygen": 17,
+        "hydrogen": 20
+      },
+      "masses": {
+        "sodium": 46000000,
+        "boron": 43254000,
+        "oxygen": 272000000,
+        "hydrogen": 20000000
+      }
+    },
+    "kernite": {
+      "formula": "Na2B4O7·4H2O",
+      "atoms": {
+        "sodium": 2,
+        "boron": 4,
+        "oxygen": 11,
+        "hydrogen": 8
+      },
+      "masses": {
+        "sodium": 46000000,
+        "boron": 43254000,
+        "oxygen": 176000000,
+        "hydrogen": 8000000
+      }
+    },
+    "witherite": {
+      "formula": "BaCO3",
+      "atoms": {
+        "barium": 1,
+        "carbon": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "barium": 137327000,
+        "carbon": 12000000,
+        "oxygen": 48000000
+      }
+    },
+    "andalusite": {
+      "formula": "Al2SiO5",
+      "atoms": {
+        "aluminium": 2,
+        "silicon": 1,
+        "oxygen": 5
+      },
+      "masses": {
+        "aluminium": 54000000,
+        "silicon": 28000000,
+        "oxygen": 80000000
+      }
+    },
+    "sillimanite": {
+      "formula": "Al2SiO5",
+      "atoms": {
+        "aluminium": 2,
+        "silicon": 1,
+        "oxygen": 5
+      },
+      "masses": {
+        "aluminium": 54000000,
+        "silicon": 28000000,
+        "oxygen": 80000000
+      }
+    },
+    "sulfur_dioxide": {
+      "formula": "SO2",
+      "atoms": {
+        "sulfur": 1,
+        "oxygen": 2
+      },
+      "masses": {
+        "sulfur": 32000000,
+        "oxygen": 32000000
+      }
+    },
+    "lead_oxide": {
+      "formula": "PbO",
+      "atoms": {
+        "lead": 1,
+        "oxygen": 1
+      },
+      "masses": {
+        "lead": 207040000,
+        "oxygen": 16000000
+      }
+    },
+    "nickel_oxide": {
+      "formula": "NiO",
+      "atoms": {
+        "nickel": 1,
+        "oxygen": 1
+      },
+      "masses": {
+        "nickel": 58693400,
+        "oxygen": 16000000
+      }
+    },
+    "cobalt_oxide": {
+      "formula": "CoO",
+      "atoms": {
+        "cobalt": 1,
+        "oxygen": 1
+      },
+      "masses": {
+        "cobalt": 58933194,
+        "oxygen": 16000000
+      }
+    },
+    "manganese_oxide": {
+      "formula": "MnO",
+      "atoms": {
+        "manganese": 1,
+        "oxygen": 1
+      },
+      "masses": {
+        "manganese": 54938043,
+        "oxygen": 16000000
+      }
+    },
+    "magnesium_oxide": {
+      "formula": "MgO",
+      "atoms": {
+        "magnesium": 1,
+        "oxygen": 1
+      },
+      "masses": {
+        "magnesium": 24305500,
+        "oxygen": 16000000
+      }
+    },
+    "molybdenum_trioxide": {
+      "formula": "MoO3",
+      "atoms": {
+        "molybdenum": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "molybdenum": 95950000,
+        "oxygen": 48000000
+      }
+    },
+    "tungsten_trioxide": {
+      "formula": "WO3",
+      "atoms": {
+        "tungsten": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "tungsten": 183840000,
+        "oxygen": 48000000
+      }
+    },
+    "antimony_trioxide": {
+      "formula": "Sb2O3",
+      "atoms": {
+        "antimony": 2,
+        "oxygen": 3
+      },
+      "masses": {
+        "antimony": 243520000,
+        "oxygen": 48000000
+      }
+    },
+    "bismuth_oxide": {
+      "formula": "Bi2O3",
+      "atoms": {
+        "bismuth": 2,
+        "oxygen": 3
+      },
+      "masses": {
+        "bismuth": 417960800,
+        "oxygen": 48000000
+      }
+    },
+    "strontium_oxide": {
+      "formula": "SrO",
+      "atoms": {
+        "strontium": 1,
+        "oxygen": 1
+      },
+      "masses": {
+        "strontium": 87620000,
+        "oxygen": 16000000
+      }
+    },
+    "metakaolin": {
+      "formula": "Al2Si2O7",
+      "atoms": {
+        "aluminium": 2,
+        "silicon": 2,
+        "oxygen": 7
+      },
+      "masses": {
+        "aluminium": 54000000,
+        "silicon": 56000000,
+        "oxygen": 112000000
+      }
+    },
+    "mullite": {
+      "formula": "Al6Si2O13",
+      "atoms": {
+        "aluminium": 6,
+        "silicon": 2,
+        "oxygen": 13
+      },
+      "masses": {
+        "aluminium": 162000000,
+        "silicon": 56000000,
+        "oxygen": 208000000
+      }
+    },
+    "calcium_silicate": {
+      "formula": "CaSiO3",
+      "atoms": {
+        "calcium": 1,
+        "silicon": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "calcium": 40000000,
+        "silicon": 28000000,
+        "oxygen": 48000000
+      }
+    },
+    "calcium_sulfide": {
+      "formula": "CaS",
+      "atoms": {
+        "calcium": 1,
+        "sulfur": 1
+      },
+      "masses": {
+        "calcium": 40000000,
+        "sulfur": 32000000
+      }
+    },
+    "barium_sulfide": {
+      "formula": "BaS",
+      "atoms": {
+        "barium": 1,
+        "sulfur": 1
+      },
+      "masses": {
+        "barium": 137327000,
+        "sulfur": 32000000
+      }
+    },
+    "strontium_sulfide": {
+      "formula": "SrS",
+      "atoms": {
+        "strontium": 1,
+        "sulfur": 1
+      },
+      "masses": {
+        "strontium": 87620000,
+        "sulfur": 32000000
+      }
+    },
+    "sulfur_trioxide": {
+      "formula": "SO3",
+      "atoms": {
+        "sulfur": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "sulfur": 32000000,
+        "oxygen": 48000000
+      }
+    },
+    "sulfuric_acid": {
+      "formula": "H2SO4",
+      "atoms": {
+        "hydrogen": 2,
+        "sulfur": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "hydrogen": 2000000,
+        "sulfur": 32000000,
+        "oxygen": 64000000
+      }
+    },
+    "phosphoric_acid": {
+      "formula": "H3PO4",
+      "atoms": {
+        "hydrogen": 3,
+        "phosphorus": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "hydrogen": 3000000,
+        "phosphorus": 30973762,
+        "oxygen": 64000000
+      }
+    },
+    "hydrogen_fluoride": {
+      "formula": "HF",
+      "atoms": {
+        "hydrogen": 1,
+        "fluorine": 1
+      },
+      "masses": {
+        "hydrogen": 1000000,
+        "fluorine": 18998403
+      }
+    },
+    "tungstic_acid": {
+      "formula": "H2WO4",
+      "atoms": {
+        "hydrogen": 2,
+        "tungsten": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "hydrogen": 2000000,
+        "tungsten": 183840000,
+        "oxygen": 64000000
+      }
+    },
+    "molybdic_acid": {
+      "formula": "H2MoO4",
+      "atoms": {
+        "hydrogen": 2,
+        "molybdenum": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "hydrogen": 2000000,
+        "molybdenum": 95950000,
+        "oxygen": 64000000
+      }
+    },
+    "potassium_sulfate": {
+      "formula": "K2SO4",
+      "atoms": {
+        "potassium": 2,
+        "sulfur": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "potassium": 78196600,
+        "sulfur": 32000000,
+        "oxygen": 64000000
+      }
+    },
+    "beta_spodumene": {
+      "formula": "LiAlSi2O6",
+      "atoms": {
+        "lithium": 1,
+        "aluminium": 1,
+        "silicon": 2,
+        "oxygen": 6
+      },
+      "masses": {
+        "lithium": 6967500,
+        "aluminium": 27000000,
+        "silicon": 56000000,
+        "oxygen": 96000000
+      }
+    },
+    "lithium_sulfate": {
+      "formula": "Li2SO4",
+      "atoms": {
+        "lithium": 2,
+        "sulfur": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "lithium": 13935000,
+        "sulfur": 32000000,
+        "oxygen": 64000000
+      }
+    },
+    "lithium_carbonate": {
+      "formula": "Li2CO3",
+      "atoms": {
+        "lithium": 2,
+        "carbon": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "lithium": 13935000,
+        "carbon": 12000000,
+        "oxygen": 48000000
+      }
+    },
+    "leached_aluminosilicate": {
+      "formula": "HAlSi2O6",
+      "atoms": {
+        "hydrogen": 1,
+        "aluminium": 1,
+        "silicon": 2,
+        "oxygen": 6
+      },
+      "masses": {
+        "hydrogen": 1000000,
+        "aluminium": 27000000,
+        "silicon": 56000000,
+        "oxygen": 96000000
+      }
+    },
+    "sodium_sulfate": {
+      "formula": "Na2SO4",
+      "atoms": {
+        "sodium": 2,
+        "sulfur": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "sodium": 46000000,
+        "sulfur": 32000000,
+        "oxygen": 64000000
+      }
+    },
+    "activated_beryl": {
+      "formula": "Be3Al2Si6O18",
+      "atoms": {
+        "beryllium": 3,
+        "aluminium": 2,
+        "silicon": 6,
+        "oxygen": 18
+      },
+      "masses": {
+        "beryllium": 27036549,
+        "aluminium": 54000000,
+        "silicon": 168000000,
+        "oxygen": 288000000
+      }
+    },
+    "beryllium_sulfate": {
+      "formula": "BeSO4",
+      "atoms": {
+        "beryllium": 1,
+        "sulfur": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "beryllium": 9012183,
+        "sulfur": 32000000,
+        "oxygen": 64000000
+      }
+    },
+    "aluminium_sulfate": {
+      "formula": "Al2(SO4)3",
+      "atoms": {
+        "aluminium": 2,
+        "sulfur": 3,
+        "oxygen": 12
+      },
+      "masses": {
+        "aluminium": 54000000,
+        "sulfur": 96000000,
+        "oxygen": 192000000
+      }
+    },
+    "beryllium_oxide": {
+      "formula": "BeO",
+      "atoms": {
+        "beryllium": 1,
+        "oxygen": 1
+      },
+      "masses": {
+        "beryllium": 9012183,
+        "oxygen": 16000000
+      }
+    },
+    "beryllium_fluoride": {
+      "formula": "BeF2",
+      "atoms": {
+        "beryllium": 1,
+        "fluorine": 2
+      },
+      "masses": {
+        "beryllium": 9012183,
+        "fluorine": 37996806
+      }
+    },
+    "magnesium_fluoride": {
+      "formula": "MgF2",
+      "atoms": {
+        "magnesium": 1,
+        "fluorine": 2
+      },
+      "masses": {
+        "magnesium": 24305500,
+        "fluorine": 37996806
+      }
+    },
+    "cadmium_oxide": {
+      "formula": "CdO",
+      "atoms": {
+        "cadmium": 1,
+        "oxygen": 1
+      },
+      "masses": {
+        "cadmium": 112414000,
+        "oxygen": 16000000
+      }
+    },
+    "copper_sulfate": {
+      "formula": "CuSO4",
+      "atoms": {
+        "copper": 1,
+        "sulfur": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "copper": 64000000,
+        "sulfur": 32000000,
+        "oxygen": 64000000
+      }
+    },
+    "manganese_sesquioxide": {
+      "formula": "Mn2O3",
+      "atoms": {
+        "manganese": 2,
+        "oxygen": 3
+      },
+      "masses": {
+        "manganese": 109876086,
+        "oxygen": 48000000
+      }
+    },
+    "niobium_pentoxide": {
+      "formula": "Nb2O5",
+      "atoms": {
+        "niobium": 2,
+        "oxygen": 5
+      },
+      "masses": {
+        "niobium": 185812740,
+        "oxygen": 80000000
+      }
+    },
+    "tantalum_pentoxide": {
+      "formula": "Ta2O5",
+      "atoms": {
+        "tantalum": 2,
+        "oxygen": 5
+      },
+      "masses": {
+        "tantalum": 361895760,
+        "oxygen": 80000000
+      }
+    },
+    "cerium_sulfate": {
+      "formula": "Ce2(SO4)3",
+      "atoms": {
+        "cerium": 2,
+        "sulfur": 3,
+        "oxygen": 12
+      },
+      "masses": {
+        "cerium": 280232000,
+        "sulfur": 96000000,
+        "oxygen": 192000000
+      }
+    },
+    "neodymium_sulfate": {
+      "formula": "Nd2(SO4)3",
+      "atoms": {
+        "neodymium": 2,
+        "sulfur": 3,
+        "oxygen": 12
+      },
+      "masses": {
+        "neodymium": 288484000,
+        "sulfur": 96000000,
+        "oxygen": 192000000
+      }
+    },
+    "yttrium_sulfate": {
+      "formula": "Y2(SO4)3",
+      "atoms": {
+        "yttrium": 2,
+        "sulfur": 3,
+        "oxygen": 12
+      },
+      "masses": {
+        "yttrium": 177811676,
+        "sulfur": 96000000,
+        "oxygen": 192000000
+      }
+    },
+    "cerium_oxide": {
+      "formula": "Ce2O3",
+      "atoms": {
+        "cerium": 2,
+        "oxygen": 3
+      },
+      "masses": {
+        "cerium": 280232000,
+        "oxygen": 48000000
+      }
+    },
+    "neodymium_oxide": {
+      "formula": "Nd2O3",
+      "atoms": {
+        "neodymium": 2,
+        "oxygen": 3
+      },
+      "masses": {
+        "neodymium": 288484000,
+        "oxygen": 48000000
+      }
+    },
+    "yttrium_oxide": {
+      "formula": "Y2O3",
+      "atoms": {
+        "yttrium": 2,
+        "oxygen": 3
+      },
+      "masses": {
+        "yttrium": 177811676,
+        "oxygen": 48000000
+      }
+    },
+    "sodium_tetraborate": {
+      "formula": "Na2B4O7",
+      "atoms": {
+        "sodium": 2,
+        "boron": 4,
+        "oxygen": 7
+      },
+      "masses": {
+        "sodium": 46000000,
+        "boron": 43254000,
+        "oxygen": 112000000
+      }
+    },
+    "boron_trioxide": {
+      "formula": "B2O3",
+      "atoms": {
+        "boron": 2,
+        "oxygen": 3
+      },
+      "masses": {
+        "boron": 21627000,
+        "oxygen": 48000000
+      }
+    },
+    "barium_oxide": {
+      "formula": "BaO",
+      "atoms": {
+        "barium": 1,
+        "oxygen": 1
+      },
+      "masses": {
+        "barium": 137327000,
+        "oxygen": 16000000
+      }
+    },
+    "almandine_garnet": {
+      "formula": "Fe3Al2Si3O12",
+      "atoms": {
+        "iron": 3,
+        "aluminium": 2,
+        "silicon": 3,
+        "oxygen": 12
+      },
+      "masses": {
+        "iron": 168000000,
+        "aluminium": 54000000,
+        "silicon": 84000000,
+        "oxygen": 192000000
+      }
+    },
+    "grossular_garnet": {
+      "formula": "Ca3Al2Si3O12",
+      "atoms": {
+        "calcium": 3,
+        "aluminium": 2,
+        "silicon": 3,
+        "oxygen": 12
+      },
+      "masses": {
+        "calcium": 120000000,
+        "aluminium": 54000000,
+        "silicon": 84000000,
+        "oxygen": 192000000
+      }
+    },
+    "pyrope_garnet": {
+      "formula": "Mg3Al2Si3O12",
+      "atoms": {
+        "magnesium": 3,
+        "aluminium": 2,
+        "silicon": 3,
+        "oxygen": 12
+      },
+      "masses": {
+        "magnesium": 72916500,
+        "aluminium": 54000000,
+        "silicon": 84000000,
+        "oxygen": 192000000
+      }
+    },
+    "andradite_garnet": {
+      "formula": "Ca3Fe2Si3O12",
+      "atoms": {
+        "calcium": 3,
+        "iron": 2,
+        "silicon": 3,
+        "oxygen": 12
+      },
+      "masses": {
+        "calcium": 120000000,
+        "iron": 112000000,
+        "silicon": 84000000,
+        "oxygen": 192000000
+      }
+    },
+    "yellow_garnet": {
+      "formula": "Ca3Fe2Si3O12",
+      "atoms": {
+        "calcium": 3,
+        "iron": 2,
+        "silicon": 3,
+        "oxygen": 12
+      },
+      "masses": {
+        "calcium": 120000000,
+        "iron": 112000000,
+        "silicon": 84000000,
+        "oxygen": 192000000
+      }
+    },
+    "spessartine_garnet": {
+      "formula": "Mn3Al2Si3O12",
+      "atoms": {
+        "manganese": 3,
+        "aluminium": 2,
+        "silicon": 3,
+        "oxygen": 12
+      },
+      "masses": {
+        "manganese": 164814129,
+        "aluminium": 54000000,
+        "silicon": 84000000,
+        "oxygen": 192000000
+      }
+    },
+    "pollucite": {
+      "formula": "Cs75Na20Rb5Al100Si200O600·100H2O",
+      "atoms": {
+        "caesium": 75,
+        "sodium": 20,
+        "rubidium": 5,
+        "aluminium": 100,
+        "silicon": 200,
+        "oxygen": 700,
+        "hydrogen": 200
+      },
+      "masses": {
+        "caesium": 9967908900,
+        "sodium": 460000000,
+        "rubidium": 427339000,
+        "aluminium": 2700000000,
+        "silicon": 5600000000,
+        "oxygen": 11200000000,
+        "hydrogen": 200000000
+      }
+    },
+    "aluminium_chloride": {
+      "formula": "AlCl3",
+      "atoms": {
+        "aluminium": 1,
+        "chlorine": 3
+      },
+      "masses": {
+        "aluminium": 27000000,
+        "chlorine": 106500000
+      }
+    },
+    "lithium_chloride": {
+      "formula": "LiCl",
+      "atoms": {
+        "lithium": 1,
+        "chlorine": 1
+      },
+      "masses": {
+        "lithium": 6967500,
+        "chlorine": 35500000
+      }
+    },
+    "caesium_chloride": {
+      "formula": "CsCl",
+      "atoms": {
+        "caesium": 1,
+        "chlorine": 1
+      },
+      "masses": {
+        "caesium": 132905452,
+        "chlorine": 35500000
+      }
+    },
+    "rubidium_chloride": {
+      "formula": "RbCl",
+      "atoms": {
+        "rubidium": 1,
+        "chlorine": 1
+      },
+      "masses": {
+        "rubidium": 85467800,
+        "chlorine": 35500000
+      }
+    },
+    "barium_chloride": {
+      "formula": "BaCl2",
+      "atoms": {
+        "barium": 1,
+        "chlorine": 2
+      },
+      "masses": {
+        "barium": 137327000,
+        "chlorine": 71000000
+      }
+    },
+    "strontium_chloride": {
+      "formula": "SrCl2",
+      "atoms": {
+        "strontium": 1,
+        "chlorine": 2
+      },
+      "masses": {
+        "strontium": 87620000,
+        "chlorine": 71000000
+      }
+    },
+    "hydrogen_sulfide": {
+      "formula": "H2S",
+      "atoms": {
+        "hydrogen": 2,
+        "sulfur": 1
+      },
+      "masses": {
+        "hydrogen": 2000000,
+        "sulfur": 32000000
+      }
+    },
+    "potassium_chloride": {
+      "formula": "KCl",
+      "atoms": {
+        "potassium": 1,
+        "chlorine": 1
+      },
+      "masses": {
+        "potassium": 39098300,
+        "chlorine": 35500000
+      }
+    },
+    "nitric_acid": {
+      "formula": "HNO3",
+      "atoms": {
+        "hydrogen": 1,
+        "nitrogen": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "hydrogen": 1000000,
+        "nitrogen": 14006855,
+        "oxygen": 48000000
+      }
+    },
+    "copper_nitrate": {
+      "formula": "Cu(NO3)2",
+      "atoms": {
+        "copper": 1,
+        "nitrogen": 2,
+        "oxygen": 6
+      },
+      "masses": {
+        "copper": 64000000,
+        "nitrogen": 28013710,
+        "oxygen": 96000000
+      }
+    },
+    "nitrogen_dioxide": {
+      "formula": "NO2",
+      "atoms": {
+        "nitrogen": 1,
+        "oxygen": 2
+      },
+      "masses": {
+        "nitrogen": 14006855,
+        "oxygen": 32000000
+      }
+    },
+    "nitric_oxide": {
+      "formula": "NO",
+      "atoms": {
+        "nitrogen": 1,
+        "oxygen": 1
+      },
+      "masses": {
+        "nitrogen": 14006855,
+        "oxygen": 16000000
+      }
+    },
+    "gallite": {
+      "formula": "CuGaS2",
+      "atoms": {
+        "copper": 1,
+        "gallium": 1,
+        "sulfur": 2
+      },
+      "masses": {
+        "copper": 64000000,
+        "gallium": 69723000,
+        "sulfur": 64000000
+      }
+    },
+    "gallium_oxide": {
+      "formula": "Ga2O3",
+      "atoms": {
+        "gallium": 2,
+        "oxygen": 3
+      },
+      "masses": {
+        "gallium": 139446000,
+        "oxygen": 48000000
+      }
+    },
+    "germanite": {
+      "formula": "Cu26Fe4Ge4S32",
+      "atoms": {
+        "copper": 26,
+        "iron": 4,
+        "germanium": 4,
+        "sulfur": 32
+      },
+      "masses": {
+        "copper": 1664000000,
+        "iron": 224000000,
+        "germanium": 290520000,
+        "sulfur": 1024000000
+      }
+    },
+    "germanium_dioxide": {
+      "formula": "GeO2",
+      "atoms": {
+        "germanium": 1,
+        "oxygen": 2
+      },
+      "masses": {
+        "germanium": 72630000,
+        "oxygen": 32000000
+      }
+    },
+    "thortveitite": {
+      "formula": "Sc2Si2O7",
+      "atoms": {
+        "scandium": 2,
+        "silicon": 2,
+        "oxygen": 7
+      },
+      "masses": {
+        "scandium": 89911814,
+        "silicon": 56000000,
+        "oxygen": 112000000
+      }
+    },
+    "scandium_oxide": {
+      "formula": "Sc2O3",
+      "atoms": {
+        "scandium": 2,
+        "oxygen": 3
+      },
+      "masses": {
+        "scandium": 89911814,
+        "oxygen": 48000000
+      }
+    },
+    "patronite": {
+      "formula": "VS4",
+      "atoms": {
+        "vanadium": 1,
+        "sulfur": 4
+      },
+      "masses": {
+        "vanadium": 50941500,
+        "sulfur": 128000000
+      }
+    },
+    "vanadium_pentoxide": {
+      "formula": "V2O5",
+      "atoms": {
+        "vanadium": 2,
+        "oxygen": 5
+      },
+      "masses": {
+        "vanadium": 101883000,
+        "oxygen": 80000000
+      }
+    },
+    "rheniite": {
+      "formula": "ReS2",
+      "atoms": {
+        "rhenium": 1,
+        "sulfur": 2
+      },
+      "masses": {
+        "rhenium": 186207000,
+        "sulfur": 64000000
+      }
+    },
+    "rhenium_heptoxide": {
+      "formula": "Re2O7",
+      "atoms": {
+        "rhenium": 2,
+        "oxygen": 7
+      },
+      "masses": {
+        "rhenium": 372414000,
+        "oxygen": 112000000
+      }
+    },
+    "laurite": {
+      "formula": "RuS2",
+      "atoms": {
+        "ruthenium": 1,
+        "sulfur": 2
+      },
+      "masses": {
+        "ruthenium": 101070000,
+        "sulfur": 64000000
+      }
+    },
+    "ruthenium_dioxide": {
+      "formula": "RuO2",
+      "atoms": {
+        "ruthenium": 1,
+        "oxygen": 2
+      },
+      "masses": {
+        "ruthenium": 101070000,
+        "oxygen": 32000000
+      }
+    },
+    "bromargyrite": {
+      "formula": "AgBr",
+      "atoms": {
+        "silver": 1,
+        "bromine": 1
+      },
+      "masses": {
+        "silver": 107868200,
+        "bromine": 79904000
+      }
+    },
+    "iodargyrite": {
+      "formula": "AgI",
+      "atoms": {
+        "silver": 1,
+        "iodine": 1
+      },
+      "masses": {
+        "silver": 107868200,
+        "iodine": 126904470
+      }
+    },
+    "lorandite": {
+      "formula": "TlAsS2",
+      "atoms": {
+        "thallium": 1,
+        "arsenic": 1,
+        "sulfur": 2
+      },
+      "masses": {
+        "thallium": 204383500,
+        "arsenic": 74921595,
+        "sulfur": 64000000
+      }
+    },
+    "thorianite": {
+      "formula": "ThO2",
+      "atoms": {
+        "thorium": 1,
+        "oxygen": 2
+      },
+      "masses": {
+        "thorium": 232037700,
+        "oxygen": 32000000
+      }
+    },
+    "niter": {
+      "formula": "KNO3",
+      "atoms": {
+        "potassium": 1,
+        "nitrogen": 1,
+        "oxygen": 3
+      },
+      "masses": {
+        "potassium": 39098300,
+        "nitrogen": 14006855,
+        "oxygen": 48000000
+      }
+    },
+    "indium_sulfide": {
+      "formula": "CuInS2",
+      "atoms": {
+        "copper": 1,
+        "indium": 1,
+        "sulfur": 2
+      },
+      "masses": {
+        "copper": 64000000,
+        "indium": 114818000,
+        "sulfur": 64000000
+      }
+    },
+    "arsenic_trioxide": {
+      "formula": "As2O3",
+      "atoms": {
+        "arsenic": 2,
+        "oxygen": 3
+      },
+      "masses": {
+        "arsenic": 149843190,
+        "oxygen": 48000000
+      }
+    },
+    "indium_oxide": {
+      "formula": "In2O3",
+      "atoms": {
+        "indium": 2,
+        "oxygen": 3
+      },
+      "masses": {
+        "indium": 229636000,
+        "oxygen": 48000000
+      }
+    },
+    "thallium_oxide": {
+      "formula": "Tl2O",
+      "atoms": {
+        "thallium": 2,
+        "oxygen": 1
+      },
+      "masses": {
+        "thallium": 408767000,
+        "oxygen": 16000000
+      }
+    },
+    "magnesium_sulfate": {
+      "formula": "MgSO4",
+      "atoms": {
+        "magnesium": 1,
+        "sulfur": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "magnesium": 24305500,
+        "sulfur": 32000000,
+        "oxygen": 64000000
+      }
+    },
+    "manganese_sulfate": {
+      "formula": "MnSO4",
+      "atoms": {
+        "manganese": 1,
+        "sulfur": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "manganese": 54938043,
+        "sulfur": 32000000,
+        "oxygen": 64000000
+      }
+    },
+    "ferrous_sulfate": {
+      "formula": "FeSO4",
+      "atoms": {
+        "iron": 1,
+        "sulfur": 1,
+        "oxygen": 4
+      },
+      "masses": {
+        "iron": 56000000,
+        "sulfur": 32000000,
+        "oxygen": 64000000
+      }
+    },
+    "ferric_sulfate": {
+      "formula": "Fe2(SO4)3",
+      "atoms": {
+        "iron": 2,
+        "sulfur": 3,
+        "oxygen": 12
+      },
+      "masses": {
+        "iron": 112000000,
+        "sulfur": 96000000,
+        "oxygen": 192000000
+      }
+    },
+    "scandium_fluoride": {
+      "formula": "ScF3",
+      "atoms": {
+        "scandium": 1,
+        "fluorine": 3
+      },
+      "masses": {
+        "scandium": 44955907,
+        "fluorine": 56995209
+      }
+    },
+    "scandium_sulfate": {
+      "formula": "Sc2(SO4)3",
+      "atoms": {
+        "scandium": 2,
+        "sulfur": 3,
+        "oxygen": 12
+      },
+      "masses": {
+        "scandium": 89911814,
+        "sulfur": 96000000,
+        "oxygen": 192000000
+      }
+    }
+  },
+  "deposits": [
+    {
+      "key": "malachite",
+      "material": "malachite",
+      "environment": "oxidized",
+      "method": "optical",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "Cu2CO3(OH)2",
+      "targetMass": 399600000000,
+      "gangueMass": 2400000000000,
+      "minY": 32,
+      "maxY": 94
+    },
+    {
+      "key": "azurite",
+      "material": "azurite",
+      "environment": "oxidized",
+      "method": "optical",
+      "gangue": "calcium_carbonate",
+      "recovery": 85,
+      "formula": "Cu3(CO3)2(OH)2",
+      "targetMass": 276800000000,
+      "gangueMass": 2400000000000,
+      "minY": 32,
+      "maxY": 94
+    },
+    {
+      "key": "cuprite",
+      "material": "cuprite",
+      "environment": "oxidized",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "Cu2O",
+      "targetMass": 216000000000,
+      "gangueMass": 2400000000000,
+      "minY": 32,
+      "maxY": 94
+    },
+    {
+      "key": "tenorite",
+      "material": "copper_oxide",
+      "environment": "oxidized",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "CuO",
+      "targetMass": 208000000000,
+      "gangueMass": 2400000000000,
+      "minY": 32,
+      "maxY": 94
+    },
+    {
+      "key": "chalcopyrite",
+      "material": "chalcopyrite",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "CuFeS2",
+      "targetMass": 110400000000,
+      "gangueMass": 2610000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "chalcocite",
+      "material": "chalcocite",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Cu2S",
+      "targetMass": 99200000000,
+      "gangueMass": 2580000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "bornite",
+      "material": "bornite",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Cu5FeS4",
+      "targetMass": 151200000000,
+      "gangueMass": 2580000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "magnetite",
+      "material": "magnetite",
+      "environment": "banded",
+      "method": "magnetic",
+      "gangue": "silicon_dioxide",
+      "recovery": 95,
+      "formula": "Fe3O4",
+      "targetMass": 1902400000000,
+      "gangueMass": 1800000000000,
+      "minY": -47,
+      "maxY": 25
+    },
+    {
+      "key": "goethite",
+      "material": "goethite",
+      "environment": "laterite",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "FeO(OH)",
+      "targetMass": 1388400000000,
+      "gangueMass": 1260000000000,
+      "minY": 48,
+      "maxY": 125
+    },
+    {
+      "key": "siderite",
+      "material": "siderite",
+      "environment": "bed",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 85,
+      "formula": "FeCO3",
+      "targetMass": 1438400000000,
+      "gangueMass": 1400000000000,
+      "minY": -5,
+      "maxY": 49
+    },
+    {
+      "key": "pyrite",
+      "material": "pyrite",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "FeS2",
+      "targetMass": 420000000000,
+      "gangueMass": 2340000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "sphalerite",
+      "material": "sphalerite",
+      "environment": "carbonate",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 85,
+      "formula": "ZnS",
+      "targetMass": 311616000000,
+      "gangueMass": 2500000000000,
+      "minY": -12,
+      "maxY": 64
+    },
+    {
+      "key": "smithsonite",
+      "material": "smithsonite",
+      "environment": "oxidized",
+      "method": "optical",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "ZnCO3",
+      "targetMass": 225684000000,
+      "gangueMass": 2500000000000,
+      "minY": 32,
+      "maxY": 94
+    },
+    {
+      "key": "zincite",
+      "material": "zincite",
+      "environment": "metamorphic",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 85,
+      "formula": "ZnO",
+      "targetMass": 113932000000,
+      "gangueMass": 2600000000000,
+      "minY": -28,
+      "maxY": 80
+    },
+    {
+      "key": "galena",
+      "material": "galena",
+      "environment": "carbonate",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 95,
+      "formula": "PbS",
+      "targetMass": 286848000000,
+      "gangueMass": 2500000000000,
+      "minY": -12,
+      "maxY": 64
+    },
+    {
+      "key": "cerussite",
+      "material": "cerussite",
+      "environment": "oxidized",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 85,
+      "formula": "PbCO3",
+      "targetMass": 186928000000,
+      "gangueMass": 2500000000000,
+      "minY": 32,
+      "maxY": 94
+    },
+    {
+      "key": "acanthite",
+      "material": "acanthite",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "Ag2S",
+      "targetMass": 4954728000,
+      "gangueMass": 2640000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "millerite",
+      "material": "millerite",
+      "environment": "mafic",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 80,
+      "formula": "NiS",
+      "targetMass": 67113116000,
+      "gangueMass": 2790000000000,
+      "minY": -56,
+      "maxY": 6
+    },
+    {
+      "key": "spherocobaltite",
+      "material": "spherocobaltite",
+      "environment": "oxidized",
+      "method": "optical",
+      "gangue": "calcium_carbonate",
+      "recovery": 85,
+      "formula": "CoCO3",
+      "targetMass": 42815949840,
+      "gangueMass": 2630000000000,
+      "minY": 32,
+      "maxY": 94
+    },
+    {
+      "key": "pyrolusite",
+      "material": "pyrolusite",
+      "environment": "bed",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "MnO2",
+      "targetMass": 1130194559000,
+      "gangueMass": 1860000000000,
+      "minY": -5,
+      "maxY": 49
+    },
+    {
+      "key": "rhodochrosite",
+      "material": "rhodochrosite",
+      "environment": "carbonate",
+      "method": "optical",
+      "gangue": "calcium_carbonate",
+      "recovery": 85,
+      "formula": "MnCO3",
+      "targetMass": 551702606400,
+      "gangueMass": 2250000000000,
+      "minY": -12,
+      "maxY": 64
+    },
+    {
+      "key": "bauxite",
+      "material": "gibbsite",
+      "environment": "laterite",
+      "method": "optical",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Al(OH)3",
+      "targetMass": 1560000000000,
+      "gangueMass": 720000000000,
+      "minY": 48,
+      "maxY": 125
+    },
+    {
+      "key": "boehmite",
+      "material": "boehmite",
+      "environment": "laterite",
+      "method": "optical",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "AlO(OH)",
+      "targetMass": 1344000000000,
+      "gangueMass": 960000000000,
+      "minY": 48,
+      "maxY": 125
+    },
+    {
+      "key": "corundum",
+      "material": "aluminium_oxide",
+      "environment": "metamorphic",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 85,
+      "formula": "Al2O3",
+      "targetMass": 91800000000,
+      "gangueMass": 2550000000000,
+      "minY": -28,
+      "maxY": 80
+    },
+    {
+      "key": "rutile",
+      "material": "rutile",
+      "environment": "placer",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "TiO2",
+      "targetMass": 87853700000,
+      "gangueMass": 2100000000000,
+      "minY": 30,
+      "maxY": 92
+    },
+    {
+      "key": "ilmenite",
+      "material": "ilmenite",
+      "environment": "mafic",
+      "method": "magnetic",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "FeTiO3",
+      "targetMass": 668214800000,
+      "gangueMass": 2340000000000,
+      "minY": -56,
+      "maxY": 6
+    },
+    {
+      "key": "chromite",
+      "material": "chromite",
+      "environment": "mafic",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "FeCr2O4",
+      "targetMass": 1075162560000,
+      "gangueMass": 2136000000000,
+      "minY": -56,
+      "maxY": 6
+    },
+    {
+      "key": "molybdenite",
+      "material": "molybdenite",
+      "environment": "granite",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 80,
+      "formula": "MoS2",
+      "targetMass": 19194000000,
+      "gangueMass": 2640000000000,
+      "minY": -14,
+      "maxY": 76
+    },
+    {
+      "key": "ferberite",
+      "material": "ferberite",
+      "environment": "granite",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "FeWO4",
+      "targetMass": 42537600000,
+      "gangueMass": 2652000000000,
+      "minY": -14,
+      "maxY": 76
+    },
+    {
+      "key": "scheelite",
+      "material": "scheelite",
+      "environment": "carbonate",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "CaWO4",
+      "targetMass": 51811200000,
+      "gangueMass": 2640000000000,
+      "minY": -12,
+      "maxY": 64
+    },
+    {
+      "key": "stibnite",
+      "material": "stibnite",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "Sb2S3",
+      "targetMass": 176550400000,
+      "gangueMass": 2520000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "bismuthinite",
+      "material": "bismuthinite",
+      "environment": "granite",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Bi2S3",
+      "targetMass": 61675296000,
+      "gangueMass": 2610000000000,
+      "minY": -14,
+      "maxY": 76
+    },
+    {
+      "key": "magnesite",
+      "material": "magnesite",
+      "environment": "carbonate",
+      "method": "optical",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "MgCO3",
+      "targetMass": 1686110000000,
+      "gangueMass": 1050000000000,
+      "minY": -12,
+      "maxY": 64
+    },
+    {
+      "key": "dolomite",
+      "material": "dolomite",
+      "environment": "bed",
+      "method": "optical",
+      "gangue": "calcium_carbonate",
+      "recovery": 95,
+      "formula": "CaMg(CO3)2",
+      "targetMass": 2395971500000,
+      "gangueMass": 400000000000,
+      "minY": -5,
+      "maxY": 49
+    },
+    {
+      "key": "brucite",
+      "material": "brucite",
+      "environment": "metamorphic",
+      "method": "optical",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "Mg(OH)2",
+      "targetMass": 489766200000,
+      "gangueMass": 2050000000000,
+      "minY": -28,
+      "maxY": 80
+    },
+    {
+      "key": "fluorite",
+      "material": "fluorite",
+      "environment": "carbonate",
+      "method": "optical",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "CaF2",
+      "targetMass": 748769337600,
+      "gangueMass": 2000000000000,
+      "minY": -12,
+      "maxY": 64
+    },
+    {
+      "key": "gypsum",
+      "material": "gypsum",
+      "environment": "evaporite",
+      "method": "optical",
+      "gangue": "calcium_carbonate",
+      "recovery": 95,
+      "formula": "CaSO4·2H2O",
+      "targetMass": 1892000000000,
+      "gangueMass": 360000000000,
+      "minY": 14,
+      "maxY": 65
+    },
+    {
+      "key": "anhydrite",
+      "material": "calcium_sulfate",
+      "environment": "evaporite",
+      "method": "optical",
+      "gangue": "calcium_carbonate",
+      "recovery": 95,
+      "formula": "CaSO4",
+      "targetMass": 2244000000000,
+      "gangueMass": 480000000000,
+      "minY": 14,
+      "maxY": 65
+    },
+    {
+      "key": "sylvite",
+      "material": "sylvite",
+      "environment": "evaporite",
+      "method": "optical",
+      "gangue": "sodium_chloride",
+      "recovery": 90,
+      "formula": "KCl",
+      "targetMass": 671384700000,
+      "gangueMass": 1287000000000,
+      "minY": 14,
+      "maxY": 65
+    },
+    {
+      "key": "baryte",
+      "material": "baryte",
+      "environment": "carbonate",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "BaSO4",
+      "targetMass": 1493292800000,
+      "gangueMass": 1800000000000,
+      "minY": -12,
+      "maxY": 64
+    },
+    {
+      "key": "celestine",
+      "material": "celestine",
+      "environment": "evaporite",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "SrSO4",
+      "targetMass": 697756000000,
+      "gangueMass": 2150000000000,
+      "minY": 14,
+      "maxY": 65
+    },
+    {
+      "key": "strontianite",
+      "material": "strontianite",
+      "environment": "carbonate",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "SrCO3",
+      "targetMass": 265716000000,
+      "gangueMass": 2450000000000,
+      "minY": -12,
+      "maxY": 64
+    },
+    {
+      "key": "spodumene",
+      "material": "spodumene",
+      "environment": "granite",
+      "method": "optical",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "LiAlSi2O6",
+      "targetMass": 446322000000,
+      "gangueMass": 2250000000000,
+      "minY": -14,
+      "maxY": 76
+    },
+    {
+      "key": "kaolinite",
+      "material": "kaolinite",
+      "environment": "laterite",
+      "method": "optical",
+      "gangue": "silicon_dioxide",
+      "recovery": 95,
+      "formula": "Al2Si2O5(OH)4",
+      "targetMass": 1702800000000,
+      "gangueMass": 510000000000,
+      "minY": 48,
+      "maxY": 125
+    },
+    {
+      "key": "kyanite",
+      "material": "kyanite",
+      "environment": "metamorphic",
+      "method": "optical",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Al2SiO5",
+      "targetMass": 729000000000,
+      "gangueMass": 2040000000000,
+      "minY": -28,
+      "maxY": 80
+    },
+    {
+      "key": "zircon",
+      "material": "zircon",
+      "environment": "placer",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "ZrSiO4",
+      "targetMass": 76953240000,
+      "gangueMass": 2166000000000,
+      "minY": 30,
+      "maxY": 92
+    },
+    {
+      "key": "baddeleyite",
+      "material": "baddeleyite",
+      "environment": "mafic",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "ZrO2",
+      "targetMass": 29573280000,
+      "gangueMass": 2730000000000,
+      "minY": -56,
+      "maxY": 6
+    },
+    {
+      "key": "fluorapatite",
+      "material": "fluorapatite",
+      "environment": "bed",
+      "method": "optical",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "Ca5(PO4)3F",
+      "targetMass": 755879533500,
+      "gangueMass": 2000000000000,
+      "minY": -5,
+      "maxY": 49
+    },
+    {
+      "key": "beryl",
+      "material": "beryl",
+      "environment": "granite",
+      "method": "optical",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "Be3Al2Si6O18",
+      "targetMass": 85925847840,
+      "gangueMass": 2598000000000,
+      "minY": -14,
+      "maxY": 76
+    },
+    {
+      "key": "native_copper",
+      "material": "copper",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Cu",
+      "targetMass": 102400000000,
+      "gangueMass": 2580000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "native_gold",
+      "material": "gold",
+      "environment": "placer",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Au",
+      "targetMass": 393933140,
+      "gangueMass": 2124000000000,
+      "minY": 30,
+      "maxY": 92
+    },
+    {
+      "key": "native_silver",
+      "material": "silver",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Ag",
+      "targetMass": 2157364000,
+      "gangueMass": 2640000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "native_bismuth",
+      "material": "bismuth",
+      "environment": "granite",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Bi",
+      "targetMass": 16718432000,
+      "gangueMass": 2640000000000,
+      "minY": -14,
+      "maxY": 76
+    },
+    {
+      "key": "native_platinum",
+      "material": "platinum",
+      "environment": "placer",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Pt",
+      "targetMass": 390168000,
+      "gangueMass": 2106000000000,
+      "minY": 30,
+      "maxY": 92
+    },
+    {
+      "key": "native_palladium",
+      "material": "palladium",
+      "environment": "placer",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Pd",
+      "targetMass": 106420000,
+      "gangueMass": 2112000000000,
+      "minY": 30,
+      "maxY": 92
+    },
+    {
+      "key": "native_osmium",
+      "material": "osmium",
+      "environment": "placer",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Os",
+      "targetMass": 190230000,
+      "gangueMass": 2124000000000,
+      "minY": 30,
+      "maxY": 92
+    },
+    {
+      "key": "graphite",
+      "material": "carbon",
+      "environment": "metamorphic",
+      "method": "optical",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "C",
+      "targetMass": 144000000000,
+      "gangueMass": 2406000000000,
+      "minY": -28,
+      "maxY": 80
+    },
+    {
+      "key": "native_sulfur",
+      "material": "sulfur",
+      "environment": "fumarole",
+      "method": "optical",
+      "gangue": "gypsum",
+      "recovery": 90,
+      "formula": "S",
+      "targetMass": 256000000000,
+      "gangueMass": 1978000000000,
+      "minY": 16,
+      "maxY": 116
+    },
+    {
+      "key": "chalcanthite",
+      "material": "chalcanthite",
+      "environment": "oxidized",
+      "method": "optical",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "CuSO4·5H2O",
+      "targetMass": 130000000000,
+      "gangueMass": 2508000000000,
+      "minY": 32,
+      "maxY": 94
+    },
+    {
+      "key": "brochantite",
+      "material": "brochantite",
+      "environment": "oxidized",
+      "method": "optical",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "Cu4SO4(OH)6",
+      "targetMass": 163440000000,
+      "gangueMass": 2466000000000,
+      "minY": 32,
+      "maxY": 94
+    },
+    {
+      "key": "hydrozincite",
+      "material": "hydrozincite",
+      "environment": "oxidized",
+      "method": "optical",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "Zn5(CO3)2(OH)6",
+      "targetMass": 175648000000,
+      "gangueMass": 2390000000000,
+      "minY": 32,
+      "maxY": 94
+    },
+    {
+      "key": "anglesite",
+      "material": "anglesite",
+      "environment": "oxidized",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "PbSO4",
+      "targetMass": 266675200000,
+      "gangueMass": 2380000000000,
+      "minY": 32,
+      "maxY": 94
+    },
+    {
+      "key": "cinnabar",
+      "material": "cinnabar",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "HgS",
+      "targetMass": 18607360000,
+      "gangueMass": 2652000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "greenockite",
+      "material": "greenockite",
+      "environment": "carbonate",
+      "method": "optical",
+      "gangue": "calcium_carbonate",
+      "recovery": 85,
+      "formula": "CdS",
+      "targetMass": 10108980000,
+      "gangueMass": 2650000000000,
+      "minY": -12,
+      "maxY": 64
+    },
+    {
+      "key": "alabandite",
+      "material": "alabandite",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "MnS",
+      "targetMass": 199957498900,
+      "gangueMass": 2526000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "pentlandite",
+      "material": "pentlandite",
+      "environment": "mafic",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "Fe5Ni4S8",
+      "targetMass": 308309440000,
+      "gangueMass": 2634000000000,
+      "minY": -56,
+      "maxY": 6
+    },
+    {
+      "key": "cattierite",
+      "material": "cattierite",
+      "environment": "bed",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 80,
+      "formula": "CoS2",
+      "targetMass": 55319937300,
+      "gangueMass": 2586000000000,
+      "minY": -5,
+      "maxY": 49
+    },
+    {
+      "key": "linnaeite",
+      "material": "linnaeite",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "Co3S4",
+      "targetMass": 64007912220,
+      "gangueMass": 2628000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "lepidocrocite",
+      "material": "lepidocrocite",
+      "environment": "laterite",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "FeO(OH)",
+      "targetMass": 1068000000000,
+      "gangueMass": 1440000000000,
+      "minY": 48,
+      "maxY": 125
+    },
+    {
+      "key": "manganite",
+      "material": "manganite",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "MnO(OH)",
+      "targetMass": 457277823600,
+      "gangueMass": 2154000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "diaspore",
+      "material": "diaspore",
+      "environment": "laterite",
+      "method": "optical",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "AlO(OH)",
+      "targetMass": 1224000000000,
+      "gangueMass": 1140000000000,
+      "minY": 48,
+      "maxY": 125
+    },
+    {
+      "key": "anatase",
+      "material": "anatase",
+      "environment": "placer",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "TiO2",
+      "targetMass": 71880300000,
+      "gangueMass": 2130000000000,
+      "minY": 30,
+      "maxY": 92
+    },
+    {
+      "key": "brookite",
+      "material": "brookite",
+      "environment": "metamorphic",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "TiO2",
+      "targetMass": 76672320000,
+      "gangueMass": 2628000000000,
+      "minY": -28,
+      "maxY": 80
+    },
+    {
+      "key": "powellite",
+      "material": "powellite",
+      "environment": "carbonate",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 85,
+      "formula": "CaMoO4",
+      "targetMass": 39990000000,
+      "gangueMass": 2670000000000,
+      "minY": -12,
+      "maxY": 64
+    },
+    {
+      "key": "stolzite",
+      "material": "stolzite",
+      "environment": "oxidized",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "PbWO4",
+      "targetMass": 36390400000,
+      "gangueMass": 2616000000000,
+      "minY": 32,
+      "maxY": 94
+    },
+    {
+      "key": "wulfenite",
+      "material": "wulfenite",
+      "environment": "oxidized",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 85,
+      "formula": "PbMoO4",
+      "targetMass": 51378600000,
+      "gangueMass": 2660000000000,
+      "minY": 32,
+      "maxY": 94
+    },
+    {
+      "key": "columbite_fe",
+      "material": "columbite_fe",
+      "environment": "granite",
+      "method": "magnetic",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "FeNb2O6",
+      "targetMass": 27025019200,
+      "gangueMass": 2616000000000,
+      "minY": -14,
+      "maxY": 76
+    },
+    {
+      "key": "tantalite_fe",
+      "material": "tantalite_fe",
+      "environment": "granite",
+      "method": "magnetic",
+      "gangue": "silicon_dioxide",
+      "recovery": 80,
+      "formula": "FeTa2O6",
+      "targetMass": 20555830400,
+      "gangueMass": 2598000000000,
+      "minY": -14,
+      "maxY": 76
+    },
+    {
+      "key": "monazite_ce",
+      "material": "monazite_ce",
+      "environment": "placer",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "CePO4",
+      "targetMass": 28210771440,
+      "gangueMass": 2136000000000,
+      "minY": 30,
+      "maxY": 92
+    },
+    {
+      "key": "monazite_nd",
+      "material": "monazite_nd",
+      "environment": "granite",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "NdPO4",
+      "targetMass": 14352945720,
+      "gangueMass": 2586000000000,
+      "minY": -14,
+      "maxY": 76
+    },
+    {
+      "key": "xenotime_y",
+      "material": "xenotime_y",
+      "environment": "placer",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "YPO4",
+      "targetMass": 18387960000,
+      "gangueMass": 2124000000000,
+      "minY": 30,
+      "maxY": 92
+    },
+    {
+      "key": "trona",
+      "material": "trona",
+      "environment": "evaporite",
+      "method": "optical",
+      "gangue": "sodium_chloride",
+      "recovery": 90,
+      "formula": "Na3H(CO3)2·2H2O",
+      "targetMass": 1446400000000,
+      "gangueMass": 561600000000,
+      "minY": 14,
+      "maxY": 65
+    },
+    {
+      "key": "nahcolite",
+      "material": "nahcolite",
+      "environment": "evaporite",
+      "method": "optical",
+      "gangue": "sodium_chloride",
+      "recovery": 85,
+      "formula": "NaHCO3",
+      "targetMass": 806400000000,
+      "gangueMass": 1193400000000,
+      "minY": 14,
+      "maxY": 65
+    },
+    {
+      "key": "natron",
+      "material": "natron",
+      "environment": "evaporite",
+      "method": "optical",
+      "gangue": "sodium_chloride",
+      "recovery": 90,
+      "formula": "Na2CO3·10H2O",
+      "targetMass": 1172600000000,
+      "gangueMass": 532350000000,
+      "minY": 14,
+      "maxY": 65
+    },
+    {
+      "key": "borax",
+      "material": "borax",
+      "environment": "evaporite",
+      "method": "optical",
+      "gangue": "sodium_chloride",
+      "recovery": 90,
+      "formula": "Na2B4O7·10H2O",
+      "targetMass": 1525016000000,
+      "gangueMass": 538200000000,
+      "minY": 14,
+      "maxY": 65
+    },
+    {
+      "key": "kernite",
+      "material": "kernite",
+      "environment": "evaporite",
+      "method": "optical",
+      "gangue": "sodium_chloride",
+      "recovery": 90,
+      "formula": "Na2B4O7·4H2O",
+      "targetMass": 1366270000000,
+      "gangueMass": 848250000000,
+      "minY": 14,
+      "maxY": 65
+    },
+    {
+      "key": "witherite",
+      "material": "witherite",
+      "environment": "carbonate",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "BaCO3",
+      "targetMass": 966902300000,
+      "gangueMass": 1800000000000,
+      "minY": -12,
+      "maxY": 64
+    },
+    {
+      "key": "andalusite",
+      "material": "andalusite",
+      "environment": "metamorphic",
+      "method": "optical",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Al2SiO5",
+      "targetMass": 745200000000,
+      "gangueMass": 1932000000000,
+      "minY": -28,
+      "maxY": 80
+    },
+    {
+      "key": "sillimanite",
+      "material": "sillimanite",
+      "environment": "metamorphic",
+      "method": "optical",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Al2SiO5",
+      "targetMass": 696600000000,
+      "gangueMass": 2022000000000,
+      "minY": -28,
+      "maxY": 80
+    },
+    {
+      "key": "native_tellurium",
+      "material": "tellurium",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "Te",
+      "targetMass": 765600000,
+      "gangueMass": 2688000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "native_selenium",
+      "material": "selenium",
+      "environment": "oxidized",
+      "method": "optical",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "Se",
+      "targetMass": 631768000,
+      "gangueMass": 2556000000000,
+      "minY": 32,
+      "maxY": 94
+    },
+    {
+      "key": "native_iridium",
+      "material": "iridium",
+      "environment": "placer",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Ir",
+      "targetMass": 192217000,
+      "gangueMass": 2100000000000,
+      "minY": 30,
+      "maxY": 92
+    },
+    {
+      "key": "native_rhodium",
+      "material": "rhodium",
+      "environment": "placer",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Rh",
+      "targetMass": 102905490,
+      "gangueMass": 2136000000000,
+      "minY": 30,
+      "maxY": 92
+    },
+    {
+      "key": "native_antimony",
+      "material": "antimony",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 90,
+      "formula": "Sb",
+      "targetMass": 36528000000,
+      "gangueMass": 2598000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "native_arsenic",
+      "material": "arsenic",
+      "environment": "vein",
+      "method": "gravity",
+      "gangue": "silicon_dioxide",
+      "recovery": 85,
+      "formula": "As",
+      "targetMass": 14984319000,
+      "gangueMass": 2640000000000,
+      "minY": -28,
+      "maxY": 55
+    },
+    {
+      "key": "native_lead",
+      "material": "lead",
+      "environment": "metamorphic",
+      "method": "gravity",
+      "gangue": "calcium_carbonate",
+      "recovery": 90,
+      "formula": "Pb",
+      "targetMass": 16563200000,
+      "gangueMass": 2700000000000,
+      "minY": -28,
+      "maxY": 80
+    },
+    {
+      "key": "almandine",
+      "material": "almandine_garnet",
+      "environment": "metamorphic",
+      "method": "gravity",
+      "targetMass": 796800000000,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2040000000000,
+      "recovery": 90,
+      "minY": -28,
+      "maxY": 80,
+      "formula": "Fe3Al2Si3O12",
+      "colors": "8b3047:ee8392",
+      "habit": "rhomb"
+    },
+    {
+      "key": "grossular",
+      "material": "grossular_garnet",
+      "environment": "metamorphic",
+      "method": "gravity",
+      "targetMass": 765000000000,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2052000000000,
+      "recovery": 90,
+      "minY": -28,
+      "maxY": 80,
+      "formula": "Ca3Al2Si3O12",
+      "colors": "a98245:ead088",
+      "habit": "rhomb"
+    },
+    {
+      "key": "pyrope",
+      "material": "pyrope_garnet",
+      "environment": "metamorphic",
+      "method": "gravity",
+      "targetMass": 644666400000,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2088000000000,
+      "recovery": 88,
+      "minY": -28,
+      "maxY": 80,
+      "formula": "Mg3Al2Si3O12",
+      "colors": "7b3944:d88390",
+      "habit": "rhomb"
+    },
+    {
+      "key": "andradite",
+      "material": "andradite_garnet",
+      "environment": "metamorphic",
+      "method": "gravity",
+      "targetMass": 762000000000,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2112000000000,
+      "recovery": 87,
+      "minY": -28,
+      "maxY": 80,
+      "formula": "Ca3Fe2Si3O12",
+      "colors": "404a39:9ba36d",
+      "habit": "rhomb"
+    },
+    {
+      "key": "yellow_garnet",
+      "material": "yellow_garnet",
+      "environment": "metamorphic",
+      "method": "gravity",
+      "targetMass": 711200000000,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2130000000000,
+      "recovery": 85,
+      "minY": -28,
+      "maxY": 80,
+      "formula": "Ca3Fe2Si3O12",
+      "colors": "9b712c:f4d36f",
+      "habit": "rhomb"
+    },
+    {
+      "key": "spessartine",
+      "material": "spessartine_garnet",
+      "environment": "metamorphic",
+      "method": "gravity",
+      "targetMass": 692739780600,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2112000000000,
+      "recovery": 88,
+      "minY": -28,
+      "maxY": 80,
+      "formula": "Mn3Al2Si3O12",
+      "colors": "9b562f:eb9b53",
+      "habit": "rhomb"
+    },
+    {
+      "key": "pollucite",
+      "material": "pollucite",
+      "environment": "granite",
+      "method": "gravity",
+      "targetMass": 3055524790000,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2520000000000,
+      "recovery": 82,
+      "minY": -14,
+      "maxY": 76,
+      "formula": "Cs75Na20Rb5Al100Si200O600·100H2O",
+      "colors": "b5ada2:ece4cb",
+      "habit": "cube"
+    },
+    {
+      "key": "thortveitite",
+      "material": "thortveitite",
+      "environment": "granite",
+      "method": "gravity",
+      "targetMass": 23212063260,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2610000000000,
+      "recovery": 78,
+      "minY": -14,
+      "maxY": 76,
+      "formula": "Sc2Si2O7",
+      "colors": "514959:b5a9a0",
+      "habit": "prism"
+    },
+    {
+      "key": "gallite",
+      "material": "gallite",
+      "environment": "vein",
+      "method": "gravity",
+      "targetMass": 23726760000,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2586000000000,
+      "recovery": 82,
+      "minY": -28,
+      "maxY": 55,
+      "formula": "CuGaS2",
+      "colors": "645331:e6bd56",
+      "habit": "ore"
+    },
+    {
+      "key": "roquesite",
+      "material": "indium_sulfide",
+      "environment": "vein",
+      "method": "gravity",
+      "targetMass": 7284540000,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2586000000000,
+      "recovery": 82,
+      "minY": -28,
+      "maxY": 55,
+      "formula": "CuInS2",
+      "colors": "423f5c:a69cc3",
+      "habit": "ore"
+    },
+    {
+      "key": "germanite",
+      "material": "germanite",
+      "environment": "vein",
+      "method": "gravity",
+      "targetMass": 128100800000,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2646000000000,
+      "recovery": 80,
+      "minY": -28,
+      "maxY": 55,
+      "formula": "Cu26Fe4Ge4S32",
+      "colors": "493d37:a9927d",
+      "habit": "ore"
+    },
+    {
+      "key": "patronite",
+      "material": "patronite",
+      "environment": "mafic",
+      "method": "gravity",
+      "targetMass": 67997770000,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2520000000000,
+      "recovery": 82,
+      "minY": -56,
+      "maxY": 6,
+      "formula": "VS4",
+      "colors": "344650:7292a2",
+      "habit": "needle"
+    },
+    {
+      "key": "rheniite",
+      "material": "rheniite",
+      "environment": "granite",
+      "method": "gravity",
+      "targetMass": 2001656000,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2628000000000,
+      "recovery": 78,
+      "minY": -14,
+      "maxY": 76,
+      "formula": "ReS2",
+      "colors": "3b343a:9b8681",
+      "habit": "plates"
+    },
+    {
+      "key": "laurite",
+      "material": "laurite",
+      "environment": "placer",
+      "method": "gravity",
+      "targetMass": 495210000,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2112000000000,
+      "recovery": 90,
+      "minY": 30,
+      "maxY": 92,
+      "formula": "RuS2",
+      "colors": "35404a:a7acaa",
+      "habit": "oct"
+    },
+    {
+      "key": "bromargyrite",
+      "material": "bromargyrite",
+      "environment": "placer",
+      "method": "gravity",
+      "targetMass": 2253266400,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2100000000000,
+      "recovery": 88,
+      "minY": 30,
+      "maxY": 92,
+      "formula": "AgBr",
+      "colors": "8b774f:ded1a2",
+      "habit": "cube"
+    },
+    {
+      "key": "iodargyrite",
+      "material": "iodargyrite",
+      "environment": "placer",
+      "method": "gravity",
+      "targetMass": 1408636020,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2112000000000,
+      "recovery": 86,
+      "minY": 30,
+      "maxY": 92,
+      "formula": "AgI",
+      "colors": "727688:d3d4d9",
+      "habit": "cube"
+    },
+    {
+      "key": "lorandite",
+      "material": "lorandite",
+      "environment": "metamorphic",
+      "method": "gravity",
+      "targetMass": 24031356650,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2550000000000,
+      "recovery": 80,
+      "minY": -28,
+      "maxY": 80,
+      "formula": "TlAsS2",
+      "colors": "784a49:d78e70",
+      "habit": "plates"
+    },
+    {
+      "key": "thorianite",
+      "material": "thorianite",
+      "environment": "granite",
+      "method": "gravity",
+      "targetMass": 11881696500,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2598000000000,
+      "recovery": 80,
+      "minY": -14,
+      "maxY": 76,
+      "formula": "ThO2",
+      "colors": "514b45:9da48a",
+      "habit": "oct"
+    },
+    {
+      "key": "niter",
+      "material": "niter",
+      "environment": "evaporite",
+      "method": "optical",
+      "targetMass": 424641651000,
+      "gangue": "sodium_chloride",
+      "gangueMass": 912600000000,
+      "recovery": 88,
+      "minY": 14,
+      "maxY": 65,
+      "formula": "KNO3",
+      "colors": "b8a88b:f3e7d1",
+      "habit": "plates"
+    }
+  ],
+  "reactions": [
+    {
+      "method": "calcine",
+      "ticks": 200,
+      "feed": "malachite",
+      "inputs": {
+        "malachite": 222000000
+      },
+      "outputs": {
+        "copper_oxide": 160000000,
+        "carbon_dioxide": 44000000,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 200,
+      "feed": "azurite",
+      "inputs": {
+        "azurite": 346000000
+      },
+      "outputs": {
+        "copper_oxide": 240000000,
+        "carbon_dioxide": 88000000,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "reduce",
+      "ticks": 240,
+      "feed": "copper_oxide",
+      "inputs": {
+        "copper_oxide": 80000000,
+        "carbon": 12000000
+      },
+      "outputs": {
+        "copper": 64000000,
+        "carbon_monoxide": 28000000
+      }
+    },
+    {
+      "method": "reduce",
+      "ticks": 240,
+      "feed": "cuprite",
+      "inputs": {
+        "cuprite": 144000000,
+        "carbon": 12000000
+      },
+      "outputs": {
+        "copper": 128000000,
+        "carbon_monoxide": 28000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 320,
+      "feed": "chalcopyrite",
+      "inputs": {
+        "chalcopyrite": 736000000,
+        "oxygen": 416000000
+      },
+      "outputs": {
+        "copper_oxide": 320000000,
+        "iron_oxide": 320000000,
+        "sulfur_dioxide": 512000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 280,
+      "feed": "chalcocite",
+      "inputs": {
+        "chalcocite": 160000000,
+        "oxygen": 64000000
+      },
+      "outputs": {
+        "copper_oxide": 160000000,
+        "sulfur_dioxide": 64000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 340,
+      "feed": "bornite",
+      "inputs": {
+        "bornite": 2016000000,
+        "oxygen": 928000000
+      },
+      "outputs": {
+        "copper_oxide": 1600000000,
+        "iron_oxide": 320000000,
+        "sulfur_dioxide": 1024000000
+      }
+    },
+    {
+      "method": "oxidize",
+      "ticks": 200,
+      "feed": "magnetite",
+      "inputs": {
+        "magnetite": 928000000,
+        "oxygen": 32000000
+      },
+      "outputs": {
+        "iron_oxide": 960000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 160,
+      "feed": "goethite",
+      "inputs": {
+        "goethite": 178000000
+      },
+      "outputs": {
+        "iron_oxide": 160000000,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "oxidize",
+      "ticks": 240,
+      "feed": "siderite",
+      "inputs": {
+        "siderite": 464000000,
+        "oxygen": 32000000
+      },
+      "outputs": {
+        "iron_oxide": 320000000,
+        "carbon_dioxide": 176000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 260,
+      "feed": "pyrite",
+      "inputs": {
+        "pyrite": 480000000,
+        "oxygen": 352000000
+      },
+      "outputs": {
+        "iron_oxide": 320000000,
+        "sulfur_dioxide": 512000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 280,
+      "feed": "sphalerite",
+      "inputs": {
+        "sphalerite": 194760000,
+        "oxygen": 96000000
+      },
+      "outputs": {
+        "zincite": 162760000,
+        "sulfur_dioxide": 128000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 180,
+      "feed": "smithsonite",
+      "inputs": {
+        "smithsonite": 125380000
+      },
+      "outputs": {
+        "zincite": 81380000,
+        "carbon_dioxide": 44000000
+      }
+    },
+    {
+      "method": "condense",
+      "ticks": 320,
+      "feed": "zincite",
+      "inputs": {
+        "zincite": 81380000,
+        "carbon": 12000000
+      },
+      "outputs": {
+        "zinc": 65380000,
+        "carbon_monoxide": 28000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 260,
+      "feed": "galena",
+      "inputs": {
+        "galena": 478080000,
+        "oxygen": 96000000
+      },
+      "outputs": {
+        "lead_oxide": 446080000,
+        "sulfur_dioxide": 128000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 180,
+      "feed": "cerussite",
+      "inputs": {
+        "cerussite": 267040000
+      },
+      "outputs": {
+        "lead_oxide": 223040000,
+        "carbon_dioxide": 44000000
+      }
+    },
+    {
+      "method": "reduce",
+      "ticks": 220,
+      "feed": "lead_oxide",
+      "inputs": {
+        "lead_oxide": 223040000,
+        "carbon": 12000000
+      },
+      "outputs": {
+        "lead": 207040000,
+        "carbon_monoxide": 28000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 260,
+      "feed": "acanthite",
+      "inputs": {
+        "acanthite": 247736400,
+        "oxygen": 32000000
+      },
+      "outputs": {
+        "silver": 215736400,
+        "sulfur_dioxide": 64000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 300,
+      "feed": "millerite",
+      "inputs": {
+        "millerite": 181386800,
+        "oxygen": 96000000
+      },
+      "outputs": {
+        "nickel_oxide": 149386800,
+        "sulfur_dioxide": 128000000
+      }
+    },
+    {
+      "method": "hydrogen",
+      "ticks": 240,
+      "feed": "nickel_oxide",
+      "inputs": {
+        "nickel_oxide": 74693400,
+        "hydrogen": 2000000
+      },
+      "outputs": {
+        "nickel": 58693400,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 220,
+      "feed": "spherocobaltite",
+      "inputs": {
+        "spherocobaltite": 118933194
+      },
+      "outputs": {
+        "cobalt_oxide": 74933194,
+        "carbon_dioxide": 44000000
+      }
+    },
+    {
+      "method": "hydrogen",
+      "ticks": 260,
+      "feed": "cobalt_oxide",
+      "inputs": {
+        "cobalt_oxide": 74933194,
+        "hydrogen": 2000000
+      },
+      "outputs": {
+        "cobalt": 58933194,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 240,
+      "feed": "rhodochrosite",
+      "inputs": {
+        "rhodochrosite": 114938043
+      },
+      "outputs": {
+        "manganese_oxide": 70938043,
+        "carbon_dioxide": 44000000
+      }
+    },
+    {
+      "method": "reduce",
+      "ticks": 220,
+      "feed": "pyrolusite",
+      "inputs": {
+        "pyrolusite": 86938043,
+        "carbon": 12000000
+      },
+      "outputs": {
+        "manganese_oxide": 70938043,
+        "carbon_monoxide": 28000000
+      }
+    },
+    {
+      "method": "aluminothermy",
+      "ticks": 260,
+      "feed": "manganese_oxide",
+      "inputs": {
+        "manganese_oxide": 212814129,
+        "aluminium": 54000000
+      },
+      "outputs": {
+        "manganese": 164814129,
+        "aluminium_oxide": 102000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 240,
+      "feed": "gibbsite",
+      "inputs": {
+        "gibbsite": 156000000
+      },
+      "outputs": {
+        "aluminium_oxide": 102000000,
+        "water": 54000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 240,
+      "feed": "boehmite",
+      "inputs": {
+        "boehmite": 120000000
+      },
+      "outputs": {
+        "aluminium_oxide": 102000000,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "electrolysis",
+      "ticks": 600,
+      "feed": "aluminium_oxide",
+      "inputs": {
+        "aluminium_oxide": 204000000,
+        "carbon": 36000000
+      },
+      "outputs": {
+        "aluminium": 108000000,
+        "carbon_dioxide": 132000000
+      }
+    },
+    {
+      "method": "reduce",
+      "ticks": 320,
+      "feed": "ilmenite",
+      "inputs": {
+        "ilmenite": 151867000,
+        "carbon": 12000000
+      },
+      "outputs": {
+        "iron": 56000000,
+        "rutile": 79867000,
+        "carbon_monoxide": 28000000
+      }
+    },
+    {
+      "method": "aluminothermy",
+      "ticks": 360,
+      "feed": "chromite",
+      "inputs": {
+        "chromite": 671976600,
+        "aluminium": 216000000
+      },
+      "outputs": {
+        "iron": 168000000,
+        "chromium": 311976600,
+        "aluminium_oxide": 408000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 320,
+      "feed": "molybdenite",
+      "inputs": {
+        "molybdenite": 319900000,
+        "oxygen": 224000000
+      },
+      "outputs": {
+        "molybdenum_trioxide": 287900000,
+        "sulfur_dioxide": 256000000
+      }
+    },
+    {
+      "method": "hydrogen",
+      "ticks": 400,
+      "feed": "molybdenum_trioxide",
+      "inputs": {
+        "molybdenum_trioxide": 143950000,
+        "hydrogen": 6000000
+      },
+      "outputs": {
+        "molybdenum": 95950000,
+        "water": 54000000
+      }
+    },
+    {
+      "method": "oxidize",
+      "ticks": 320,
+      "feed": "ferberite",
+      "inputs": {
+        "ferberite": 1215360000,
+        "oxygen": 32000000
+      },
+      "outputs": {
+        "iron_oxide": 320000000,
+        "tungsten_trioxide": 927360000
+      }
+    },
+    {
+      "method": "hydrogen",
+      "ticks": 400,
+      "feed": "tungsten_trioxide",
+      "inputs": {
+        "tungsten_trioxide": 231840000,
+        "hydrogen": 6000000
+      },
+      "outputs": {
+        "tungsten": 183840000,
+        "water": 54000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 320,
+      "feed": "stibnite",
+      "inputs": {
+        "stibnite": 679040000,
+        "oxygen": 288000000
+      },
+      "outputs": {
+        "antimony_trioxide": 583040000,
+        "sulfur_dioxide": 384000000
+      }
+    },
+    {
+      "method": "reduce",
+      "ticks": 300,
+      "feed": "antimony_trioxide",
+      "inputs": {
+        "antimony_trioxide": 291520000,
+        "carbon": 36000000
+      },
+      "outputs": {
+        "antimony": 243520000,
+        "carbon_monoxide": 84000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 320,
+      "feed": "bismuthinite",
+      "inputs": {
+        "bismuthinite": 1027921600,
+        "oxygen": 288000000
+      },
+      "outputs": {
+        "bismuth_oxide": 931921600,
+        "sulfur_dioxide": 384000000
+      }
+    },
+    {
+      "method": "reduce",
+      "ticks": 300,
+      "feed": "bismuth_oxide",
+      "inputs": {
+        "bismuth_oxide": 465960800,
+        "carbon": 36000000
+      },
+      "outputs": {
+        "bismuth": 417960800,
+        "carbon_monoxide": 84000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 240,
+      "feed": "magnesite",
+      "inputs": {
+        "magnesite": 84305500
+      },
+      "outputs": {
+        "magnesium_oxide": 40305500,
+        "carbon_dioxide": 44000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 260,
+      "feed": "dolomite",
+      "inputs": {
+        "dolomite": 184305500
+      },
+      "outputs": {
+        "calcium_oxide": 56000000,
+        "magnesium_oxide": 40305500,
+        "carbon_dioxide": 88000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 180,
+      "feed": "brucite",
+      "inputs": {
+        "brucite": 58305500
+      },
+      "outputs": {
+        "magnesium_oxide": 40305500,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "vacuum",
+      "ticks": 480,
+      "feed": "magnesium_oxide",
+      "inputs": {
+        "magnesium_oxide": 80611000,
+        "silicon": 28000000
+      },
+      "outputs": {
+        "magnesium": 48611000,
+        "silicon_dioxide": 60000000
+      }
+    },
+    {
+      "method": "dehydrate",
+      "ticks": 140,
+      "feed": "gypsum",
+      "inputs": {
+        "gypsum": 344000000
+      },
+      "outputs": {
+        "gypsum_hemihydrate": 290000000,
+        "water": 54000000
+      }
+    },
+    {
+      "method": "dehydrate",
+      "ticks": 180,
+      "feed": "gypsum_hemihydrate",
+      "inputs": {
+        "gypsum_hemihydrate": 290000000
+      },
+      "outputs": {
+        "calcium_sulfate": 272000000,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "reduce",
+      "ticks": 320,
+      "feed": "calcium_sulfate",
+      "inputs": {
+        "calcium_sulfate": 136000000,
+        "carbon": 48000000
+      },
+      "outputs": {
+        "calcium_sulfide": 72000000,
+        "carbon_monoxide": 112000000
+      }
+    },
+    {
+      "method": "reduce",
+      "ticks": 360,
+      "feed": "baryte",
+      "inputs": {
+        "baryte": 233327000,
+        "carbon": 48000000
+      },
+      "outputs": {
+        "barium_sulfide": 169327000,
+        "carbon_monoxide": 112000000
+      }
+    },
+    {
+      "method": "reduce",
+      "ticks": 360,
+      "feed": "celestine",
+      "inputs": {
+        "celestine": 183620000,
+        "carbon": 48000000
+      },
+      "outputs": {
+        "strontium_sulfide": 119620000,
+        "carbon_monoxide": 112000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 260,
+      "feed": "strontianite",
+      "inputs": {
+        "strontianite": 147620000
+      },
+      "outputs": {
+        "strontium_oxide": 103620000,
+        "carbon_dioxide": 44000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 200,
+      "feed": "kaolinite",
+      "inputs": {
+        "kaolinite": 258000000
+      },
+      "outputs": {
+        "metakaolin": 222000000,
+        "water": 36000000
+      }
+    },
+    {
+      "method": "sinter",
+      "ticks": 360,
+      "feed": "metakaolin",
+      "inputs": {
+        "metakaolin": 666000000
+      },
+      "outputs": {
+        "mullite": 426000000,
+        "silicon_dioxide": 240000000
+      }
+    },
+    {
+      "method": "sinter",
+      "ticks": 360,
+      "feed": "kyanite",
+      "inputs": {
+        "kyanite": 486000000
+      },
+      "outputs": {
+        "mullite": 426000000,
+        "silicon_dioxide": 60000000
+      }
+    },
+    {
+      "method": "sinter",
+      "ticks": 380,
+      "feed": "zircon",
+      "inputs": {
+        "zircon": 183222000,
+        "calcium_oxide": 56000000
+      },
+      "outputs": {
+        "baddeleyite": 123222000,
+        "calcium_silicate": 116000000
+      }
+    },
+    {
+      "method": "split",
+      "ticks": 320,
+      "feed": "water",
+      "inputs": {
+        "water": 36000000
+      },
+      "outputs": {
+        "hydrogen": 4000000,
+        "oxygen": 32000000
+      }
+    },
+    {
+      "method": "oxidize",
+      "ticks": 260,
+      "feed": "sulfur_dioxide",
+      "inputs": {
+        "sulfur_dioxide": 128000000,
+        "oxygen": 32000000
+      },
+      "outputs": {
+        "sulfur_trioxide": 160000000
+      }
+    },
+    {
+      "method": "absorb",
+      "ticks": 160,
+      "feed": "sulfur_trioxide",
+      "inputs": {
+        "sulfur_trioxide": 80000000,
+        "water": 18000000
+      },
+      "outputs": {
+        "sulfuric_acid": 98000000
+      }
+    },
+    {
+      "method": "digest",
+      "ticks": 320,
+      "feed": "scheelite",
+      "inputs": {
+        "scheelite": 287840000,
+        "sulfuric_acid": 98000000
+      },
+      "outputs": {
+        "tungstic_acid": 249840000,
+        "calcium_sulfate": 136000000
+      }
+    },
+    {
+      "method": "dehydrate",
+      "ticks": 180,
+      "feed": "tungstic_acid",
+      "inputs": {
+        "tungstic_acid": 249840000
+      },
+      "outputs": {
+        "tungsten_trioxide": 231840000,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "digest",
+      "ticks": 320,
+      "feed": "powellite",
+      "inputs": {
+        "powellite": 199950000,
+        "sulfuric_acid": 98000000
+      },
+      "outputs": {
+        "molybdic_acid": 161950000,
+        "calcium_sulfate": 136000000
+      }
+    },
+    {
+      "method": "dehydrate",
+      "ticks": 180,
+      "feed": "molybdic_acid",
+      "inputs": {
+        "molybdic_acid": 161950000
+      },
+      "outputs": {
+        "molybdenum_trioxide": 143950000,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "digest",
+      "ticks": 300,
+      "feed": "stolzite",
+      "inputs": {
+        "stolzite": 454880000,
+        "sulfuric_acid": 98000000
+      },
+      "outputs": {
+        "tungstic_acid": 249840000,
+        "anglesite": 303040000
+      }
+    },
+    {
+      "method": "digest",
+      "ticks": 300,
+      "feed": "wulfenite",
+      "inputs": {
+        "wulfenite": 366990000,
+        "sulfuric_acid": 98000000
+      },
+      "outputs": {
+        "molybdic_acid": 161950000,
+        "anglesite": 303040000
+      }
+    },
+    {
+      "method": "digest",
+      "ticks": 260,
+      "feed": "fluorite",
+      "inputs": {
+        "fluorite": 77996806,
+        "sulfuric_acid": 98000000
+      },
+      "outputs": {
+        "hydrogen_fluoride": 39996806,
+        "calcium_sulfate": 136000000
+      }
+    },
+    {
+      "method": "digest",
+      "ticks": 340,
+      "feed": "fluorapatite",
+      "inputs": {
+        "fluorapatite": 503919689,
+        "sulfuric_acid": 490000000
+      },
+      "outputs": {
+        "phosphoric_acid": 293921286,
+        "calcium_sulfate": 680000000,
+        "hydrogen_fluoride": 19998403
+      }
+    },
+    {
+      "method": "sulfate",
+      "ticks": 320,
+      "feed": "sylvite",
+      "inputs": {
+        "sylvite": 149196600,
+        "sulfuric_acid": 98000000
+      },
+      "outputs": {
+        "potassium_sulfate": 174196600,
+        "hydrogen_chloride": 73000000
+      }
+    },
+    {
+      "method": "magnesium",
+      "ticks": 560,
+      "feed": "rutile",
+      "inputs": {
+        "rutile": 79867000,
+        "magnesium": 48611000
+      },
+      "outputs": {
+        "titanium": 47867000,
+        "magnesium_oxide": 80611000
+      }
+    },
+    {
+      "method": "magnesium",
+      "ticks": 540,
+      "feed": "baddeleyite",
+      "inputs": {
+        "baddeleyite": 123222000,
+        "magnesium": 48611000
+      },
+      "outputs": {
+        "zirconium": 91222000,
+        "magnesium_oxide": 80611000
+      }
+    },
+    {
+      "method": "transition",
+      "ticks": 340,
+      "feed": "spodumene",
+      "inputs": {
+        "spodumene": 185967500
+      },
+      "outputs": {
+        "beta_spodumene": 185967500
+      }
+    },
+    {
+      "method": "sulfate",
+      "ticks": 340,
+      "feed": "beta_spodumene",
+      "inputs": {
+        "beta_spodumene": 371935000,
+        "sulfuric_acid": 98000000
+      },
+      "outputs": {
+        "lithium_sulfate": 109935000,
+        "leached_aluminosilicate": 360000000
+      }
+    },
+    {
+      "method": "precipitate",
+      "ticks": 180,
+      "feed": "lithium_sulfate",
+      "inputs": {
+        "lithium_sulfate": 109935000,
+        "sodium_carbonate": 106000000
+      },
+      "outputs": {
+        "lithium_carbonate": 73935000,
+        "sodium_sulfate": 142000000
+      }
+    },
+    {
+      "method": "sinter",
+      "ticks": 380,
+      "feed": "leached_aluminosilicate",
+      "inputs": {
+        "leached_aluminosilicate": 1080000000
+      },
+      "outputs": {
+        "mullite": 426000000,
+        "silicon_dioxide": 600000000,
+        "water": 54000000
+      }
+    },
+    {
+      "method": "quench",
+      "ticks": 460,
+      "feed": "beryl",
+      "inputs": {
+        "beryl": 537036549
+      },
+      "outputs": {
+        "activated_beryl": 537036549
+      }
+    },
+    {
+      "method": "sulfate",
+      "ticks": 420,
+      "feed": "activated_beryl",
+      "inputs": {
+        "activated_beryl": 537036549,
+        "sulfuric_acid": 588000000
+      },
+      "outputs": {
+        "beryllium_sulfate": 315036549,
+        "aluminium_sulfate": 342000000,
+        "silicon_dioxide": 360000000,
+        "water": 108000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 320,
+      "feed": "beryllium_sulfate",
+      "inputs": {
+        "beryllium_sulfate": 105012183
+      },
+      "outputs": {
+        "beryllium_oxide": 25012183,
+        "sulfur_trioxide": 80000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 320,
+      "feed": "aluminium_sulfate",
+      "inputs": {
+        "aluminium_sulfate": 342000000
+      },
+      "outputs": {
+        "aluminium_oxide": 102000000,
+        "sulfur_trioxide": 240000000
+      }
+    },
+    {
+      "method": "fluorinate",
+      "ticks": 300,
+      "feed": "beryllium_oxide",
+      "inputs": {
+        "beryllium_oxide": 25012183,
+        "hydrogen_fluoride": 39996806
+      },
+      "outputs": {
+        "beryllium_fluoride": 47008989,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "magnesium",
+      "ticks": 400,
+      "feed": "beryllium_fluoride",
+      "inputs": {
+        "beryllium_fluoride": 47008989,
+        "magnesium": 24305500
+      },
+      "outputs": {
+        "beryllium": 9012183,
+        "magnesium_fluoride": 62302306
+      }
+    },
+    {
+      "method": "dehydrate",
+      "ticks": 200,
+      "feed": "chalcanthite",
+      "inputs": {
+        "chalcanthite": 250000000
+      },
+      "outputs": {
+        "copper_sulfate": 160000000,
+        "water": 90000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 300,
+      "feed": "copper_sulfate",
+      "inputs": {
+        "copper_sulfate": 160000000
+      },
+      "outputs": {
+        "copper_oxide": 80000000,
+        "sulfur_trioxide": 80000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 320,
+      "feed": "brochantite",
+      "inputs": {
+        "brochantite": 454000000
+      },
+      "outputs": {
+        "copper_oxide": 320000000,
+        "sulfur_trioxide": 80000000,
+        "water": 54000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 260,
+      "feed": "hydrozincite",
+      "inputs": {
+        "hydrozincite": 548900000
+      },
+      "outputs": {
+        "zincite": 406900000,
+        "carbon_dioxide": 88000000,
+        "water": 54000000
+      }
+    },
+    {
+      "method": "precipitate",
+      "ticks": 240,
+      "feed": "anglesite",
+      "inputs": {
+        "anglesite": 303040000,
+        "sodium_carbonate": 106000000
+      },
+      "outputs": {
+        "cerussite": 267040000,
+        "sodium_sulfate": 142000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 300,
+      "feed": "cinnabar",
+      "inputs": {
+        "cinnabar": 232592000,
+        "oxygen": 32000000
+      },
+      "outputs": {
+        "mercury": 200592000,
+        "sulfur_dioxide": 64000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 300,
+      "feed": "greenockite",
+      "inputs": {
+        "greenockite": 288828000,
+        "oxygen": 96000000
+      },
+      "outputs": {
+        "cadmium_oxide": 256828000,
+        "sulfur_dioxide": 128000000
+      }
+    },
+    {
+      "method": "condense",
+      "ticks": 320,
+      "feed": "cadmium_oxide",
+      "inputs": {
+        "cadmium_oxide": 128414000,
+        "carbon": 12000000
+      },
+      "outputs": {
+        "cadmium": 112414000,
+        "carbon_monoxide": 28000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 320,
+      "feed": "alabandite",
+      "inputs": {
+        "alabandite": 173876086,
+        "oxygen": 96000000
+      },
+      "outputs": {
+        "manganese_oxide": 141876086,
+        "sulfur_dioxide": 128000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 420,
+      "feed": "pentlandite",
+      "inputs": {
+        "pentlandite": 3083094400,
+        "oxygen": 1760000000
+      },
+      "outputs": {
+        "nickel_oxide": 1195094400,
+        "iron_oxide": 1600000000,
+        "sulfur_dioxide": 2048000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 260,
+      "feed": "cattierite",
+      "inputs": {
+        "cattierite": 245866388,
+        "oxygen": 160000000
+      },
+      "outputs": {
+        "cobalt_oxide": 149866388,
+        "sulfur_dioxide": 256000000
+      }
+    },
+    {
+      "method": "roast",
+      "ticks": 280,
+      "feed": "linnaeite",
+      "inputs": {
+        "linnaeite": 609599164,
+        "oxygen": 352000000
+      },
+      "outputs": {
+        "cobalt_oxide": 449599164,
+        "sulfur_dioxide": 512000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 200,
+      "feed": "lepidocrocite",
+      "inputs": {
+        "lepidocrocite": 178000000
+      },
+      "outputs": {
+        "iron_oxide": 160000000,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 200,
+      "feed": "manganite",
+      "inputs": {
+        "manganite": 175876086
+      },
+      "outputs": {
+        "manganese_sesquioxide": 157876086,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "reduce",
+      "ticks": 240,
+      "feed": "manganese_sesquioxide",
+      "inputs": {
+        "manganese_sesquioxide": 157876086,
+        "carbon": 12000000
+      },
+      "outputs": {
+        "manganese_oxide": 141876086,
+        "carbon_monoxide": 28000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 340,
+      "feed": "diaspore",
+      "inputs": {
+        "diaspore": 120000000
+      },
+      "outputs": {
+        "aluminium_oxide": 102000000,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "transition",
+      "ticks": 300,
+      "feed": "anatase",
+      "inputs": {
+        "anatase": 79867000
+      },
+      "outputs": {
+        "rutile": 79867000
+      }
+    },
+    {
+      "method": "transition",
+      "ticks": 320,
+      "feed": "brookite",
+      "inputs": {
+        "brookite": 79867000
+      },
+      "outputs": {
+        "rutile": 79867000
+      }
+    },
+    {
+      "method": "oxidize",
+      "ticks": 420,
+      "feed": "columbite_fe",
+      "inputs": {
+        "columbite_fe": 1351250960,
+        "oxygen": 32000000
+      },
+      "outputs": {
+        "niobium_pentoxide": 1063250960,
+        "iron_oxide": 320000000
+      }
+    },
+    {
+      "method": "oxidize",
+      "ticks": 440,
+      "feed": "tantalite_fe",
+      "inputs": {
+        "tantalite_fe": 2055583040,
+        "oxygen": 32000000
+      },
+      "outputs": {
+        "tantalum_pentoxide": 1767583040,
+        "iron_oxide": 320000000
+      }
+    },
+    {
+      "method": "aluminothermy",
+      "ticks": 460,
+      "feed": "niobium_pentoxide",
+      "inputs": {
+        "niobium_pentoxide": 797438220,
+        "aluminium": 270000000
+      },
+      "outputs": {
+        "niobium": 557438220,
+        "aluminium_oxide": 510000000
+      }
+    },
+    {
+      "method": "magnesium",
+      "ticks": 520,
+      "feed": "tantalum_pentoxide",
+      "inputs": {
+        "tantalum_pentoxide": 441895760,
+        "magnesium": 121527500
+      },
+      "outputs": {
+        "tantalum": 361895760,
+        "magnesium_oxide": 201527500
+      }
+    },
+    {
+      "method": "digest",
+      "ticks": 420,
+      "feed": "monazite_ce",
+      "inputs": {
+        "monazite_ce": 470179524,
+        "sulfuric_acid": 294000000
+      },
+      "outputs": {
+        "cerium_sulfate": 568232000,
+        "phosphoric_acid": 195947524
+      }
+    },
+    {
+      "method": "digest",
+      "ticks": 420,
+      "feed": "monazite_nd",
+      "inputs": {
+        "monazite_nd": 478431524,
+        "sulfuric_acid": 294000000
+      },
+      "outputs": {
+        "neodymium_sulfate": 576484000,
+        "phosphoric_acid": 195947524
+      }
+    },
+    {
+      "method": "digest",
+      "ticks": 440,
+      "feed": "xenotime_y",
+      "inputs": {
+        "xenotime_y": 367759200,
+        "sulfuric_acid": 294000000
+      },
+      "outputs": {
+        "yttrium_sulfate": 465811676,
+        "phosphoric_acid": 195947524
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 360,
+      "feed": "cerium_sulfate",
+      "inputs": {
+        "cerium_sulfate": 568232000
+      },
+      "outputs": {
+        "cerium_oxide": 328232000,
+        "sulfur_trioxide": 240000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 360,
+      "feed": "neodymium_sulfate",
+      "inputs": {
+        "neodymium_sulfate": 576484000
+      },
+      "outputs": {
+        "neodymium_oxide": 336484000,
+        "sulfur_trioxide": 240000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 360,
+      "feed": "yttrium_sulfate",
+      "inputs": {
+        "yttrium_sulfate": 465811676
+      },
+      "outputs": {
+        "yttrium_oxide": 225811676,
+        "sulfur_trioxide": 240000000
+      }
+    },
+    {
+      "method": "electrolysis",
+      "ticks": 680,
+      "feed": "cerium_oxide",
+      "inputs": {
+        "cerium_oxide": 656464000,
+        "carbon": 36000000
+      },
+      "outputs": {
+        "cerium": 560464000,
+        "carbon_dioxide": 132000000
+      }
+    },
+    {
+      "method": "electrolysis",
+      "ticks": 700,
+      "feed": "neodymium_oxide",
+      "inputs": {
+        "neodymium_oxide": 672968000,
+        "carbon": 36000000
+      },
+      "outputs": {
+        "neodymium": 576968000,
+        "carbon_dioxide": 132000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 240,
+      "feed": "trona",
+      "inputs": {
+        "trona": 452000000
+      },
+      "outputs": {
+        "sodium_carbonate": 318000000,
+        "carbon_dioxide": 44000000,
+        "water": 90000000
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 200,
+      "feed": "nahcolite",
+      "inputs": {
+        "nahcolite": 168000000
+      },
+      "outputs": {
+        "sodium_carbonate": 106000000,
+        "carbon_dioxide": 44000000,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "dehydrate",
+      "ticks": 200,
+      "feed": "natron",
+      "inputs": {
+        "natron": 286000000
+      },
+      "outputs": {
+        "sodium_carbonate": 106000000,
+        "water": 180000000
+      }
+    },
+    {
+      "method": "dehydrate",
+      "ticks": 240,
+      "feed": "borax",
+      "inputs": {
+        "borax": 381254000
+      },
+      "outputs": {
+        "sodium_tetraborate": 201254000,
+        "water": 180000000
+      }
+    },
+    {
+      "method": "dehydrate",
+      "ticks": 220,
+      "feed": "kernite",
+      "inputs": {
+        "kernite": 273254000
+      },
+      "outputs": {
+        "sodium_tetraborate": 201254000,
+        "water": 72000000
+      }
+    },
+    {
+      "method": "digest",
+      "ticks": 280,
+      "feed": "sodium_tetraborate",
+      "inputs": {
+        "sodium_tetraborate": 201254000,
+        "sulfuric_acid": 98000000
+      },
+      "outputs": {
+        "boron_trioxide": 139254000,
+        "sodium_sulfate": 142000000,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "magnesium",
+      "ticks": 420,
+      "feed": "boron_trioxide",
+      "inputs": {
+        "boron_trioxide": 69627000,
+        "magnesium": 72916500
+      },
+      "outputs": {
+        "boron": 21627000,
+        "magnesium_oxide": 120916500
+      }
+    },
+    {
+      "method": "calcine",
+      "ticks": 320,
+      "feed": "witherite",
+      "inputs": {
+        "witherite": 197327000
+      },
+      "outputs": {
+        "barium_oxide": 153327000,
+        "carbon_dioxide": 44000000
+      }
+    },
+    {
+      "method": "sinter",
+      "ticks": 360,
+      "feed": "andalusite",
+      "inputs": {
+        "andalusite": 486000000
+      },
+      "outputs": {
+        "mullite": 426000000,
+        "silicon_dioxide": 60000000
+      }
+    },
+    {
+      "method": "sinter",
+      "ticks": 380,
+      "feed": "sillimanite",
+      "inputs": {
+        "sillimanite": 486000000
+      },
+      "outputs": {
+        "mullite": 426000000,
+        "silicon_dioxide": 60000000
+      }
+    },
+    {
+      "method": "sulfuric_acid_digest",
+      "ticks": 600,
+      "feed": "almandine_garnet",
+      "inputs": {
+        "almandine_garnet": 498000000,
+        "sulfuric_acid": 588000000
+      },
+      "outputs": {
+        "ferrous_sulfate": 456000000,
+        "aluminium_sulfate": 342000000,
+        "silicon_dioxide": 180000000,
+        "water": 108000000
+      }
+    },
+    {
+      "method": "sulfuric_acid_digest",
+      "ticks": 600,
+      "feed": "grossular_garnet",
+      "inputs": {
+        "grossular_garnet": 450000000,
+        "sulfuric_acid": 588000000
+      },
+      "outputs": {
+        "calcium_sulfate": 408000000,
+        "aluminium_sulfate": 342000000,
+        "silicon_dioxide": 180000000,
+        "water": 108000000
+      }
+    },
+    {
+      "method": "sulfuric_acid_digest",
+      "ticks": 600,
+      "feed": "pyrope_garnet",
+      "inputs": {
+        "pyrope_garnet": 402916500,
+        "sulfuric_acid": 588000000
+      },
+      "outputs": {
+        "magnesium_sulfate": 360916500,
+        "aluminium_sulfate": 342000000,
+        "silicon_dioxide": 180000000,
+        "water": 108000000
+      }
+    },
+    {
+      "method": "sulfuric_acid_digest",
+      "ticks": 600,
+      "feed": "andradite_garnet",
+      "inputs": {
+        "andradite_garnet": 508000000,
+        "sulfuric_acid": 588000000
+      },
+      "outputs": {
+        "calcium_sulfate": 408000000,
+        "ferric_sulfate": 400000000,
+        "silicon_dioxide": 180000000,
+        "water": 108000000
+      }
+    },
+    {
+      "method": "sulfuric_acid_digest",
+      "ticks": 600,
+      "feed": "yellow_garnet",
+      "inputs": {
+        "yellow_garnet": 508000000,
+        "sulfuric_acid": 588000000
+      },
+      "outputs": {
+        "calcium_sulfate": 408000000,
+        "ferric_sulfate": 400000000,
+        "silicon_dioxide": 180000000,
+        "water": 108000000
+      }
+    },
+    {
+      "method": "sulfuric_acid_digest",
+      "ticks": 600,
+      "feed": "spessartine_garnet",
+      "inputs": {
+        "spessartine_garnet": 494814129,
+        "sulfuric_acid": 588000000
+      },
+      "outputs": {
+        "manganese_sulfate": 452814129,
+        "aluminium_sulfate": 342000000,
+        "silicon_dioxide": 180000000,
+        "water": 108000000
+      }
+    },
+    {
+      "method": "sulfate_calcination",
+      "ticks": 440,
+      "feed": "ferrous_sulfate",
+      "inputs": {
+        "ferrous_sulfate": 304000000
+      },
+      "outputs": {
+        "iron_oxide": 160000000,
+        "sulfur_dioxide": 64000000,
+        "sulfur_trioxide": 80000000
+      }
+    },
+    {
+      "method": "sulfate_calcination",
+      "ticks": 440,
+      "feed": "ferric_sulfate",
+      "inputs": {
+        "ferric_sulfate": 400000000
+      },
+      "outputs": {
+        "iron_oxide": 160000000,
+        "sulfur_trioxide": 240000000
+      }
+    },
+    {
+      "method": "sulfate_calcination",
+      "ticks": 440,
+      "feed": "magnesium_sulfate",
+      "inputs": {
+        "magnesium_sulfate": 120305500
+      },
+      "outputs": {
+        "magnesium_oxide": 40305500,
+        "sulfur_trioxide": 80000000
+      }
+    },
+    {
+      "method": "sulfate_calcination",
+      "ticks": 440,
+      "feed": "manganese_sulfate",
+      "inputs": {
+        "manganese_sulfate": 150938043
+      },
+      "outputs": {
+        "manganese_oxide": 70938043,
+        "sulfur_trioxide": 80000000
+      }
+    },
+    {
+      "method": "chloride_leach",
+      "ticks": 600,
+      "feed": "pollucite",
+      "inputs": {
+        "pollucite": 30555247900,
+        "hydrogen_chloride": 14600000000
+      },
+      "outputs": {
+        "caesium_chloride": 12630408900,
+        "sodium_chloride": 1170000000,
+        "rubidium_chloride": 604839000,
+        "aluminium_chloride": 13350000000,
+        "silicon_dioxide": 12000000000,
+        "water": 5400000000
+      }
+    },
+    {
+      "method": "calcium_reduction",
+      "ticks": 480,
+      "feed": "caesium_chloride",
+      "inputs": {
+        "caesium_chloride": 1347243616,
+        "calcium": 160000000
+      },
+      "outputs": {
+        "caesium": 1063243616,
+        "calcium_chloride": 444000000
+      }
+    },
+    {
+      "method": "calcium_reduction",
+      "ticks": 480,
+      "feed": "rubidium_chloride",
+      "inputs": {
+        "rubidium_chloride": 241935600,
+        "calcium": 40000000
+      },
+      "outputs": {
+        "rubidium": 170935600,
+        "calcium_chloride": 111000000
+      }
+    },
+    {
+      "method": "molten_salt_electrolysis",
+      "ticks": 560,
+      "feed": "calcium_chloride",
+      "inputs": {
+        "calcium_chloride": 111000000
+      },
+      "outputs": {
+        "calcium": 40000000,
+        "chlorine": 71000000
+      }
+    },
+    {
+      "method": "molten_salt_electrolysis",
+      "ticks": 560,
+      "feed": "sodium_chloride",
+      "inputs": {
+        "sodium_chloride": 117000000
+      },
+      "outputs": {
+        "sodium": 46000000,
+        "chlorine": 71000000
+      }
+    },
+    {
+      "method": "sodium_distillation",
+      "ticks": 560,
+      "feed": "potassium_chloride",
+      "inputs": {
+        "potassium_chloride": 74598300,
+        "sodium": 23000000
+      },
+      "outputs": {
+        "potassium": 39098300,
+        "sodium_chloride": 58500000
+      }
+    },
+    {
+      "method": "molten_salt_electrolysis",
+      "ticks": 560,
+      "feed": "lithium_chloride",
+      "inputs": {
+        "lithium_chloride": 84935000
+      },
+      "outputs": {
+        "lithium": 13935000,
+        "chlorine": 71000000
+      }
+    },
+    {
+      "method": "gas_electrolysis",
+      "ticks": 240,
+      "feed": "hydrogen_fluoride",
+      "inputs": {
+        "hydrogen_fluoride": 39996806
+      },
+      "outputs": {
+        "hydrogen": 2000000,
+        "fluorine": 37996806
+      }
+    },
+    {
+      "method": "acid_distillation",
+      "ticks": 520,
+      "feed": "niter",
+      "inputs": {
+        "niter": 202210310,
+        "sulfuric_acid": 98000000
+      },
+      "outputs": {
+        "nitric_acid": 126013710,
+        "potassium_sulfate": 174196600
+      }
+    },
+    {
+      "method": "nitric_acid_leach",
+      "ticks": 440,
+      "feed": "copper",
+      "inputs": {
+        "copper": 64000000,
+        "nitric_acid": 252027420
+      },
+      "outputs": {
+        "copper_nitrate": 188013710,
+        "nitrogen_dioxide": 92013710,
+        "water": 36000000
+      }
+    },
+    {
+      "method": "nitrate_calcination",
+      "ticks": 440,
+      "feed": "copper_nitrate",
+      "inputs": {
+        "copper_nitrate": 376027420
+      },
+      "outputs": {
+        "copper_oxide": 160000000,
+        "nitrogen_dioxide": 184027420,
+        "oxygen": 32000000
+      }
+    },
+    {
+      "method": "gas_absorption",
+      "ticks": 320,
+      "feed": "nitrogen_dioxide",
+      "inputs": {
+        "nitrogen_dioxide": 138020565,
+        "water": 18000000
+      },
+      "outputs": {
+        "nitric_acid": 126013710,
+        "nitric_oxide": 30006855
+      }
+    },
+    {
+      "method": "oxidize",
+      "ticks": 260,
+      "feed": "nitric_oxide",
+      "inputs": {
+        "nitric_oxide": 60013710,
+        "oxygen": 32000000
+      },
+      "outputs": {
+        "nitrogen_dioxide": 92013710
+      }
+    },
+    {
+      "method": "acid_leach",
+      "ticks": 360,
+      "feed": "lithium_carbonate",
+      "inputs": {
+        "lithium_carbonate": 73935000,
+        "hydrogen_chloride": 73000000
+      },
+      "outputs": {
+        "lithium_chloride": 84935000,
+        "carbon_dioxide": 44000000,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "acid_leach",
+      "ticks": 360,
+      "feed": "calcium_carbonate",
+      "inputs": {
+        "calcium_carbonate": 100000000,
+        "hydrogen_chloride": 73000000
+      },
+      "outputs": {
+        "calcium_chloride": 111000000,
+        "carbon_dioxide": 44000000,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "sodium_distillation",
+      "ticks": 560,
+      "feed": "sylvite",
+      "inputs": {
+        "sylvite": 74598300,
+        "sodium": 23000000
+      },
+      "outputs": {
+        "potassium": 39098300,
+        "sodium_chloride": 58500000
+      }
+    },
+    {
+      "method": "oxidative_roast",
+      "ticks": 400,
+      "feed": "gallite",
+      "inputs": {
+        "gallite": 790892000,
+        "oxygen": 416000000
+      },
+      "outputs": {
+        "copper_oxide": 320000000,
+        "gallium_oxide": 374892000,
+        "sulfur_dioxide": 512000000
+      }
+    },
+    {
+      "method": "carbon_reduction",
+      "ticks": 440,
+      "feed": "gallium_oxide",
+      "inputs": {
+        "gallium_oxide": 187446000,
+        "carbon": 36000000
+      },
+      "outputs": {
+        "gallium": 139446000,
+        "carbon_monoxide": 84000000
+      }
+    },
+    {
+      "method": "oxidative_roast",
+      "ticks": 460,
+      "feed": "germanite",
+      "inputs": {
+        "germanite": 3202520000,
+        "oxygen": 1664000000
+      },
+      "outputs": {
+        "copper_oxide": 2080000000,
+        "iron_oxide": 320000000,
+        "germanium_dioxide": 418520000,
+        "sulfur_dioxide": 2048000000
+      }
+    },
+    {
+      "method": "carbon_reduction",
+      "ticks": 440,
+      "feed": "germanium_dioxide",
+      "inputs": {
+        "germanium_dioxide": 104630000,
+        "carbon": 24000000
+      },
+      "outputs": {
+        "germanium": 72630000,
+        "carbon_monoxide": 56000000
+      }
+    },
+    {
+      "method": "oxidative_roast",
+      "ticks": 400,
+      "feed": "indium_sulfide",
+      "inputs": {
+        "indium_sulfide": 971272000,
+        "oxygen": 416000000
+      },
+      "outputs": {
+        "copper_oxide": 320000000,
+        "indium_oxide": 555272000,
+        "sulfur_dioxide": 512000000
+      }
+    },
+    {
+      "method": "carbon_reduction",
+      "ticks": 440,
+      "feed": "indium_oxide",
+      "inputs": {
+        "indium_oxide": 277636000,
+        "carbon": 36000000
+      },
+      "outputs": {
+        "indium": 229636000,
+        "carbon_monoxide": 84000000
+      }
+    },
+    {
+      "method": "sulfuric_acid_digest",
+      "ticks": 600,
+      "feed": "thortveitite",
+      "inputs": {
+        "thortveitite": 257911814,
+        "sulfuric_acid": 294000000
+      },
+      "outputs": {
+        "scandium_sulfate": 377911814,
+        "silicon_dioxide": 120000000,
+        "water": 54000000
+      }
+    },
+    {
+      "method": "sulfate_calcination",
+      "ticks": 440,
+      "feed": "scandium_sulfate",
+      "inputs": {
+        "scandium_sulfate": 377911814
+      },
+      "outputs": {
+        "scandium_oxide": 137911814,
+        "sulfur_trioxide": 240000000
+      }
+    },
+    {
+      "method": "fluoride_conversion",
+      "ticks": 480,
+      "feed": "scandium_oxide",
+      "inputs": {
+        "scandium_oxide": 137911814,
+        "hydrogen_fluoride": 119990418
+      },
+      "outputs": {
+        "scandium_fluoride": 203902232,
+        "water": 54000000
+      }
+    },
+    {
+      "method": "calcium_reduction",
+      "ticks": 600,
+      "feed": "scandium_fluoride",
+      "inputs": {
+        "scandium_fluoride": 203902232,
+        "calcium": 120000000
+      },
+      "outputs": {
+        "scandium": 89911814,
+        "fluorite": 233990418
+      }
+    },
+    {
+      "method": "oxidative_roast",
+      "ticks": 420,
+      "feed": "patronite",
+      "inputs": {
+        "patronite": 715766000,
+        "oxygen": 672000000
+      },
+      "outputs": {
+        "vanadium_pentoxide": 363766000,
+        "sulfur_dioxide": 1024000000
+      }
+    },
+    {
+      "method": "aluminothermy",
+      "ticks": 480,
+      "feed": "vanadium_pentoxide",
+      "inputs": {
+        "vanadium_pentoxide": 545649000,
+        "aluminium": 270000000
+      },
+      "outputs": {
+        "vanadium": 305649000,
+        "aluminium_oxide": 510000000
+      }
+    },
+    {
+      "method": "oxidative_roast",
+      "ticks": 420,
+      "feed": "rheniite",
+      "inputs": {
+        "rheniite": 1000828000,
+        "oxygen": 480000000
+      },
+      "outputs": {
+        "rhenium_heptoxide": 968828000,
+        "sulfur_dioxide": 512000000
+      }
+    },
+    {
+      "method": "hydrogen_reduction",
+      "ticks": 520,
+      "feed": "rhenium_heptoxide",
+      "inputs": {
+        "rhenium_heptoxide": 484414000,
+        "hydrogen": 14000000
+      },
+      "outputs": {
+        "rhenium": 372414000,
+        "water": 126000000
+      }
+    },
+    {
+      "method": "oxidative_roast",
+      "ticks": 360,
+      "feed": "laurite",
+      "inputs": {
+        "laurite": 165070000,
+        "oxygen": 96000000
+      },
+      "outputs": {
+        "ruthenium_dioxide": 133070000,
+        "sulfur_dioxide": 128000000
+      }
+    },
+    {
+      "method": "hydrogen_reduction",
+      "ticks": 420,
+      "feed": "ruthenium_dioxide",
+      "inputs": {
+        "ruthenium_dioxide": 133070000,
+        "hydrogen": 4000000
+      },
+      "outputs": {
+        "ruthenium": 101070000,
+        "water": 36000000
+      }
+    },
+    {
+      "method": "halide_electrolysis",
+      "ticks": 360,
+      "feed": "bromargyrite",
+      "inputs": {
+        "bromargyrite": 375544400
+      },
+      "outputs": {
+        "silver": 215736400,
+        "bromine": 159808000
+      }
+    },
+    {
+      "method": "halide_electrolysis",
+      "ticks": 360,
+      "feed": "iodargyrite",
+      "inputs": {
+        "iodargyrite": 469545340
+      },
+      "outputs": {
+        "silver": 215736400,
+        "iodine": 253808940
+      }
+    },
+    {
+      "method": "oxidative_roast",
+      "ticks": 420,
+      "feed": "lorandite",
+      "inputs": {
+        "lorandite": 686610190,
+        "oxygen": 192000000
+      },
+      "outputs": {
+        "thallium_oxide": 424767000,
+        "arsenic_trioxide": 197843190,
+        "sulfur_dioxide": 256000000
+      }
+    },
+    {
+      "method": "carbon_reduction",
+      "ticks": 460,
+      "feed": "thallium_oxide",
+      "inputs": {
+        "thallium_oxide": 424767000,
+        "carbon": 12000000
+      },
+      "outputs": {
+        "thallium": 408767000,
+        "carbon_monoxide": 28000000
+      }
+    },
+    {
+      "method": "calcium_reduction",
+      "ticks": 520,
+      "feed": "thorianite",
+      "inputs": {
+        "thorianite": 264037700,
+        "calcium": 80000000
+      },
+      "outputs": {
+        "thorium": 232037700,
+        "calcium_oxide": 112000000
+      }
+    },
+    {
+      "method": "acid_leach",
+      "ticks": 360,
+      "feed": "sodium_carbonate",
+      "inputs": {
+        "sodium_carbonate": 106000000,
+        "hydrogen_chloride": 73000000
+      },
+      "outputs": {
+        "sodium_chloride": 117000000,
+        "carbon_dioxide": 44000000,
+        "water": 18000000
+      }
+    },
+    {
+      "method": "sulfate",
+      "ticks": 360,
+      "feed": "potassium_sulfate",
+      "inputs": {
+        "potassium_sulfate": 174196600,
+        "barium_chloride": 208327000
+      },
+      "outputs": {
+        "potassium_chloride": 149196600,
+        "baryte": 233327000
+      }
+    },
+    {
+      "method": "acid_leach",
+      "ticks": 360,
+      "feed": "barium_sulfide",
+      "inputs": {
+        "barium_sulfide": 169327000,
+        "hydrogen_chloride": 73000000
+      },
+      "outputs": {
+        "barium_chloride": 208327000,
+        "hydrogen_sulfide": 34000000
+      }
+    },
+    {
+      "method": "molten_salt_electrolysis",
+      "ticks": 560,
+      "feed": "barium_chloride",
+      "inputs": {
+        "barium_chloride": 208327000
+      },
+      "outputs": {
+        "barium": 137327000,
+        "chlorine": 71000000
+      }
+    },
+    {
+      "method": "acid_leach",
+      "ticks": 360,
+      "feed": "strontium_sulfide",
+      "inputs": {
+        "strontium_sulfide": 119620000,
+        "hydrogen_chloride": 73000000
+      },
+      "outputs": {
+        "strontium_chloride": 158620000,
+        "hydrogen_sulfide": 34000000
+      }
+    },
+    {
+      "method": "molten_salt_electrolysis",
+      "ticks": 560,
+      "feed": "strontium_chloride",
+      "inputs": {
+        "strontium_chloride": 158620000
+      },
+      "outputs": {
+        "strontium": 87620000,
+        "chlorine": 71000000
+      }
+    }
+  ]
+}

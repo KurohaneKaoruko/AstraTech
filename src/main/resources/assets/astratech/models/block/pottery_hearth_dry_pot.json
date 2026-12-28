@@ -1,0 +1,7 @@
+{
+  "parent": "astratech:block/pottery_hearth_pot",
+  "textures": {
+    "body": "minecraft:block/clay",
+    "foot": "minecraft:block/light_gray_terracotta"
+  }
+}

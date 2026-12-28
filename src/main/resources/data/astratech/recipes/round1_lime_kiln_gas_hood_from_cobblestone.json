@@ -1,0 +1,8 @@
+{
+  "type": "astratech:mass_stonecutting",
+  "ingredient": {
+    "item": "minecraft:cobblestone"
+  },
+  "result": "astratech:lime_kiln_gas_hood",
+  "count": 1
+}

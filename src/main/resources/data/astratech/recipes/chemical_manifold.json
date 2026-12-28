@@ -1,0 +1,23 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "GKG",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "K": {
+      "item": "astratech:glass_cooler"
+    },
+    "G": {
+      "item": "astratech:ceramic_gas_path"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:chemical_manifold"
+  }
+}

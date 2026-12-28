@@ -1,0 +1,27 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "PWP",
+    "PVP",
+    "WS "
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "V": {
+      "item": "astratech:ceramic_vessel_prototype"
+    },
+    "S": {
+      "item": "astratech:controlled_absorber_core"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:hydrogen_chlorine_absorber"
+  }
+}

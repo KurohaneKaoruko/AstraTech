@@ -1,0 +1,17 @@
+{
+  "name": "原版金属与成形",
+  "icon": "minecraft:copper_ingot",
+  "category": "astratech:start",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "铁与金的来源$(br2)用原版冶炼获得铁锭、金锭$(br)，放入手动成形机，再选择$(br)板、杆或线。$(br2)手动施力即可加工，也可接$(br)入 FE 电源。$(br2)这些部件可以合成机器与附$(br)魔模块。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "余件回收$(br2)铁与金均可在成形机回收：$(br)2 板 → 1 锭$(br)4 杆 → 1 锭$(br)8 线 → 1 锭$(br2)选择回收配方，各需 20 次$(br)施力。凑齐整批才扣料；不$(br)足数量时保留原件。"
+    }
+  ],
+  "sortnum": 1,
+  "read_by_default": true
+}

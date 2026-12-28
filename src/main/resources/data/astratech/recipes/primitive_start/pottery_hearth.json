@@ -1,0 +1,7 @@
+{
+  "type": "astratech:primitive_shaped",
+  "category": "misc",
+  "pattern": ["FF"],
+  "key": {"F": {"item": "astratech:stone_flakes"}},
+  "result": {"item": "astratech:pottery_hearth"}
+}

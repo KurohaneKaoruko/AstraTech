@@ -1,0 +1,35 @@
+{
+  "parent": "astratech:fired_lining",
+  "display": {
+    "icon": {
+      "item": "astratech:kiln_bricks"
+    },
+    "title": {
+      "translate": "advancement.astratech.kiln_lining.title"
+    },
+    "description": {
+      "translate": "advancement.astratech.kiln_lining.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "kiln_bricks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "astratech:kiln_bricks"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "astratech:reduction_kiln"
+    ],
+    "experience": 3
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Refining routes",
+  "icon": "astratech:malachite_ore",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Green malachite$(br2)Crush and sort it.$(br)Calcine the green$(br)concentrate to get$(br)copper oxide, CO2$(br)and water.$(br2)Run the oxide with$(br)charcoal for copper.$(br)Collect gas, ash and$(br)excess carbon too."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Gas supply$(br2)Split purified water$(br)in the furnace. Take$(br)hydrogen and oxygen.$(br2)Roast sphalerite$(br)with oxygen. Collect$(br)SO2, then reduce$(br)zinc oxide with C.$(br)Ni and Co oxides$(br)need hydrogen."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Other lines$(br2)Quartz to silicon.$(br)Calcite to lime.$(br)Crushed salt ore$(br)to brine prep.$(br)Crushed tin ore to$(br)the gravity bench,$(br)then the retort.$(br)Hematite and iron$(br)oxide to the steel$(br)retort."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Saving roast gas$(br2)Oxidize SO2 with O2.$(br)Feed SO3 and water$(br)to make acid.$(br2)Digest scheelite$(br)with sulfuric acid.$(br)Dry tungstic acid.$(br)Reduce WO3 with$(br)hydrogen for W."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Lithium and REE$(br2)Heat spodumene.$(br)Bake with acid.$(br)Use soda ash on$(br)lithium sulfate.$(br2)Digest monazite$(br)with sulfuric acid.$(br)Calcine the sulfate$(br)and recover SO3."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Titanium and Zr$(br2)Calcine magnesite.$(br)Reduce with silicon.$(br)Use Mg on rutile$(br)or baddeleyite.$(br)Recover MgO.$(br2)Sinter zircon with$(br)quicklime. Heat$(br)anatase or brookite$(br)to obtain rutile."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Acids and alkalis$(br2)Use sulfuric acid$(br)on fluorite for HF$(br)or on sylvite for$(br)potassium sulfate.$(br2)Heat trona, natron$(br)or nahcolite for$(br)soda ash. Add it$(br)to anglesite to get$(br)lead carbonate."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Other mods$(br2)Hover to check the$(br)mineral and mass.$(br)Crush ore, then sort.$(br)Assayed dust may$(br)go from crusher$(br)to furnace.$(br2)Sylvite is KCl.$(br)Halite is NaCl."
+    }
+  ],
+  "sortnum": 19,
+  "read_by_default": true
+}

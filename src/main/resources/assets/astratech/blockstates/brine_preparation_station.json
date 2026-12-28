@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astratech:block/brine_preparation_station"
+    },
+    "facing=east": {
+      "model": "astratech:block/brine_preparation_station",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astratech:block/brine_preparation_station",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astratech:block/brine_preparation_station",
+      "y": 270
+    }
+  }
+}

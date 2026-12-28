@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astratech:block/calcite_acid_reactor"
+    },
+    "facing=east": {
+      "model": "astratech:block/calcite_acid_reactor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astratech:block/calcite_acid_reactor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astratech:block/calcite_acid_reactor",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "astratech:mass_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    }
+  ],
+  "result": {
+    "nbt": "{\"astratech:composition\":{\"aluminium\":108000000000L,\"silicon\":112000000000L,\"oxygen\":224320000000L,\"carbon\":288000000L,\"hydrogen\":40000000L},\"title\":\"Uranium Processing Notes\",\"author\":\"AstraTech\",\"generation\":2,\"resolved\":true,\"pages\":[\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.scope\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.recipe\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.prospecting\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.assay\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.flow\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.crusher_parts\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.crusher_lower\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.crusher_middle\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.crusher_upper\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.crusher_work\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.crushed\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.bench_build\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.bench_work\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.concentrate\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.tailings\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.balance\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.blockers\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.recovery\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.invalid\\\"}\",\"{\\\"translate\\\":\\\"book.astratech.uranium_processing.boundary\\\"}\"],\"display\":{\"Name\":\"{\\\"translate\\\":\\\"item.astratech.uranium_processing_notes\\\"}\"}}",
+    "item": "minecraft:written_book"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "patchouli"
+    }
+  ]
+}

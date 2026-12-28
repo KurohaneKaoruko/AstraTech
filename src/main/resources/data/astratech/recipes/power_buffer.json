@@ -1,0 +1,27 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PWP",
+    "WBW",
+    "PIP"
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:copper_plate"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "astratech:kiln_bricks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:power_buffer"
+  }
+}

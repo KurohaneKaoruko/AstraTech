@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#astratech:uraninite_biomes",
+  "features": "astratech:uraninite_granite_contact_vein",
+  "step": "underground_ores"
+}

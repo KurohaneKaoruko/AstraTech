@@ -1,0 +1,27 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "W W",
+    "PVP",
+    "PGP"
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "V": {
+      "item": "astratech:ceramic_vessel_prototype"
+    },
+    "G": {
+      "item": "astratech:ceramic_gas_path"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:cell_liquor_carbonator"
+  }
+}

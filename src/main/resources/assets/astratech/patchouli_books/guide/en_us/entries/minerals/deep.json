@@ -1,0 +1,17 @@
+{
+  "name": "Deep rocks and iron",
+  "icon": "minecraft:deepslate",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Deep dark rocks$(br)Y -56 ~ 6$(br2)Millerite$(br)Ilmenite$(br)Chromite$(br)Baddeleyite$(br)Pentlandite"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Banded iron$(br)Y -47 ~ 25$(br2)Magnetite"
+    }
+  ],
+  "sortnum": 24,
+  "read_by_default": true
+}

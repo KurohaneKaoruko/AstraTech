@@ -1,0 +1,112 @@
+{
+  "name": "Your first workshop",
+  "icon": "astratech:reduction_kiln",
+  "category": "astratech:start",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "AstraTech$(br)First Copper$(br2)Fire clay and sand$(br)into kiln linings. Build a$(br) reduction kiln. Use 4$(br)raw copper and 1$(br)charcoal for your$(br)first ingots.$(br2)Press K to view the$(br)technology tree."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Lining bricks$(br2)2 clay balls + 1 sand$(br)→ 4 unfired bricks.$(br2)Sand or red sand$(br)works.$(br2)Fire on a lit campfire$(br)for 10 seconds.$(br)Arrange 4 fired$(br)bricks in a square to$(br)make 1 lining block."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Material list$(br2)Make 32 lining blocks:$(br)24 for the kiln shell,$(br)8 for the controller.$(br2)Lining needs 64 clay$(br)balls + 32 sand.$(br2)Controller: surround$(br)1 furnace with 8 lining$(br) blocks."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Kiln top views$(br)Front is up.$(br)B lining · C controller$(br). air$(br2)Base: BBB / BBB / BBB$(br)Middle: BCB / B.B /$(br)BBB$(br)Top: BBB / B.B / BBB$(br2)C faces out. Rotate$(br)the whole layout$(br)together."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Locate the two air$(br)cells$(br2)The chamber is 1$(br)block behind the$(br)controller.$(br2)The flue is directly$(br)above the chamber.$(br2)Both must be air. The$(br)entire 3×3 floor lies$(br)one block below the$(br)chamber."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Open and insert$(br2)Empty-hand$(br)right-click opens the$(br)controller screen.$(br2)Hold raw copper or$(br)charcoal and$(br)right-click the$(br)controller to insert it.$(br) The charcoal$(br)reductant tag is$(br)currently charcoal$(br)only."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Collect or cancel$(br2)Take ingots and slag$(br)from the output slots.$(br2)Sneak-click$(br)empty-handed to$(br)cancel and return all$(br) stored items.$(br2)Inputs are consumed$(br)only at batch$(br)completion."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "First copper batch$(br2)4 raw copper + 1$(br)charcoal$(br)20 seconds$(br)→ 4 copper ingots + 1$(br) copper slag$(br2)Use charcoal, not$(br)coal. Leave room in$(br)both output slots and$(br) collect both$(br)products for the$(br)inventory milestone."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Outputs and pauses$(br2)Hoppers insert feed$(br)and charcoal, and$(br)extract ingots and$(br)slag.$(br2)A full output pauses$(br)work. A broken shell$(br)cancels progress.$(br)Unfinished batches$(br)keep their inputs."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Mass basis$(br2)A full material block is$(br) 1 m³ at its reference$(br) density.$(br2)A copper ingot is 1/9$(br)of a copper block.$(br2)Item tooltips show the$(br) mass of each$(br)element."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Verified kiln ledger$(br2)Inputs: 5808 kg$(br)Copper ingots: 4032$(br)kg$(br)Slag: 390 kg$(br)Exhaust: 1386 kg$(br2)4032 + 390 + 1386 =$(br)5808. The exhaust is$(br)recorded in the$(br)dimension atmosphere$(br)ledger, not an item$(br)slot."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Byproduct account$(br2)Game model:$(br)raw copper = CuO +$(br)quartz;$(br)charcoal = carbon +$(br)silica ash.$(br2)Other matter enters$(br)slag or the$(br)dimension's exhaust$(br)ledger."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Alpha model limits$(br2)The lining uses a dry$(br)silica/alumina$(br)approximation;$(br)campfire firing is$(br)modeled as an$(br)external heat source.$(br2)These are game$(br)ledger assumptions,$(br)not real production$(br)or engineering$(br)parameters."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Repair by coordinates$(br2)Structure messages$(br)give the first bad$(br)block's world X, Y, Z.$(br2)Fix that block, then$(br)check again. Chamber$(br)and flue errors name$(br) different cells.$(br2)Unloaded? Approach$(br)the kiln."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "First Forming Press$(br2)A copper ingot$(br)reveals the recipe.$(br2)Place iron, copper$(br)and iron across each$(br) of the top two rows.$(br)Fill the bottom row$(br)with 3 kiln lining$(br)blocks."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Copper, iron, gold$(br2)1 ingot → 2 plates$(br)1 ingot → 4 rods$(br)1 rod → 2 wires$(br2)Plate: 20 strokes.$(br)Rod or wire: 10.$(br)Metals stay separate;$(br) all routes conserve$(br)mass."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Shape by hand$(br2)Insert feed, choose$(br)shape, hold Apply$(br)Force. Release to$(br)pause; waiting does no$(br) work.$(br2)Plate: 20 strokes.$(br)Rod/wire: 10.$(br2)Feed is spent at$(br)completion. Shape$(br)changes reset work."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Unlock the reusable$(br)forming crank$(br2)Collect a plate, rod$(br)and wire to reveal its$(br) recipe. Craft it with 1$(br) copper plate, 1$(br)copper rod, 2 copper$(br) wires and 2 iron$(br)ingots."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use the crank$(br2)Hold it in your$(br)offhand while$(br)operating the forming$(br) press. Each$(br)accepted action$(br)advances 2 strokes$(br)instead of 1.$(br2)It is reusable and$(br)does not wear. The$(br)milestone requires a$(br)real doubled action."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Workshop milestones$(br2)Open a complete kiln.$(br)Watch its screen$(br)within 8 blocks as a$(br)batch finishes to$(br)record reduction.$(br2)Missed it? Run$(br)another batch.$(br)Copper and Slag$(br)checks inventory."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Solid canister$(br2)Press 1 iron nugget$(br)for 10 strokes.$(br2)Hold a solid element$(br)(g or kg) in the other$(br)hand. Use to fill up to$(br)64 kg of one batch.$(br2)Free the other hand.$(br)Sneak-use to take a$(br)stack, kg first."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Choosing Materials$(br2)Use iron, copper or$(br)gold ingots to form$(br)metal parts.$(br2)For recipes by mass,$(br)check the grams or$(br)kilograms in the$(br)tooltip. Use these$(br)units for silicon too."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:lining_mix",
+      "title": "Unfired lining"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:reduction_kiln",
+      "title": "Reduction kiln"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:field_notes",
+      "title": "Handbook"
+    }
+  ],
+  "sortnum": 0,
+  "read_by_default": true
+}

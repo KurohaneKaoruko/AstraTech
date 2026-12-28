@@ -1,0 +1,23 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "building",
+  "pattern": [
+    "IJI",
+    " K "
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "J": {
+      "item": "astratech:crusher_jaw"
+    },
+    "K": {
+      "item": "astratech:forming_crank"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:crusher_drive"
+  }
+}

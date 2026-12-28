@@ -1,0 +1,24 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "building",
+  "pattern": [
+    "IPI",
+    "PRP",
+    "IPR"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "astratech:copper_plate"
+    },
+    "R": {
+      "item": "astratech:copper_rod"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:fluid_tank"
+  }
+}

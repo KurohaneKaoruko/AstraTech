@@ -1,0 +1,17 @@
+{
+  "name": "Evaporites and niter",
+  "icon": "astratech:niter_ore",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Desert salt beds$(br)Y 14 ~ 65$(br2)Gypsum$(br)Anhydrite$(br)Sylvite$(br)Celestine$(br)Trona$(br)Nahcolite$(br)Natron$(br)Borax$(br)Kernite"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Niter and potassium$(br)Desert salt beds$(br)Y 14 ~ 65$(br2)Niter plus H2SO4$(br)gives nitric acid$(br)and K sulfate.$(br2)Use Na on sylvite$(br)or KCl for K and$(br)NaCl. A stick$(br)selects the route."
+    }
+  ],
+  "sortnum": 27,
+  "read_by_default": true
+}

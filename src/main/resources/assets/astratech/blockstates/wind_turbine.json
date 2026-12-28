@@ -1,0 +1,24 @@
+{
+  "multipart": [
+    {"when":{"facing":"north"},"apply":{"model":"astratech:block/wind_turbine"}},
+    {"when":{"facing":"north","rotation":"0"},"apply":{"model":"astratech:block/wind_turbine_rotor"}},
+    {"when":{"facing":"north","rotation":"1"},"apply":{"model":"astratech:block/wind_turbine_rotor_swept"}},
+    {"when":{"facing":"north","rotation":"2"},"apply":{"model":"astratech:block/wind_turbine_rotor_quarter"}},
+    {"when":{"facing":"north","rotation":"3"},"apply":{"model":"astratech:block/wind_turbine_rotor_return"}},
+    {"when":{"facing":"east"},"apply":{"model":"astratech:block/wind_turbine","y":90}},
+    {"when":{"facing":"east","rotation":"0"},"apply":{"model":"astratech:block/wind_turbine_rotor","y":90}},
+    {"when":{"facing":"east","rotation":"1"},"apply":{"model":"astratech:block/wind_turbine_rotor_swept","y":90}},
+    {"when":{"facing":"east","rotation":"2"},"apply":{"model":"astratech:block/wind_turbine_rotor_quarter","y":90}},
+    {"when":{"facing":"east","rotation":"3"},"apply":{"model":"astratech:block/wind_turbine_rotor_return","y":90}},
+    {"when":{"facing":"south"},"apply":{"model":"astratech:block/wind_turbine","y":180}},
+    {"when":{"facing":"south","rotation":"0"},"apply":{"model":"astratech:block/wind_turbine_rotor","y":180}},
+    {"when":{"facing":"south","rotation":"1"},"apply":{"model":"astratech:block/wind_turbine_rotor_swept","y":180}},
+    {"when":{"facing":"south","rotation":"2"},"apply":{"model":"astratech:block/wind_turbine_rotor_quarter","y":180}},
+    {"when":{"facing":"south","rotation":"3"},"apply":{"model":"astratech:block/wind_turbine_rotor_return","y":180}},
+    {"when":{"facing":"west"},"apply":{"model":"astratech:block/wind_turbine","y":270}},
+    {"when":{"facing":"west","rotation":"0"},"apply":{"model":"astratech:block/wind_turbine_rotor","y":270}},
+    {"when":{"facing":"west","rotation":"1"},"apply":{"model":"astratech:block/wind_turbine_rotor_swept","y":270}},
+    {"when":{"facing":"west","rotation":"2"},"apply":{"model":"astratech:block/wind_turbine_rotor_quarter","y":270}},
+    {"when":{"facing":"west","rotation":"3"},"apply":{"model":"astratech:block/wind_turbine_rotor_return","y":270}}
+  ]
+}

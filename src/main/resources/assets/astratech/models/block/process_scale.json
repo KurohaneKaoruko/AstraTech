@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle":"astratech:block/process_scale",
+    "foot":"astratech:block/workshop_foot",
+    "case":"astratech:block/process_scale",
+    "grille":"astratech:block/standardization_machine_side",
+    "dial":"astratech:block/standardization_machine_front",
+    "bronze":"astratech:block/workshop_brass",
+    "guide":"astratech:block/workshop_copper",
+    "plate":"astratech:block/manual_forming_platen",
+    "steel":"astratech:block/workshop_steel",
+    "socket":"astratech:block/workshop_socket"
+  },
+  "display":{"gui":{"rotation":[25,212,0],"scale":[0.67,0.67,0.67]}},
+  "elements":[
+    {"name":"cast foot","from":[0,0,0],"to":[16,2,16],"faces":{"down":{"texture":"#foot","cullface":"down"},"up":{"texture":"#foot"},"north":{"texture":"#foot"},"east":{"texture":"#foot"},"south":{"texture":"#foot"},"west":{"texture":"#foot"}}},
+    {"name":"scale housing","from":[1,2,1],"to":[15,8,15],"faces":{"up":{"texture":"#steel"},"north":{"texture":"#case"},"east":{"texture":"#grille"},"south":{"texture":"#case"},"west":{"texture":"#grille"}}},
+    {"name":"dial bezel","from":[4,3,0],"to":[12,8,1],"faces":{"north":{"texture":"#dial","uv":[4,5,12,10]},"up":{"texture":"#bronze"},"down":{"texture":"#bronze"},"east":{"texture":"#bronze"},"west":{"texture":"#bronze"}}},
+    {"name":"rear coupling","from":[4,3,15],"to":[12,8,16],"faces":{"south":{"texture":"#socket","uv":[4,5,12,10]},"up":{"texture":"#steel"},"down":{"texture":"#steel"},"east":{"texture":"#steel"},"west":{"texture":"#steel"}}},
+    {"name":"lower bearing","from":[4,8,4],"to":[12,10,12],"faces":{"up":{"texture":"#bronze"},"north":{"texture":"#bronze"},"east":{"texture":"#bronze"},"south":{"texture":"#bronze"},"west":{"texture":"#bronze"}}},
+    {"name":"load stem","from":[6,10,6],"to":[10,13,10],"faces":{"north":{"texture":"#guide"},"east":{"texture":"#guide"},"south":{"texture":"#guide"},"west":{"texture":"#guide"}}},
+    {"name":"pan cradle","from":[2,13,2],"to":[14,14,14],"faces":{"down":{"texture":"#steel"},"north":{"texture":"#steel"},"east":{"texture":"#steel"},"south":{"texture":"#steel"},"west":{"texture":"#steel"}}},
+    {"name":"weighing platform","from":[0,14,0],"to":[16,16,16],"faces":{"up":{"texture":"#plate"},"down":{"texture":"#steel"},"north":{"texture":"#bronze"},"east":{"texture":"#bronze"},"south":{"texture":"#bronze"},"west":{"texture":"#bronze"}}}
+  ]
+}

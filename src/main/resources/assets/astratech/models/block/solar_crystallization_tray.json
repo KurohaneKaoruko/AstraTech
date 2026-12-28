@@ -1,0 +1,51 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/terracotta",
+    "body": "minecraft:block/terracotta",
+    "edge": "minecraft:block/iron_block"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0], "to": [16, 2, 16],
+      "faces": {
+        "down": {"texture": "#body", "cullface": "down"},
+        "up": {"texture": "#body"},
+        "north": {"texture": "#body"}, "south": {"texture": "#body"},
+        "west": {"texture": "#body"}, "east": {"texture": "#body"}
+      }
+    },
+    {
+      "from": [0, 2, 0], "to": [16, 5, 2],
+      "faces": {
+        "up": {"texture": "#edge"}, "down": {"texture": "#body"},
+        "north": {"texture": "#body"}, "south": {"texture": "#body"},
+        "west": {"texture": "#body"}, "east": {"texture": "#body"}
+      }
+    },
+    {
+      "from": [0, 2, 14], "to": [16, 5, 16],
+      "faces": {
+        "up": {"texture": "#edge"}, "down": {"texture": "#body"},
+        "north": {"texture": "#body"}, "south": {"texture": "#body"},
+        "west": {"texture": "#body"}, "east": {"texture": "#body"}
+      }
+    },
+    {
+      "from": [0, 2, 2], "to": [2, 5, 14],
+      "faces": {
+        "up": {"texture": "#edge"}, "down": {"texture": "#body"},
+        "north": {"texture": "#body"}, "south": {"texture": "#body"},
+        "west": {"texture": "#body"}, "east": {"texture": "#body"}
+      }
+    },
+    {
+      "from": [14, 2, 2], "to": [16, 5, 14],
+      "faces": {
+        "up": {"texture": "#edge"}, "down": {"texture": "#body"},
+        "north": {"texture": "#body"}, "south": {"texture": "#body"},
+        "west": {"texture": "#body"}, "east": {"texture": "#body"}
+      }
+    }
+  ]
+}

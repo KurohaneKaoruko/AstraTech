@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#astratech:lode/oxidized",
+  "features": "astratech:lode/hydrozincite",
+  "step": "underground_ores"
+}

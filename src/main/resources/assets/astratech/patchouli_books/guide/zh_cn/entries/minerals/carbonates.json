@@ -1,0 +1,17 @@
+{
+  "name": "碳酸盐岩带",
+  "icon": "minecraft:calcite",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "碳酸盐岩带$(br)Y -12 ~ 64$(br2)闪锌矿$(br)方铅矿$(br)菱锰矿$(br)白钨矿$(br)菱镁矿$(br)萤石$(br)重晶石$(br)菱锶矿$(br)硫镉矿"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "碳酸盐岩带$(br)Y -12 ~ 64$(br2)钼钙矿$(br)毒重石"
+    }
+  ],
+  "sortnum": 22,
+  "read_by_default": true
+}

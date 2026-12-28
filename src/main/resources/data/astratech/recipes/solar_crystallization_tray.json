@@ -1,0 +1,20 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    " V "
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "V": {
+      "item": "astratech:ceramic_vessel_prototype"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:solar_crystallization_tray"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IRI",
+    "PRP",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "astratech:copper_rod"
+    },
+    "P": {
+      "item": "astratech:copper_plate"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:wind_turbine"
+  }
+}

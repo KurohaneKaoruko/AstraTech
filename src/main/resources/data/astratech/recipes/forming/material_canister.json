@@ -1,0 +1,12 @@
+{
+  "type": "astratech:manual_forming",
+  "ingredient": {
+    "item": "minecraft:iron_nugget"
+  },
+  "input_count": 1,
+  "result": {
+    "count": 1,
+    "item": "astratech:material_canister"
+  },
+  "strokes": 10
+}

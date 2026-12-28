@@ -1,0 +1,4 @@
+{
+  "parent": "astratech:block/reduction_kiln",
+  "textures": { "front": "minecraft:block/furnace_front_on" }
+}

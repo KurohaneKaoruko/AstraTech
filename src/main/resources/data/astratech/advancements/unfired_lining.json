@@ -1,0 +1,34 @@
+{
+  "parent": "astratech:root",
+  "display": {
+    "icon": {
+      "item": "astratech:lining_mix"
+    },
+    "title": {
+      "translate": "advancement.astratech.unfired_lining.title"
+    },
+    "description": {
+      "translate": "advancement.astratech.unfired_lining.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "lining_mix": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "astratech:lining_mix"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "astratech:fired_lining"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "astratech:mass_shaped",
+  "pattern": [
+    "P P",
+    "RIR"
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "R": {
+      "item": "astratech:copper_rod"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:gravity_separation_bench"
+  }
+}

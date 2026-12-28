@@ -1,0 +1,25 @@
+{
+  "name": "Impurity separation",
+  "icon": "astratech:impurity_separator",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Material separator$(br2)Stonecut 1 kiln lining$(br)block for the$(br)controller.$(br2)Use 3 barrels, 1 oak$(br)fence, 1 cauldron and$(br) 1 oak slab.$(br2)C faces you. Rows go$(br)back from C. Rotate$(br)all layers together."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Controller layer$(br)C controller · F oak$(br)fence$(br). unused$(br2). C .$(br). F .$(br). . .$(br). . .$(br2)C faces you. Unused$(br)cells need not be air."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "One layer below C$(br)B barrel · T cauldron$(br)S oak slab · . unused$(br2). . .$(br). B .$(br)B T B$(br). S .$(br2)Keep each support in$(br)its shown position."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Separate batches$(br2)Right-click: insert.$(br)Empty hand: work.$(br)Sneak-click: collect.$(br)Cooldown: 20 ticks.$(br2)Elements: g/kg units.$(br)Other batches stay$(br)in separate batches.$(br)Mixtures stay mixed.$(br)Full outputs keep$(br)feed."
+    }
+  ],
+  "sortnum": 7,
+  "read_by_default": true
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Oxidation zones",
+  "icon": "astratech:malachite_ore",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cuprite to working copper$(br2)Crush and gravity-sort cuprite, then reduce with charcoal in the mineral furnace. Six ore blocks yield 1036.8 kg of recovered copper. Keep every tail and gas.$(br2)Select Casting copper on the scale. Add the six copper batches, dose 1008 kg and sneak-use to unload the 28.8 kg tail."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Empty the component workstation and select Recovered copper casting. Feed only the copper dose. Supply 2560 FE, then collect a copper ingot for normal forming.$(br2)One ingot makes four rods in ten press strokes. Three rods and two iron ingots make a shaft for hand-drive and generator lines."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Oxidized outcrops$(br)Y 32 ~ 94$(br2)Malachite$(br)Azurite$(br)Cuprite$(br)Tenorite$(br)Smithsonite$(br)Cerussite$(br)Spherocobaltite$(br)Chalcanthite$(br)Brochantite"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Oxidized outcrops$(br)Y 32 ~ 94$(br2)Hydrozincite$(br)Anglesite$(br)Stolzite$(br)Wulfenite$(br)Native Selenium"
+    }
+  ],
+  "sortnum": 23,
+  "read_by_default": true
+}

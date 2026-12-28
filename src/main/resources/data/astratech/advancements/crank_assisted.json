@@ -1,0 +1,24 @@
+{
+  "parent": "astratech:copper_forms",
+  "display": {
+    "icon": {
+      "item": "astratech:forming_crank"
+    },
+    "title": {
+      "translate": "advancement.astratech.crank_assisted.title"
+    },
+    "description": {
+      "translate": "advancement.astratech.crank_assisted.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "assisted_stroke": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 5
+  }
+}

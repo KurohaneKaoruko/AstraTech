@@ -1,0 +1,13 @@
+{
+  "name": "Nether hot springs",
+  "icon": "minecraft:basalt",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Nether vents$(br)Y 16 ~ 116$(br2)Native Sulfur"
+    }
+  ],
+  "sortnum": 29,
+  "read_by_default": true
+}

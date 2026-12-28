@@ -1,0 +1,195 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "rotation": "0"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "rotation": "1"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "rotation": "2"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "rotation": "3"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "rotation": "0"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "rotation": "1"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "rotation": "2"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "rotation": "3"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "rotation": "0"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "rotation": "1"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "rotation": "2"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "rotation": "3"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "rotation": "0"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "rotation": "1"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "rotation": "2"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "rotation": "3"
+      },
+      "apply": {
+        "model": "astratech:block/water_wheel_rotor_3",
+        "y": 270
+      }
+    }
+  ]
+}

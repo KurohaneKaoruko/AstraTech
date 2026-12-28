@@ -1,0 +1,18 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "S S",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "astratech:forged_steel_frame"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:steel_structure_block"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "浅部氧化带",
+  "icon": "astratech:malachite_ore",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "赤铜矿接入铜加工$(br2)颚破、重选赤铜矿，矿物电炉加木炭还原。六块矿石得到1036.8 kg回收铜，保留所有气体和尾料。$(br2)工艺秤选择铸锭铜档，依次加入六份铜料，分出1008 kg；潜行空手取回28.8 kg余铜。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "清空工程零件加工台，选择回收铜浇铸，只装铜主料。消耗2560 FE，收取铜锭，可接入常用成形路线。$(br2)一锭压十次得到四根铜杆。三根铜杆与两个铁锭装成传动轴，接入手摇动力机和发电机。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "浅部氧化带$(br)Y 32 ~ 94$(br2)孔雀石$(br)蓝铜矿$(br)赤铜矿$(br)黑铜矿$(br)菱锌矿$(br)白铅矿$(br)菱钴矿$(br)胆矾$(br)水胆矾"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "浅部氧化带$(br)Y 32 ~ 94$(br2)水锌矿$(br)铅矾$(br)钨铅矿$(br)钼铅矿$(br)自然硒"
+    }
+  ],
+  "sortnum": 23,
+  "read_by_default": true
+}

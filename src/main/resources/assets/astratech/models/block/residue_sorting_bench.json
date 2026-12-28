@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "astratech:block/residue_sorting_bench",
+    "side": "astratech:block/residue_sorting_bench_side",
+    "top": "astratech:block/residue_sorting_bench_top"
+  }
+}

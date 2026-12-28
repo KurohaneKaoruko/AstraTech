@@ -1,0 +1,9 @@
+{
+  "textures": {"rock": "minecraft:block/stone", "particle": "minecraft:block/stone"},
+  "elements": [
+    {"from": [4, 4, 5], "to": [12, 11, 11], "faces": {"up": {"texture": "#rock"}, "down": {"texture": "#rock"}, "north": {"texture": "#rock"}, "south": {"texture": "#rock"}, "east": {"texture": "#rock"}, "west": {"texture": "#rock"}}},
+    {"from": [6, 11, 6], "to": [10, 13, 10], "faces": {"up": {"texture": "#rock"}, "north": {"texture": "#rock"}, "south": {"texture": "#rock"}, "east": {"texture": "#rock"}, "west": {"texture": "#rock"}}},
+    {"from": [3, 6, 6], "to": [13, 9, 10], "faces": {"up": {"texture": "#rock"}, "down": {"texture": "#rock"}, "north": {"texture": "#rock"}, "south": {"texture": "#rock"}, "east": {"texture": "#rock"}, "west": {"texture": "#rock"}}}
+  ],
+  "display": {"gui": {"rotation": [25, 35, 5], "scale": [1.1, 1.1, 1.1]}, "ground": {"translation": [0, 3, 0], "scale": [0.5, 0.5, 0.5]}, "firstperson_righthand": {"rotation": [0, -35, 0], "scale": [0.7, 0.7, 0.7]}, "thirdperson_righthand": {"scale": [0.6, 0.6, 0.6]}}
+}

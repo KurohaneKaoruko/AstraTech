@@ -1,0 +1,17 @@
+{
+  "name": "沉积岩与风化壳",
+  "icon": "minecraft:terracotta",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "沉积岩层$(br)Y -5 ~ 49$(br2)菱铁矿$(br)软锰矿$(br)白云石$(br)氟磷灰石$(br)硫钴矿"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "热带风化壳$(br)Y 48 ~ 125$(br2)针铁矿$(br)铝土矿$(br)一水软铝石$(br)高岭石$(br)纤铁矿$(br)一水硬铝石"
+    }
+  ],
+  "sortnum": 26,
+  "read_by_default": true
+}

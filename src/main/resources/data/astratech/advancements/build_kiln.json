@@ -1,0 +1,32 @@
+{
+  "parent": "astratech:kiln_lining",
+  "display": {
+    "icon": {
+      "item": "astratech:reduction_kiln"
+    },
+    "title": {
+      "translate": "advancement.astratech.build_kiln.title"
+    },
+    "description": {
+      "translate": "advancement.astratech.build_kiln.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "astratech:reduction_kiln"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 5
+  }
+}

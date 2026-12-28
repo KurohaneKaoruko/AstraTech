@@ -1,0 +1,12 @@
+{
+  "type": "astratech:manual_forming",
+  "ingredient": {
+    "item": "astratech:copper_rod"
+  },
+  "input_count": 1,
+  "result": {
+    "count": 2,
+    "item": "astratech:copper_wire"
+  },
+  "strokes": 10
+}

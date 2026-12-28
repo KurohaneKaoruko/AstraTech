@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#astratech:hematite_biomes",
+  "features": "astratech:hematite_granite_contact_vein",
+  "step": "underground_ores"
+}

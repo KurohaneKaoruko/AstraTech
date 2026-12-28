@@ -1,0 +1,8 @@
+{
+  "type": "astratech:mass_stonecutting",
+  "ingredient": {
+    "item": "minecraft:cobblestone"
+  },
+  "result": "astratech:calcite_lime_kiln",
+  "count": 1
+}

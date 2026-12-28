@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "brick": "astratech:block/calcite_lime_kiln_side",
+    "copper": "astratech:block/workshop_copper",
+    "door": "astratech:block/calcite_lime_kiln_front",
+    "fire": "astratech:block/kiln_bricks",
+    "iron": "minecraft:block/anvil",
+    "lid": "astratech:block/calcite_lime_kiln_top",
+    "rock": "minecraft:block/andesite",
+    "steel": "astratech:block/workshop_steel",
+    "strap": "astratech:block/workshop_strap",
+    "stud": "astratech:block/workshop_stud",
+    "particle": "astratech:block/calcite_lime_kiln_side"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        27,
+        212,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.63,
+        0.63,
+        0.63
+      ]
+    }
+  },
+  "elements": [
+    {"name": "refractory lining", "from": [0, 0, 3], "to": [16, 16, 16], "faces": {"down": {"texture": "#rock", "uv": [0, 0, 16, 13], "cullface": "down"}, "up": {"texture": "#lid", "uv": [0, 3, 16, 16], "cullface": "up"}, "south": {"texture": "#fire", "uv": [0, 0, 16, 16], "cullface": "south"}, "east": {"texture": "#fire", "uv": [0, 0, 13, 16], "cullface": "east"}, "west": {"texture": "#fire", "uv": [3, 0, 16, 16], "cullface": "west"}}},
+    {"name": "front bricks", "from": [0, 0, 2], "to": [16, 16, 3], "faces": {"down": {"texture": "#brick", "uv": [0, 13, 16, 14], "cullface": "down"}, "up": {"texture": "#brick", "uv": [0, 2, 16, 3], "cullface": "up"}, "north": {"texture": "#brick", "uv": [0, 0, 16, 16]}, "east": {"texture": "#brick", "uv": [13, 0, 14, 16], "cullface": "east"}, "west": {"texture": "#brick", "uv": [2, 0, 3, 16], "cullface": "west"}}},
+    {"name": "fire door", "from": [2, 2, 1], "to": [14, 14, 2], "faces": {"down": {"texture": "#iron", "uv": [2, 7, 14, 8]}, "up": {"texture": "#iron", "uv": [2, 7, 14, 8]}, "north": {"texture": "#door", "uv": [2, 2, 14, 14]}, "east": {"texture": "#iron", "uv": [7, 2, 8, 14]}, "west": {"texture": "#iron", "uv": [7, 2, 8, 14]}}},
+    {"name": "hinge", "from": [11, 3, 0], "to": [14, 5, 1], "faces": {"down": {"texture": "#steel", "uv": [11, 15, 14, 16]}, "up": {"texture": "#steel", "uv": [11, 0, 14, 1]}, "north": {"texture": "#stud", "uv": [6, 7, 9, 9], "cullface": "north"}, "east": {"texture": "#steel", "uv": [15, 11, 16, 13]}, "west": {"texture": "#steel", "uv": [0, 11, 1, 13]}}},
+    {"name": "hinge", "from": [11, 11, 0], "to": [14, 13, 1], "faces": {"down": {"texture": "#steel", "uv": [11, 15, 14, 16]}, "up": {"texture": "#steel", "uv": [11, 0, 14, 1]}, "north": {"texture": "#stud", "uv": [6, 7, 9, 9], "cullface": "north"}, "east": {"texture": "#steel", "uv": [15, 3, 16, 5]}, "west": {"texture": "#steel", "uv": [0, 3, 1, 5]}}},
+    {"name": "latch", "from": [2, 5, 0], "to": [4, 10, 1], "faces": {"down": {"texture": "#copper", "uv": [2, 15, 4, 16]}, "up": {"texture": "#copper", "uv": [2, 0, 4, 1]}, "north": {"texture": "#strap", "uv": [7, 5, 9, 10], "cullface": "north"}, "east": {"texture": "#copper", "uv": [15, 6, 16, 11]}, "west": {"texture": "#copper", "uv": [0, 6, 1, 11]}}}
+  ]
+}

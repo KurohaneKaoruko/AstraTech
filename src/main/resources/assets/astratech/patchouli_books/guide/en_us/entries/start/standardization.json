@@ -1,0 +1,21 @@
+{
+  "name": "Material portions",
+  "icon": "astratech:portioning_unit",
+  "category": "astratech:start",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Portion elements$(br)1 lining block.$(br)Use to insert. Pack$(br)with an empty hand.$(br)Sneak to collect.$(br2)Slot 9: empty can.$(br)Add units of one lot$(br)to fill. A filled can$(br)unpacks and returns.$(br2)Rear shaft: one run$(br)every 4 ticks."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Packing account$(br2)Fe / Cu / Au ingot:$(br)873 / 1008 / 2160 kg.$(br2)Compounds/mixtures:$(br)whole process$(br)batches.$(br)Element subgrams$(br)wait.$(br2)Blocked? Feed stays.$(br)Break: valid tails$(br)return in a batch."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Unreadable balance$(br2)Packing stops; feed$(br)stays untouched.$(br2)Saving keeps the$(br)data.$(br)Break: one machine$(br)keeps the data.$(br)Place: still locked.$(br2)Keep it for recovery."
+    }
+  ],
+  "sortnum": 6,
+  "read_by_default": true
+}

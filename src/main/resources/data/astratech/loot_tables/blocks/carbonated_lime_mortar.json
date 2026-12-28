@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"astratech:carbonated_lime_mortar"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]}

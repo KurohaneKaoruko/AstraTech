@@ -1,0 +1,23 @@
+{
+  "parent": "astratech:build_kiln",
+  "display": {
+    "icon": {
+      "item": "astratech:reduction_kiln"
+    },
+    "title": {
+      "translate": "advancement.astratech.form_kiln.title"
+    },
+    "description": {
+      "translate": "advancement.astratech.form_kiln.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "formed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 5
+  }
+}

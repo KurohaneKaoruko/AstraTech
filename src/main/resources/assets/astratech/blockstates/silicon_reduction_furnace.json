@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astratech:block/silicon_reduction_furnace",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "astratech:block/silicon_reduction_furnace",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astratech:block/silicon_reduction_furnace",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astratech:block/silicon_reduction_furnace",
+      "y": 270
+    }
+  }
+}

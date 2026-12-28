@@ -1,0 +1,27 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    " R ",
+    "WCW"
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "R": {
+      "item": "astratech:iron_rod"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "C": {
+      "item": "astratech:copper_plate"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:process_scale"
+  }
+}

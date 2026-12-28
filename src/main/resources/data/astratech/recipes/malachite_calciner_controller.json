@@ -1,0 +1,23 @@
+{
+  "type": "astratech:mass_shaped",
+  "pattern": [
+    "BWB",
+    "III",
+    " W "
+  ],
+  "key": {
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "astratech:kiln_bricks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:malachite_calciner_controller"
+  }
+}

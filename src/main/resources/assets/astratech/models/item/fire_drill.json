@@ -1,0 +1,17 @@
+{
+  "credit": "Hand drill and notched fireboard; vanilla timber textures at native pixel density.",
+  "textures": {"wood": "minecraft:block/oak_planks", "end": "minecraft:block/oak_log_top", "particle": "minecraft:block/oak_planks"},
+  "elements": [
+    {"from": [3, 1, 7], "to": [13, 3, 10], "faces": {"down": {"uv": [0, 0, 10, 3], "texture": "#wood"}, "up": {"uv": [0, 2, 10, 5], "texture": "#wood"}, "north": {"uv": [0, 5, 10, 7], "texture": "#wood"}, "south": {"uv": [0, 7, 10, 9], "texture": "#wood"}, "west": {"uv": [6, 6, 9, 8], "texture": "#end"}, "east": {"uv": [6, 6, 9, 8], "texture": "#end"}}},
+    {"from": [7, 3, 8], "to": [9, 15, 10], "faces": {"down": {"uv": [7, 7, 9, 9], "texture": "#end"}, "up": {"uv": [7, 7, 9, 9], "texture": "#end"}, "north": {"uv": [4, 0, 6, 12], "texture": "#wood"}, "south": {"uv": [8, 0, 10, 12], "texture": "#wood"}, "west": {"uv": [10, 0, 12, 12], "texture": "#wood"}, "east": {"uv": [12, 0, 14, 12], "texture": "#wood"}}}
+  ],
+  "display": {
+    "gui": {"rotation": [25, -35, -15], "translation": [0, 0, 0], "scale": [0.95, 0.95, 0.95]},
+    "ground": {"rotation": [0, 0, 90], "translation": [0, 3, 0], "scale": [0.5, 0.5, 0.5]},
+    "fixed": {"rotation": [0, 180, 0], "scale": [0.8, 0.8, 0.8]},
+    "firstperson_righthand": {"rotation": [0, -30, -10], "translation": [1, 0, 0], "scale": [0.7, 0.7, 0.7]},
+    "firstperson_lefthand": {"rotation": [0, 30, 10], "translation": [1, 0, 0], "scale": [0.7, 0.7, 0.7]},
+    "thirdperson_righthand": {"rotation": [0, -90, 10], "translation": [0, 2, 0], "scale": [0.55, 0.55, 0.55]},
+    "thirdperson_lefthand": {"rotation": [0, 90, -10], "translation": [0, 2, 0], "scale": [0.55, 0.55, 0.55]}
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"case": "astratech:block/native_shaft_steel", "coil": "astratech:block/electric_motor_coil", "panel": "astratech:block/mechanical_generator_panel", "particle": "astratech:block/mechanical_generator_panel"},
+  "elements": [
+    {"from": [1, 1, 1], "to": [15, 3, 15], "faces": {"down": {"texture": "#case"}, "up": {"texture": "#case"}, "north": {"texture": "#case"}, "south": {"texture": "#case"}, "west": {"texture": "#case"}, "east": {"texture": "#case"}}},
+    {"from": [2, 3, 3], "to": [14, 14, 13], "faces": {"down": {"texture": "#case"}, "up": {"texture": "#case"}, "north": {"texture": "#panel"}, "south": {"texture": "#coil"}, "west": {"texture": "#panel"}, "east": {"texture": "#panel"}}},
+    {"from": [4, 5, 13], "to": [12, 12, 15], "faces": {"down": {"texture": "#coil"}, "up": {"texture": "#coil"}, "north": {"texture": "#coil"}, "south": {"texture": "#coil"}, "west": {"texture": "#coil"}, "east": {"texture": "#coil"}}}
+  ]
+}

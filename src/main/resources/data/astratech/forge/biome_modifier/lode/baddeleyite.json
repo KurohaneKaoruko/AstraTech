@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#astratech:lode/mafic",
+  "features": "astratech:lode/baddeleyite",
+  "step": "underground_ores"
+}

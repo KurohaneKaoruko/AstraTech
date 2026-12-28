@@ -1,0 +1,17 @@
+{
+  "name": "Metal forming",
+  "icon": "minecraft:copper_ingot",
+  "category": "astratech:start",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Iron and gold feed$(br2)Smelt vanilla iron and$(br)gold ingots. Insert an$(br) ingot in the forming$(br)press, then choose a$(br)shape.$(br2)Work by hand or$(br)supply FE. Use the$(br)parts in machines and$(br) enchantment modules."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Recover spare parts$(br2)For iron or gold:$(br)2 plates → 1 ingot$(br)4 rods → 1 ingot$(br)8 wires → 1 ingot$(br2)Select recovery; work$(br) 20 strokes. Only$(br)complete batches$(br)consume parts."
+    }
+  ],
+  "sortnum": 1,
+  "read_by_default": true
+}

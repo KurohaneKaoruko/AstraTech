@@ -1,0 +1,14 @@
+{
+  "type": "astratech:contact_vein",
+  "config": {
+    "ore_state": { "Name": "astratech:hematite_ore" },
+    "host_tag": "astratech:hematite_hosts",
+    "contact_tag": "astratech:hematite_contacts",
+    "search_radius": 4,
+    "min_y_offset": -2,
+    "max_y_offset": 2,
+    "length": 22,
+    "thickness": 1,
+    "drift": 1
+  }
+}

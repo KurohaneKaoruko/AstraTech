@@ -1,0 +1,17 @@
+{
+  "name": "Carbonate rocks",
+  "icon": "minecraft:calcite",
+  "category": "astratech:minerals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Carbonate belt$(br)Y -12 ~ 64$(br2)Sphalerite$(br)Galena$(br)Rhodochrosite$(br)Scheelite$(br)Magnesite$(br)Fluorite$(br)Baryte$(br)Strontianite$(br)Greenockite"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Carbonate belt$(br)Y -12 ~ 64$(br2)Powellite$(br)Witherite"
+    }
+  ],
+  "sortnum": 22,
+  "read_by_default": true
+}

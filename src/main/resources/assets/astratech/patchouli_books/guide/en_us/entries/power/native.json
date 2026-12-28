@@ -1,0 +1,49 @@
+{
+  "name": "Power networks",
+  "icon": "astratech:hand_drive",
+  "category": "astratech:power",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Shafts and power$(br2)A hand drive or motor$(br)can drive a press or$(br)standardization$(br)machine directly via$(br)aligned shafts.$(br2)For FE, use a$(br)generator$(br)with a buffer or load$(br)in front."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Power parts$(br2)I iron ingot$(br)B kiln lining block$(br)P/R/W copper$(br)plate/rod/wire$(br). empty cell$(br2)Press copper ingots:$(br)1 → 2 plates or 4$(br)rods$(br)1 rod → 2 wires."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Hand drive$(br2)P . R$(br)I R I$(br)P . W$(br2)2 iron ingots$(br)2 copper plates$(br)2 copper rods$(br)1 copper wire$(br2)Empty cells matter."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Drive shaft$(br2). R .$(br)I R I$(br). R .$(br2)2 iron ingots$(br)3 copper rods$(br2)Point all shafts$(br)toward the load.$(br)Use up to 16 shafts."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Mechanical generator$(br2)P W P$(br)W I W$(br)B I B$(br2)2 iron ingots$(br)2 copper plates$(br)3 copper wires$(br)2 kiln lining blocks$(br2)Drive enters the$(br)rear.$(br)Front supplies power."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Power buffer$(br2)P W P$(br)W B W$(br)P I P$(br2)1 iron ingot$(br)4 copper plates$(br)3 copper wires$(br)1 kiln lining block$(br2)Front supplies power;$(br)other faces accept it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Electric motor$(br2)P W P$(br)R I R$(br)B I B$(br2)2 iron ingots$(br)2 copper plates$(br)2 copper rods, 1 wire$(br)2 kiln lining blocks$(br2)Uses electricity to$(br)turn the front shaft."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Place the power line$(br2)Front is the output.$(br)Place while looking$(br)back along the line.$(br)Empty-hand$(br)right-click$(br)to check direction.$(br2)Re-place$(br)wrong-facing$(br)parts. Shafts must be$(br)straight and aligned;$(br)no bends or"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "branches."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Run the power line$(br2)Empty-hand$(br)right-click$(br)hand drive to crank.$(br)Sneak-click: inspect.$(br2)Generator front →$(br)buffer; buffer front$(br)→ powered machine.$(br)Clear full outputs.$(br)Dismantling loses$(br)stored power."
+    }
+  ],
+  "sortnum": 8,
+  "read_by_default": true
+}

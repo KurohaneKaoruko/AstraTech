@@ -1,0 +1,24 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PPP",
+    "ISI",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:oak_planks"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "astratech:native_shaft"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:water_wheel"
+  }
+}

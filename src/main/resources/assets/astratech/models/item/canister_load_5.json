@@ -1,0 +1,52 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "astratech:item/material_canister"
+  },
+  "base": {
+    "parent": "minecraft:item/generated",
+    "textures": {
+      "layer0": "astratech:item/material_canister",
+      "layer1": "astratech:item/canister_load_5"
+    }
+  },
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "astratech:item/canister_held",
+      "textures": {
+        "load": "astratech:item/canister_load_5"
+      }
+    },
+    "firstperson_lefthand": {
+      "parent": "astratech:item/canister_held",
+      "textures": {
+        "load": "astratech:item/canister_load_5"
+      }
+    },
+    "thirdperson_righthand": {
+      "parent": "astratech:item/canister_held",
+      "textures": {
+        "load": "astratech:item/canister_load_5"
+      }
+    },
+    "thirdperson_lefthand": {
+      "parent": "astratech:item/canister_held",
+      "textures": {
+        "load": "astratech:item/canister_load_5"
+      }
+    },
+    "ground": {
+      "parent": "astratech:item/canister_held",
+      "textures": {
+        "load": "astratech:item/canister_load_5"
+      }
+    },
+    "fixed": {
+      "parent": "astratech:item/canister_held",
+      "textures": {
+        "load": "astratech:item/canister_load_5"
+      }
+    }
+  }
+}
