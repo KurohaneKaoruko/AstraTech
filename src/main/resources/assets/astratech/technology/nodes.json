@@ -5774,7 +5774,7 @@
         "equipment": [
           "Steam engine, manual forming press and lever"
         ],
-        "notes": "Face the cylinder controller toward its shaft. Behind it place a steel structure block as the boiler shell, then a empty cauldron as the condenser. Put kiln bricks below both and above the boiler shell. Leave air above the condenser. Missing parts pause heating and shaft work while retaining feed and paid progress. Purify spring water and forge two steel frames. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating. Ring 1–4 air blocks above with kiln bricks. At two or more layers, the top air space can extend one block sideways. Seal sides, floor and old roof. Cap the outlet with a lime kiln gas hood and leave air above it. Auto-return groups 32 charges of exhaust."
+        "notes": "Face the cylinder controller toward its shaft. Behind it place a steel structure block as the boiler shell, then an empty cauldron as the condenser. Put kiln bricks below both and above the boiler shell. Leave air above the condenser. Missing parts pause heating and shaft work while retaining feed and paid progress. Purify spring water and forge two steel frames. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating. Ring 1–4 air blocks above with kiln bricks. At two or more layers, the top air space can extend one block sideways. Seal sides, floor and old roof. Cap the outlet with a lime kiln gas hood and leave air above it. Auto-return groups 32 charges of exhaust."
       },
       "primitiveStart": {
         "requiresAll": [
@@ -5791,7 +5791,7 @@
         "equipment": [
           "低压蒸汽机组、手动成形机、拉杆"
         ],
-        "notes": "汽缸控制器正面接传动轴，后方依次放钢结构块作锅炉壳、过滤壳体作冷凝组件。两块底部放炉衬砖，锅炉壳顶部再加一块炉衬砖，冷凝组件上方留空。结构缺失时停止加热和传动，原料与已付进度保留。烧陶台烘干泥巴收纯水，用竖炉热锻两件钢构件。机组正面同向直连成形机，或接最多16根同向轴。先放铜锭选压板，再给机组装木炭和纯水。加热1秒，余汽5秒后散热。持拉杆右键回水，潜行右键切换自动回水。空手收烟气和灰后续烧。五批出两张铜板。红石信号暂停加热。机顶留 1–4 格空气，四面围炉衬砖。两层以上可把顶层空腔向侧面延一格，封好侧壁、底面和原顶。出口盖石灰窑集气罩，罩顶留空。自动回水时每 32 炉合收烟气和灰。",
+        "notes": "汽缸控制器正面接传动轴，后方依次放钢结构块作锅炉壳、空炼药锅作冷凝组件。两块底部放炉衬砖，锅炉壳顶部再加一块炉衬砖，冷凝组件上方留空。结构缺失时停止加热和传动，原料与已付进度保留。烧陶台烘干泥巴收纯水，用竖炉热锻两件钢构件。机组正面同向直连成形机，或接最多16根同向轴。先放铜锭选压板，再给机组装木炭和纯水。加热1秒，余汽5秒后散热。持拉杆右键回水，潜行右键切换自动回水。空手收烟气和灰后续烧。五批出两张铜板。红石信号暂停加热。机顶留 1–4 格空气，四面围炉衬砖。两层以上可把顶层空腔向侧面延一格，封好侧壁、底面和原顶。出口盖石灰窑集气罩，罩顶留空。自动回水时每 32 炉合收烟气和灰。",
         "en": {
           "inputs": [
             "7.2 g pure water and 2.176 g charcoal per charge"
@@ -5802,7 +5802,7 @@
           "equipment": [
             "Steam engine, manual forming press and lever"
           ],
-          "notes": "Face the cylinder controller toward its shaft. Behind it place a steel structure block as the boiler shell, then a filter housing as the condenser. Put kiln bricks below both and above the boiler shell. Leave air above the condenser. Missing parts pause heating and shaft work while retaining feed and paid progress. Dry mud on the pottery hearth for water. Forge two steel frames at the bloomery. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating. Ring 1–4 air blocks above with kiln bricks. At two or more layers, the top air space can extend one block sideways. Seal sides, floor and old roof. Cap the outlet with a lime kiln gas hood and leave air above it. Auto-return groups 32 charges of exhaust."
+          "notes": "Face the cylinder controller toward its shaft. Behind it place a steel structure block as the boiler shell, then an empty cauldron as the condenser. Put kiln bricks below both and above the boiler shell. Leave air above the condenser. Missing parts pause heating and shaft work while retaining feed and paid progress. Dry mud on the pottery hearth for water. Forge two steel frames at the bloomery. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating. Ring 1–4 air blocks above with kiln bricks. At two or more layers, the top air space can extend one block sideways. Seal sides, floor and old roof. Cap the outlet with a lime kiln gas hood and leave air above it. Auto-return groups 32 charges of exhaust."
         }
       },
       "chapter": "workshop"
