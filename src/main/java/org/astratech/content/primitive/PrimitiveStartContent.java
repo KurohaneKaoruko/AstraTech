@@ -74,6 +74,7 @@ public final class PrimitiveStartContent {
     public static void register(IEventBus bus) {
         PrimitiveStartConfig.register();
         PrimitiveStartNetwork.register();
+        CampfireRecovery.register(bus);
         bus.addListener(PrimitiveStartConfig::onLoading);
         bus.addListener(PrimitiveStartConfig::onUnloading);
         bus.addListener(PrimitiveStartContent::creativeContents);
@@ -105,9 +106,12 @@ public final class PrimitiveStartContent {
         if (!(event.getEntity() instanceof net.minecraft.world.entity.player.Player player)
                 || player.level().isClientSide || !PrimitiveStartConfig.appliesTo(player)) return;
         var state = event.getLevel().getBlockState(event.getPos());
-        if (state.is(Blocks.CAMPFIRE) && state.getValue(CampfireBlock.LIT)) {
+        if (!state.is(Blocks.CAMPFIRE) || !event.getPlacedBlock().is(Blocks.CAMPFIRE)
+                || event.getBlockSnapshot().getReplacedBlock().is(Blocks.CAMPFIRE)) return;
+        if (state.getValue(CampfireBlock.LIT)) {
             event.getLevel().setBlock(event.getPos(), state.setValue(CampfireBlock.LIT, false), 3);
         }
+        CampfireRecovery.mark(event, player);
     }
 
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {

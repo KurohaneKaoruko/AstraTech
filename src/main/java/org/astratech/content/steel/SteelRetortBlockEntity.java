@@ -3,6 +3,7 @@ package org.astratech.content.steel;
 import java.util.Arrays;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -10,6 +11,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -17,6 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import org.astratech.platform.forge.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
@@ -38,14 +41,16 @@ public final class SteelRetortBlockEntity extends BlockEntity {
     private boolean released;
     private boolean unloaded;
     private boolean committing;
+    private boolean campaign;
+    private SteelCampaign prepared;
     private Tag quarantine;
     private Tag pendingClockValidation;
     private long lastProcessTick = Long.MIN_VALUE;
     private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
         @Override public boolean isItemValid(int slot, ItemStack stack) {
-            return slot < OUTPUT_START && SteelProcess.accepts(slot, stack);
+            return slot < OUTPUT_START && (campaign ? SteelCampaign.accepts(slot, stack) : SteelProcess.accepts(slot, stack));
         }
-        @Override protected void onContentsChanged(int slot) { setChanged(); }
+        @Override protected void onContentsChanged(int slot) { prepared = null; setChanged(); }
     };
     private ItemPort items = new ItemPort();
     private EnergyPort power = new EnergyPort();
@@ -71,6 +76,7 @@ public final class SteelRetortBlockEntity extends BlockEntity {
         }
         @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
             if (!live() || slot < 0 || slot >= OUTPUT_START) return stack;
+            if (campaign) return SteelCampaign.accepts(slot, stack) ? inventory.insertItem(slot, stack.copy(), simulate) : stack;
             MaterialLedger incoming = slot == 0 ? SteelProcess.looseSteel(stack) : MaterialLedger.EMPTY;
             if (!incoming.equals(MaterialLedger.EMPTY)) {
                 ItemStack joined = joinedCharge(incoming);
@@ -138,6 +144,7 @@ public final class SteelRetortBlockEntity extends BlockEntity {
     public IItemHandler items() { return items; }
     public IEnergyStorage energyStorage() { return power; }
     public int progress() { return batch.progress(); }
+    public boolean campaignMode() { return campaign; }
     public MaterialProcessRuntime.Result result() { return result; }
     public boolean quarantined() {
         return quarantine != null || level instanceof ServerLevel && lastProcessTick > level.getGameTime();
@@ -153,6 +160,7 @@ public final class SteelRetortBlockEntity extends BlockEntity {
     }
 
     private void quarantineState(Tag raw) {
+        campaign = false;
         for (int slot = 0; slot < SLOTS; slot++) inventory.setStackInSlot(slot, ItemStack.EMPTY);
         batch.cancel();
         energy = 0;
@@ -174,11 +182,15 @@ public final class SteelRetortBlockEntity extends BlockEntity {
         if (!available() || lastProcessTick >= level.getGameTime()) return;
         lastProcessTick = level.getGameTime();
         if (!inspection().formed()) {
-            batch.cancel();
+            if (!campaign) batch.cancel();
             update(MaterialProcessRuntime.Result.NEEDS_STRUCTURE);
             return;
         }
         try {
+            if (campaign) {
+                processCampaign();
+                return;
+            }
             SteelProcess.Plan plan = SteelProcess.prepare(inventory.getStackInSlot(0), inventory.getStackInSlot(1));
             if (plan == null) {
                 batch.cancel();
@@ -204,9 +216,64 @@ public final class SteelRetortBlockEntity extends BlockEntity {
         }
     }
 
+    private void processCampaign() {
+        if (prepared == null) prepared = SteelCampaign.prepare(inventory);
+        if (prepared == null) {
+            batch.cancel();
+            update(MaterialProcessRuntime.Result.IDLE);
+            return;
+        }
+        committing = true;
+        try {
+            result = prepared.tick((ServerLevel) level, worldPosition, batch, energy);
+            if (result == MaterialProcessRuntime.Result.PROGRESSED) energy -= SteelCampaign.FE_PER_TICK;
+        } finally {
+            committing = false;
+            setChanged();
+        }
+    }
+
     private void update(MaterialProcessRuntime.Result next) {
         result = next;
         setChanged();
+    }
+
+    /** The controller's only exposed face may be occupied by a power connection. Use the top
+     * of this complete retort's own hood, without intercepting events on other blocks or items. */
+    public static boolean useHood(Level level, BlockPos hood, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (hand != InteractionHand.MAIN_HAND || hit.getDirection() != Direction.UP || !hit.getBlockPos().equals(hood)
+                || player.level() != level || player.isSpectator() || !player.isAlive()) return false;
+        ItemStack held = player.getMainHandItem();
+        // Both sides use the ordinary inlet contract here. The server still checks the selected
+        // mode, exact stored lot and available space before transferring anything from the hand.
+        if (!held.isEmpty() && !held.is(Items.STRING)
+                && !SteelProcess.accepts(0, held) && !SteelProcess.accepts(1, held)) return false;
+        if (!level.mayInteract(player, hood) || !player.mayUseItemAt(hood, Direction.UP, held)) return false;
+        for (Direction outward : Direction.Plane.HORIZONTAL) {
+            BlockPos pos = hood.below().relative(outward);
+            if (!level.hasChunkAt(pos) || !(level.getBlockEntity(pos) instanceof SteelRetortBlockEntity retort)
+                    || retort.getBlockState().getValue(SteelRetortBlock.FACING) != outward
+                    || player.distanceToSqr(pos.getCenter()) > 64 || !retort.inspection().formed()) continue;
+            if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, outward, held)) return false;
+            if (!level.isClientSide) retort.interact(player, held);
+            return true;
+        }
+        return false;
+    }
+
+    private void switchMode(Player player) {
+        for (int slot = 0; slot < SLOTS; slot++) {
+            if (!inventory.getStackInSlot(slot).isEmpty() || batch.activeRecipe() != null) {
+                player.displayClientMessage(Component.translatable("message.astratech.steel.clear_first"), true);
+                return;
+            }
+        }
+        campaign = !campaign;
+        prepared = null;
+        renewPorts();
+        update(MaterialProcessRuntime.Result.IDLE);
+        player.displayClientMessage(Component.translatable(campaign ? "message.astratech.steel.batch_on"
+                : "message.astratech.steel.batch_off"), true);
     }
 
     /** Right-click inserts accepted feed; empty hand extracts products, shift-empty also recovers feed. */
@@ -214,6 +281,10 @@ public final class SteelRetortBlockEntity extends BlockEntity {
         if (!installed() || player.level() != level || player.isSpectator() || !player.isAlive()
                 || player.distanceToSqr(worldPosition.getCenter()) > 64) return;
         if (available()) {
+            if (held.is(Items.STRING) && held == player.getMainHandItem()) {
+                switchMode(player);
+                return;
+            }
             if (held.isEmpty()) {
                 int start = player.isShiftKeyDown() ? 0 : OUTPUT_START;
                 if (start == 0) {
@@ -234,13 +305,37 @@ public final class SteelRetortBlockEntity extends BlockEntity {
         }
         Component status = statusMessage();
         player.displayClientMessage(Component.translatable("message.astratech.steel.status", status,
-                progress(), SteelProcess.DURATION, energy, CAPACITY), true);
+                progress(), campaign ? SteelCampaign.DURATION : SteelProcess.DURATION, energy, CAPACITY), true);
     }
 
     private Component statusMessage() {
         if (quarantined()) return Component.translatable("message.astratech.steel.quarantined");
         var shell = inspection();
         if (!shell.formed()) return shell.message();
+        if (campaign) {
+            switch (result) {
+                case OUTPUT_BLOCKED -> {
+                    // A successful hand collection has already invalidated the blocked output plan.
+                    if (prepared != null) return Component.translatable("message.astratech.steel.output_blocked");
+                }
+                case INVALID_INPUT, INVALID_OUTPUT, INVALIDATED, INPUT_CHANGED, INVENTORY_CHANGED,
+                        INVALID_TRANSACTION, COMMIT_FAILED -> {
+                    return Component.translatable("message.astratech.steel." + result.name().toLowerCase(java.util.Locale.ROOT));
+                }
+                default -> { }
+            }
+            int ore = inventory.getStackInSlot(0).getCount(), fuel = inventory.getStackInSlot(1).getCount();
+            if (ore < SteelCampaign.CHARGES || fuel < SteelCampaign.CHARGES) {
+                return Component.translatable("message.astratech.steel.stock", ore, fuel);
+            }
+            if (progress() < SteelCampaign.DURATION && energy < SteelCampaign.FE_PER_TICK) {
+                return Component.translatable("message.astratech.steel.batch_heat");
+            }
+            int stage = SteelCampaign.CHARGES * SteelCampaign.STAGE_TICKS;
+            return Component.translatable(progress() < stage ? "message.astratech.steel.batch_reduce"
+                    : progress() < 2 * stage ? "message.astratech.steel.batch_alloy"
+                    : "message.astratech.steel.recasting");
+        }
         long loose = SteelProcess.looseSteel(inventory.getStackInSlot(0)).totalMicrograms();
         if (loose > 0 && loose < SteelMaterials.STEEL_INGOT_MICROGRAMS) {
             String missing = java.math.BigDecimal.valueOf(SteelMaterials.STEEL_INGOT_MICROGRAMS - loose, 9)
@@ -274,7 +369,8 @@ public final class SteelRetortBlockEntity extends BlockEntity {
         if (quarantine != null) tag.put("SteelState", quarantine.copy());
         else {
             CompoundTag state = new CompoundTag();
-            state.putInt("Version", 1);
+            state.putInt("Version", campaign ? 2 : 1);
+            if (campaign) state.putInt("CampaignPaidFE", batch.progress() * SteelCampaign.FE_PER_TICK);
             state.putInt("Energy", energy);
             state.putLong("LastProcessTick", lastProcessTick);
             if (SteelProcess.RECAST.equals(batch.activeRecipe())) state.putInt("RecastPaidFE", batch.progress() * SteelProcess.FE_PER_TICK);
@@ -289,6 +385,7 @@ public final class SteelRetortBlockEntity extends BlockEntity {
         if (released || committing) return;
         committing = true;
         quarantine = null;
+        campaign = false;
         pendingClockValidation = null;
         energy = 0;
         batch.cancel();
@@ -298,12 +395,16 @@ public final class SteelRetortBlockEntity extends BlockEntity {
         Tag raw = tag.get("SteelState");
         try {
             if (raw == null) return;
-            if (!(raw instanceof CompoundTag state)
-                    || !(state.getAllKeys().equals(Set.of("Version", "Energy", "Inventory", "Batch"))
+            if (!(raw instanceof CompoundTag state) || !state.contains("Version", Tag.TAG_INT)) {
+                throw new IllegalArgumentException("Unversioned steel retort state");
+            }
+            campaign = state.getInt("Version") == 2;
+            boolean shape = campaign ? state.getAllKeys().equals(Set.of("Version", "Energy", "Inventory", "Batch",
+                    "LastProcessTick", "CampaignPaidFE")) && state.contains("CampaignPaidFE", Tag.TAG_INT)
+                    : state.getInt("Version") == 1 && (state.getAllKeys().equals(Set.of("Version", "Energy", "Inventory", "Batch"))
                     || state.getAllKeys().equals(Set.of("Version", "Energy", "Inventory", "Batch", "LastProcessTick"))
-                    || state.getAllKeys().equals(Set.of("Version", "Energy", "Inventory", "Batch", "LastProcessTick", "RecastPaidFE")))
-                    || state.contains("LastProcessTick") && !state.contains("LastProcessTick", Tag.TAG_LONG)
-                    || !state.contains("Version", Tag.TAG_INT) || state.getInt("Version") != 1
+                    || state.getAllKeys().equals(Set.of("Version", "Energy", "Inventory", "Batch", "LastProcessTick", "RecastPaidFE")));
+            if (!shape || state.contains("LastProcessTick") && !state.contains("LastProcessTick", Tag.TAG_LONG)
                     || !state.contains("Energy", Tag.TAG_INT) || state.getInt("Energy") < 0 || state.getInt("Energy") > CAPACITY
                     || !state.contains("Inventory", Tag.TAG_COMPOUND) || !state.contains("Batch", Tag.TAG_COMPOUND)) {
                 throw new IllegalArgumentException("Invalid steel retort state");
@@ -330,7 +431,8 @@ public final class SteelRetortBlockEntity extends BlockEntity {
                 ItemStack stack = ItemStack.CODEC.parse(net.minecraft.resources.RegistryOps.create(NbtOps.INSTANCE, registries), entry)
                         .result().orElseThrow();
                 if (stack.isEmpty() || stack.getCount() > Math.min(stack.getMaxStackSize(), inventory.getSlotLimit(slot))
-                        || slot < OUTPUT_START && !SteelProcess.accepts(slot, stack)) {
+                        || slot < OUTPUT_START && !inventory.isItemValid(slot, stack)
+                        || campaign && slot >= OUTPUT_START && !SteelCampaign.validOutput(slot, stack)) {
                     throw new IllegalArgumentException("Invalid saved steel process input");
                 }
                 decoded[slot] = stack;
@@ -358,6 +460,19 @@ public final class SteelRetortBlockEntity extends BlockEntity {
             batch.load(savedBatch, registries);
             if (!batch.save(registries).equals(savedBatch)) {
                 throw new IllegalArgumentException("Invalid saved steel batch");
+            }
+            if (campaign) {
+                if (state.getInt("CampaignPaidFE") != batch.progress() * SteelCampaign.FE_PER_TICK) {
+                    throw new IllegalArgumentException("Incorrect steel campaign payment");
+                }
+                if (!savedBatch.isEmpty()) {
+                    prepared = SteelCampaign.prepare(inventory);
+                    if (lastProcessTick == Long.MIN_VALUE || prepared == null || !prepared.matches(savedBatch)) {
+                        throw new IllegalArgumentException("Paid campaign does not match its charge");
+                    }
+                }
+            } else if (SteelCampaign.ID.equals(batch.activeRecipe())) {
+                throw new IllegalArgumentException("Missing steel campaign payment");
             }
             if (state.contains("RecastPaidFE") != SteelProcess.RECAST.equals(batch.activeRecipe())) {
                 throw new IllegalArgumentException("Missing or unexpected casting payment");

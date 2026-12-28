@@ -34,16 +34,8 @@ public final class WaterWheelFlow {
                 if (!level.hasChunkAt(new BlockPos(x * 16, hub.getY(), z * 16))) return Status.UNLOADED;
             }
         }
-        for (int u = -1; u <= 1; u++) {
-            for (int y = -1; y <= 1; y++) {
-                if (u == 0 && y == 0) continue;
-                BlockPos pos = hub.relative(upstream, u).offset(0, y, 0);
-                BlockState state = level.getBlockState(pos);
-                if (!(state.isAir() || openWater(level, pos, false)) || state.hasBlockEntity()) {
-                    return Status.BLOCKED_WHEEL;
-                }
-            }
-        }
+        Status rim = rim(level, hub, upstream);
+        if (rim != Status.READY) return rim;
         BlockPos head = hub.relative(upstream).above(2);
         BlockPos supply = hub.relative(upstream, 2).above(2);
         BlockPos tail = hub.relative(upstream, 2).below();
@@ -62,6 +54,22 @@ public final class WaterWheelFlow {
         double headHeight = head.getY() + level.getFluidState(head).getOwnHeight();
         double tailHeight = tail.getY() + level.getFluidState(tail).getOwnHeight();
         return headHeight - tailHeight + 1.0e-6 >= 3.0 ? Status.READY : Status.NO_HEAD;
+    }
+
+    /** A dry wheel can freewheel on the line. A fouled wheel cannot pass torque. */
+    static Status rim(Level level, BlockPos hub, Direction upstream) {
+        for (int u = -1; u <= 1; u++) {
+            for (int y = -1; y <= 1; y++) {
+                if (u == 0 && y == 0) continue;
+                BlockPos pos = hub.relative(upstream, u).offset(0, y, 0);
+                if (!level.hasChunkAt(pos)) return Status.UNLOADED;
+                BlockState state = level.getBlockState(pos);
+                if (!(state.isAir() || openWater(level, pos, false)) || state.hasBlockEntity()) {
+                    return Status.BLOCKED_WHEEL;
+                }
+            }
+        }
+        return Status.READY;
     }
 
     private static boolean openWater(Level level, BlockPos pos, boolean source) {

@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import org.astratech.content.waterpower.WaterWheelBlockEntity;
 
 /** A directed, straight, loaded-only walk. No discovery cache, recursion, tickets or branching. */
 public final class NativePowerNetwork {
@@ -25,7 +26,26 @@ public final class NativePowerNetwork {
     public record Result(int accepted, Status status, int visited) {
     }
 
+    /** Only the iron/copper axle already built into another wheel can extend a contiguous bank. */
+    private record Hub(WaterWheelBlockEntity wheel, long generation) {
+        boolean live(Level level, Direction axis) {
+            return wheel.getLevel() == level && wheel.offerGeneration() == generation
+                    && wheel.throughStatus(axis) == Status.READY;
+        }
+    }
+
     private NativePowerNetwork() {
+    }
+
+    /** A capability callback may invoke a wheel ticker inside a live offer, including a preview. */
+    public static boolean waterOfferActive(Level level) {
+        synchronized (ACTIVE_OFFERS) {
+            if (ACTIVE_OFFERS.isEmpty()) return false;
+            for (var source : ACTIVE_OFFERS) {
+                if (source instanceof WaterWheelBlockEntity wheel && wheel.getLevel() == level) return true;
+            }
+            return false;
+        }
     }
 
     /** Simulation reads the same live budgets as execution and never reserves or changes anything. */
@@ -75,6 +95,9 @@ public final class NativePowerNetwork {
         Set<BlockPos> visited = new HashSet<>();
         visited.add(cursor);
         List<NativePowerBlockEntity> shafts = new ArrayList<>();
+        WaterWheelBlockEntity wheel = source instanceof WaterWheelBlockEntity water ? water : null;
+        boolean bank = wheel != null && wheel.inLine();
+        List<Hub> hubs = bank ? new ArrayList<>() : List.of();
         for (int step = 0; step <= MAX_SHAFTS; step++) {
             cursor = cursor.relative(direction);
             if (!visited.add(cursor)) {
@@ -84,8 +107,17 @@ public final class NativePowerNetwork {
                 return new Result(0, Status.UNLOADED, step + 1);
             }
             BlockEntity endpoint = level.getBlockEntity(cursor);
+            if (wheel != null && endpoint instanceof WaterWheelBlockEntity next && shafts.isEmpty()) {
+                if (next.facing() != direction) return new Result(0, Status.WRONG_DIRECTION, step + 1);
+                if (!bank || hubs.size() >= WaterWheelBlockEntity.MAX_WHEELS - 1 || step == MAX_SHAFTS)
+                    return new Result(0, Status.TOO_LONG, step + 1);
+                Status status = next.throughStatus(direction);
+                if (status != Status.READY) return new Result(0, status, step + 1);
+                hubs.add(new Hub(next, next.offerGeneration()));
+                continue;
+            }
             if (!(endpoint instanceof NativePowerBlockEntity target)) {
-                if (staged || !(endpoint instanceof MechanicalWorkReceiver receiver)) {
+                if (staged || !hubs.isEmpty() || !(endpoint instanceof MechanicalWorkReceiver receiver)) {
                     return new Result(0, Status.NO_TARGET, step + 1);
                 }
                 if (receiver.mechanicalLevel() != level || !receiver.mechanicalPosition().equals(cursor) || !receiver.operational()) {
@@ -120,10 +152,14 @@ public final class NativePowerNetwork {
                 return new Result(0, Status.NO_TARGET, step + 1);
             }
             int offered = request;
+            // Like a staged drive, a bank may fund exactly one conversion window after the
+            // generator has ticked. All hubs share its original demand and four-work budget.
             int accepted = target.receiveOfferedWork(request, direction.getOpposite(), simulate,
                     () -> stillPayable(source, level, direction, shafts, offered)
                             && source.generatorOnly() == staged && source.offerGeneration() == lease
-                            && (demand || source.payableAfterPreview(lease, offered)), staged);
+                            && (wheel == null || wheel.inLine() == bank)
+                            && (hubs.isEmpty() || hubs.stream().allMatch(hub -> hub.live(level, direction)))
+                            && (demand || source.payableAfterPreview(lease, offered)), staged || bank);
             if (accepted > 0 && !simulate) {
                 source.commitWorkOutput(accepted);
                 shafts.forEach(shaft -> shaft.commitWorkOutput(accepted));

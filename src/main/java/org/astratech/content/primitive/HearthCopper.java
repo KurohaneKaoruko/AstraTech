@@ -39,7 +39,7 @@ final class HearthCopper {
                 && BURN.plus(AIR).elementalComposition().equals(FLUE.elementalComposition());
     }
 
-    private static int count(MineralDeposits.Deposit rock) { return rock.key().equals("cuprite") ? 6 : 11; }
+    static int count(MineralDeposits.Deposit rock) { return rock.key().equals("cuprite") ? 6 : 11; }
 
     // Accept equivalent whole or fractional common-tag assays only when the complete charge fits one stack.
     static Load load(ItemStack input) {

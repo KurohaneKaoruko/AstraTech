@@ -105,6 +105,22 @@
       "type": "patchouli:crafting",
       "recipe": "astratech:field_notes",
       "title": "Handbook"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Line the hearth$(br2)Light the campfire$(br)below the hearth.$(br)Set a kiln brick on$(br)each side, level$(br)with the hearth.$(br)Keep air above it.$(br)Shelter from rain.$(br2)Add pot and grit.$(br)Use the tuyere to$(br)switch to eight.$(br)Use again for one."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Eight charcoal$(br2)Each load takes$(br)8 portions of grit.$(br)Add more to fill$(br)just the gap.$(br2)Add 20 like logs.$(br)16 char, 4 burn.$(br)Heat for 48s, then$(br)cool sealed for 6s.$(br)Each draft speeds$(br)heating for 3s."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Reuse wood gas$(br2)Collect two packets$(br)with CO and H2.$(br)Keep flue gas, iron$(br)fines and two lots$(br)of water separate.$(br2)Select eight again.$(br)Add one wood gas$(br)packet first, then$(br)16 matching logs.$(br)Flue gas will not$(br)burn again."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Pause and collect$(br2)Mend the lining.$(br)Clear the vent.$(br)Keep the fire lit$(br)while heating.$(br2)Free nine slots.$(br)Collect by hand.$(br)Reuse pot and grit.$(br2)Sneak empty-handed$(br)to cancel. Fuel is$(br)spent at ignition."
     }
   ],
   "sortnum": 0,

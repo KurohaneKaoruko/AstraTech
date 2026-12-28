@@ -12,6 +12,8 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import org.astratech.content.electrochemistry.ControlledAbsorptionContent;
+import org.astratech.content.electrochemistry.WetElectrolysisContent;
 import org.astratech.platform.forge.registry.DeferredBlock;
 import org.astratech.platform.forge.registry.DeferredHolder;
 import org.astratech.platform.forge.registry.DeferredItem;
@@ -67,7 +69,8 @@ public final class EngineeringComponentContent {
             event.accept(COMPONENT_WORKSTATION.get());
             for (DeferredItem<Item> item : List.of(SUGAR_BINDER, GREEN_CARBON, BAKED_CARBON_ANODE, IRON_CATHODE,
                     GREEN_DIAPHRAGM, GREEN_GAS_PATH, GREEN_VESSEL, FIRED_DIAPHRAGM, FIRED_GAS_PATH, FIRED_VESSEL,
-                    CERAMIC_DIAPHRAGM, CERAMIC_GAS_PATH, CERAMIC_VESSEL, GLASS_BLANK, FORMED_COOLER, GLASS_COOLER)) event.accept(item.get());
+                    CERAMIC_DIAPHRAGM, CERAMIC_GAS_PATH, CERAMIC_VESSEL, GLASS_BLANK, FORMED_COOLER, GLASS_COOLER,
+                    WetElectrolysisContent.CELL_CORE, ControlledAbsorptionContent.ABSORBER_CORE)) event.accept(item.get());
         }
     }
 }

@@ -23,7 +23,7 @@ public final class WetElectrolysisContent {
                 @Override public void appendHoverText(ItemStack stack, net.minecraft.world.level.Level context,
                                                       List<Component> lines, TooltipFlag flag) {
                     lines.add(Component.translatableWithFallback("tooltip.astratech.wet_electrolysis.core",
-                            "Assembled anode, cathode, diaphragm and two separate wet-gas paths for the model electrolyzer."));
+                            "Install in a diaphragm cell to collect the gases separately."));
                 }
             });
     private static boolean registered;

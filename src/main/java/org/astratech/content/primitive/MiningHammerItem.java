@@ -2,6 +2,8 @@ package org.astratech.content.primitive;
 
 import java.util.List;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PickaxeItem;
@@ -22,6 +24,10 @@ public final class MiningHammerItem extends PickaxeItem {
 
     int strokes() { return head == Head.STONE ? 1 : 3; }
 
+    @Override public InteractionResult useOn(UseOnContext context) {
+        return OutcropSurvey.use(context, this);
+    }
+
     @Override public boolean isValidRepairItem(ItemStack tool, ItemStack ingredient) {
         return switch (head) {
             case STONE -> ingredient.is(PrimitiveStartContent.KNAPPING_CORE.get());
@@ -36,5 +42,6 @@ public final class MiningHammerItem extends PickaxeItem {
             case COPPER -> "copper_mining_hammer";
             case BRONZE -> "bronze_mining_pick";
         }));
+        if (PrimitiveStartConfig.enabled()) lines.add(Component.translatable("tooltip.astratech.outcrop"));
     }
 }

@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.astratech.content.electrochemistry.engineering.RecoveredCopperCastingProcess;
+import org.astratech.content.primitive.HearthRetort.Mode;
 import org.astratech.content.tinbeneficiation.CassiteritePlacer;
 import org.astratech.content.tinbeneficiation.TinBeneficiationMaterials;
 import org.astratech.content.tinbeneficiation.TinBeneficiationProcess;
@@ -59,6 +60,10 @@ public final class PotteryHearthEntity extends BlockEntity {
         }
     }
     private Stage stage = Stage.EMPTY;
+    // Keep all forty-five legacy rendering states, including the placer stages and their original IDs.
+    private Mode retort = Mode.SINGLE;
+    private long retortHeat;
+    private boolean retortVerified;
     private NonNullList<ItemStack> slots = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
     private int progress, draft;
     private String oreIdentity = "";
@@ -85,16 +90,31 @@ public final class PotteryHearthEntity extends BlockEntity {
         var held = player.getMainHandItem();
         if (lastUse == level.getGameTime()) return true;
         boolean enabled = PrimitiveStartConfig.enabled();
-        if (held.isEmpty() && (!enabled || stage.ready() || player.isShiftKeyDown())) {
-            if (slots.stream().allMatch(ItemStack::isEmpty)) return false;
+        if (held.isEmpty() && (!enabled || stage.ready() || retort == Mode.RECOVER || player.isShiftKeyDown())) {
+            if (slots.stream().allMatch(ItemStack::isEmpty) && retort == Mode.SINGLE) return false;
             lastUse = level.getGameTime();
+            boolean bulk = retort != Mode.SINGLE;
+            if (bulk && !HearthRetort.room(player, slots)) {
+                retortMessage(player, "retort_room", 0);
+                return true;
+            }
             var contents = drain();
             change(Stage.EMPTY);
-            for (var stack : contents) PrimitiveGathering.give(player, stack);
+            for (var stack : contents) {
+                if (!bulk) PrimitiveGathering.give(player, stack);
+                else {
+                    player.addItem(stack);
+                    if (!stack.isEmpty()) player.drop(stack, false);
+                }
+            }
             return true;
         }
         if (!enabled) return false;
         lastUse = level.getGameTime();
+        if (retort != Mode.SINGLE) {
+            workRetort(player, held);
+            return true;
+        }
         if (stage.metal()) {
             workMetal(player, held);
         } else if (stage == Stage.EMPTY && slots.stream().allMatch(ItemStack::isEmpty)) {
@@ -150,6 +170,16 @@ public final class PotteryHearthEntity extends BlockEntity {
         } else if (stage == Stage.LOADED && slots.get(GRIT).isEmpty() && HearthMaterials.sand(held)) {
             slots.set(GRIT, held.split(1));
             setChanged();
+        } else if (stage == Stage.LOADED && HearthRetort.tuyere(held) && validInputs(true)
+                && free(DRIP, CHARGE, GAS, CONDENSATE, FINES, INGOT, OXIDE)) {
+            if (!retortShell()) retortMessage(player, "retort_shell", 0);
+            else {
+                retort = Mode.LINED;
+                progress = draft = 0;
+                setChanged();
+                retortHint(player);
+            }
+            return true;
         } else if ((stage == Stage.DRY_POT || stage == Stage.DRY_TUBE || stage == Stage.LOADED)
                 && HearthMaterials.wood(held) && fire() && vent()) {
             boolean retort = stage == Stage.LOADED;
@@ -173,6 +203,164 @@ public final class PotteryHearthEntity extends BlockEntity {
         }
         hint(player);
         return true;
+    }
+
+    private boolean retortShell() { return HearthRetort.lined(level, worldPosition); }
+
+    private void retortMessage(Player player, String id, int value) {
+        player.displayClientMessage(Component.translatable("message.astratech.hearth." + id, value), true);
+    }
+
+    private void retortHint(Player player) {
+        if (retort == Mode.RECOVER) { retortMessage(player, "retort_recover", 0); return; }
+        if (retort == Mode.FINISHED) { retortMessage(player, "collect", 0); return; }
+        if (!retortShell()) { retortMessage(player, "retort_shell", 0); return; }
+        if (retort.loading()) {
+            int missing = HearthRetort.CHARS - HearthRetort.cuts(slots.get(GRIT));
+            if (missing > 0) { retortMessage(player, "retort_grit", missing); return; }
+        }
+        if (!vent()) { retortMessage(player, "vent", 0); return; }
+        if (retort.burning() && progress >= HearthRetort.HEAT) {
+            retortMessage(player, "retort_cool", (progress - HearthRetort.HEAT) * 100 / HearthRetort.COOL);
+            return;
+        }
+        if (!fire()) { retortMessage(player, "light", 0); return; }
+        if (retort.loading()) retortMessage(player, retort == Mode.LINED ? "retort_load" : "retort_reburn", 0);
+        else retortMessage(player, draft > 0 ? "retort_draft" : "retort_heat", progress * 100 / HearthRetort.HEAT);
+    }
+
+    private void workRetort(Player player, ItemStack held) {
+        if (retort == Mode.LINED && HearthRetort.tuyere(held)) {
+            retort = Mode.SINGLE;
+            setChanged();
+            hint(player);
+            return;
+        }
+        if (retort.burning()) {
+            if (progress < HearthRetort.HEAT && draft == 0 && HearthRetort.tuyere(held)
+                    && retortShell() && vent() && fire() && verifyRetort()) {
+                draft = 60;
+                player.causeFoodExhaustion(0.4F);
+                sound(SoundEvents.FIRE_AMBIENT);
+                setChanged();
+            }
+        } else if (retort.loading() && stage == Stage.LOADED && retortShell() && validInputs(true)
+                && free(CHARGE, GAS, CONDENSATE, FINES, INGOT, OXIDE)
+                && (retort == Mode.LINED ? free(DRIP) : HearthRetort.gas(slots.get(DRIP)))) {
+            if (HearthRetort.cuts(slots.get(GRIT)) < HearthRetort.CHARS) {
+                var refill = HearthRetort.topUp(slots.get(GRIT), held);
+                if (refill != null) {
+                    slots.set(GRIT, refill.loaded());
+                    player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, refill.hand());
+                    setChanged();
+                }
+            } else if (retort == Mode.LINED && HearthRetort.gas(held)) {
+                slots.set(DRIP, held.split(1));
+                retort = Mode.GAS_LOADED;
+                setChanged();
+            } else if (HearthMaterials.wood(held) && held.getCount() <= held.getMaxStackSize() && fire() && vent()) {
+                int need = HearthRetort.CHARGE + (retort == Mode.LINED ? HearthRetort.FUEL : 0);
+                if (held.getCount() >= need) startRetort(held, need);
+            }
+        }
+        retortHint(player);
+    }
+
+    private void startRetort(ItemStack held, int need) {
+        var burn = HearthRetort.fire(retort, slots.get(DRIP));
+        var charge = held.copyWithCount(HearthRetort.CHARGE);
+        if (burn == null || HearthRetort.prepare(charge, slots.get(GRIT)) == null) return;
+        var flue = ImpurityMaterials.create(burn.flue());
+        var water = ImpurityMaterials.create(burn.water());
+        // The sole combustion commit imports the outside air and pays the whole fuel. The sealed
+        // charge, pot and grit remain intact until cooling completes. A cancellation vents unused heat.
+        held.shrink(need);
+        slots.set(DRIP, ItemStack.EMPTY);
+        slots.set(CHARGE, charge);
+        slots.set(GAS, flue);
+        slots.set(CONDENSATE, water);
+        retort = retort == Mode.LINED ? Mode.BURNING_WOOD : Mode.BURNING_GAS;
+        retortHeat = burn.available(0);
+        retortVerified = true;
+        change(Stage.CHAR);
+        sound(SoundEvents.FIRECHARGE_USE);
+    }
+
+    // Only the hearth owns these slots. No capability can mutate them. A load invalidates this cache.
+    private boolean verifyRetort() {
+        if (!retort.burning() || stage != Stage.CHAR || !free(DRIP, FINES, INGOT, OXIDE)
+                || retortHeat != retort.fire().available(progress)) return false;
+        if (!retortVerified) {
+            retortVerified = validInputs(true) && retort.fire().paid(slots.get(GAS), slots.get(CONDENSATE))
+                    && HearthRetort.prepare(slots.get(CHARGE), slots.get(GRIT)) != null;
+        }
+        return retortVerified;
+    }
+
+    private void tickRetort() {
+        if (!retort.burning() || !live() || !PrimitiveStartConfig.enabled() || lastTick == level.getGameTime()
+                || !retortShell() || !vent() || progress < HearthRetort.HEAT && !fire() || !verifyRetort()) return;
+        lastTick = level.getGameTime();
+        boolean heating = progress < HearthRetort.HEAT;
+        progress = heating ? Math.min(HearthRetort.HEAT, progress + (draft > 0 ? 2 : 1)) : progress + 1;
+        retortHeat = retort.fire().available(progress);
+        if (draft > 0) draft--;
+        if (progress >= HearthRetort.HEAT) draft = 0;
+        setChanged();
+        if (progress < HearthRetort.END) {
+            if (heating && progress % 20 < 2) ((ServerLevel) level).sendParticles(
+                    draft > 0 ? ParticleTypes.FLAME : ParticleTypes.SMOKE, worldPosition.getX() + .5,
+                    worldPosition.getY() + .9, worldPosition.getZ() + .5, 2, .12, .06, .12, .02);
+            return;
+        }
+        // Re-read every actual lot and every output reservation at the final commit.
+        var batch = HearthRetort.prepare(slots.get(CHARGE), slots.get(GRIT));
+        if (batch == null || !validInputs(true) || !free(DRIP, FINES, INGOT, OXIDE)
+                || !retort.fire().paid(slots.get(GAS), slots.get(CONDENSATE))) {
+            retort = Mode.RECOVER;
+            return;
+        }
+        var next = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
+        next.set(BODY, slots.get(BODY));
+        next.set(GRIT, batch.sand());
+        next.set(DRIP, batch.water());
+        next.set(CHARGE, batch.charcoal());
+        next.set(GAS, slots.get(GAS));
+        next.set(CONDENSATE, slots.get(CONDENSATE));
+        next.set(FINES, batch.fines());
+        next.set(INGOT, batch.firstGas());
+        next.set(OXIDE, batch.secondGas());
+        slots = next;
+        retort = Mode.FINISHED;
+        retortVerified = false;
+        change(Stage.COOLED);
+        sound(SoundEvents.DECORATED_POT_PLACE);
+    }
+
+    private void readRetort(CompoundTag tag) {
+        retortVerified = false;
+        retortHeat = 0;
+        retort = Mode.SINGLE;
+        if (!tag.contains("RetortMode") && !tag.contains("RetortHeatMJ")) return;
+        // Unknown or inconsistent batch metadata is recover-only, never a paid legacy run.
+        retort = Mode.RECOVER;
+        if (!tag.contains("RetortHeatMJ", net.minecraft.nbt.Tag.TAG_LONG)
+                || !tag.contains("Progress", net.minecraft.nbt.Tag.TAG_INT) || !tag.contains("Draft", net.minecraft.nbt.Tag.TAG_INT)
+                || !tag.contains("LastUse", net.minecraft.nbt.Tag.TAG_LONG) || !tag.contains("LastTick", net.minecraft.nbt.Tag.TAG_LONG)) return;
+        Mode mode;
+        try { mode = Mode.valueOf(tag.getString("RetortMode")); }
+        catch (IllegalArgumentException bad) { return; }
+        int steps = tag.getInt("Progress"), boost = tag.getInt("Draft");
+        long heat = tag.getLong("RetortHeatMJ");
+        if (mode.burning()) {
+            if (stage != Stage.CHAR || steps < 0 || steps >= HearthRetort.END || boost < 0 || boost > 60
+                    || steps >= HearthRetort.HEAT && boost != 0 || heat != mode.fire().available(steps)) return;
+        } else if (!(mode.loading() && stage == Stage.LOADED || mode == Mode.FINISHED && stage == Stage.COOLED)
+                || steps != 0 || boost != 0 || heat != 0) return;
+        progress = steps;
+        draft = boost;
+        retortHeat = heat;
+        retort = mode;
     }
 
     private boolean placerPot() {
@@ -435,7 +623,8 @@ public final class PotteryHearthEntity extends BlockEntity {
             case MUD -> "shape";
             case WET_POT, WET_TUBE -> vent() ? "drying" : "vent";
             case LOADED, DRY_POT, DRY_TUBE -> stage == Stage.LOADED && slots.get(GRIT).isEmpty() ? "placer_load"
-                    : !vent() ? "vent" : !fire() ? "light" : stage == Stage.LOADED ? "charge" : "fuel";
+                    : !vent() ? "vent" : !fire() ? "light" : stage != Stage.LOADED ? "fuel"
+                    : retortShell() ? "retort_choice" : "charge";
             case FIRE_POT, FIRE_TUBE, CHAR -> !vent() ? "vent" : !fire() ? "light" : draft > 0 ? "draft" : "heat";
             default -> "collect";
         };
@@ -456,6 +645,7 @@ public final class PotteryHearthEntity extends BlockEntity {
     }
 
     void tick() {
+        if (retort != Mode.SINGLE) { tickRetort(); return; }
         if (stage.metal()) { tickMetal(); return; }
         if ((!stage.drying() && !stage.heating()) || !PrimitiveStartConfig.enabled() || !live()
                 || lastTick == level.getGameTime() || !vent() || stage.heating() && !fire()) return;
@@ -527,6 +717,9 @@ public final class PotteryHearthEntity extends BlockEntity {
         slots.clear();
         progress = draft = 0;
         stage = Stage.EMPTY;
+        retort = Mode.SINGLE;
+        retortVerified = false;
+        retortHeat = 0;
         oreIdentity = "";
         setChanged();
         return contents;
@@ -542,6 +735,10 @@ public final class PotteryHearthEntity extends BlockEntity {
         tag.putLong("LastTick", lastTick);
         if (stage == Stage.TIN_GRIT || stage == Stage.PLACER_WET) tag.putLong("LastSieve", lastSieve);
         tag.putLong("LastUse", lastUse);
+        if (retort != Mode.SINGLE) {
+            tag.putString("RetortMode", retort.name());
+            tag.putLong("RetortHeatMJ", retortHeat);
+        }
     }
 
     @Override public void load(CompoundTag tag) {
@@ -556,5 +753,6 @@ public final class PotteryHearthEntity extends BlockEntity {
         lastSieve = tag.contains("LastSieve") ? tag.getLong("LastSieve") : Long.MIN_VALUE;
         lastTick = tag.contains("LastTick") ? tag.getLong("LastTick") : Long.MIN_VALUE;
         lastUse = tag.contains("LastUse") ? tag.getLong("LastUse") : Long.MIN_VALUE;
+        readRetort(tag);
     }
 }

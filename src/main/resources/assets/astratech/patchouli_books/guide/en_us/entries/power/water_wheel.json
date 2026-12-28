@@ -90,6 +90,31 @@
       "type": "patchouli:crafting",
       "title": "Empty carrier",
       "recipe": "astratech:empty_carrier"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Wheels in a row",
+      "text": "Line up the hubs$(br)so they touch and$(br)face the same way.$(br)Widen the channel.$(br)Add a source per$(br)wheel. Wall off the$(br)ends. Leave room$(br)for the axle.$(br2)Dry hubs pass work.$(br)A jam blocks power$(br)from behind it."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Shared axle",
+      "text": "Aim the generator$(br)along the axle.$(br)Between the first$(br)wheel and generator$(br)allow up to 16 hubs$(br)and shafts in all.$(br2)Fit 16 wheels and$(br)1 shaft. Get 12$(br)FE/t per 4 wheels,$(br)up to 48. A full$(br)buffer stops them."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Two rows",
+      "text": "Set 12 wheels west$(br)and 12 east, facing$(br)in. Add 1 shaft and$(br)a generator per row$(br)facing inward. Fit$(br)a Power Buffer$(br)between them.$(br2)Feed from the left,$(br)north and south.$(br)Get 36 FE/t per row$(br)for 72 FE/t total."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Batch smelting",
+      "text": "Point the buffer$(br)south into a retort$(br)facing north. Once$(br)built, empty it.$(br)Use string atop the$(br)hood to switch.$(br2)Load 7 hematite and$(br)7 charcoal there.$(br)Draw is 64 FE/t.$(br)Use an empty hand$(br)to collect."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Power Buffer",
+      "recipe": "astratech:power_buffer"
     }
   ],
   "sortnum": 16,

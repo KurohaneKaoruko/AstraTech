@@ -9,11 +9,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Making mud$(br2)Mine 8 cobble with$(br)a stone hammer.$(br)Craft a furnace.$(br)Smelt 3 sand with$(br)2 planks. Make a V$(br)with 3 glass.$(br)Fill a bottle, wet$(br)the top of dirt$(br)and dig the mud.$(br)Dry a pot. Save the$(br)306 kg of water.$(br)Fire it with 1 log."
+      "text": "Making mud$(br)Mine 8 cobble with$(br)a stone hammer.$(br)Craft a furnace.$(br)Smelt 3 sand with$(br)2 planks. Set glass$(br)in a V. Fill a bottle.$(br)Wet dirt on top.$(br)Dig and refill.$(br)Dry 3 pots and$(br)2 tuyeres. Save$(br)306 kg of water$(br)per piece for tin.$(br)Fire with 1 log each."
     },
     {
       "type": "patchouli:text",
-      "text": "Panning river tin$(br2)Mine 4 cassiterite$(br)gravel with a stone$(br)hammer in a river.$(br)Load the hearth$(br)with a pot, gravel$(br)and 306 kg water.$(br)Shake by hand 8$(br)times, 4 ticks apart.$(br)Take all. Keep the$(br)quartz for silicon.$(br)Reload crushed ore.$(br)Sieve it 16 times."
+      "text": "Panning river tin$(br2)Mine 4 cassiterite$(br)gravel with a stone$(br)hammer. Load the$(br)hearth with a pot,$(br)gravel and 306 kg$(br)water from drying$(br)mud. Shake 8 times.$(br)Take all. Save the$(br)quartz for silicon.$(br)Reload crushed ore.$(br)Sieve by hand 16x.$(br)Wait 4 ticks each."
     },
     {
       "type": "patchouli:text",

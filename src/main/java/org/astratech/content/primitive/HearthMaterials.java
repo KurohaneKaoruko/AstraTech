@@ -109,6 +109,9 @@ final class HearthMaterials {
     static MaterialLedger oxygen() { return AIR; }
     static MaterialLedger flue() { return FLUE; }
     static MaterialLedger flueWater() { return FLUE_WATER; }
+    static MaterialLedger woodGas() { return WOOD_GAS; }
+    static MaterialLedger condensate() { return CONDENSATE; }
+    static long gritMass() { return SAND_CUT.totalMicrograms(); }
 
     private static MaterialLedger phase(MaterialLedger source, MaterialIdentity identity) {
         var result = new java.util.LinkedHashMap<MaterialLot, Long>();

@@ -90,6 +90,31 @@
       "type": "patchouli:crafting",
       "title": "空夹具",
       "recipe": "astratech:empty_carrier"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "并排装水轮",
+      "text": "把轮心沿轴排成直线，$(br)紧贴放置，朝向一致。$(br)照前图加宽水槽，$(br)每轮都从左侧引水，$(br)两端封住侧墙，$(br)留出轴孔。$(br2)每轮单设水源和退水口。$(br)干轮能传力，$(br)轮盘卡住会挡住$(br)后方水轮的动力。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "共轴发电",
+      "text": "轴头接同向发电机。$(br)从最远一轮往前数，$(br)中间的轮心和传动轴$(br)合计最多 16 格。$(br2)每排最多 16 轮，$(br)再接 1 根轴刚好。$(br)水流稳定时，4 轮$(br)每刻发 12 FE，$(br)16轮发 48 FE。$(br)电满即停。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "两排合供",
+      "text": "东西各装 12 轮，$(br)轴头都朝中间。$(br)每排接 1 根传动轴，$(br)再接同向发电机。$(br)中间空一格，放入$(br)电力缓冲器。$(br2)两排水都从左侧引入，$(br)一排在北，一排在南。$(br)每排每刻 36 FE，$(br)合计 72 FE。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "批量炼钢",
+      "text": "缓冲器朝南，紧贴$(br)朝北的炼钢反应炉。$(br)成炉后保持炉内清空，$(br)手持线右击炉顶$(br)集气罩的顶面，$(br)切换到批量炼钢。$(br2)从罩顶放入赤铁矿$(br)和木炭各 7 份。$(br)每刻耗电 64 FE。$(br)空手右击罩顶收取。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "电力缓冲器",
+      "recipe": "astratech:power_buffer"
     }
   ],
   "sortnum": 16,

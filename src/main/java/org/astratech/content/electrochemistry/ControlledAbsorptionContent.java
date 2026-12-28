@@ -22,7 +22,7 @@ public final class ControlledAbsorptionContent {
                 @Override public void appendHoverText(ItemStack stack, net.minecraft.world.level.Level context,
                         List<Component> lines, TooltipFlag flag) {
                     lines.add(Component.translatableWithFallback("tooltip.astratech.controlled_absorption.core",
-                            "Two separate gas paths around a checked glass cooler; coolant and acid remain separate."));
+                            "Keeps the coolant separate from the acid in the absorber."));
                 }
             });
     private static boolean registered;

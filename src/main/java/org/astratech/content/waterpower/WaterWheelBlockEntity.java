@@ -13,12 +13,15 @@ import net.minecraft.world.level.block.Block;
 import org.astratech.platform.forge.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.astratech.content.nativepower.MechanicalWorkSource;
+import org.astratech.content.nativepower.NativePowerBlockEntity;
 import org.astratech.content.nativepower.NativePowerNetwork;
 
 /** Live natural head pays one work unit per four ticks; there is no stored or offline work. */
 public final class WaterWheelBlockEntity extends BlockEntity implements MechanicalWorkSource {
     public static final int WORK_INTERVAL = 4;
     public static final int DATA_VERSION = 1;
+    // Four independent rotors per phase fill the existing generator's four strokes per tick.
+    public static final int MAX_WHEELS = WORK_INTERVAL * NativePowerBlockEntity.WORK_PER_TICK;
     private static final String DATA_KEY = "WaterWheel";
     private static final String QUARANTINE_KEY = "WaterWheelQuarantine";
     private long lastAttemptTick = Long.MIN_VALUE;
@@ -27,6 +30,9 @@ public final class WaterWheelBlockEntity extends BlockEntity implements Mechanic
     private CompoundTag quarantined;
     private CompoundTag loadedEnvelope;
     private boolean disposed;
+    private boolean unloaded;
+    private long generation;
+    private long lastSweepTick = Long.MIN_VALUE;
     private NativePowerNetwork.Status lastRoute = NativePowerNetwork.Status.WAITING_WORK;
 
     public WaterWheelBlockEntity(BlockPos pos, BlockState state) {
@@ -41,7 +47,7 @@ public final class WaterWheelBlockEntity extends BlockEntity implements Mechanic
 
     @Override
     public boolean operational() {
-        return !disposed && quarantined == null && level != null && !level.isClientSide && !isRemoved() && !futureClock()
+        return !disposed && !unloaded && quarantined == null && level != null && !level.isClientSide && !isRemoved() && !futureClock()
                 && level.hasChunkAt(worldPosition) && level.getBlockEntity(worldPosition) == this
                 && getBlockState().is(WaterPowerContent.WATER_WHEEL.get());
     }
@@ -58,11 +64,48 @@ public final class WaterWheelBlockEntity extends BlockEntity implements Mechanic
                 || lastServerTick > level.getGameTime());
     }
 
+    private WaterWheelBlockEntity adjacent(Direction offset) {
+        BlockPos next = worldPosition.relative(offset);
+        if (!level.hasChunkAt(next)) return null;
+        return level.getBlockEntity(next) instanceof WaterWheelBlockEntity wheel && wheel.facing() == facing() ? wheel : null;
+    }
+
+    /** Hub to hub only. Ordinary shafts can extend the output, never splice separate banks. */
+    public boolean inLine() {
+        return level != null && (adjacent(facing()) != null || adjacent(facing().getOpposite()) != null);
+    }
+
+    private boolean onPhase() {
+        if (!inLine()) return true;
+        var axis = facing();
+        int along = worldPosition.getX() * axis.getStepX() + worldPosition.getZ() * axis.getStepZ();
+        return Math.floorMod(along, WORK_INTERVAL) == Math.floorMod(level.getGameTime(), WORK_INTERVAL);
+    }
+
+    /** An intermediate hub carries only the already offered stroke. Its own budget stays untouched. */
+    public NativePowerNetwork.Status throughStatus(Direction direction) {
+        if (!operational()) return NativePowerNetwork.Status.INVALID_DATA;
+        if (direction != facing()) return NativePowerNetwork.Status.WRONG_DIRECTION;
+        return switch (WaterWheelFlow.rim(level, worldPosition, direction.getCounterClockWise())) {
+            case READY -> NativePowerNetwork.Status.READY;
+            case UNLOADED -> NativePowerNetwork.Status.UNLOADED;
+            default -> NativePowerNetwork.Status.STOPPED;
+        };
+    }
+
+    @Override
+    public long offerGeneration() { return generation; }
+
+    @Override
+    public boolean payableAfterPreview(long lease, int offered) {
+        return lease == generation && offered == 1 && availableWork() == offered;
+    }
+
     private boolean due() {
         if (level == null) return false;
         long now = level.getGameTime();
         return WaterWheelOutputBudget.available(level, worldPosition) && (lastAttemptTick == Long.MIN_VALUE
-                || now >= lastAttemptTick && now - lastAttemptTick >= WORK_INTERVAL);
+                || now >= lastAttemptTick && now - lastAttemptTick >= WORK_INTERVAL) && onPhase();
     }
 
     public WaterWheelFlow.Status flowStatus() {
@@ -94,15 +137,31 @@ public final class WaterWheelBlockEntity extends BlockEntity implements Mechanic
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, WaterWheelBlockEntity machine) {
-        if (!machine.operational() || machine.lastServerTick == level.getGameTime()) return;
-        if (machine.due()) {
-            machine.lastServerTick = level.getGameTime();
-            machine.loadedEnvelope = null;
-            machine.lastRoute = NativePowerNetwork.offer(machine, 1, false).status();
-            // A blocked opportunity is discarded, never accumulated for a later burst.
-            machine.lastAttemptTick = level.getGameTime();
-            machine.setChanged();
+        if (!machine.operational() || machine.lastSweepTick == level.getGameTime()
+                || machine.adjacent(machine.facing()) != null || NativePowerNetwork.waterOfferActive(level)) return;
+        // Only the hub at the output end schedules this row. Grouping all offers on the same
+        // side of the generator tick avoids phase losses when chunks tick in a different order.
+        machine.lastSweepTick = level.getGameTime();
+        Direction axis = machine.facing();
+        WaterWheelBlockEntity payer = machine;
+        for (int i = 0; i < MAX_WHEELS && payer != null && payer.operational(); i++) {
+            payer.attempt();
+            if (!payer.operational() || payer.facing() != axis || !machine.operational()) break;
+            payer = payer.adjacent(axis.getOpposite());
         }
+    }
+
+    private void attempt() {
+        long now = level.getGameTime();
+        if (lastServerTick == now || !due()) return;
+        long lease = generation;
+        var route = NativePowerNetwork.offer(this, 1, false);
+        if (lease != generation || !operational() || level.getGameTime() != now) return;
+        // Discard the opportunity on back-pressure. No shaft or hub is a store of unpaid work.
+        lastServerTick = lastAttemptTick = now;
+        loadedEnvelope = null;
+        lastRoute = route.status();
+        setChanged();
     }
 
     public void showStatus(Player player) {
@@ -120,7 +179,33 @@ public final class WaterWheelBlockEntity extends BlockEntity implements Mechanic
                 Component.translatable("gui.astratech.native_power.state." + route.name().toLowerCase(Locale.ROOT))), true);
     }
 
-    public void discardPower() { disposed = true; setChanged(); }
+    public void discardPower() { disposed = true; generation++; setChanged(); }
+
+    @Override
+    public void onChunkUnloaded() {
+        unloaded = true;
+        generation++;
+        super.onChunkUnloaded();
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        unloaded = false;
+    }
+
+    @Override
+    public void setRemoved() {
+        generation++;
+        super.setRemoved();
+    }
+
+    @Override
+    public void setBlockState(BlockState state) {
+        Direction old = facing();
+        super.setBlockState(state);
+        if (old != facing()) generation++;
+    }
 
     protected void saveAdditional(CompoundTag tag, RegistryAccess registries) {
         super.saveAdditional(tag, registries);
@@ -142,6 +227,7 @@ public final class WaterWheelBlockEntity extends BlockEntity implements Mechanic
 
     protected void loadAdditional(CompoundTag tag, RegistryAccess registries) {
         super.loadAdditional(tag, registries);
+        generation++;
         disposed = false;
         lastAttemptTick = lastOutputTick = lastServerTick = Long.MIN_VALUE;
         quarantined = null;
