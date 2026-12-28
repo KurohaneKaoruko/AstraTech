@@ -44,6 +44,7 @@ final class BloomeryProcess {
     record Sorted(MaterialLedger concentrate, MaterialLedger rejects) { }
     record Heat(MaterialLedger bloom, MaterialLedger carbon, MaterialLedger gas) { }
     record Strike(MaterialLedger bloom, MaterialLedger slag, ItemStack ingot) { }
+    record Consolidation(MaterialLedger remainder, ItemStack ingot) { }
 
     private BloomeryProcess() { }
 
@@ -171,6 +172,26 @@ final class BloomeryProcess {
         var output = metal.plus(expelled).elementalComposition();
         if (!ingot.isEmpty()) output = output.plus(MaterialProfiles.require(ingot));
         return batch.plus(discharged).elementalComposition().equals(output) ? new Strike(metal, expelled, ingot) : null;
+    }
+
+    /** A slag-free, assayed sponge batch still needs a paid heat before it can become bar stock. */
+    static boolean sponge(ItemStack stack) {
+        var batch = HearthCopper.read(stack);
+        return batch.amountsMicrograms().size() == 1
+                && batch.amountsMicrograms().containsKey(SteelMaterials.reducedIronLot())
+                && batch.totalMicrograms() >= MaterialProfiles.IRON_INGOT_MICROGRAMS;
+    }
+
+    // Heat and hammer work are owned by the block entity. Planning never changes the actual batch.
+    static Consolidation consolidate(ItemStack stack) {
+        if (!sponge(stack)) return null;
+        var batch = HearthCopper.read(stack);
+        var lot = batch.amountsMicrograms().keySet().iterator().next();
+        long remaining = batch.totalMicrograms() - MaterialProfiles.IRON_INGOT_MICROGRAMS;
+        var remainder = remaining == 0 ? MaterialLedger.EMPTY : MaterialLedger.of(lot, remaining);
+        var ingot = new ItemStack(Items.IRON_INGOT);
+        return batch.elementalComposition().equals(remainder.elementalComposition().plus(MaterialProfiles.require(ingot)))
+                ? new Consolidation(remainder, ingot) : null;
     }
 
     private static MaterialLedger phase(MaterialLedger ledger, MaterialIdentity identity) {

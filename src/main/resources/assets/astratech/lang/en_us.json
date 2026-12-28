@@ -5,7 +5,7 @@
   "tooltip.astratech.clay_bloomery": "Place above a campfire. Keep the top clear and dry.",
   "tooltip.astratech.clay_bloomery.shape": "Smelt, carburize or forge. Sneak with an empty hand to unload.",
   "tooltip.astratech.iron_forging_hammer": "Crush hematite and forge hot blooms or steel.",
-  "message.astratech.bloomery.load": "Load hematite, iron, steel or a cold bloom",
+  "message.astratech.bloomery.load": "Load hematite, iron, steel, a cold bloom or sponge iron",
   "message.astratech.bloomery.break": "Break ore with a bronze pick or iron hammer",
   "message.astratech.bloomery.sort": "Sort by hand to remove gangue",
   "message.astratech.bloomery.pot": "Add a clay pot to pack the iron in carbon",
@@ -3400,5 +3400,6 @@
   "message.astratech.steam_engine.needs_structure": "Complete the boiler and condenser shown in the technology guide.",
   "gui.astratech.technology.graph_controls": "Drag to pan · Ctrl+wheel to zoom · Home to focus · %s%%",
   "gui.astratech.technology.search": "Find technology…",
-  "book.astratech.field_notes.tin.thermal_casting": "Thermal casting\n\nClear both inputs.\nChoose ingots,\nnuggets or blocks\non the retort panel.\nLoad metal as feed.\n400 ticks, 6400 FE.\n\nCast up to 64 items.\nKeep the full heel.\nIron and gold have\nnuggets. Copper does\nnot. Blocks are 1 m3."
+  "book.astratech.field_notes.tin.thermal_casting": "Thermal casting\n\nClear both inputs.\nChoose ingots,\nnuggets or blocks\non the retort panel.\nLoad metal as feed.\n400 ticks, 6400 FE.\n\nCast up to 64 items.\nKeep the full heel.\nIron and gold have\nnuggets. Copper does\nnot. Blocks are 1 m3.",
+  "message.astratech.bloomery.consolidate": "Consolidating %s/6 · Strike with a stone or iron hammer, %s s left"
 }

@@ -1046,7 +1046,8 @@
       ],
       "requiresAny": [],
       "inputs": [
-        "赤铁矿一块、木炭三块"
+        "首炉用赤铁矿一块、木炭三块",
+        "余海绵铁每次复热再用木炭一块"
       ],
       "outputs": [
         "铁锭、余海绵铁、炉渣、拣选尾矿、余碳、灰分和炉气"
@@ -1064,10 +1065,11 @@
       "compatibility": [
         "exact_material_contract"
       ],
-      "notes": "在山地、石岸、平原或森林找赤铁矿。在 Y -48 至 48 找紧贴花岗岩的石头或深板岩。营火上架竖炉，装矿后用青铜尖镐敲碎，空手拣选。一次加三块木炭，风嘴送风八次，每次 3 秒。趁热用石矿锤敲六下排渣，空手取铁。冷却后加一块木炭送风两次复热。拆炉后重装铁团时带回已排出的渣。",
+      "notes": "在山地、石岸、平原或森林找赤铁矿。在 Y -48 至 48 找紧贴花岗岩的石头或深板岩。营火上架竖炉，装矿后用青铜尖镐敲碎，空手拣选。一次加三块木炭，风嘴送风八次，每次 3 秒。趁热用石矿锤敲六下排渣，空手取铁。冷却后加一块木炭送风两次复热。拆炉后重装铁团时带回已排出的渣。 取出的余海绵铁可放回空炉，加一块木炭、送风两次，趁热敲六下再取一锭。每次保留余铁，不再排渣；不足一锭的余料可与同种海绵铁合并。",
       "en": {
         "inputs": [
-          "One hematite ore and three charcoal"
+          "First heat uses one hematite ore and three charcoal",
+          "Each subsequent sponge-iron heat uses one charcoal"
         ],
         "outputs": [
           "Iron ingot, spare sponge iron, slag, rejects, carbon, ash and gas"
@@ -1075,7 +1077,7 @@
         "equipment": [
           "Bronze pick, bloomery, tuyere, stone or iron hammer"
         ],
-        "notes": "Find hematite in mountains, on stony shores, or in plains or forests. At Y -48 to 48, check stone or deepslate touching granite. Set the bloomery above a campfire. Load ore, strike with a bronze pick and sort by hand. Add three charcoal. Blow eight times for 3s each. Strike the hot bloom six times with a stone hammer. Collect by hand. Reheat with one charcoal and two blasts. Return any expelled slag with a recovered bloom."
+        "notes": "Find hematite in mountains, on stony shores, or in plains or forests. At Y -48 to 48, check stone or deepslate touching granite. Set the bloomery above a campfire. Load ore, strike with a bronze pick and sort by hand. Add three charcoal. Blow eight times for 3s each. Strike the hot bloom six times with a stone hammer. Collect by hand. Reheat with one charcoal and two blasts. Return any expelled slag with a recovered bloom. Reload spare sponge iron into an empty bloomery. Add one charcoal, blow twice and strike six times while hot to forge another ingot. Keep the exact heel after each heat. No slag is needed. Merge sub-ingot portions with more sponge iron."
       },
       "chapter": "workshop"
     },
