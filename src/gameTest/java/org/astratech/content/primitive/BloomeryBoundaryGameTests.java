@@ -221,7 +221,7 @@ public final class BloomeryBoundaryGameTests {
             var actual = read(replacement);
             h.assertTrue(hammer.getDamageValue() == 5 && ItemStack.matches(actual.get(6), new ItemStack(Items.IRON_INGOT))
                     && HearthCopper.read(actual.get(5)).totalMicrograms() == 329_600_000_000L
-                    && HearthCopper.read(actual.get(0)).totalMicrograms() == 247_000_000_000L
+                    && HearthCopper.read(actual.get(0)).totalMicrograms() == 1_120_000_000_000L - org.astratech.material.MaterialProfiles.IRON_INGOT_MICROGRAMS
                     && HearthBronze.paid(actual.get(2), actual.get(3), actual.get(4)), "Five more blows yield one bar with heel, slag and spent reheat charge");
             group.close();
             h.succeed();

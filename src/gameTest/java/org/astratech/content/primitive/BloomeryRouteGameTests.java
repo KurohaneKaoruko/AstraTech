@@ -65,7 +65,7 @@ public final class BloomeryRouteGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 1250, batch = "first_iron_route")
+    @GameTest(template = "empty", timeoutTicks = 1500, batch = "first_iron_route")
     public static void mineHematiteForgeIronCarburizeAndBuildSteelStructureOrDisabled(GameTestHelper h) {
         h.setBlock(SITE.below(2), Blocks.STONE);
         h.setBlock(SITE.below(), Blocks.CAMPFIRE);
@@ -107,7 +107,7 @@ public final class BloomeryRouteGameTests {
             final ItemStack pick = new ItemStack(PrimitiveStartContent.BRONZE_PICK.get());
             final ItemStack stone = new ItemStack(PrimitiveStartContent.STONE_HAMMER.get());
             final ItemStack tube = new ItemStack(PrimitiveStartContent.CLAY_TUYERE.get());
-            final ItemStack fuel = new ItemStack(Items.CHARCOAL, 5);
+            final ItemStack fuel = new ItemStack(Items.CHARCOAL, 6);
             ItemStack hammer;
 
             void at(int time, Runnable action) {
@@ -196,7 +196,7 @@ public final class BloomeryRouteGameTests {
                 var block = menu.getCarried();
                 h.assertTrue(block.is(MaterialBlocks.STEEL_STRUCTURE_BLOCK.get().asItem()) && block.getCount() == 1
                         && MaterialProfiles.require(block).equals(bill) && !MaterialProfiles.isRefiningAllowed(block),
-                        "Eight forged frames make one structural block with all 7000 kg of steel");
+                        "Eight forged frames make one structural block with the full mass of eight calibrated steel frames");
                 for (int slot = 1; slot <= 9; slot++) h.assertTrue(menu.getSlot(slot).getItem().isEmpty(), "Consume frame slot " + slot);
                 menu.setCarried(ItemStack.EMPTY);
                 player.closeContainer();
@@ -209,7 +209,7 @@ public final class BloomeryRouteGameTests {
         r.at(5, () -> { r.use(ItemStack.EMPTY); r.check("SORTED"); });
         r.at(7, () -> {
             r.use(r.fuel); r.check("REDUCE");
-            h.assertTrue(r.fuel.getCount() == 2, "One reduction heat costs three charcoal");
+            h.assertTrue(r.fuel.getCount() == 3, "One reduction heat costs three charcoal");
         });
         r.blow(12, 8);
         r.at(110, () -> { furnace.load(furnace.saveWithoutMetadata()); r.check("REDUCE"); });
@@ -220,32 +220,42 @@ public final class BloomeryRouteGameTests {
             h.assertTrue(r.stone.getDamageValue() == 6, "Six stone hammer blows consolidate the bloom");
         });
         r.at(580, r::craftHammer);
-        // The first ingot went into the tool. A second ordinary ingot supplies the carburizing heat.
-        r.at(583, () -> { r.use(new ItemStack(Items.IRON_INGOT)); r.check("IRON"); });
-        r.at(586, () -> { r.use(new ItemStack(PrimitiveStartContent.CLAY_RETORT.get())); r.check("PACKED"); });
-        r.at(589, () -> {
+        // The second ingot must come from the actual slag-free heel of the mined ore.
+        r.at(582, () -> {
+            int found = -1;
+            for (int i = 0; i < inv.getContainerSize(); i++) if (BloomeryProcess.sponge(inv.getItem(i))) { found = i; break; }
+            h.assertTrue(found >= 0, "Recover the actual sponge heel from the first heat");
+            r.use(inv.removeItemNoUpdate(found)); r.check("SPONGE");
+        });
+        r.at(584, () -> { r.use(r.fuel); r.check("HEAT_SPONGE"); h.assertTrue(r.fuel.getCount() == 2, "Pay one more charcoal"); });
+        r.blow(588, 2);
+        for (int i = 0; i < 6; i++) r.at(720 + 6 * i, () -> r.use(r.stone));
+        r.at(754, () -> { r.recover(Items.IRON_INGOT); h.assertTrue(r.stone.getDamageValue() == 12, "Consolidate the second ingot"); });
+        r.at(763, () -> { r.use(r.take(Items.IRON_INGOT)); r.check("IRON"); });
+        r.at(766, () -> { r.use(new ItemStack(PrimitiveStartContent.CLAY_RETORT.get())); r.check("PACKED"); });
+        r.at(769, () -> {
             r.use(r.fuel); r.check("CARBURIZE");
             h.assertTrue(r.fuel.getCount() == 1, "One charcoal paid for carburization");
         });
-        r.blow(592, 6);
-        r.at(990, () -> {
+        r.blow(772, 6);
+        r.at(1170, () -> {
             r.recover(SteelContent.STEEL_INGOT.get());
             h.assertTrue(inv.countItem(PrimitiveStartContent.CLAY_RETORT.get()) == 1, "Recover the fired pot");
         });
-        r.at(994, () -> { r.use(r.take(SteelContent.STEEL_INGOT.get())); r.check("STEEL"); });
-        r.at(996, () -> {
+        r.at(1174, () -> { r.use(r.take(SteelContent.STEEL_INGOT.get())); r.check("STEEL"); });
+        r.at(1176, () -> {
             r.use(r.fuel); r.check("HEAT_STEEL");
             h.assertTrue(r.fuel.isEmpty(), "Spend the last charcoal reheating the steel");
         });
-        r.blow(1000, 2);
-        r.at(1133, () -> r.check("HOT_STEEL"));
-        for (int i = 0; i < 6; i++) r.at(1134 + 6 * i, () -> r.use(r.hammer));
-        r.at(1168, () -> {
+        r.blow(1180, 2);
+        r.at(1313, () -> r.check("HOT_STEEL"));
+        for (int i = 0; i < 6; i++) r.at(1314 + 6 * i, () -> r.use(r.hammer));
+        r.at(1348, () -> {
             r.recover(SteelForgingContent.FORGED_STEEL_FRAME.get());
             h.assertTrue(r.hammer.getDamageValue() == 6 && inv.countItem(SteelContent.STEEL_INGOT.get()) == 0,
                     "Six blows with the crafted hammer form a single frame");
         });
-        r.at(1172, () -> {
+        r.at(1352, () -> {
             r.assemble();
             group.close();
             h.succeed();

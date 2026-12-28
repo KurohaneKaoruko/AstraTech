@@ -10,6 +10,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import org.astratech.content.processing.MaterialStackPacking;
 import org.astratech.content.steel.SteelContent;
+import org.astratech.content.steel.SteelMaterials;
 import org.astratech.content.steel.SteelForgingContent;
 import org.astratech.content.steel.SteelForgingProcess;
 import org.astratech.material.ImpurityMaterials;
@@ -35,9 +36,9 @@ public final class BloomerySteelGameTests {
         h.assertTrue(first != null && first.product().getCount() == 1 && first.product().is(SteelContent.STEEL_INGOT.get())
                 && SteelForgingProcess.accepts(first.product()), "One standard steel ingot");
         var ingot = MaterialStackPacking.readCanonicalStack(first.product());
-        h.assertTrue(ingot.elementalComposition().elements().equals(Map.of("iron", 868_000_000_000L, "carbon", 7_000_000_000L))
-                && first.ironTail().equals(MaterialStackPacking.readCanonicalStack(iron).partition(5_000_000_000L).portion())
-                && first.carbon().equals(HearthCopper.REDUCTANT.partition(119_000_000_000L).portion())
+        h.assertTrue(ingot.elementalComposition().elements().equals(Map.of("iron", SteelMaterials.IRON_PER_INGOT, "carbon", SteelMaterials.CARBON_PER_INGOT))
+                && first.ironTail().equals(MaterialStackPacking.readCanonicalStack(iron).partition(SteelMaterials.IRON_PER_INGOT).remainder())
+                && first.carbon().equals(HearthCopper.REDUCTANT.partition(SteelMaterials.CARBON_PER_INGOT).remainder())
                 && first.gas().equals(HearthCopper.FLUE) && first.ash().equals(HearthCopper.ASH), "0.8% carbon plus all process residues");
         var heat = MaterialProfiles.require(fuel).plus(HearthCopper.AIR.elementalComposition());
         var source = MaterialProfiles.require(iron).plus(heat);

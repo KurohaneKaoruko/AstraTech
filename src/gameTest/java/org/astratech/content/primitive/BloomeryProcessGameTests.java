@@ -81,8 +81,8 @@ public final class BloomeryProcessGameTests {
         }
         h.assertTrue(BloomeryProcess.worked(bloom) == -1 && BloomeryProcess.hammer(bloom, slag, 5) == null
                 && HearthCopper.read(slag).totalMicrograms() == 329_600_000_000L
-                && HearthCopper.read(bloom).equals(MaterialLedger.of(SteelMaterials.reducedIronLot(), 247_000_000_000L))
-                && SteelProcess.accepts(0, bloom), "Reusable sponge heel cannot be forged twice");
+                && HearthCopper.read(bloom).equals(MaterialLedger.of(SteelMaterials.reducedIronLot(), 1_120_000_000_000L - MaterialProfiles.IRON_INGOT_MICROGRAMS))
+                && SteelProcess.accepts(0, bloom), "Slag-free heel requires a separate paid consolidation heat");
         var source = MaterialProfiles.require(ore).plus(MaterialProfiles.require(fuel).times(3)).plus(BloomeryProcess.AIR.elementalComposition());
         var outputs = sorted.rejects().plus(HearthCopper.read(bloom)).plus(HearthCopper.read(slag)).plus(HearthCopper.read(ash))
                 .plus(HearthCopper.read(carbon)).plus(HearthCopper.read(gas)).elementalComposition().plus(MaterialProfiles.require(ingot));
