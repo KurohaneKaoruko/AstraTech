@@ -22,9 +22,14 @@ final class OrbitalPower {
         return (int) Math.min(Integer.MAX_VALUE, (long) stars * rate);
     }
 
+    boolean current(long now) { return now >= 0 && (current == null || now >= current.tick); }
+
     int capacity(long now, int stars, int rate) {
-        if (now < 0 || current != null && now < current.tick) return 0;
-        return current != null && now == current.tick ? current.capacity : total(stars, rate);
+        return capacity(now, stars, rate, DysonSwarm.Coverage.EMPTY, false);
+    }
+    int capacity(long now, int stars, int rate, DysonSwarm.Coverage formation, boolean day) {
+        if (!current(now)) return 0;
+        return current != null && now == current.tick ? current.capacity : formation.budget(stars, rate, day);
     }
 
     int delivered(long now) {
@@ -32,10 +37,15 @@ final class OrbitalPower {
     }
 
     int receive(long now, int stars, int rate, long site, int maximum, boolean simulate) {
-        if (maximum <= 0 || stars <= 0 || now < 0 || current != null && now < current.tick) return 0;
+        return receive(now, stars, rate, site, maximum, simulate, DysonSwarm.Coverage.EMPTY, false);
+    }
+
+    int receive(long now, int stars, int rate, long site, int maximum, boolean simulate,
+                DysonSwarm.Coverage formation, boolean day) {
+        if (maximum <= 0 || stars <= 0 || !current(now)) return 0;
         Frame frame = current;
         if (frame == null || frame.tick < now) {
-            frame = new Frame(now, stars, rate);
+            frame = new Frame(now, stars, rate, formation, day);
             if (current != null && current.tick == now - 1) frame.allocate(current.sites);
             if (!simulate) current = frame;
         }
@@ -65,17 +75,21 @@ final class OrbitalPower {
     private static final class Frame {
         private final long tick;
         private final int stars, rate, capacity;
+        private final DysonSwarm.Coverage formation;
+        private final boolean daylight;
         private final Map<Long, Port> sites = new TreeMap<>();
         private int spent, held;
 
-        private Frame(long tick, int stars, int rate) {
+        private Frame(long tick, int stars, int rate, DysonSwarm.Coverage formation, boolean daylight) {
             if (tick < 0 || stars < 1 || (rate != 4 && rate != 8 && rate != 16 && rate != 32 && rate != 64)) {
                 throw new IllegalArgumentException("Invalid orbital power frame");
             }
             this.tick = tick;
             this.stars = stars;
             this.rate = rate;
-            this.capacity = total(stars, rate);
+            this.formation = formation;
+            this.daylight = daylight;
+            this.capacity = formation.budget(stars, rate, daylight);
         }
 
         /** Max-min allocation capped by actual demand. Rotate the indivisible FE among unsatisfied sites. */
@@ -128,6 +142,11 @@ final class OrbitalPower {
             out.putLong("Tick", tick);
             out.putInt("Deployed", stars);
             out.putInt("Rate", rate);
+            if (formation.active()) {
+                out.putBoolean("Daylight", daylight);
+                out.putInt("Budget", capacity);
+                out.putIntArray("Formation", new int[]{formation.equator(), formation.inclined(), formation.polar()});
+            }
             out.putInt("Delivered", spent);
             out.putInt("Reserved", held);
             ListTag entries = new ListTag();
@@ -147,9 +166,15 @@ final class OrbitalPower {
     CompoundTag save() { return current == null ? new CompoundTag() : current.save(); }
 
     static OrbitalPower load(CompoundTag raw, int deployed) {
+        return load(raw, deployed, new DysonSwarm());
+    }
+
+    static OrbitalPower load(CompoundTag raw, int deployed, DysonSwarm swarm) {
         OrbitalPower restored = new OrbitalPower();
         if (raw.isEmpty()) return restored;
-        Frame frame = new Frame(raw.getLong("Tick"), raw.getInt("Deployed"), raw.getInt("Rate"));
+        long tick = raw.getLong("Tick");
+        int active = raw.getInt("Deployed");
+        Frame frame = new Frame(tick, active, raw.getInt("Rate"), swarm.atSave(tick, active), raw.getBoolean("Daylight"));
         if (frame.stars > deployed) throw new IllegalArgumentException("Power precedes launch");
         ListTag sites = raw.getList("Sites", Tag.TAG_COMPOUND);
         for (int i = 0; i < sites.size(); i++) {

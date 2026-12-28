@@ -12,7 +12,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
+import net.minecraft.world.item.crafting.StonecutterRecipe;
+import org.astratech.content.forming.FormingRecipe;
 import org.astratech.platform.forge.recipe.RecipeHolder;
 import org.lwjgl.glfw.GLFW;
 
@@ -43,6 +48,8 @@ public final class TechnologyTreeScreen extends Screen {
     private int graphScrollY;
     private int detailScroll;
     private int detailMaxScroll;
+    private int firstRecipe = -1, firstStructure = -1;
+    private final List<DetailJump> jumps = new ArrayList<>();
     private String selectedNodeId;
     private Panel lastBranchPanel;
     private Panel lastGraphPanel;
@@ -351,9 +358,10 @@ public final class TechnologyTreeScreen extends Screen {
 
     private void renderDetails(GuiGraphics graphics, Panel panel, int mouseX, int mouseY) {
         linkHitboxes.clear();
+        jumps.clear();
         TechnologyNode node = selectedNodeId == null ? null : data.nodesById().get(selectedNodeId);
-        graphics.drawString(font, text("details_title"), panel.x() + 10, panel.y() + 9, COPPER, false);
         if (node == null) {
+            graphics.drawString(font, text("details_title"), panel.x() + 10, panel.y() + 9, COPPER, false);
             int y = panel.y() + 32;
             for (var line : font.split(text("details_empty"), panel.width() - 20)) {
                 graphics.drawString(font, line, panel.x() + 10, y, MUTED, false);
@@ -367,8 +375,9 @@ public final class TechnologyTreeScreen extends Screen {
         int contentTop = panel.y() + 29;
         int contentBottom = panel.y() + panel.height() - 5;
         int viewportHeight = Math.max(0, contentBottom - contentTop);
-        List<DetailEntry> entries = detailEntries(node);
+        List<DetailEntry> entries = detailEntries(node, contentWidth);
         int totalHeight = measureDetails(entries, contentWidth);
+        detailHeader(graphics, panel, mouseX, mouseY);
         detailMaxScroll = Math.max(0, totalHeight - viewportHeight);
         detailScroll = clamp(detailScroll, 0, detailMaxScroll);
         graphics.enableScissor(panel.x() + 4, contentTop, panel.x() + panel.width() - 4, contentBottom);
@@ -382,22 +391,22 @@ public final class TechnologyTreeScreen extends Screen {
                 y += 10;
                 continue;
             }
-            if (entry.recipeId() != null) {
-                if (y < contentBottom && y + RECIPE_CARD_HEIGHT > contentTop) {
-                    ItemStack hovered = renderRecipeCard(graphics, entry.recipeId(), contentX, y,
+            if (entry.recipe() != null) {
+                int cardHeight = entry.recipe().height();
+                if (y < contentBottom && y + cardHeight > contentTop) {
+                    ItemStack hovered = renderRecipeCard(graphics, entry.recipe(), contentX, y,
                             contentWidth, mouseX, mouseY, contentTop, contentBottom);
                     if (!hovered.isEmpty()) hoveredStack = hovered;
                 }
-                y += RECIPE_CARD_HEIGHT + 3;
+                y += cardHeight + 3;
                 continue;
             }
             if (entry.structure() != null) {
-                y += renderStructure(graphics, entry.structure(), contentX, y, contentWidth,
-                        contentTop, contentBottom, mouseX, mouseY);
+                y += layoutStructure(graphics, entry.structure(), contentX, y, contentWidth);
                 continue;
             }
             List<FormattedCharSequence> lines = font.split(entry.text(), contentWidth);
-            int lineHeight = 10;
+            int lineHeight = LINE;
             if (entry.linkId() != null) {
                 int top = Math.max(y, contentTop);
                 int bottom = Math.min(y + lines.size() * lineHeight, contentBottom);
@@ -415,7 +424,7 @@ public final class TechnologyTreeScreen extends Screen {
                 totalHeight, detailScroll, 0xFF806C58);
     }
 
-    private List<DetailEntry> detailEntries(TechnologyNode node) {
+    private List<DetailEntry> detailEntries(TechnologyNode node, int contentWidth) {
         List<DetailEntry> entries = new ArrayList<>();
         entries.add(new DetailEntry(Component.literal(node.name()), TEXT, null, false, false, 2));
         entries.add(new DetailEntry(text("node_meta", branchLabel(node.branch()), eraLabel(eraOf(node))),
@@ -431,7 +440,7 @@ public final class TechnologyTreeScreen extends Screen {
         if (!node.recipeIds().isEmpty()) {
             entries.add(DetailEntry.separator());
             entries.add(DetailEntry.section(text("section.recipes")));
-            for (String recipeId : node.recipeIds()) entries.add(DetailEntry.recipe(recipeId));
+            for (String recipeId : node.recipeIds()) entries.add(DetailEntry.recipe(recipeCard(recipeId, contentWidth)));
         }
         if (!node.structureIds().isEmpty()) {
             for (String structureId : node.structureIds()) {
@@ -485,66 +494,154 @@ public final class TechnologyTreeScreen extends Screen {
 
     private int measureDetails(List<DetailEntry> entries, int contentWidth) {
         int height = 0;
+        firstRecipe = firstStructure = -1;
         for (DetailEntry entry : entries) {
             height += entry.gapBefore();
             if (entry.divider()) {
                 height += 10;
-            } else if (entry.recipeId() != null) {
-                height += RECIPE_CARD_HEIGHT + 3;
+            } else if (entry.recipe() != null) {
+                if (firstRecipe < 0) firstRecipe = height;
+                height += entry.recipe().height() + 3;
             } else if (entry.structure() != null) {
-                height += measureStructure(entry.structure(), contentWidth);
+                if (firstStructure < 0) firstStructure = height;
+                height += layoutStructure(null, entry.structure(), 0, 0, contentWidth);
             } else {
-                int lineCount = Math.max(1, font.split(entry.text(), contentWidth).size());
-                height += lineCount * 10 + (entry.heading() ? 3 : 2);
+                height += font.split(entry.text(), contentWidth).size() * LINE + (entry.heading() ? 3 : 2);
             }
         }
         return height;
     }
 
-    private static final int RECIPE_CARD_HEIGHT = 38;
+    private void detailHeader(GuiGraphics graphics, Panel panel, int mouseX, int mouseY) {
+        int right = panel.x() + panel.width() - 8;
+        if (firstStructure >= 0) right = detailJump(graphics, right, panel.y() + 5, "jump.structure", firstStructure, mouseX, mouseY);
+        if (firstRecipe >= 0) right = detailJump(graphics, right, panel.y() + 5, "jump.recipe", firstRecipe, mouseX, mouseY);
+        graphics.drawString(font, clip(text("details_title").getString(), right - panel.x() - 10),
+                panel.x() + 10, panel.y() + 9, COPPER, false);
+    }
 
-    private ItemStack renderRecipeCard(GuiGraphics graphics, String recipeId, int x, int y,
-                                       int contentWidth, int mouseX, int mouseY,
-                                       int contentTop, int contentBottom) {
-        RecipeHolder<?> holder = findRecipe(recipeId);
-        int bottom = y + RECIPE_CARD_HEIGHT;
-        graphics.fill(x, y, x + contentWidth, bottom, 0xAA171B1D);
-        graphics.fill(x, y, x + contentWidth, y + 1, 0xFF48443E);
-        Component outputName = holder == null ? Component.literal(recipeId)
-                : holder.value().getResultItem(Minecraft.getInstance().level.registryAccess()).getHoverName();
-        graphics.drawString(font, clip(outputName.getString(), contentWidth - 8), x + 4, y + 3, TEXT, false);
+    private int detailJump(GuiGraphics graphics, int right, int top, String key, int offset, int mouseX, int mouseY) {
+        Component label = text(key);
+        int w = font.width(label) + 10;
+        int x = right - w;
+        jumps.add(new DetailJump(x, top, w, offset));
+        graphics.fill(x, top, right, top + 17, contains(x, top, w, 17, mouseX, mouseY) ? 0xFF415356 : 0xFF303A3C);
+        graphics.drawString(font, label, x + 5, top + 4, LINK, false);
+        return x - 4;
+    }
+
+    private static final int SLOT = 20;
+    private static final int LINE = 10;
+
+    /** The measured card also supplies the cells to draw, including every empty recipe slot. */
+    private record RecipeCard(List<FormattedCharSequence> title, List<FormattedCharSequence> method,
+                              List<Ingredient> cells, int columns, int inputCount, ItemStack output) {
+        int rows() { return (cells.size() + columns - 1) / columns; }
+        int gridOffset() { return 6 + (title.size() + method.size()) * LINE; }
+        int height() { return gridOffset() + rows() * SLOT + 5; }
+    }
+
+    private RecipeCard recipeCard(String recipeId, int contentWidth) {
+        var holder = findRecipe(recipeId);
+        int wrap = Math.max(24, contentWidth - 10);
         if (holder == null) {
-            graphics.drawString(font, text("recipe.unavailable"), x + 4, y + 19, MUTED, false);
-            return ItemStack.EMPTY;
+            return new RecipeCard(List.of(), font.split(text("recipe.unavailable"), wrap),
+                    List.of(), 1, 1, ItemStack.EMPTY);
         }
+        var recipe = holder.value();
+        var inputs = recipe.getIngredients();
+        var output = recipe.getResultItem(Minecraft.getInstance().level.registryAccess());
+        List<Ingredient> cells = new ArrayList<>();
+        int columns;
+        int count = 1;
+        Component method;
+        if (recipe instanceof ShapedRecipe shaped) {
+            int w = shaped.getRecipeWidth(), h = shaped.getRecipeHeight();
+            columns = Math.max(2, Math.max(w, h));
+            // Anchor smaller patterns at the top left of the smallest vanilla grid that fits.
+            for (int row = 0; row < columns; row++) {
+                for (int col = 0; col < columns; col++) {
+                    cells.add(row < h && col < w ? inputs.get(row * w + col) : Ingredient.EMPTY);
+                }
+            }
+            method = text(columns == 2 ? "recipe.inventory" : "recipe.table");
+        } else if (recipe instanceof ShapelessRecipe) {
+            columns = inputs.size() <= 4 ? 2 : 3;
+            cells.addAll(inputs);
+            while (cells.size() < columns * columns) cells.add(Ingredient.EMPTY);
+            method = text("recipe.shapeless", columns, columns);
+        } else {
+            cells.addAll(inputs);
+            columns = Math.max(1, Math.min(3, cells.size()));
+            if (recipe instanceof FormingRecipe forming) {
+                count = forming.inputCount();
+                method = text("recipe.forming", forming.strokes());
+            } else if (recipe instanceof CampfireCookingRecipe cooking) {
+                method = text("recipe.campfire", cooking.getCookingTime());
+            } else if (recipe instanceof StonecutterRecipe) {
+                method = Component.translatable("block.minecraft.stonecutter");
+            } else {
+                method = text("section.inputs");
+            }
+        }
+        return new RecipeCard(font.split(output.getHoverName(), wrap), font.split(method, wrap),
+                cells, columns, count, output);
+    }
 
-        List<Ingredient> ingredients = holder.value().getIngredients().stream().filter(ingredient -> !ingredient.isEmpty()).toList();
-        int availableWidth = Math.max(0, contentWidth - 34);
-        int visibleInputs = Math.min(4, ingredients.size());
-        int gap = visibleInputs <= 1 ? 0 : Math.min(3, Math.max(0, (availableWidth - visibleInputs * 16) / (visibleInputs - 1)));
-        int cursorX = x + 5;
+    private ItemStack renderRecipeCard(GuiGraphics graphics, RecipeCard card, int x, int y,
+                                       int contentWidth, int mouseX, int mouseY, int contentTop, int contentBottom) {
+        int bottom = y + card.height();
+        graphics.fill(x, y, x + contentWidth, bottom, 0xFF14191B);
+        graphics.fill(x, y, x + contentWidth, y + 1, 0xFF48443E);
+        int lineY = y + 4;
+        for (var line : card.title()) {
+            graphics.drawString(font, line, x + 5, lineY, TEXT, false);
+            lineY += LINE;
+        }
+        for (var line : card.method()) {
+            graphics.drawString(font, line, x + 5, lineY, LINK, false);
+            lineY += LINE;
+        }
+        if (card.cells().isEmpty()) return ItemStack.EMPTY;
+        int gridY = y + card.gridOffset();
+        int gridWidth = card.columns() * SLOT;
+        int gridX = x + (contentWidth - gridWidth - 24 - SLOT) / 2;
+        int centerY = gridY + card.rows() * SLOT / 2;
+        boolean inside = mouseY >= contentTop && mouseY < contentBottom;
         ItemStack hovered = ItemStack.EMPTY;
-        for (int index = 0; index < visibleInputs; index++) {
-            ItemStack[] variants = ingredients.get(index).getItems();
-            if (variants.length == 0) continue;
-            ItemStack display = variants[0];
-            graphics.renderItem(display, cursorX, y + 18);
-            if (contains(cursorX, y + 17, 18, 18, mouseX, mouseY)
-                    && mouseY >= contentTop && mouseY < contentBottom) hovered = display;
-            cursorX += 16 + gap;
+        // Advance all alternatives together, so a row of logs shows one coherent example.
+        long variant = Minecraft.getInstance().level.getGameTime() / 40L;
+        for (int i = 0; i < card.cells().size(); i++) {
+            int sx = gridX + i % card.columns() * SLOT;
+            int sy = gridY + i / card.columns() * SLOT;
+            if (sy + SLOT <= contentTop || sy >= contentBottom) continue;
+            Ingredient ingredient = card.cells().get(i);
+            ItemStack[] items = ingredient.getItems();
+            ItemStack stack = items.length == 0 ? ItemStack.EMPTY : items[Math.floorMod(variant, items.length)];
+            if (!stack.isEmpty() && card.inputCount() != 1) stack = stack.copyWithCount(card.inputCount());
+            renderSlot(graphics, stack, sx, sy, false);
+            if (stack.isEmpty() && !ingredient.isEmpty()) graphics.drawString(font, "?", sx + 7, sy + 6, RED, false);
+            if (inside && contains(sx, sy, SLOT, SLOT, mouseX, mouseY)) hovered = stack;
         }
-        if (ingredients.size() > visibleInputs) {
-            String moreInputs = "+" + (ingredients.size() - visibleInputs);
-            graphics.drawString(font, moreInputs,
-                    Math.max(x + 5, x + contentWidth - 40 - font.width(moreInputs)), y + 23, MUTED, false);
+        int arrow = gridX + gridWidth + 5;
+        graphics.fill(arrow, centerY - 1, arrow + 12, centerY + 1, COPPER);
+        for (int i = 0; i < 4; i++) {
+            graphics.fill(arrow + 9 + i, centerY - 4 + i, arrow + 11 + i, centerY + 4 - i, COPPER);
         }
-        graphics.drawString(font, "→", Math.max(x + 7, x + contentWidth - 34), y + 22, COPPER, false);
-        ItemStack output = holder.value().getResultItem(Minecraft.getInstance().level.registryAccess());
-        int outputX = x + Math.max(5, contentWidth - 20);
-        graphics.renderItem(output, outputX, y + 18);
-        if (contains(outputX, y + 17, 18, 18, mouseX, mouseY)
-                && mouseY >= contentTop && mouseY < contentBottom) hovered = output;
+        int resultX = gridX + gridWidth + 24;
+        int resultY = centerY - SLOT / 2;
+        renderSlot(graphics, card.output(), resultX, resultY, true);
+        if (inside && contains(resultX, resultY, SLOT, SLOT, mouseX, mouseY)) hovered = card.output();
         return hovered;
+    }
+
+    private void renderSlot(GuiGraphics graphics, ItemStack stack, int x, int y, boolean output) {
+        graphics.fill(x, y, x + SLOT - 1, y + SLOT - 1, output ? 0xFFBC905F : 0xFF495356);
+        graphics.fill(x + 1, y + 1, x + SLOT - 2, y + SLOT - 2, output ? 0xFF3F342A : 0xFF252D30);
+        if (!stack.isEmpty()) {
+            graphics.renderItem(stack, x + 2, y + 2);
+            graphics.renderItemDecorations(font, stack, x + 2, y + 2);
+        }
     }
 
     private RecipeHolder<?> findRecipe(String value) {
@@ -554,59 +651,78 @@ public final class TechnologyTreeScreen extends Screen {
         return id == null ? null : minecraft.level.getRecipeManager().byKey(id).map(RecipeHolder::of).orElse(null);
     }
 
-    private int measureStructure(TechnologyStructure structure, int contentWidth) {
-        int height = 19;
-        for (List<String> layer : structure.layers()) height += 15 + layer.size() * 11;
-        for (Map.Entry<String, String> entry : structure.mapping().entrySet()) {
-            Component line = structureMappingLabel(entry.getKey(), entry.getValue());
-            height += Math.max(1, font.split(line, Math.max(24, contentWidth - 20)).size()) * 10;
-        }
-        return height + 4;
-    }
-
-    private int renderStructure(GuiGraphics graphics, TechnologyStructure structure, int x, int y,
-                                int contentWidth, int contentTop, int contentBottom,
-                                int mouseX, int mouseY) {
+    /** Traverse exactly the same rows to measure and render, including wrapped titles and legends. */
+    private int layoutStructure(GuiGraphics graphics, TechnologyStructure structure, int x, int y, int contentWidth) {
         int startY = y;
+        boolean oriented = structure.mapping().values().stream().anyMatch(id -> id.contains("facing="));
+        boolean gaps = structure.layers().stream().flatMap(List::stream).anyMatch(row -> row.indexOf(' ') >= 0);
         Component name = Component.literal(Minecraft.getInstance().getLanguageManager().getSelected().startsWith("en_")
                 ? structure.nameEn() : structure.name());
-        graphics.drawString(font, name, x + 3, y + 2, LINK, false);
-        y += 17;
-        int rowWidth = structure.layers().get(0).get(0).length();
+        y = structureText(graphics, name, x + 3, y + 2, contentWidth - 6, LINK) + 3;
+        if (oriented) y = structureText(graphics, text("structure.orientation"), x + 3, y, contentWidth - 6, MUTED) + 3;
+        if (gaps) y = structureText(graphics, text("structure.gap"), x + 3, y, contentWidth - 6, MUTED) + 3;
         for (int layerIndex = 0; layerIndex < structure.layers().size(); layerIndex++) {
             List<String> rows = structure.layers().get(layerIndex);
-            graphics.drawString(font, text("structure.layer", layerIndex + 1), x + 3, y, MUTED, false);
+            if (graphics != null) graphics.drawString(font, text("structure.layer", layerIndex + 1), x + 3, y, COPPER, false);
             y += 12;
             for (String row : rows) {
-                int rowX = x + 4;
-                for (int column = 0; column < rowWidth; column++) {
-                    char symbol = row.charAt(column);
-                    int cellX = rowX + column * 11;
-                    graphics.fill(cellX, y, cellX + 10, y + 10, symbol == ' ' ? 0x55303434 : 0xFF303638);
-                    String label = symbol == ' ' ? "·" : Character.toString(symbol);
-                    graphics.drawString(font, label, cellX + 2, y + 1, symbol == ' ' ? MUTED : TEXT, false);
+                if (graphics != null) {
+                    for (int column = 0; column < row.length(); column++) {
+                        char symbol = row.charAt(column);
+                        int cellX = x + 4 + column * 14;
+                        String id = structure.mapping().get(Character.toString(symbol));
+                        boolean air = "minecraft:air".equals(id);
+                        int color = air ? 0xFF203337 : symbol == '0' ? 0xFF59412B : 0xFF303638;
+                        graphics.fill(cellX, y, cellX + 13, y + 13, symbol == ' ' ? 0x5516191A : color);
+                        if (symbol != ' ') {
+                            String label = Character.toString(symbol);
+                            graphics.drawString(font, label, cellX + (13 - font.width(label)) / 2, y + 2, air ? LINK : TEXT, false);
+                        }
+                    }
                 }
-                y += 11;
+                y += 14;
             }
-            y += 4;
+            y += 5;
         }
-        for (Map.Entry<String, String> entry : structure.mapping().entrySet()) {
+        for (var entry : structure.mapping().entrySet()) {
             Component label = structureMappingLabel(entry.getKey(), entry.getValue());
-            List<FormattedCharSequence> lines = font.split(label, Math.max(24, contentWidth - 20));
-            for (FormattedCharSequence line : lines) {
-                if (y >= contentTop && y + 9 <= contentBottom) graphics.drawString(font, line, x + 8, y, MUTED, false);
-                y += 10;
-            }
+            y = structureText(graphics, label, x + 4, y, contentWidth - 8,
+                    "minecraft:air".equals(entry.getValue()) ? LINK : MUTED) + 2;
         }
-        return Math.max(1, y - startY + 4);
+        return y - startY + 4;
     }
 
-    private Component structureMappingLabel(String symbol, String itemId) {
-        String blockId = itemId.replaceFirst("\\[.*$", "");
+    private int structureText(GuiGraphics graphics, Component text, int x, int y, int width, int color) {
+        for (var line : font.split(text, Math.max(24, width))) {
+            if (graphics != null) graphics.drawString(font, line, x, y, color, false);
+            y += LINE;
+        }
+        return y;
+    }
+
+    private Component structureMappingLabel(String symbol, String encoded) {
+        int bracket = encoded.indexOf('[');
+        String blockId = bracket < 0 ? encoded : encoded.substring(0, bracket);
         ResourceLocation id = ResourceLocation.tryParse(blockId);
-        Component itemName = id == null ? Component.literal(itemId)
-                : Component.translatable(BuiltInRegistries.ITEM.get(id).getDescriptionId());
-        return Component.literal(symbol + " = ").append(itemName);
+        Component name = id == null ? Component.literal(blockId)
+                : BuiltInRegistries.BLOCK.getOptional(id).<Component>map(block -> block.getName())
+                        .orElseGet(() -> Component.literal(blockId));
+        if ("minecraft:air".equals(blockId)) name = text("structure.air");
+        var line = Component.literal(symbol + " = ").append(name);
+        if (bracket >= 0 && encoded.endsWith("]")) {
+            for (String field : encoded.substring(bracket + 1, encoded.length() - 1).split(",")) {
+                String key = switch (field) {
+                    case "facing=north" -> "north";
+                    case "facing=south" -> "south";
+                    case "facing=east" -> "east";
+                    case "facing=west" -> "west";
+                    case "lit=true" -> "lit";
+                    default -> null;
+                };
+                line.append(" · ").append(key == null ? Component.literal(field) : text("structure." + key));
+            }
+        }
+        return line;
     }
 
     private void renderNodeHover(GuiGraphics graphics, int mouseX, int mouseY) {
@@ -783,6 +899,12 @@ public final class TechnologyTreeScreen extends Screen {
         }
         if (lastDetailPanel != null && contains(lastDetailPanel.x(), lastDetailPanel.y(),
                 lastDetailPanel.width(), lastDetailPanel.height(), mouseX, mouseY)) {
+            for (DetailJump jump : jumps) {
+                if (contains(jump.x(), jump.y(), jump.width(), 17, mouseX, mouseY)) {
+                    detailScroll = clamp(jump.offset(), 0, detailMaxScroll);
+                    return true;
+                }
+            }
             for (LinkHitbox hitbox : linkHitboxes) {
                 if (contains(hitbox.x(), hitbox.y(), hitbox.width(), hitbox.height(), mouseX, mouseY)) {
                     navigateTo(hitbox.nodeId());
@@ -903,11 +1025,13 @@ public final class TechnologyTreeScreen extends Screen {
     private record NodeRect(TechnologyNode node, int x, int y, int width, int height) {
     }
 
+    private record DetailJump(int x, int y, int width, int offset) { }
+
     private record LinkHitbox(int x, int y, int width, int height, String nodeId) {
     }
 
     private record DetailEntry(Component text, int color, String linkId, boolean heading,
-                               boolean divider, int gapBefore, String recipeId,
+                               boolean divider, int gapBefore, RecipeCard recipe,
                                TechnologyStructure structure) {
         private DetailEntry(Component text, int color, String linkId, boolean heading,
                             boolean divider, int gapBefore) {
@@ -926,8 +1050,8 @@ public final class TechnologyTreeScreen extends Screen {
             return new DetailEntry(Component.empty(), MUTED, null, false, true, 5);
         }
 
-        private static DetailEntry recipe(String recipeId) {
-            return new DetailEntry(Component.empty(), TEXT, null, false, false, 0, recipeId, null);
+        private static DetailEntry recipe(RecipeCard recipe) {
+            return new DetailEntry(Component.empty(), TEXT, null, false, false, 0, recipe, null);
         }
 
         private static DetailEntry structure(TechnologyStructure structure) {

@@ -1,0 +1,39 @@
+{
+  "name": "Building a Dyson Sphere",
+  "icon": "astratech:rectenna",
+  "category": "astratech:chemistry",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Select a job$(br2)Use a hopper on the crystal furnace, aligner, orbital bench or pad to cycle jobs. Feed from the sides. Keep tops clear. Sneak-use empty-handed for manual mode and to unload."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Route parts$(br2)Move one item every 8 ticks. Reuse masks, bath and spare feed first. Next try an adjacent job, then an outward front hopper. Lock it with redstone to wait for a busy neighbor."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Satellite line$(br2)Place two benches and a pad side by side. Set them to make dishes, assemble satellites and launch. Add the array, engine, generator and wires. Feed both gases and collect water."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Guide a satellite$(br2)Make a spare dish. Right-click the rectenna empty-handed. Check flow and day/night power. Pick a plane. Use Fit dish to load from your pack or right-click with it. Reuse it after linking."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Resume guidance$(br2)240 steps cost$(br)4,800 FE in storage. Redstone pauses guidance. Sneak-use empty-handed to remove a dish or cycle planes. Refit on the same plane at any station to resume."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Choose a plane$(br2)Clear day / night per satellite in FE/t$(br)Equatorial 128 / 16$(br)Inclined 96 / 48$(br)Polar 72 / 72$(br)Use the equator for daytime work or polar orbits for night shifts."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Three-plane relay$(br2)One on each plane adds 40 FE/t to the set, for 336 by day and 176 at night in clear weather. Two sets form a Dyson swarm. Fill the least populated plane first."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Dyson sphere$(br2)4 per plane, 12 in all. Each layer of 4 sets adds 192 FE/t at night.$(br2)Clear sky totals$(br)Day 1,344 FE/t$(br)Night 896 FE/t$(br)At least 6 stations by day, 4 at night."
+    }
+  ]
+}

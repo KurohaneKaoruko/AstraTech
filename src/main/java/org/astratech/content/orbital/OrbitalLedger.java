@@ -21,7 +21,7 @@ import org.astratech.registry.MaterialBlocks;
 public final class OrbitalLedger extends SavedData {
     public static final String DATA_NAME = "astratech_orbital_collectors";
     public static final int RECEIVER_LIMIT = OrbitalPower.RECEIVER_LIMIT;
-    private static final int VERSION = 1;
+    private static final int VERSION = 1, GUIDANCE_VERSION = 2;
 
     public enum Stage {
         NONE("none", 0), SINGLE("single", 1), ARRAY("array", 2), RING("ring", 8), SWARM("swarm", 32);
@@ -45,6 +45,7 @@ public final class OrbitalLedger extends SavedData {
     private final Map<CompoundTag, Integer> indices = new HashMap<>();
     private final List<CompoundTag> payloads = new ArrayList<>();
     private OrbitalPower power = new OrbitalPower();
+    private DysonSwarm formation = new DysonSwarm();
     private CompoundTag quarantine;
     private ServerLevel owner;
     private final boolean enabled;
@@ -72,6 +73,33 @@ public final class OrbitalLedger extends SavedData {
     public synchronized int count() { return flights.size(); }
     public synchronized Stage stage() { return Stage.at(count()); }
     public synchronized boolean contains(UUID order) { return flights.containsKey(order); }
+
+    /** Physical flights, free slots, pending commands, completed planes and nominal clear-weather power. */
+    public synchronized DysonSwarm.Snapshot swarm() { return formation.snapshot(count()); }
+
+    synchronized boolean canGuide(ServerLevel level) {
+        return attached(level) && power.current(level.getGameTime()) && formation.current(level.getGameTime());
+    }
+    synchronized int steps(UUID target, DysonSwarm.Plane plane) { return formation.steps(target, plane); }
+
+    /** Only a live station may create a guidance order. It will use that specific flight until the mirror is removed. */
+    synchronized UUID assign(ServerLevel level, RectennaEntity station, DysonSwarm.Plane plane, boolean simulate) {
+        if (!canGuide(level) || station == null || !station.canTrack(level) || plane != station.plane()
+                || !station.isMounting()) return null;
+        UUID flight = formation.assign(level.getGameTime(), flights.keySet(), plane, simulate);
+        if (flight != null && !simulate) setDirty();
+        return flight;
+    }
+    synchronized int guide(ServerLevel level, RectennaEntity station, UUID flight, int available, boolean simulate) {
+        if (!canGuide(level) || station == null || !station.canTrack(level) || !station.tracks(flight)
+                || !station.readyForGuidance()) return 0;
+        int charge = formation.advance(level.getGameTime(), flight, station.plane(), Math.min(available, station.storedEnergy()), simulate);
+        if (charge > 0 && !simulate) {
+            station.spendGuidance(charge);
+            setDirty();
+        }
+        return charge;
+    }
 
     /** A replay is successful only for the exact same physical payload under this order number. */
     public synchronized boolean matches(UUID order, ItemStack satellite) {
@@ -116,9 +144,14 @@ public final class OrbitalLedger extends SavedData {
         return OrbitalPower.rate(level.getDayTime(), level.isRaining(), level.isThundering());
     }
 
+    private static boolean daylight(ServerLevel level) {
+        return Math.floorMod(level.getDayTime(), 24_000L) < 12_000L;
+    }
+
     /** Network-wide output for this tick. A change of celestial time, weather or fleet takes effect next tick. */
     public synchronized int capacity(ServerLevel level) {
-        return attached(level) ? power.capacity(level.getGameTime(), count(), rate(level)) : 0;
+        return canGuide(level) ? power.capacity(level.getGameTime(), count(), rate(level),
+                formation.coverage(level.getGameTime()), daylight(level)) : 0;
     }
 
     public synchronized int delivered(ServerLevel level) {
@@ -127,7 +160,7 @@ public final class OrbitalLedger extends SavedData {
 
     /** Call once each tick with the receiver's actual free space. A dry run never reserves a share. */
     public synchronized int receive(ServerLevel level, BlockPos site, int maximum, boolean simulate) {
-        if (maximum <= 0 || flights.isEmpty() || !attached(level) || site == null) return 0;
+        if (maximum <= 0 || flights.isEmpty() || !canGuide(level) || site == null) return 0;
         if (!openSky(level, site) || level.isOutsideBuildHeight(site.below())
                 || !level.getBlockState(site.below()).is(MaterialBlocks.STEEL_STRUCTURE_BLOCK.get())
                 || !level.getBlockState(site).is(OrbitalContent.RECTENNA.get())
@@ -135,7 +168,8 @@ public final class OrbitalLedger extends SavedData {
             if (!simulate) disconnect(site);
             return 0;
         }
-        int amount = power.receive(level.getGameTime(), count(), rate(level), site.asLong(), maximum, simulate);
+        int amount = power.receive(level.getGameTime(), count(), rate(level), site.asLong(), maximum, simulate,
+                formation.coverage(level.getGameTime()), daylight(level));
         if (!simulate) setDirty();
         return amount;
     }
@@ -148,7 +182,9 @@ public final class OrbitalLedger extends SavedData {
     @Override
     public synchronized CompoundTag save(CompoundTag tag) {
         if (quarantine != null) return quarantine.copy();
-        tag.putInt("Version", VERSION);
+        // Untouched A21 saves retain their exact schema and bytes until a first command is accepted.
+        tag.putInt("Version", formation.empty() ? VERSION : GUIDANCE_VERSION);
+        if (!formation.empty()) tag.put("Guidance", formation.save());
         tag.putInt("Count", flights.size());
         ListTag designs = new ListTag();
         for (CompoundTag payload : payloads) designs.add(payload.copy());
@@ -167,7 +203,8 @@ public final class OrbitalLedger extends SavedData {
 
     public static OrbitalLedger load(CompoundTag raw) {
         try {
-            if (raw.getInt("Version") != VERSION) throw new IllegalArgumentException("Unknown orbital ledger");
+            int version = raw.getInt("Version");
+            if (version != VERSION && version != GUIDANCE_VERSION) throw new IllegalArgumentException("Unknown orbital ledger");
             OrbitalLedger ledger = new OrbitalLedger();
             ListTag designs = raw.getList("Payloads", Tag.TAG_COMPOUND);
             ListTag orders = raw.getList("Flights", Tag.TAG_COMPOUND);
@@ -197,7 +234,8 @@ public final class OrbitalLedger extends SavedData {
                 ledger.flights.put(order, index);
             }
             if (next != designs.size()) throw new IllegalArgumentException("Orphaned collector payload");
-            ledger.power = OrbitalPower.load(raw.getCompound("Power"), ledger.count());
+            if (version == GUIDANCE_VERSION) ledger.formation = DysonSwarm.load(raw.getCompound("Guidance"), ledger.flights.keySet());
+            ledger.power = OrbitalPower.load(raw.getCompound("Power"), ledger.count(), ledger.formation);
             if (!ledger.save(new CompoundTag()).equals(raw)) throw new IllegalArgumentException("Unexpected orbital data");
             return ledger;
         } catch (RuntimeException invalid) {

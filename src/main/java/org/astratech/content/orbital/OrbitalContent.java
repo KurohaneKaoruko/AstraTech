@@ -3,6 +3,8 @@ package org.astratech.content.orbital;
 import java.util.List;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -41,6 +43,10 @@ public final class OrbitalContent {
     public static final DeferredItem<Item> COLLECTOR_DISH = payload("collector_dish");
     public static final DeferredItem<Item> COLLECTOR_SATELLITE = payload("collector_satellite");
 
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "astratech");
+    public static final DeferredHolder<MenuType<?>, MenuType<OrbitalMenu>> MENU = MENUS.register("orbital_dispatch",
+            () -> IForgeMenuType.create(OrbitalMenu::new));
+
     private OrbitalContent() { }
     private static BlockBehaviour.Properties properties() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5F, 7).sound(SoundType.METAL)
@@ -73,6 +79,7 @@ public final class OrbitalContent {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
+        MENUS.register(bus);
         bus.addListener(OrbitalContent::ports);
         bus.addListener(OrbitalContent::creative);
     }

@@ -163,19 +163,26 @@ public final class MaterialTooltips {
             appendLedgerForms(batch.orElseThrow(), unitMass, tooltip);
             return;
         }
-        MaterialProfiles.lot(stack).ifPresent(lot -> appendLotForms(lot, unitMass, unitMass, tooltip, 0));
+        MaterialProfiles.lot(stack).ifPresent(lot ->
+                appendLotForms(lot, BigDecimal.ONE, BigDecimal.ONE, tooltip, 0));
     }
 
     private static void appendLedgerForms(MaterialLedger ledger, long totalMass, List<Component> tooltip) {
-        ledger.amountsMicrograms().forEach((lot, amount) -> appendLotForms(lot, amount, totalMass, tooltip, 0));
+        BigDecimal total = BigDecimal.valueOf(totalMass);
+        ledger.amountsMicrograms().forEach((lot, amount) ->
+                appendLotForms(lot, BigDecimal.valueOf(amount), total, tooltip, 0));
     }
 
-    private static void appendLotForms(MaterialLot lot, long amount, long totalMass,
+    private static void appendLotForms(MaterialLot lot, BigDecimal numerator, BigDecimal denominator,
                                        List<Component> tooltip, int depth) {
         if (depth > MaterialDefinitions.MAX_LOT_DEPTH) return;
         if (!lot.constituents().amountsMicrograms().isEmpty()) {
+            // Constituents describe one batch basis, not the mass held by the parent.
+            // Multiply exact fractions along the path and round only at the terminal form.
+            BigDecimal childDenominator = denominator.multiply(BigDecimal.valueOf(lot.basisMicrograms()));
             lot.constituents().amountsMicrograms().forEach((child, childMass) ->
-                    appendLotForms(child, childMass, totalMass, tooltip, depth + 1));
+                    appendLotForms(child, numerator.multiply(BigDecimal.valueOf(childMass)),
+                            childDenominator, tooltip, depth + 1));
             return;
         }
         String form = MaterialDefinitions.formulaBasis(lot.identity()).map(MaterialFormulaBasis::formula)
@@ -183,14 +190,18 @@ public final class MaterialTooltips {
                         .filter(element -> element.materialId().equals(lot.identity().materialId().getPath()))
                         .map(Element::symbol).findFirst().orElseGet(() -> MaterialNames.material(lot.identity()).getString()));
         tooltip.add(Component.translatable("tooltip.astratech.material.form_share", form,
-                        formatPercent(amount, totalMass))
+                        formatPercent(numerator, denominator))
                 .withStyle(ChatFormatting.LIGHT_PURPLE));
     }
 
-    private static String formatPercent(long amount, long total) {
-        if (amount <= 0 || total <= 0) return "0%";
-        return BigDecimal.valueOf(amount).multiply(BigDecimal.valueOf(100))
-                .divide(BigDecimal.valueOf(total), 2, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString() + "%";
+    private static String formatPercent(BigDecimal numerator, BigDecimal denominator) {
+        if (numerator.signum() <= 0 || denominator.signum() <= 0) return "0%";
+        BigDecimal percent = numerator.movePointRight(2).divide(denominator, 2, RoundingMode.HALF_UP);
+        if (percent.signum() == 0) return "<0.01%";
+        if (percent.compareTo(BigDecimal.valueOf(100)) == 0 && numerator.compareTo(denominator) < 0) {
+            return ">99.99%";
+        }
+        return percent.stripTrailingZeros().toPlainString() + "%";
     }
 
     /** Adds the exact element ledger to client tooltips only while Shift is held. */

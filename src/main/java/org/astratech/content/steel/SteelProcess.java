@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.astratech.content.processing.MaterialProcessAudit;
 import org.astratech.content.processing.MaterialProcessDefinition;
@@ -23,6 +24,7 @@ import org.astratech.material.MaterialStackData;
 public final class SteelProcess {
     public static final int DURATION = 400;
     public static final int FE_PER_TICK = 16;
+    static final ResourceLocation RECAST = SteelMaterials.id("plain_carbon_steel_recasting");
     public static final long MAX_REDUCTION_MOLES = 10_000;
     private static final long IRON_OXIDE_PER_MOLE = 160_000_000L;
     private static final long CARBON_PER_REDUCTION_MOLE = 36_000_000L;
@@ -36,11 +38,44 @@ public final class SteelProcess {
 
     private SteelProcess() { }
 
-    public static boolean accepts(int slot, ItemStack stack) {
-        if (stack == null || stack.isEmpty() || stack.getCount() <= 0) return false;
+    /** Only the ordinary loose alloy packet is a casting charge. A finished part is never scrap. */
+    static MaterialLedger looseSteel(ItemStack stack) {
+        if (stack == null || stack.isEmpty() || stack.getCount() != 1 || !ImpurityMaterials.isImpurity(stack.getItem())) {
+            return MaterialLedger.EMPTY;
+        }
         try {
-            MaterialLedger one = read(stack.copyWithCount(1));
-            return slot == 0 ? reductionFeed(one) || spongeIron(one) || pure(one, IRON)
+            MaterialLedger actual = ImpurityMaterials.requireContents(stack);
+            if (actual.amountsMicrograms().size() != 1 || !actual.amountsMicrograms().containsKey(SteelMaterials.steelLot())) {
+                return MaterialLedger.EMPTY;
+            }
+            // A permissive NBT codec can ignore extra fields. Never consume any wrapper, label or sidecar.
+            return stack.save(new CompoundTag()).equals(ImpurityMaterials.create(actual).save(new CompoundTag()))
+                    ? actual : MaterialLedger.EMPTY;
+        } catch (IllegalArgumentException | ArithmeticException invalid) {
+            return MaterialLedger.EMPTY;
+        }
+    }
+
+    /** Coalesce exact portions at the inlet. Once a full ingot fits, the charge is locked. */
+    static ItemStack combineSteel(ItemStack held, MaterialLedger incoming) {
+        MaterialLedger current = looseSteel(held);
+        if ((!held.isEmpty() && current.equals(MaterialLedger.EMPTY))
+                || current.totalMicrograms() >= SteelMaterials.STEEL_INGOT_MICROGRAMS
+                || incoming.amountsMicrograms().size() != 1 || !incoming.amountsMicrograms().containsKey(SteelMaterials.steelLot())) {
+            return ItemStack.EMPTY;
+        }
+        try {
+            return ImpurityMaterials.create(current.plus(incoming));
+        } catch (IllegalArgumentException | ArithmeticException invalid) {
+            return ItemStack.EMPTY;
+        }
+    }
+
+    public static boolean accepts(int slot, ItemStack stack) {
+        if (slot < 0 || slot > 1 || stack == null || stack.isEmpty() || stack.getCount() > stack.getMaxStackSize()) return false;
+        try {
+            MaterialLedger one = read(stack);
+            return slot == 0 ? reductionFeed(one) || spongeIron(one) || pure(one, IRON) || !looseSteel(stack).equals(MaterialLedger.EMPTY)
                     : slot == 1 && (pure(one, CARBON) || charcoal(one) != null);
         } catch (IllegalArgumentException | ArithmeticException invalid) {
             return false;
@@ -48,8 +83,17 @@ public final class SteelProcess {
     }
 
     public static Plan prepare(ItemStack feedStack, ItemStack carbonStack) {
+        if (carbonStack == null) return null;
+        if (carbonStack.isEmpty()) {
+            MaterialLedger steel = looseSteel(feedStack);
+            if (steel.totalMicrograms() < SteelMaterials.STEEL_INGOT_MICROGRAMS) return null;
+            List<ItemStack> products = new ArrayList<>();
+            long ingots = cast(products, steel);
+            return plan(feedStack, ItemStack.EMPTY, steel, products, ingots, Mode.RECASTING);
+        }
         if (!accepts(0, feedStack) || !accepts(1, carbonStack)) return null;
         MaterialLedger feed = read(feedStack);
+        if (feed.amountsMicrograms().containsKey(SteelMaterials.steelLot())) return null;
         CarbonCharge charge = carbonCharge(read(carbonStack));
         if (reductionFeed(feed)) return reduce(feedStack, carbonStack, feed, charge);
         return carburize(feedStack, carbonStack, feed, charge);
@@ -100,12 +144,7 @@ public final class SteelProcess {
         long steelMass = Math.multiplyExact(alloyUnits, STEEL_PARTS_PER_BATCH);
         MaterialLedger steelInput = feed.plus(charge.source());
         List<ItemStack> products = new ArrayList<>();
-        // Keep a bounded visible stack; any larger batch remains in the same exact steel lot packet.
-        long ingots = Math.min(steelMass / SteelMaterials.STEEL_INGOT_MICROGRAMS,
-                SteelContent.STEEL_INGOT.get().getMaxStackSize());
-        long ingotMass = Math.multiplyExact(ingots, SteelMaterials.STEEL_INGOT_MICROGRAMS);
-        if (ingots > 0) products.add(new ItemStack(SteelContent.STEEL_INGOT.get(), Math.toIntExact(ingots)));
-        if (steelMass > ingotMass) addPacket(products, MaterialLedger.of(SteelMaterials.steelLot(), steelMass - ingotMass));
+        cast(products, MaterialLedger.of(SteelMaterials.steelLot(), steelMass));
         if (ironMass > ironUsed) {
             MaterialLedger ironTail = spongeIron(feed)
                     ? MaterialLedger.of(SteelMaterials.reducedIronLot(), ironMass - ironUsed)
@@ -114,6 +153,21 @@ public final class SteelProcess {
         }
         addPacket(products, charge.carbon().partition(carbonUsed).remainder().plus(charge.ash()));
         return plan(feedStack, carbonStack, steelInput, products, alloyUnits, Mode.CARBURIZING);
+    }
+
+    /** One legal stack per heat. The exact remainder, even above 64 ingots, can feed another heat. */
+    private static long cast(List<ItemStack> products, MaterialLedger steel) {
+        long steelMass = steel.totalMicrograms();
+        long ingots = Math.min(steelMass / SteelMaterials.STEEL_INGOT_MICROGRAMS,
+                SteelContent.STEEL_INGOT.get().getMaxStackSize());
+        long ingotMass = Math.multiplyExact(ingots, SteelMaterials.STEEL_INGOT_MICROGRAMS);
+        if (ingots > 0) products.add(new ItemStack(SteelContent.STEEL_INGOT.get(), Math.toIntExact(ingots)));
+        if (steelMass > ingotMass) {
+            // Both masses are whole multiples of this lot's 125 µg basis. A sampled split would change the key.
+            MaterialLot lot = steel.amountsMicrograms().keySet().iterator().next();
+            addPacket(products, MaterialLedger.of(lot, steelMass - ingotMass));
+        }
+        return ingots;
     }
 
     private static Plan plan(ItemStack feed, ItemStack carbon, MaterialLedger input,
@@ -127,15 +181,18 @@ public final class SteelProcess {
                     MaterialProcessAudit.Rule.EXPLICIT_TRANSFORMATION);
             case CARBURIZING -> new ResourceIdAndRule(SteelMaterials.id("sponge_iron_carburization"),
                     MaterialProcessAudit.Rule.EXPLICIT_TRANSFORMATION);
+            case RECASTING -> new ResourceIdAndRule(RECAST, MaterialProcessAudit.Rule.IDENTITY_PRESERVING);
         };
         MaterialProcessDefinition definition = new MaterialProcessDefinition(process.id(), input, outputs,
                 process.rule(), DURATION);
-        List<MaterialProcessRuntime.SlotInput> inputs = List.of(
-                new MaterialProcessRuntime.SlotInput(0, feed, 1),
-                new MaterialProcessRuntime.SlotInput(1, carbon, 1));
+        var primary = new MaterialProcessRuntime.SlotInput(0, feed, 1);
+        List<MaterialProcessRuntime.SlotInput> inputs = mode == Mode.RECASTING ? List.of(primary)
+                : List.of(primary, new MaterialProcessRuntime.SlotInput(1, carbon, 1));
         CompoundTag snapshot = new CompoundTag();
         snapshot.putString("Feed", "1 " + BuiltInRegistries.ITEM.getKey(feed.getItem()) + MaterialStackData.describe(feed));
-        snapshot.putString("Carbon", "1 " + BuiltInRegistries.ITEM.getKey(carbon.getItem()) + MaterialStackData.describe(carbon));
+        if (mode != Mode.RECASTING) {
+            snapshot.putString("Carbon", "1 " + BuiltInRegistries.ITEM.getKey(carbon.getItem()) + MaterialStackData.describe(carbon));
+        }
         snapshot.putString("Mode", mode.name());
         snapshot.putString("Definition", definition.fingerprint().toString());
         return new Plan(definition, inputs, List.copyOf(products), snapshot, extent, mode);
@@ -218,8 +275,8 @@ public final class SteelProcess {
     }
 
     private record CarbonCharge(MaterialLedger carbon, MaterialLedger ash, MaterialLedger source) { }
-    private record ResourceIdAndRule(net.minecraft.resources.ResourceLocation id, MaterialProcessAudit.Rule rule) { }
-    public enum Mode { REDUCTION, CARBURIZING }
+    private record ResourceIdAndRule(ResourceLocation id, MaterialProcessAudit.Rule rule) { }
+    public enum Mode { REDUCTION, CARBURIZING, RECASTING }
     public record Plan(MaterialProcessDefinition definition, List<MaterialProcessRuntime.SlotInput> inputs,
                        List<ItemStack> products, CompoundTag snapshot, long extent, Mode mode) {
         public Plan {

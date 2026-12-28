@@ -24,18 +24,19 @@
     },
     {
       "id": "reduction_kiln", "name": "木炭还原炉", "name_en": "Charcoal Reduction Kiln",
-      "layers": [["AAA", "AAA", "AAA"], ["AAA", "A A", "A0A"], ["AAA", "A A", "AAA"]],
-      "mapping": {"A": "astratech:kiln_bricks", "0": "astratech:reduction_kiln[facing=north]"}
+      "layers": [["AAA", "AAA", "AAA"], ["AAA", "A.A", "A0A"], ["AAA", "A.A", "AAA"]],
+      "mapping": {"A": "astratech:kiln_bricks", "0": "astratech:reduction_kiln[facing=north]", ".": "minecraft:air"}
     },
     {
       "id": "residue_sorting_bench", "name": "矿物分选台", "name_en": "Mineral Sorting Bench",
-      "layers": [[" D ", "f0c"], [" S ", "   "]],
+      "layers": [[" D ", "f0c"], ["   ", " S "]],
       "mapping": {"D": "minecraft:iron_block", "f": "astratech:fine_chute", "c": "astratech:coarse_chute", "S": "astratech:sizing_screen", "0": "astratech:residue_sorting_bench[facing=north]"}
     },
     {
       "id": "jaw_crusher", "name": "颚式破碎机", "name_en": "Jaw Crusher",
       "layers": [
-        ["=====", "=   =", "=L R=", "= S =", "=f0c="],
+        ["=====", "=====", "=====", "=====", "====="],
+        ["IIIII", "I...I", "IL.RI", "I.S.I", "If0cI"],
         ["IIIII", "II.II", "I.D.I", "I...I", "I...I"],
         [".....", ".IhI.", ".....", ".....", "....."]
       ],
@@ -43,8 +44,8 @@
     },
     {
       "id": "mineral_furnace", "name": "矿物焙烧电炉", "name_en": "Mineral Roasting Furnace",
-      "layers": [["BBB", "BBB", "B0B"], ["BBB", "B B", "BBB"], ["BBB", "BHB", "BBB"]],
-      "mapping": {"B": "astratech:kiln_bricks", "H": "astratech:lime_kiln_gas_hood", "0": "astratech:malachite_calciner_controller[facing=north]"}
+      "layers": [["BBB", "BBB", "B0B"], ["BBB", "B.B", "BBB"], ["BBB", "BHB", "BBB"]],
+      "mapping": {"B": "astratech:kiln_bricks", "H": "astratech:lime_kiln_gas_hood", "0": "astratech:malachite_calciner_controller[facing=north]", ".": "minecraft:air"}
     },
     {
       "id": "mineral_furnace_bend",
@@ -89,14 +90,42 @@
       "mapping": {"B": "astratech:steel_structure_block", "0": "astratech:rectenna[facing=north]", "A": "minecraft:air"}
     },
     {
+      "id": "wafer_line",
+      "name": "硅片与光刻连线",
+      "name_en": "Wafer Line",
+      "layers": [["  ", "TB", "  ", "  "], ["FF", "C0", "HH", "RR"], ["AA", "AA", "  ", "  "]],
+      "mapping": {"B": "astratech:steel_structure_block", "T": "astratech:high_strength_structure_block", "F": "astratech:filter_housing", "A": "minecraft:air", "H": "minecraft:hopper[facing=north]", "R": "minecraft:barrel", "C": "astratech:crystal_puller[facing=north]", "0": "astratech:contact_aligner[facing=north]"}
+    },
+    {
+      "id": "satellite_line",
+      "name": "从制镜到发射",
+      "name_en": "Launch Line",
+      "layers": [[" BBB", "BBBB", " BBB", "    "], ["FFT ", "DM0 ", "H H ", "R R "], ["AAT ", "AAA ", "    ", "    "], ["  T ", "  A ", "    ", "    "]],
+      "mapping": {"B": "astratech:steel_structure_block", "T": "astratech:high_strength_structure_block", "F": "astratech:filter_housing", "A": "minecraft:air", "H": "minecraft:hopper[facing=north]", "R": "minecraft:barrel", "D": "astratech:orbital_workbench[facing=north]", "M": "astratech:orbital_workbench[facing=north]", "0": "astratech:launch_controller[facing=north]"}
+    },
+    {
+      "id": "steam_stack",
+      "name": "单缸集气发电",
+      "name_en": "Single-cylinder generator",
+      "layers": [["   ", " 0 ", " G "], [" B ", "BAB", " B "], ["   ", " H ", "   "], ["   ", " A ", "   "]],
+      "mapping": {"0": "astratech:low_pressure_steam_engine[facing=north]", "G": "astratech:mechanical_generator[facing=north]", "B": "astratech:kiln_bricks", "H": "astratech:lime_kiln_gas_hood", "A": "minecraft:air"}
+    },
+    {
+      "id": "compound_steam",
+      "name": "复胀机与冷凝支路",
+      "name_en": "Compound engine and condensers",
+      "layers": [["  C  ", " SPS ", "     "], ["     ", "FM0MF", "  G  "], ["  B  ", "ABABA", "  B  "], ["  B  ", " BAB ", "  B  "], ["     ", "  H  ", "     "], ["     ", "  A  ", "     "]],
+      "mapping": {"0": "astratech:low_pressure_steam_engine[facing=north]", "G": "astratech:mechanical_generator[facing=north]", "B": "astratech:kiln_bricks", "H": "astratech:lime_kiln_gas_hood", "A": "minecraft:air", "S": "astratech:steel_structure_block", "M": "astratech:chemical_manifold", "F": "astratech:filter_housing", "P": "minecraft:hopper[facing=south]", "C": "minecraft:chest[facing=south]"}
+    },
+    {
       "id": "metallurgical_retort", "name": "电热冶金炉", "name_en": "Electrically Heated Metallurgical Retort",
-      "layers": [["AAA", "AAA", "A0A"], ["AAA", "A A", "AAA"], ["AAA", "AHA", "AAA"]],
-      "mapping": {"A": "astratech:kiln_bricks", "H": "astratech:lime_kiln_gas_hood", "0": "astratech:metallurgical_retort[facing=north]"}
+      "layers": [["AAA", "AAA", "AAA"], ["AAA", "A.A", "A0A"], ["AAA", "AHA", "AAA"]],
+      "mapping": {"A": "astratech:kiln_bricks", "H": "astratech:lime_kiln_gas_hood", "0": "astratech:metallurgical_retort[facing=north]", ".": "minecraft:air"}
     },
     {
       "id": "silicon_furnace", "name": "硅还原炉", "name_en": "Silicon Reduction Furnace",
-      "layers": [["AAA", "AAA", "A0A"], ["AAA", "A A", "AAA"], ["AAA", "AHA", "AAA"]],
-      "mapping": {"A": "astratech:high_strength_structure_block", "H": "astratech:lime_kiln_gas_hood", "0": "astratech:silicon_reduction_furnace[facing=north]"}
+      "layers": [["AAA", "AAA", "AAA"], ["AAA", "A.A", "A0A"], ["AAA", "AHA", "AAA"]],
+      "mapping": {"A": "astratech:high_strength_structure_block", "H": "astratech:lime_kiln_gas_hood", "0": "astratech:silicon_reduction_furnace[facing=north]", ".": "minecraft:air"}
     }
   ],
   "runtimeExport": "科技树和教程共用本文件。配方 ID 应与实际配方一致，结构图应与机器检查一致。",
@@ -105,9 +134,9 @@
       "id": "survival_basics", "name": "生存起步", "name_en": "Starting a Workshop", "era": "early_foundations", "branch": "foundations", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline",
       "requiresAll": [], "requiresAny": [],
       "primitiveStart": {
-        "inputs": ["砂砾、草、树叶、岩石、原木"], "outputs": ["石刃、石片、绑柄石斧、营火"], "equipment": ["石核、植物绳、取火钻"],
+        "inputs": ["沙砾、草、树叶、岩石、原木"], "outputs": ["石刃、石片、绑柄石斧、营火"], "equipment": ["石核、植物绳、取火钻"],
         "recipes": ["astratech:primitive_start/plant_cord", "astratech:primitive_start/hafted_stone_axe", "astratech:primitive_start/campfire", "astratech:primitive_start/fire_drill"],
-        "notes": "空手潜行右击砂砾、草和树叶。双手各持石核，对石块敲四下。用绳和木棍绑斧伐木。做营火，持取火钻对准它按住5秒。留两份石片搭烧陶台。",
+        "notes": "空手潜行右击沙砾、草和树叶。双手各持石核，对石块敲四下。用绳和木棍绑斧伐木。做营火，持取火钻对准它按住5秒。留两份石片搭烧陶台。",
         "en": {"inputs": ["Gravel, grass, leaves, stone and logs"], "outputs": ["Cutting edge, flakes, axe and campfire"], "equipment": ["Cores, cord and hand drill"], "notes": "Sneak and use an empty hand on gravel, grass and leaves. Hold a core in each hand and strike stone four times. Bind the edge to a stick, cut logs, then use the drill on a campfire for 5 seconds. Save two flakes."}
       },
       "inputs": ["木材、圆石、黏土球、沙"], "outputs": ["石镐、木炭、营火"], "equipment": ["工作台、熔炉"],
@@ -118,8 +147,8 @@
       "id": "hearth_pottery", "name": "阴干与烧陶", "name_en": "Drying and Firing Clay", "era": "early_foundations", "branch": "thermal", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
       "requiresAll": ["survival_basics"], "requiresAny": [], "inputs": ["石片×2、泥巴、原木"], "outputs": ["陶罐或陶风嘴、混合砂料、水、烟气"], "equipment": ["营火、石片烧陶台"],
       "recipes": ["astratech:primitive_start/pottery_hearth"], "structures": ["pottery_hearth"], "compatibility": ["exact_material_contract"],
-      "notes": "石片横放合成烧陶台，架在营火上。放入红树林沼泽的泥巴，空手捏罐或用木棍制风嘴。台顶留空、避雨阴干10秒。点燃营火，加一根原木烧18秒，空手取出。保留砂料。",
-      "en": {"inputs": ["2 flakes, mud, log"], "outputs": ["Retort or tuyere, grit, water and flue gas"], "equipment": ["Campfire and pottery hearth"], "notes": "Place two flakes side by side. Set the hearth above a campfire and load mangrove mud. Use an empty hand for a pot or a stick for a tuyere. Leave air above. Dry under shelter for 10s. Light the fire, add one log and fire for 18s. Collect by hand. Keep the grit."}
+      "notes": "在红树林沼泽挖泥巴，也可用水瓶右击泥土顶面，再挖起泥巴。陶罐和陶风嘴各用一块。两片石片横放合成烧陶台，架在营火上。放泥巴，空手捏罐或用木棍制风嘴。台顶留空、避雨阴干 10 秒。点燃营火，加一根原木烧 18 秒，空手取出。保留砂料。",
+      "en": {"inputs": ["2 flakes, mud, log"], "outputs": ["Retort or tuyere, grit, water and flue gas"], "equipment": ["Campfire and pottery hearth"], "notes": "Dig mud in a mangrove swamp or use a water bottle on top of dirt and dig up the mud. Save one block each for the pot and tuyere. Craft a hearth from two flakes side by side. Place it above a campfire. Load mud and shape a pot by hand or a tuyere with a stick. Leave air above. Dry under shelter for 10s. Light the fire, add one log and fire for 18s. Collect by hand. Keep the grit."}
     },
     {
       "id": "clay_retort_charcoal", "name": "隔火炭化与送风", "name_en": "Charcoal and Forced Draft", "era": "early_foundations", "branch": "thermal", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
@@ -132,36 +161,36 @@
       "id": "hand_copper_sorting", "name": "矿锤与手选铜矿", "name_en": "Hammering and Sorting Copper Ore", "era": "early_foundations", "branch": "foundations", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
       "requiresAll": ["hearth_pottery"], "requiresAny": [], "inputs": ["石核、植物绳、木棍", "赤铜矿×6 或自然铜矿×11"], "outputs": ["重矿粒、尾矿"], "equipment": ["矿锤、石片烧陶台"],
       "recipes": ["astratech:primitive_start/stone_mining_hammer"], "structures": ["pottery_hearth"], "compatibility": ["exact_material_contract"],
-      "notes": "用整块石核绑矿锤。找 Y 32 至 94 的赤铜矿，或 Y -28 至 55 的自然铜矿。将 6 块赤铜矿或 11 块自然铜矿放上空台，用石矿锤敲三下，再空手簸选。留下重矿粒接着熔炼，或潜行空手取回。",
-      "en": {"inputs": ["Core, cord, stick", "6 cuprite or 11 native copper ore"], "outputs": ["Heavy grains and tailings"], "equipment": ["Mining hammer and pottery hearth"], "notes": "Bind a whole stone core. Mine cuprite at Y 32 to 94 or native copper at Y -28 to 55. Load 6 cuprite or 11 native copper ore on the empty hearth. Strike three times with a stone hammer and sort by hand. Leave the grains for melting or sneak empty-handed to take them back."}
+      "notes": "用整块石核绑石矿锤。在主世界 Y 32 至 94 的石头、花岗岩、陶瓦、砂岩或红砂岩中找赤铜矿，或在 Y -28 至 55 的石头、深板岩或安山岩中找自然铜矿。做铜矿锤和首把青铜尖镐要备两炉。每炉往空台放 6 块赤铜矿或 11 块自然铜矿，不混装。用石矿锤敲三下，空手簸选。留重矿粒熔炼，或潜行空手取回。",
+      "en": {"inputs": ["Core, cord, stick", "6 cuprite or 11 native copper ore"], "outputs": ["Heavy grains and tailings"], "equipment": ["Mining hammer and pottery hearth"], "notes": "Bind a whole core to make a stone hammer. In the Overworld, look for cuprite in stone, granite, terracotta, sandstone or red sandstone at Y 32 to 94, or native copper in stone, deepslate or andesite at Y -28 to 55. Gather two batches for the copper hammer and first bronze pick. Load 6 cuprite or 11 native copper ore per batch on an empty hearth. Keep ore types separate. Strike three times with the stone hammer and sort by hand. Leave the grains to melt or sneak empty-handed to retrieve them."}
     },
     {
       "id": "first_copper_cast", "name": "鼓风熔铜与砂型浇铸", "name_en": "Crucible Copper and Sand Casting", "era": "early_foundations", "branch": "thermal", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
       "requiresAll": ["hand_copper_sorting", "clay_retort_charcoal"], "requiresAny": [], "inputs": ["分选出的重矿粒、木炭、混合砂料"], "outputs": ["铜锭、余铜、余碳、灰分、炉气"], "equipment": ["烧陶台、陶罐、陶风嘴、木棍"],
       "recipes": ["astratech:primitive_start/copper_mining_hammer"], "structures": ["pottery_hearth"], "compatibility": ["exact_material_contract"],
-      "notes": "在分选后的台上依次放陶罐、混合砂料和一块木炭。营火上方用陶风嘴送风四次，每次3秒。赤铜矿由碳还原，自然铜直接熔化。用木棍撬罐浇铸，等5秒空手取出。用铜锭、绳和木棍制铜锤，一击碎矿。",
-      "en": {"inputs": ["Heavy grains, charcoal and grit"], "outputs": ["Copper ingot, excess copper, carbon, ash and gas"], "equipment": ["Hearth, pot, tuyere and stick"], "notes": "After sorting, add a pot, grit and one charcoal. Keep the fire lit. Blow four times for 3s each. Carbon reduces cuprite. Native copper melts directly. Tip the pot with a stick. Wait 5s and collect by hand. Bind the ingot with cord and a stick to crush ore in one blow."}
+      "notes": "从铜矿锤到首把青铜尖镐共备 4 块木炭，熔铜两炉、炼锡和合铸青铜各用一块。分选后放陶罐、混合砂料和一块木炭。保持营火点燃，陶风嘴送风四次，每次 3 秒。赤铜矿由碳还原，自然铜直接熔化。用木棍撬罐浇铸，等 5 秒空手取出。每炉得一枚铜锭。首枚配植物绳和木棍制铜矿锤，第二炉用铜矿锤敲一下即可碎矿。留第二枚铜锭合铸青铜。",
+      "en": {"inputs": ["Heavy grains, charcoal and grit"], "outputs": ["Copper ingot, excess copper, carbon, ash and gas"], "equipment": ["Hearth, pot, tuyere and stick"], "notes": "Save 4 charcoal for the copper hammer and first bronze pick, one for each of two copper melts, one for tin and one for bronze. After sorting, add a pot, grit and one charcoal. Keep the fire lit. Blow four times for 3s each. Carbon reduces cuprite. Native copper melts directly. Tip with a stick. Wait 5s and collect one ingot. Bind the first ingot with cord and a stick to make a copper hammer. Crush the next batch in one blow. Save the second ingot for bronze."}
     },
     {
       "id": "first_tin_cast", "name": "锡石干选与还原", "name_en": "Sorting and Smelting Tin", "era": "early_foundations", "branch": "thermal", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
       "requiresAll": ["first_copper_cast"], "requiresAny": [], "inputs": ["锡石矿、木炭、混合砂料"], "outputs": ["锡锭、余锡、未还原锡石、尾矿、炉气、灰分和余碳"], "equipment": ["铜矿锤、石片烧陶台、陶罐、陶风嘴、木棍"],
       "recipes": [], "structures": ["pottery_hearth"], "compatibility": ["exact_material_contract"],
-      "notes": "在 Y -16 至 64 的花岗岩与石头交界处找锡石矿。放一块到空台，铜锤敲碎，空手每隔0.2秒筛一次，共16次。放陶罐、砂料、一块木炭，送风五次，每次3秒。用木棍浇铸，等5秒空手取出。留好罐和砂料。",
-      "en": {"inputs": ["Cassiterite ore, charcoal, grit"], "outputs": ["Tin ingot, tin heel, oxide, tailings, gas, ash and carbon"], "equipment": ["Copper hammer, hearth, pot, tuyere and stick"], "notes": "Mine a granite and stone contact at Y -16 to 64. Load one ore, strike with a copper hammer, then shake 16 times by hand at least 0.2s apart. Add a pot, grit and one charcoal. Blow five times for 3s each. Tip with a stick. Collect after 5s. Keep pot and grit."}
+      "notes": "去山地或石岸找锡石矿，草甸和樱花树林也算山地。在 Y -16 至 64 找紧贴石头的花岗岩。用铜矿锤采一块，放到空台上敲碎。空手筛 16 次，每次至少间隔 0.2 秒。放陶罐、砂料和一块木炭，送风五次，每次 3 秒。用木棍浇铸，等 5 秒空手取出。留好罐和砂料。",
+      "en": {"inputs": ["Cassiterite ore, charcoal, grit"], "outputs": ["Tin ingot, tin heel, oxide, tailings, gas, ash and carbon"], "equipment": ["Copper hammer, hearth, pot, tuyere and stick"], "notes": "Find cassiterite in mountain biomes or on stony shores. Meadows and cherry groves count as mountains. At Y -16 to 64, check the granite side where it meets stone. Mine one block with a copper hammer and crush it on an empty hearth. Sieve by hand 16 times, at least 0.2s apart. Add a pot, grit and one charcoal. Blow five times for 3s each. Tip with a stick. Collect by hand after 5s. Keep the pot and grit."}
     },
     {
       "id": "first_bronze_pick", "name": "合铸青铜与锤整", "name_en": "Casting and Working Bronze", "era": "early_foundations", "branch": "thermal", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
       "requiresAll": ["first_tin_cast"], "requiresAny": [], "inputs": ["铜锭、锡锭各一枚，木炭、混合砂料、植物绳、木棍"], "outputs": ["四根青铜杆坯、余铜合金、炉气、灰分和余碳", "青铜杆、青铜尖镐"], "equipment": ["石片烧陶台、陶罐、陶风嘴、铜矿锤"],
       "recipes": ["astratech:primitive_start/bronze_mining_pick"], "structures": ["pottery_hearth"], "compatibility": ["exact_material_contract"],
-      "notes": "依次放铜锭、陶罐、砂料、木炭。送风四次熔铜，加锡锭再送风一次，铜锡质量比为9比1。用木棍浇铸，等5秒收取。把杆坯放回空台，铜矿锤敲三下取杆。用绳和木棍绑成尖镐，可采金矿。",
-      "en": {"inputs": ["One ingot each of copper and tin, charcoal, grit, cord and stick"], "outputs": ["Four bronze blanks, alloy heel, gas, ash and carbon", "Bronze rod and mining pick"], "equipment": ["Hearth, pot, tuyere and copper hammer"], "notes": "Load copper, pot, grit and charcoal. Blow four times to melt copper. Add tin for a 9 to 1 mass ratio and blow once more. Pour with a stick. Collect after 5s. Load one blank on the empty hearth and strike three times. Bind the rod with cord and a stick to mine gold."}
+      "notes": "把第二炉的铜锭放上空台，依次加陶罐、砂料和一块木炭。送风四次熔铜，加一枚锡锭再送风一次，铜锡质量比为 9 比 1。用木棍浇铸，等 5 秒收取。把一根杆坯放回空台，用铜矿锤敲三下取杆。用植物绳和木棍绑成青铜尖镐，可采赤铁矿和金矿。",
+      "en": {"inputs": ["One ingot each of copper and tin, charcoal, grit, cord and stick"], "outputs": ["Four bronze blanks, alloy heel, gas, ash and carbon", "Bronze rod and mining pick"], "equipment": ["Hearth, pot, tuyere and copper hammer"], "notes": "Load the second copper ingot, pot, grit and one charcoal on the empty hearth. Blow four times to melt copper. Add one tin ingot for a 9 to 1 mass ratio and blow once more. Pour with a stick. Collect after 5s. Load one blank and strike three times with the copper hammer. Bind the rod with cord and a stick to make a bronze pick for hematite and gold."}
     },
     {
       "id": "first_bloom_iron", "name": "陶土竖炉与块炼铁", "name_en": "Clay Bloomery and Bloom Iron", "era": "metallurgy", "branch": "metallurgy", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
       "requiresAll": ["first_bronze_pick"], "requiresAny": [], "inputs": ["赤铁矿一块、木炭三块"], "outputs": ["铁锭、余海绵铁、炉渣、拣选尾矿、余碳、灰分和炉气"], "equipment": ["青铜尖镐、陶土竖炉、陶风嘴、石矿锤或铁锻锤"],
       "recipes": ["astratech:primitive_start/clay_bloomery", "astratech:primitive_start/iron_forging_hammer"], "structures": ["clay_bloomery"], "compatibility": ["exact_material_contract"],
-      "notes": "在 Y -48 至 48 的花岗岩接触带采赤铁矿。营火上架竖炉，装矿后用青铜尖镐敲碎，空手拣选。一次加三块木炭，风嘴送风八次，每次3秒。趁热用石矿锤敲六下排渣，空手取铁。冷却后加一块木炭送风两次复热。拆炉后重装铁团时带回已排出的渣。",
-      "en": {"inputs": ["One hematite ore and three charcoal"], "outputs": ["Iron ingot, spare sponge iron, slag, rejects, carbon, ash and gas"], "equipment": ["Bronze pick, bloomery, tuyere, stone or iron hammer"], "notes": "Mine a granite contact at Y -48 to 48. Set the shaft above a campfire. Load ore, strike with a bronze pick and sort by hand. Add three charcoal. Blow eight times for 3s each. Strike the bloom six times with a stone hammer. Collect by hand. Reheat with one charcoal and two blasts. Return any expelled slag with a recovered bloom."}
+      "notes": "在山地、石岸、平原或森林找赤铁矿。在 Y -48 至 48 找紧贴花岗岩的石头或深板岩。营火上架竖炉，装矿后用青铜尖镐敲碎，空手拣选。一次加三块木炭，风嘴送风八次，每次 3 秒。趁热用石矿锤敲六下排渣，空手取铁。冷却后加一块木炭送风两次复热。拆炉后重装铁团时带回已排出的渣。",
+      "en": {"inputs": ["One hematite ore and three charcoal"], "outputs": ["Iron ingot, spare sponge iron, slag, rejects, carbon, ash and gas"], "equipment": ["Bronze pick, bloomery, tuyere, stone or iron hammer"], "notes": "Find hematite in mountains, on stony shores, or in plains or forests. At Y -48 to 48, check stone or deepslate touching granite. Set the bloomery above a campfire. Load ore, strike with a bronze pick and sort by hand. Add three charcoal. Blow eight times for 3s each. Strike the hot bloom six times with a stone hammer. Collect by hand. Reheat with one charcoal and two blasts. Return any expelled slag with a recovered bloom."}
     },
     {
       "id": "first_forged_steel", "name": "陶罐渗碳与热锻", "name_en": "Pack Carburizing and Hot Forging", "era": "metallurgy", "branch": "metallurgy", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
@@ -226,9 +255,10 @@
       "id": "glass_ceramics", "name": "玻璃与工程陶瓷", "name_en": "Glass and Engineering Ceramics", "era": "early_foundations", "branch": "thermal", "stage": "workshop", "status": "in_progress", "designState": "partial_implementation",
       "requiresAll": ["water_treatment", "electrical_distribution", "basic_metrology"], "requiresAny": [],
       "inputs": ["分离石英、氧化铝或既有炉衬砖坯、玻璃、纯水、电力"], "outputs": ["炉衬砖坯、玻璃坯、陶瓷隔膜、气路、容器、玻璃冷却器"], "equipment": ["工程零件加工台、工艺秤与定量分装单元"],
-      "recipes": ["astratech:component_workstation", "astratech:portioning_unit", "astratech:silica_glass_blank", "astratech:brine_preparation_station", "astratech:controlled_absorber_core"],
-      "compatibility": ["standalone", "exact_material_contract"], "notes": "工艺秤分出525 kg石英和102 kg氧化铝。加工台选矿物炉衬配料，石英进主料槽、氧化铝进黏结料槽，不加水，1600 FE得一份砖坯。四份加72 kg水压容器，再烧成并用1 kg水检查；水全部回收。石英玻璃档用1620 kg石英和5120 FE制坯，再热成形、水检得冷却器。",
-      "en": {"inputs": ["Separated quartz, alumina or lining mix, glass, pure water and power"], "outputs": ["Lining mix, glass blanks, ceramic diaphragms, gas paths, vessels and coolers"], "equipment": ["Component workstation and process scale with portioning head"], "notes": "Meter 525 kg quartz and 102 kg alumina. Select Mineral lining blend: quartz in feed, alumina in binder, no water, 1600 FE per lining mix. Press four with 72 kg water for a vessel, fire, then check with 1 kg water; all water returns. Quartz glass melting takes 1620 kg quartz and 5120 FE per blank, followed by hot forming and a water check for a cooler."}
+      "recipes": ["astratech:component_workstation", "astratech:portioning_unit", "astratech:silica_glass_blank", "astratech:brine_preparation_station", "astratech:controlled_absorber_core", "astratech:lining_mix", "astratech:chemical_manifold", "astratech:filter_housing"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "清空工程零件加工台进料，潜行空手右击切换程序。黏土球和沙做炉衬砖坯。隔膜和气路各用一份砖坯、18 kg 纯水，容器用四份、72 kg。压制后烧成，收回压制用水，再用至少 1 kg 水通水检查。水能反复用。玻璃制坯后热成形，再通水检查得冷却器。也可用工艺秤分料，525 kg 石英作主料、102 kg 氧化铝作黏结料，选矿物炉衬配料，不加水，1600 FE 得一份砖坯。石英玻璃档用 1620 kg 石英、5120 FE 制坯。",
+      "en": {"inputs": ["Separated quartz, alumina or lining mix, glass, pure water and power"], "outputs": ["Lining mix, glass blanks, ceramic diaphragms, gas paths, vessels and coolers"], "equipment": ["Component workstation and process scale with portioning head"], "notes": "Clear all workstation inputs. Sneak-use with an empty hand to change programs. Craft unfired lining bricks from clay balls and sand. Press each diaphragm or gas path with one brick and 18 kg of pure water. A vessel takes four and 72 kg. Fire to recover the water, then test with at least 1 kg. Reuse the test water. For a cooler, craft a blank from glass, hot-form it and run the water test. Alternatively, meter 525 kg of quartz into the feed slot and 102 kg of alumina into the binder slot. Mineral lining blend takes 1600 FE and no water per brick. Quartz glass melting takes 1620 kg of quartz and 5120 FE per blank."},
+      "primitiveStart": {"inputs": ["分离石英、氧化铝或既有炉衬砖坯、玻璃、纯水、电力"], "outputs": ["炉衬砖坯、玻璃坯、陶瓷隔膜、气路、容器、玻璃冷却器"], "equipment": ["工程零件加工台、工艺秤与定量分装单元"], "notes": "清空工程零件加工台进料，潜行空手右击切换程序。黏土球和沙做炉衬砖坯。隔膜和气路各用一份砖坯、18 kg 纯水，容器用四份、72 kg。可用烧陶台烘泥回收的水。压制后烧成，收回压制用水，再用至少 1 kg 水通水检查。水能反复用。玻璃制坯后热成形，再通水检查得冷却器。也可用工艺秤分料，525 kg 石英作主料、102 kg 氧化铝作黏结料，选矿物炉衬配料，不加水，1600 FE 得一份砖坯。石英玻璃档用 1620 kg 石英、5120 FE 制坯。", "en": {"inputs": ["Separated quartz, alumina or lining mix, glass, pure water and power"], "outputs": ["Lining mix, glass blanks, ceramic diaphragms, gas paths, vessels and coolers"], "equipment": ["Component workstation and process scale with portioning head"], "notes": "Clear all workstation inputs. Sneak-use with an empty hand to change programs. Craft unfired lining bricks from clay balls and sand. Press each diaphragm or gas path with one brick and 18 kg of pure water. A vessel takes four and 72 kg. Water recovered from drying mud on the pottery hearth works. Fire to recover the water, then test with at least 1 kg. Reuse the test water. For a cooler, craft a blank from glass, hot-form it and run the water test. Alternatively, meter 525 kg of quartz into the feed slot and 102 kg of alumina into the binder slot. Mineral lining blend takes 1600 FE and no water per brick. Quartz glass melting takes 1620 kg of quartz and 5120 FE per blank."}}
     },
     {
       "id": "controlled_heat", "name": "可测温与可调的工业热工", "name_en": "Measured and Adjustable Industrial Heating", "era": "early_foundations", "branch": "thermal", "stage": "workshop", "status": "planned", "designState": "macro_designed",
@@ -248,16 +278,16 @@
       "id": "finite_ore_sources", "name": "寻找矿脉", "name_en": "Finding Ore Veins", "era": "early_foundations", "branch": "resources", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
       "requiresAll": ["survival_basics"], "requiresAny": [],
       "inputs": ["山地、石岸和岩层接触面"], "outputs": ["石英矿、岩盐矿、锡石矿、赤铁矿"], "equipment": ["镐、入门手册"],
-      "compatibility": ["standalone", "exact_material_contract"], "notes": "在花岗岩与石头交界处找锡石矿，推荐高度 Y −16 至 64。采尽后需要继续勘探。",
-      "en": {"inputs": ["Mountain, shore and rock contacts"], "outputs": ["Quartz, halite, cassiterite and hematite ores"], "equipment": ["Pickaxe and field notes"], "notes": "Look for cassiterite where granite meets stone between Y −16 and 64. Explore further once a vein is exhausted."}
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "可按 F3 核对采矿处的生物群系。在石岸或山地找锡石矿。山地包括草甸、樱花树林、积雪山坡、冰封山峰、尖峭山峰和裸岩山峰。在 Y -16 至 64 找紧贴石头的花岗岩。赤铁矿也见于平原和森林，在 Y -48 至 48 找紧贴花岗岩的石头或深板岩。矿脉有限，一处找不到就换另一处接触面。",
+      "en": {"inputs": ["Mountain, shore and rock contacts"], "outputs": ["Quartz, halite, cassiterite and hematite ores"], "equipment": ["Pickaxe and field notes"], "notes": "Use F3 to check the biome at mining depth. Look for cassiterite on stony shores or in mountain biomes including meadows, cherry groves, snowy slopes, frozen peaks, jagged peaks and stony peaks. Check granite touching stone at Y -16 to 64. Hematite also occurs in plains and forests. Check stone or deepslate touching granite at Y -48 to 48. Veins are finite. If one contact is barren, try another."}
     },
     {
       "id": "crushing_screening", "name": "颚式破碎与筛分", "name_en": "Jaw Crushing and Screening", "era": "early_foundations", "branch": "resources", "stage": "workshop", "status": "in_progress", "designState": "partial_implementation",
       "requiresAll": ["finite_ore_sources", "forming_crank"], "requiresAny": [],
-      "inputs": ["石英矿、铝土矿、岩盐矿、锡石矿，或泥土、砂砾、砂土、泥巴"], "outputs": ["分离矿物或待分选混合批次"], "equipment": ["手摇颚式破碎机、物料分离器、矿物分选台"],
-      "recipes": ["astratech:round1_hand_jaw_crusher_assembly"], "structures": ["jaw_crusher"],
-      "compatibility": ["standalone", "exact_material_contract"], "notes": "在5×5基础搭三层颚破。每批48步后提交；电驱共980 FE。泥土、砂砾、砂土、泥巴的混料送物料分离器。铝土矿等碎矿送矿物分选台。破碎岩盐送配卤站分离石膏。",
-      "en": {"inputs": ["Quartz, bauxite, halite or cassiterite ore; dirt, gravel, coarse dirt or mud"], "outputs": ["Separated minerals or mixed batches for sorting"], "equipment": ["Jaw crusher, material separator and mineral sorting bench"], "notes": "Build three layers on a 5x5 foundation. Each batch needs 48 work steps and a final commit, or 980 FE. Send crushed dirt, gravel, coarse dirt and mud to the material separator. Send bauxite and other crushed ores to the mineral sorting bench. Crushed halite goes to brine preparation to remove gypsum."}
+      "inputs": ["石英矿、铝土矿、岩盐矿、锡石矿，或泥土、沙砾、砂土、泥巴"], "outputs": ["分离矿物或待分选混合批次"], "equipment": ["手摇颚式破碎机、物料分离器、矿物分选台"],
+      "recipes": ["astratech:round1_hand_jaw_crusher_assembly", "astratech:round1_crusher_frame_from_cobblestone", "astratech:round1_crusher_jaws_from_frame", "astratech:round1_sizing_screen_assembly", "astratech:round1_fine_chute_assembly", "astratech:round1_coarse_chute_assembly", "astratech:forming_crank", "astratech:round1_crusher_drive_assembly", "astratech:round1_feed_hopper_assembly"], "structures": ["jaw_crusher"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "先铺 5×5 圆石地基，再搭三层机体，依次用 13、15、2 个机架。图中控制器朝北，各层从后往前读。西侧放细料溜槽，东侧放粗料溜槽，两块颚板相向，点号处留空。整机可旋转。每批施力 48 次，再施力一次出料，电驱共用 980 FE。泥土、沙砾、砂土、泥巴的混料送物料分离器。铝土矿等碎矿送矿物分选台。破碎岩盐送配卤站分离石膏。",
+      "en": {"inputs": ["Quartz, bauxite, halite or cassiterite ore; dirt, gravel, coarse dirt or mud"], "outputs": ["Separated minerals or mixed batches for sorting"], "equipment": ["Jaw crusher, material separator and mineral sorting bench"], "notes": "Lay a 5×5 cobblestone foundation. The next three layers use 13, 15 and 2 frames. Read each layer back to front. With the controller facing north, put the fine chute west and the coarse chute east. Face the jaws inward and keep dotted cells clear. The whole build can rotate. Apply 48 strokes, then one more to release the batch, or supply 980 FE. Send crushed dirt, gravel, coarse dirt and mud to the material separator. Send bauxite and other crushed ores to the mineral sorting bench. Crushed halite goes to brine preparation to remove gypsum."}
     },
     {
       "id": "gravity_magnetic_separation", "name": "干式重选与磁选", "name_en": "Gravity and Magnetic Separation", "era": "early_foundations", "branch": "resources", "stage": "workshop", "status": "in_progress", "designState": "partial_implementation",
@@ -300,10 +330,11 @@
     {
       "id": "garnet_pollucite_minerals", "name": "石榴石与铯榴石选冶", "name_en": "Garnet and Pollucite Processing", "era": "electricity_chemistry", "branch": "resources", "stage": "workshop", "status": "in_progress", "designState": "partial_implementation",
       "requiresAll": ["finite_ore_sources", "gravity_magnetic_separation"], "requiresAny": [],
-      "inputs": ["石榴石族矿石、铯榴石、盐酸或硫酸、还原剂"], "outputs": ["铁、铝、钙、镁、锰、铯、铷及硅质尾料"], "equipment": ["颚式破碎机、干式选矿台、矿物电炉"],
-      "recipes": ["astratech:residue_sorting_bench"], "structures": ["residue_sorting_bench"],
-      "compatibility": ["standalone", "exact_material_contract"], "notes": "新增矿床和配方已登记；实际批次守恒及完整原料获取仍需运行验证，未完成的分离路线不视为已交付。",
-      "en": {"inputs": ["Garnet-group ore, pollucite, hydrochloric or sulfuric acid, and reductants"], "outputs": ["Iron, aluminium, calcium, magnesium, manganese, caesium, rubidium and siliceous residues"], "equipment": ["Jaw crusher, dry separator and mineral furnace"], "notes": "Deposit and recipe data are registered. Batch conservation and complete feedstock acquisition still require runtime validation; unfinished separation routes are not treated as delivered."}
+      "inputs": ["石榴石或铯榴石矿石、硫酸或氯化氢"], "outputs": ["硫酸盐或氯化物、二氧化硅、水和尾砂"], "equipment": ["颚式破碎机、矿物分选台、矿物电炉"],
+      "recipes": ["astratech:round1_hand_jaw_crusher_assembly", "astratech:residue_sorting_bench", "astratech:malachite_calciner_controller"],
+      "structures": ["jaw_crusher", "residue_sorting_bench", "mineral_furnace"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "在山地变质带 Y -28 至 80 找石榴石，在花岗岩带 Y -14 至 76 找铯榴石。先颚破，再重选，留好尾砂。矿物电炉先装精矿。六种石榴石配硫酸，各得两种硫酸盐。铯榴石配氯化氢，收取铯、钠、铷、铝四种氯化物。两条路线都回收二氧化硅和水。",
+      "en": {"inputs": ["Garnet or pollucite ore, sulfuric acid or hydrogen chloride"], "outputs": ["Sulfates or chlorides, silica, water and tailings"], "equipment": ["Jaw crusher, mineral sorting bench and mineral furnace"], "notes": "Find garnets in metamorphic mountain veins from Y -28 to 80 and pollucite in granitic veins from Y -14 to 76. Crush, gravity-sort and keep the tailings. Load concentrate first in the mineral furnace. Use sulfuric acid with any of the six garnets to obtain two sulfates. Use hydrogen chloride with pollucite to recover caesium, sodium, rubidium and aluminium chlorides. Both routes also return silica and water."}
     },
     {
       "id": "nuclear_feedstocks", "name": "天然矿物取样", "name_en": "Natural Mineral Sampling", "era": "optional_research", "branch": "resources", "stage": "optional_research", "status": "in_progress", "designState": "partial_implementation",
@@ -331,9 +362,9 @@
     {
       "id": "bloomery_steel", "name": "炼铁、渗碳与热锻", "name_en": "Iron, Carbon Steel and Forging", "era": "metallurgy", "branch": "metallurgy", "stage": "workshop", "status": "in_progress", "designState": "partial_implementation",
       "requiresAll": ["finite_ore_sources", "electrical_distribution"], "requiresAny": [],
-      "inputs": ["赤铁矿、木炭、电力"], "outputs": ["海绵铁、碳钢锭、锻钢构件"], "equipment": ["炼钢反应炉、钢材热锻炉"],
-      "compatibility": ["standalone", "exact_material_contract"], "notes": "还原与渗碳每批各需 6,400 FE。锻造 875 kg 钢锭需 400 步，每步 16 FE，接轴后每步 12 FE 加 1 单位机械功。",
-      "en": {"inputs": ["Hematite, charcoal and power"], "outputs": ["Sponge iron, steel ingots and forged frames"], "equipment": ["Steel retort and forging furnace"], "notes": "Reduction and carburizing each cost 6,400 FE. Forge an 875 kg ingot in 400 steps at 16 FE each, or 12 FE plus one shaft work unit per step."}
+      "inputs": ["赤铁矿与木炭、铁与碳料，或单独装入碳钢料", "电力"], "outputs": ["海绵铁、碳钢锭、锻钢构件"], "equipment": ["炼钢反应炉、钢材热锻炉"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "每炉 6,400 FE。赤铁矿和木炭还原后，把海绵铁与余碳装回炉中渗碳。清空两格进料，再逐份装入碳钢料。凑足 875 kg 即可返铸，每炉最多 64 锭，余钢留到下一炉。每锭热锻 400 步，每步 16 FE，接轴后每步 12 FE 加 1 单位机械功。",
+      "en": {"inputs": ["Hematite with charcoal, iron with carbon, or Carbon Steel Batches alone", "Power"], "outputs": ["Sponge iron, steel ingots and forged frames"], "equipment": ["Steel retort and forging furnace"], "notes": "Each heat costs 6,400 FE. Reduce hematite with charcoal, then reload the sponge iron and leftover carbon to make steel. Clear both inputs and add Carbon Steel Batches alone until you have at least 875 kg. Recast up to 64 ingots per heat and reuse any excess. Forging takes 400 steps per ingot at 16 FE each or 12 FE plus one shaft work unit."}
     },
     {
       "id": "electrorefining", "name": "有色金属电解精炼", "name_en": "Electrorefining of Nonferrous Metals", "era": "electricity_chemistry", "branch": "metallurgy", "stage": "industrial", "status": "planned", "designState": "macro_designed",
@@ -425,10 +456,10 @@
     {
       "id": "electromechanical_generation", "name": "第一台发电机", "name_en": "First Generator", "era": "electricity_chemistry", "branch": "electrical", "stage": "industrial", "status": "implemented", "designState": "implemented_baseline",
       "requiresAll": ["rotary_transmission", "clay_refractories"], "requiresAny": [],
-      "recipes": ["astratech:forming/copper_plate", "astratech:forming/copper_wire", "astratech:mechanical_generator", "astratech:water_purification_controller_assembly"],
       "inputs": ["机械功、铜板、铜线、铁锭、炉衬砖块"], "outputs": ["每单位机械功产生 12 FE"], "equipment": ["手摇动力机或其他轴动力源、机械发电机"],
-      "compatibility": ["standalone", "energy_contract"], "notes": "将手摇机、水轮、风轮或蒸汽机组同向接到发电机后轴，正面紧贴用电设备。手摇一次或满载一炉可发 48 FE。净水机装入一批矿泉水，九炉供电后剩 32 FE。比较器显示最近一刻实收电量，48 FE 满格，保持半秒。",
-      "en": {"inputs": ["Mechanical work, copper plates, wire, iron ingots and kiln bricks"], "outputs": ["12 FE per unit of work"], "equipment": ["Hand drive or other shaft source and mechanical generator"], "notes": "Drive the rear shaft by hand, water, wind or steam. Fit a load against the front. One crank or one full steam charge gives 48 FE. Nine charges purify one batch of spring water and leave 32 FE. A comparator holds the last delivery for half a second. 48 FE gives full signal."}
+      "recipes": ["astratech:forming/copper_plate", "astratech:forming/copper_wire", "astratech:mechanical_generator", "astratech:water_purification_controller_assembly"],
+      "compatibility": ["standalone", "energy_contract"], "notes": "将手摇机、水轮、风轮或蒸汽机组同向接到发电机后轴，正面紧贴用电设备。满载手摇一次或单缸一炉发 48 FE，复胀一炉发 192 FE。净水机装入一批矿泉水，单缸九炉供电后剩 32 FE。比较器显示最近一刻实收电量，48 FE 满格，保持半秒。",
+      "en": {"inputs": ["Mechanical work, copper plates, wire, iron ingots and kiln bricks"], "outputs": ["12 FE per unit of work"], "equipment": ["Hand drive or other shaft source and mechanical generator"], "notes": "Drive the rear shaft by hand, water, wind or steam. Fit a load against the front. At full load, one crank or single-cylinder charge gives 48 FE. A compound charge gives 192 FE. Nine single-cylinder charges purify one batch of spring water and leave 32 FE. A comparator holds the last delivery for half a second. 48 FE gives full signal."}
     },
     {
       "id": "electrical_distribution", "name": "储电与定向供电", "name_en": "Power Storage and Distribution", "era": "electricity_chemistry", "branch": "electrical", "stage": "industrial", "status": "implemented", "designState": "implemented_baseline",
@@ -648,44 +679,24 @@
       "en": {"inputs": ["Quartz, charcoal or carbon and 12,800 FE"], "outputs": ["Silicon, a carbon monoxide cylinder and residual feed"], "equipment": ["Silicon reduction furnace and standardization machine"], "notes": "Start with a hollow 3×3×3 shell of 24 Refractory Composite Structure Blocks, a front controller and one Lime Kiln Gas Hood. Join 1–9 air blocks behind the controller on one level. Turns are fine. Seal all faces and corners. Fit the hood over any chamber cell. Restore power or repair gaps to resume. Crush one quartz ore and load the crystals. Use one charcoal and 32 FE/t for 400 ticks per batch. Reload spare quartz on the left for a total of 989.324 kg of silicon in three batches."}
     },
     {
-      "id": "zone_refined_substrate",
-      "name": "区熔、定向生长与切片",
-      "name_en": "Zone Refining and Wafer Cutting",
-      "era": "semiconductor_ic",
-      "branch": "semiconductors",
-      "stage": "semiconductor",
-      "status": "implemented",
-      "designState": "implemented_baseline",
-      "requiresAll": ["metallurgical_silicon", "water_treatment", "glass_ceramics", "basic_metrology"],
-      "requiresAny": [],
-      "inputs": ["28 g 硅、18 g 冷纯水、空夹具、17,280 FE"],
-      "outputs": ["夹持的 20 g 硅片、4 g 切头、22 g 切磨浆料和余料"],
-      "equipment": ["区熔单晶炉、过滤器外壳、耐火复合结构块"],
-      "notes": "铁杆、烧成陶瓷隔膜、铁杆排成一行制成夹具。工艺秤用样品选取 28 g 硅。单晶炉下垫耐火复合结构块，背面直连过滤器或用 1–3 节水平汇流管转接。机顶和滤顶留空。依次装硅、纯水和空夹具，以 32 FE/t 供电 540 刻。取出装片夹具。切磨浆料送入杂质分离机，可收回 4 g 硅和 18 g 水。",
-      "recipes": ["astratech:crystal_puller", "astratech:empty_carrier", "astratech:structure_high_strength", "astratech:filter_housing"],
+      "id": "zone_refined_substrate", "name": "区熔、定向生长与切片", "name_en": "Zone Refining and Wafer Cutting", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["metallurgical_silicon", "water_treatment", "glass_ceramics", "basic_metrology", "bloomery_steel"], "requiresAny": [],
+      "inputs": ["28 g 硅、18 g 冷纯水、空夹具、17,280 FE"], "outputs": ["夹持的 20 g 硅片、4 g 切头、22 g 切磨浆料和余料"], "equipment": ["区熔单晶炉、过滤器外壳、耐火复合结构块"],
+      "recipes": ["astratech:crystal_puller", "astratech:empty_carrier", "astratech:structure_high_strength", "astratech:filter_housing", "astratech:forming/iron_rod", "astratech:forming/iron_wire"],
       "structures": ["crystal_puller"],
-      "compatibility": ["standalone", "exact_material_contract"],
-      "en": {"inputs": ["28 g silicon, 18 g cold pure water, an empty carrier and 17,280 FE"], "outputs": ["20 g mounted wafer, 4 g offcuts, 22 g slurry and excess feed"], "equipment": ["Float-zone furnace, filter housing and refractory composite base"], "notes": "Put a fired ceramic diaphragm between two iron rods. Use a silicon sample to meter 28 g. Place the furnace on refractory composite and connect its rear to a filter directly or with 1–3 horizontal manifolds. Clear both tops. Load silicon, water and carrier in that order. Run at 32 FE/t for 540 ticks. Recover 4 g silicon and 18 g water from the slurry in the impurity separator."}
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "做夹具的隔膜烧成后直接取出，先别做通水检查。铁杆、烧成陶瓷隔膜、铁杆排成一行制成夹具。工艺秤用样品选取 28 g 硅。单晶炉下垫耐火复合结构块，背面直连过滤器或用 1–3 节水平汇流管转接。机顶和滤顶留空。依次装硅、纯水和空夹具，以 32 FE/t 供电 540 刻。取出装片夹具。切磨浆料送入杂质分离机，可收回 4 g 硅和 18 g 水。",
+      "en": {"inputs": ["28 g silicon, 18 g cold pure water, an empty carrier and 17,280 FE"], "outputs": ["20 g mounted wafer, 4 g offcuts, 22 g slurry and excess feed"], "equipment": ["Float-zone furnace, filter housing and refractory composite base"], "notes": "For the carrier, take the fired diaphragm before the flow check. Put a fired ceramic diaphragm between two iron rods. Use a silicon sample to meter 28 g. Place the furnace on refractory composite and connect its rear to a filter directly or with 1–3 horizontal manifolds. Clear both tops. Load silicon, water and carrier in that order. Run at 32 FE/t for 540 ticks. Recover 4 g silicon and 18 g water from the slurry in the impurity separator."},
+      "primitiveStart": {"requiresAll": ["metallurgical_silicon", "water_treatment", "glass_ceramics", "basic_metrology", "first_forged_steel"]}
     },
     {
-      "id": "contact_mask_tooling",
-      "name": "玻璃研磨与掩模刻制",
-      "name_en": "Glass Lapping and Mask Ruling",
-      "era": "semiconductor_ic",
-      "branch": "semiconductors",
-      "stage": "semiconductor",
-      "status": "implemented",
-      "designState": "implemented_baseline",
-      "requiresAll": ["glass_ceramics", "electrical_distribution", "water_treatment", "manual_forming"],
-      "requiresAny": [],
-      "inputs": ["硅玻璃成形坯料、铜锭、72 g 冷纯水、4,800 FE"],
-      "outputs": ["叉指电极掩模、阳极余铜、余玻璃和回水"],
-      "equipment": ["接触式光刻机、钢质结构块和过滤器外壳"],
-      "notes": "工作台按配方组装光刻机。底部垫钢质结构块，背面接过滤器，可水平转接 1–3 节汇流管。机顶和滤顶留空。第 1、2、5 格依次放玻璃坯、铜锭和水，其他槽留空。研磨、刻线、清洗共 260 刻。收回掩模，保留余铜作光刻阳极。",
-      "recipes": ["astratech:contact_aligner", "astratech:structure_steel", "astratech:filter_housing"],
+      "id": "contact_mask_tooling", "name": "玻璃研磨与掩模刻制", "name_en": "Glass Lapping and Mask Ruling", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "implemented", "designState": "implemented_baseline",
+      "requiresAll": ["glass_ceramics", "electrical_distribution", "water_treatment", "manual_forming", "bloomery_steel"], "requiresAny": [],
+      "inputs": ["硅玻璃成形坯料、铜锭、72 g 冷纯水、4,800 FE"], "outputs": ["叉指电极掩模、阳极余铜、余玻璃和回水"], "equipment": ["接触式光刻机、钢质结构块和过滤器外壳"],
+      "recipes": ["astratech:contact_aligner", "astratech:structure_steel", "astratech:filter_housing", "astratech:electrode_sugar_binder", "astratech:forming/gold_rod", "astratech:forming/gold_wire"],
       "structures": ["contact_aligner"],
-      "compatibility": ["standalone", "exact_material_contract"],
-      "en": {"inputs": ["Silica glass blank, copper ingot, 72 g cold pure water and 4,800 FE"], "outputs": ["Reusable contact mask, spare copper for the anode, glass and water"], "equipment": ["Contact aligner, steel structure block and filter housing"], "notes": "Build the aligner on a steel structure block. Connect the rear filter directly or through 1–3 horizontal manifolds. Leave both tops clear. Load the blank, ingot and water in slots 1, 2 and 5. Keep the other slots empty. After 260 ticks, collect the mask and save the spare copper as the plating anode."}
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "先用糖合成电极用蔗糖黏结料。工程零件加工台选炭电极压制，装木炭、黏结料和 18 g 纯水。把湿压坯换到炭电极焙烧程序，做两根阳极。金锭压杆，再拉成金线。工作台按配方组装光刻机。底部垫钢质结构块，背面接过滤器，可水平转接 1–3 节汇流管。机顶和滤顶留空。第 1、2、5 格依次放玻璃坯、铜锭和水，其他槽留空。研磨、刻线、清洗共 260 刻。收回掩模，保留余铜作光刻阳极。",
+      "en": {"inputs": ["Silica glass blank, copper ingot, 72 g cold pure water and 4,800 FE"], "outputs": ["Reusable contact mask, spare copper for the anode, glass and water"], "equipment": ["Contact aligner, steel structure block and filter housing"], "notes": "Craft electrode binder from sugar. At the component workstation press charcoal, binder and 18 g of pure water. Bake the wet compact. Make two anodes this way. Form gold rods, then draw gold wire. Build the aligner on a steel structure block. Connect the rear filter directly or through 1–3 horizontal manifolds. Leave both tops clear. Load the blank, ingot and water in slots 1, 2 and 5. Keep the other slots empty. After 260 ticks, collect the mask and save the spare copper as the plating anode."},
+      "primitiveStart": {"requiresAll": ["glass_ceramics", "electrical_distribution", "water_treatment", "manual_forming", "first_forged_steel"]}
     },
     {
       "id": "contact_photolithography",
@@ -903,6 +914,26 @@
       "en": {"inputs": ["Feed items"], "outputs": ["Automatic input and product collection"], "equipment": ["Chests, hoppers and barrels"], "notes": "Feed raw copper and charcoal into the kiln with hoppers. Leave storage for both ingots and slag."}
     },
     {
+      "id": "precision_routing",
+      "name": "硅片转运与槽液回用",
+      "name_en": "Wafer Transfer and Bath Reuse",
+      "era": "digital_automation",
+      "branch": "logistics",
+      "stage": "industrial",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": ["standard_item_logistics", "contact_photolithography"],
+      "requiresAny": [],
+      "inputs": ["硅、冷纯水、空夹具、掩模、感光矿料、硫酸铜和铜料"],
+      "outputs": ["光电传感阵列、循环使用的夹具、掩模和槽液、切头与浆料"],
+      "equipment": ["区熔单晶炉、接触式光刻机、漏斗、木桶、比较器"],
+      "notes": "图中 C 单晶炉和 0 光刻机并排，正面都朝 H 漏斗，漏斗指向 R 木桶。背后各接过滤器，机顶和滤顶留空。手持漏斗右击选工序，单晶炉选制片，光刻机选光刻。由侧面投料。装片夹具送往光刻机，空夹具送回单晶炉。光刻机回用掩模和 80 g 槽液，使用槽液时第 5 格留空。比较器信号为 0 时空闲，1 至 14 表示进度，15 表示待取货。空手潜行右击切回手动，优先收产物，无产物再退料。",
+      "recipes": ["astratech:crystal_puller", "astratech:contact_aligner", "astratech:empty_carrier", "astratech:filter_housing"],
+      "structures": ["wafer_line"],
+      "compatibility": ["standalone", "energy_contract", "exact_material_contract"],
+      "en": {"inputs": ["Silicon, cold pure water, carrier, mask, photosensitive mineral, copper sulfate and copper"], "outputs": ["Photosensor array, reusable carrier, mask and bath, offcuts and slurry"], "equipment": ["Float-zone furnace, contact aligner, hoppers, barrels and comparator"], "notes": "Place furnace C beside aligner 0. Face both toward hoppers H pointing into barrels R. Fit a rear filter to each and keep all tops clear. Right-click with a hopper to select wafer cutting on C and exposure on 0. Feed from the sides. Loaded carriers travel to the aligner and empty ones return to the furnace. The aligner reuses its mask and 80 g bath. Leave slot 5 empty with a bath. A comparator reads 0 when idle, 1–14 during work and 15 for output awaiting collection. Sneak-use empty-handed to return to manual. Collect products first, then unload feed."}
+    },
+    {
       "id": "bulk_logistics", "name": "固体物料罐与批量分装", "name_en": "Canisters and Bulk Packing", "era": "mechanical_power", "branch": "logistics", "stage": "industrial", "status": "in_progress", "designState": "partial_implementation",
       "requiresAll": ["standard_item_logistics", "manual_forming"], "requiresAny": [],
       "inputs": ["空罐、同批次元素物料"], "outputs": ["每罐最多 64 kg，卸料后返还空罐"], "equipment": ["成形机、标准化分装机、物料分离器"],
@@ -947,6 +978,7 @@
         "astratech:manual_forming_press",
         "astratech:forming/copper_plate"
       ],
+      "structures": ["steam_stack"],
       "compatibility": [
         "standalone",
         "energy_contract",
@@ -1003,6 +1035,26 @@
           "notes": "Dry mud on the pottery hearth for water. Forge two steel frames at the bloomery. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating. Ring 1–4 air blocks above with kiln bricks. At two or more layers, the top air space can extend one block sideways. Seal sides, floor and old roof. Cap the outlet with a lime kiln gas hood and leave air above it. Auto-return groups 32 charges of exhaust."
         }
       }
+    },
+    {
+      "id": "compound_steam",
+      "name": "复胀冷凝发电",
+      "name_en": "Compound Steam Generation",
+      "era": "mechanical_power",
+      "branch": "energy",
+      "stage": "industrial",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": ["steam_power", "electromechanical_generation", "glass_ceramics"],
+      "requiresAny": [],
+      "inputs": ["每炉 2.176 克木炭、7.2 克循环水、绊线钩"],
+      "outputs": ["满载每炉 192 FE，热机连续平均 38.4 FE/t", "烟气、灰和回水"],
+      "equipment": ["低压蒸汽机组、机械发电机、化学汇流管、过滤器外壳、钢质结构块"],
+      "notes": "让机组和正前方的发电机同向，接好用电设备。两侧各垫一块钢质结构块，上放汇流管，向外接过滤器外壳。支路独用，壳顶留空。机顶围两层炉衬砖，中心留空，上盖集气罩。冷机取清烟气、灰和冷凝水，潜行持绊线钩右击机组。复胀只带发电机，自动回水。下接漏斗收烟气和灰。红石停火泄压，余汽也会在 5 秒后散失。",
+      "recipes": ["astratech:low_pressure_steam_engine", "astratech:mechanical_generator", "astratech:structure_steel", "astratech:chemical_manifold", "astratech:filter_housing", "astratech:kiln_bricks", "astratech:round1_lime_kiln_gas_hood_from_cobblestone"],
+      "structures": ["compound_steam"],
+      "compatibility": ["standalone", "energy_contract", "exact_material_contract"],
+      "en": {"inputs": ["2.176 g charcoal per firing, 7.2 g circulating water and a tripwire hook"], "outputs": ["192 FE per full charge, averaging 38.4 FE/t while hot", "Flue gas, ash and condensate"], "equipment": ["Low-pressure steam engine, generator, chemical manifolds, filter housings and steel structure blocks"], "notes": "Align a generator in front of the engine and connect a load. On each side put a manifold on a steel structure block and a filter housing outboard. Keep both branches separate and the housings clear above. Ring two empty cells above the engine with kiln bricks and cap the flue with a hood. Let the engine cool, collect gas, ash and condensate, then sneak-use a tripwire hook on it. Compound mode drives only generators and returns water automatically. Use a hopper below for exhaust. Redstone cuts the fire and vents pressure. Unused steam goes cold in 5 s."}
     },
     {
       "id": "collector_materials",
@@ -1108,8 +1160,8 @@
     },
     {
       "id": "orbital_power",
-      "name": "整流天线与戴森群",
-      "name_en": "Orbital Power and Dyson Swarm",
+      "name": "轨道供电与接收站",
+      "name_en": "Orbital Power and Reception",
       "era": "optional_research",
       "branch": "energy",
       "stage": "optional_research",
@@ -1120,11 +1172,91 @@
       "inputs": ["在轨集光卫星、钢质结构块、轨道整流天线"],
       "outputs": ["每站最多 256 FE/t，储能 30,000 FE"],
       "equipment": ["轨道整流天线、用电设备、比较器"],
-      "notes": "在主世界把天线放在钢质结构块上。清空正上方整列，玻璃和液体也会挡住信号。用电设备紧贴侧面。空手查看星数、收发功率与储能，比较器读取储量。2 颗组成星列，8 颗形成星环，32 颗进入戴森群初期。晴天每星白昼供 64 FE/t，夜间 16 FE/t。雨天减半，雷暴时降至四分之一。多个接收站按需分电。晴昼 32 颗合供 2,048 FE/t，至少八台天线才能收全。新发射的卫星最迟下一刻加入供电。",
+      "notes": "主世界中把天线放在钢质结构块上。正上方一直留空到天顶，玻璃和液体也会挡住信号。侧面紧贴用电设备。空手右击打开调度，查看收发功率与储能。比较器读取储量。空闲或转轨中的卫星晴天每颗白昼供 64 FE/t，夜间 16 FE/t。雨天减半，雷暴时减至四分之一。各站按需分电。晴昼 32 颗空闲卫星合供 2,048 FE/t，至少八台天线才能收全。要提高夜间功率，可将卫星调至极轨。",
       "recipes": ["astratech:rectenna", "astratech:structure_steel"],
       "structures": ["rectenna"],
       "compatibility": ["standalone", "energy_contract", "exact_material_contract"],
-      "en": {"inputs": ["Orbiting collectors, a steel structure block and an orbital rectenna"], "outputs": ["Up to 256 FE/t and 30,000 FE storage per station"], "equipment": ["Orbital rectenna, powered machine and comparator"], "notes": "Place the rectenna on a steel structure block in the Overworld. Clear all blocks overhead, including glass and fluids. Connect a machine to a side. Use an empty hand to check the fleet, power flow and storage. A comparator reads stored energy. Two collectors form an array, eight a ring and 32 an early Dyson swarm. In clear weather each supplies 64 FE/t by day and 16 at night. Rain halves output and thunderstorms cut it to a quarter. Receivers share power on demand. In clear daylight it takes at least eight stations to collect all 2,048 FE/t from 32 satellites. New collectors start supplying by the next tick."}
+      "en": {"inputs": ["Orbiting collectors, a steel structure block and an orbital rectenna"], "outputs": ["Up to 256 FE/t and 30,000 FE storage per station"], "equipment": ["Orbital rectenna, powered machine and comparator"], "notes": "Set the rectenna on a steel structure block in the Overworld. Clear all blocks overhead, including glass and fluids. Connect a machine to a side. Right-click empty-handed to open guidance and inspect power flow and storage. A comparator reads storage. Free satellites and those in transfer supply 64 FE/t each by day and 16 at night in clear weather. Rain halves output and storms cut it to a quarter. Stations share power on demand. Collecting all 2,048 FE/t from 32 free satellites in clear daylight takes at least eight stations. Choose polar orbits for more night power."}
+    },
+    {
+      "id": "orbital_production_line",
+      "name": "聚光镜与卫星生产线",
+      "name_en": "From Dishes to Launches",
+      "era": "optional_research",
+      "branch": "logistics",
+      "stage": "optional_research",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": ["standard_item_logistics", "orbital_deployment"],
+      "requiresAny": [],
+      "inputs": ["制镜原料、光电传感阵列、蒸汽机组、发电机、金线、铜线、氢和氧"],
+      "outputs": ["连续装配的集光卫星、发射回水与余料"],
+      "equipment": ["两台轨道装配台、发射控制台、漏斗和木桶"],
+      "notes": "主世界中三台机器并排朝前，背塔和过滤器按图搭建，发射控制台上方一直通天。手持漏斗右击选工序，D 制镜，M 组装卫星，0 发射。两端从侧面接电，中间的 M 从正面接电。可用界面补料。每 8 刻可搬一件，先回用够下一批的余料，再送至能接收的水平邻机。D 和 0 前方的漏斗口朝木桶，收取余料和回水。下游忙时用红石锁住漏斗等候。要给天线留镜，可先把制镜台切回手动，单独做一件。",
+      "recipes": ["astratech:orbital_workbench", "astratech:launch_controller", "astratech:structure_steel", "astratech:structure_high_strength", "astratech:filter_housing"],
+      "structures": ["satellite_line"],
+      "compatibility": ["standalone", "energy_contract", "exact_material_contract"],
+      "en": {"inputs": ["Dish materials, photosensor array, steam engine, generator, gold wire, copper wire, hydrogen and oxygen"], "outputs": ["Assembled and deployed collectors, water and excess feed"], "equipment": ["Two orbital workbenches, launch controller, hoppers and barrels"], "notes": "Line up the machines in the Overworld. Fit rear filters and a tower as shown. Keep the sky clear above the controller. Right-click with a hopper to set D to dishes, M to satellites and 0 to launch. Power the ends from the sides and M from the front. Load through the menu. Every 8 ticks a machine can move one item. It first reuses sufficient excess, then tries a matching horizontal neighbor. Point hoppers in front of D and 0 into barrels for leftovers and water. Lock a hopper with redstone to wait for a busy station. Make a spare dish in manual mode for guidance."}
+    },
+    {
+      "id": "orbital_guidance",
+      "name": "整流天线与卫星调度",
+      "name_en": "Satellite Guidance",
+      "era": "optional_research",
+      "branch": "energy",
+      "stage": "optional_research",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": ["orbital_power"],
+      "requiresAny": [],
+      "inputs": ["一颗空闲集光卫星、一件额外的聚光镜组件、天线储能 4,800 FE"],
+      "outputs": ["一颗在所选轨道并网的卫星、可取回的镜组"],
+      "equipment": ["轨道整流天线、轨道装配台"],
+      "notes": "在轨道装配台另做一件聚光镜组件。空手右击天线查看实际收支和晴天昼夜功率，先选轨，再从背包装镜。也可手持镜组右击安装。空手潜行右击可取镜，未装镜时可切轨。天线从储能扣电，捕获信标 40 步，转轨 160 步，同步 40 步。红石信号暂停调度，断开即可继续。中途取镜保留进度，在任一天线选原轨装镜即可接续。并网后取镜再调下一颗。已并网的卫星留在原轨。",
+      "recipes": ["astratech:rectenna", "astratech:orbital_workbench"],
+      "structures": ["rectenna"],
+      "compatibility": ["standalone", "energy_contract", "exact_material_contract"],
+      "en": {"inputs": ["One free collector, a spare solar dish and 4,800 FE from the station buffer"], "outputs": ["One satellite online in the chosen plane and a recoverable dish"], "equipment": ["Orbital rectenna and orbital workbench"], "notes": "Make a spare dish on the orbital workbench. Right-click the rectenna empty-handed to see power flow and clear day and night rates. Select a plane, then fit a dish from your inventory or right-click with one in hand. Sneak-use empty-handed to remove it or cycle planes if empty. The station pays for 40 steps to acquire the beacon, 160 to transfer and 40 to synchronize. Redstone pauses guidance. Removing the dish preserves progress. Fit a dish on the same plane at any station to resume. Recover it after linking and fit it again for the next satellite. Linked satellites stay in their plane."}
+    },
+    {
+      "id": "dyson_relay",
+      "name": "三轨接力与戴森群",
+      "name_en": "Three-Plane Relay",
+      "era": "optional_research",
+      "branch": "energy",
+      "stage": "optional_research",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": ["orbital_guidance"],
+      "requiresAny": [],
+      "inputs": ["三颗卫星，赤道轨、斜轨、极轨各一颗"],
+      "outputs": ["每组晴昼 336 FE/t，晴夜 176 FE/t"],
+      "equipment": ["轨道整流天线和可复用的聚光镜组件"],
+      "notes": "晴天每颗卫星的昼夜功率按轨道变化。赤道轨为 128 和 16 FE/t，适合白天集中开工。斜轨为 96 和 48 FE/t。极轨昼夜均为 72 FE/t，适合夜间不停机。三轨各并网一颗就能接力，每组昼夜各增 40 FE/t。首组白昼需两台天线才能收全。各轨两颗组成戴森群。优先补齐星数最少的轨道。同轨多台天线接续同一颗卫星，想同时调度多颗就给各站选不同轨道。",
+      "recipes": ["astratech:rectenna", "astratech:launch_controller"],
+      "structures": ["rectenna"],
+      "compatibility": ["standalone", "energy_contract", "exact_material_contract"],
+      "en": {"inputs": ["Three satellites, one each in equatorial, inclined and polar orbit"], "outputs": ["336 FE/t by day and 176 at night per set in clear weather"], "equipment": ["Orbital rectenna and reusable solar dish"], "notes": "Each equatorial satellite supplies 128 FE/t by day and 16 at night in clear weather. Inclined orbits give 96 and 48. Polar orbits give 72 around the clock. Choose the equator for daytime loads or polar orbits for night shifts. One satellite on each plane adds 40 FE/t day and night. Use two stations for the full daytime output of one set. Two on each plane form a Dyson swarm. Build up the least populated plane first. Stations on the same plane guide the same satellite. Use different planes to guide several at once."}
+    },
+    {
+      "id": "dyson_sphere",
+      "name": "分布式戴森球",
+      "name_en": "Distributed Dyson Sphere",
+      "era": "optional_research",
+      "branch": "energy",
+      "stage": "optional_research",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": ["dyson_relay"],
+      "requiresAny": [],
+      "inputs": ["每层四组三轨接力，共十二颗卫星"],
+      "outputs": ["每层晴昼 1,344 FE/t，晴夜 896 FE/t"],
+      "equipment": ["轨道整流天线、用电设备和比较器"],
+      "notes": "把三条轨道都补到 4 颗，四组接力组成首层。每层在四组接力之外再增加晴夜功率 192 FE/t。每站接收和输出各限 256 FE/t，收全首层晴昼功率至少用 6 台，晴夜至少用 4 台。给各站接上足够的负载，比较器读满时该站会暂停接收。雨天总功率减半，雷暴时减至四分之一。继续扩建时，每条轨道再加 4 颗即可组成下一层。",
+      "recipes": ["astratech:rectenna", "astratech:structure_steel"],
+      "structures": ["rectenna"],
+      "compatibility": ["standalone", "energy_contract", "exact_material_contract"],
+      "en": {"inputs": ["Four three-plane sets per layer, twelve satellites in all"], "outputs": ["1,344 FE/t by day and 896 at night per layer in clear weather"], "equipment": ["Orbital rectennas, powered machines and comparators"], "notes": "Bring each plane to 4 satellites for the first layer. Each layer supplies an extra 192 FE/t on clear nights above the four relay sets. Each station can receive and send up to 256 FE/t. Allow at least 6 stations by day and 4 at night to collect the full first layer in clear weather. Connect enough loads at each station. A full comparator signal means the buffer is full and reception pauses. Rain halves total power and storms cut it to a quarter. Add another 4 satellites to each plane for the next layer."}
     },
     {
       "id": "solar_electric", "name": "可选光伏与分布式可再生供电", "name_en": "Optional Photovoltaics and Distributed Renewable Power", "era": "semiconductor_ic", "branch": "energy", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",

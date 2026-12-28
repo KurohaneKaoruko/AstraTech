@@ -16,6 +16,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HopperBlock;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.items.IItemHandler;
@@ -32,10 +35,21 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
     public static final int CAPACITY = 30_000, MAX_RECEIVE = 512;
     public static final String KEY = "PrecisionWork";
     public enum Status { INPUT, STRUCTURE, POWER, RUNNING, COLLECT, FAULT }
+    /** Result of the last scheduled transfer. Never persisted or used to authorize a move. */
+    public enum Outlet {
+        PENDING(false), REUSED(false), FORWARDED(false), SENT(false),
+        UNLOADED(true), NO_HOPPER(true), LOCKED(true), REVERSED(true), UNAVAILABLE(true), FULL(true);
+
+        public final boolean blocked;
+        Outlet(boolean blocked) { this.blocked = blocked; }
+    }
     private final PrecisionStation station;
+    private PrecisionAutomation selection = PrecisionAutomation.MANUAL;
+    private Outlet outlet = Outlet.PENDING;
     private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
         @Override public boolean isItemValid(int slot, ItemStack stack) {
-            return slot >= 0 && slot < OUTPUT && station.accepts(slot, stack);
+            return slot >= 0 && slot < OUTPUT && (automatic()
+                    ? selection.accepts(slot, stack, this::getStackInSlot) : station.accepts(slot, stack));
         }
         @Override protected void onContentsChanged(int slot) { changed(slot); }
     };
@@ -71,10 +85,17 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
     private boolean blocked(boolean repairReceipt) {
         return quarantine != null || badClock() || flight != null && !flight.consistent(level, receipt != null, repairReceipt);
     }
-    public boolean locked() { return progress != 0 || updating || quarantined(); }
+    public boolean automatic() { return selection != PrecisionAutomation.MANUAL; }
+    public String automaticProgram() { return selection.program; }
+    PrecisionAutomation selection() { return selection; }
+    Outlet outlet() { return automatic() && receipt != null ? outlet : Outlet.PENDING; }
+    public boolean locked() { return progress != 0 || updating || automatic() && receipt != null || quarantined(); }
     public int comparator() { return quarantined() ? 0 : receipt != null ? 15 : progress == 0 ? 0 : 1 + 13 * progress / duration(); }
     public IItemHandler items() { return all; }
-    public IItemHandler items(Direction side) { return side == Direction.DOWN ? bottom : side == null ? all : top; }
+    public IItemHandler items(Direction side) {
+        if (side == Direction.DOWN) return bottom;
+        return side == null || side != Direction.UP && automatic() ? all : top;
+    }
     public IEnergyStorage energyStorage() { return power; }
     ItemStackHandler playerSlots() { return inventory; }
     long generation() { return generation; }
@@ -116,6 +137,7 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
         }
         @Override public ItemStack extractItem(int slot, int n, boolean simulate) {
             return slot >= OUTPUT && n > 0 && available(slot) && receipt != null
+                    && (!automatic() || returnInlet(slot) < 0)
                     ? inventory.extractItem(slot, n, simulate) : ItemStack.EMPTY;
         }
     }
@@ -165,9 +187,12 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
     }
     void changed(int slot) {
         if (updating) return;
+        reconcile(slot);
+        setChanged();
+    }
+    private void reconcile(int slot) {
         if (slot < OUTPUT && progress == 0) { checked = false; order = null; reserved.clear(); }
         if (slot >= OUTPUT && receipt != null && outputsEmpty()) { receipt = null; flight = null; status = Status.INPUT; }
-        setChanged();
     }
     private boolean outputsEmpty() {
         for (int i = OUTPUT; i < SLOTS; ++i) if (!inventory.getStackInSlot(i).isEmpty()) return false;
@@ -186,7 +211,38 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
         }
         return false;
     }
+    private boolean compatible(PrecisionAutomation candidate) {
+        if (candidate.station != station || order != null && !order.id().equals(candidate.program)
+                || receipt != null && !receipt.getString("Program").equals(candidate.program)) return false;
+        for (int i = 0; i < OUTPUT; ++i) {
+            ItemStack current = inventory.getStackInSlot(i);
+            if (!current.isEmpty() && !candidate.accepts(i, current, inventory::getStackInSlot)) return false;
+        }
+        return true;
+    }
+    private void select(Player player, PrecisionAutomation candidate) {
+        selection = candidate;
+        outlet = Outlet.PENDING;
+        // Cached capabilities and open menus cannot retain horizontal access after the switch.
+        renew();
+        invalidateCapabilities(worldPosition);
+        setChanged();
+        player.displayClientMessage(candidate.label(), true);
+    }
+    void cycleAutomation(Player player) {
+        if (!canUse(player) || quarantined()) return;
+        for (var option : PrecisionAutomation.values()) {
+            if (option.ordinal() > selection.ordinal() && compatible(option)) {
+                select(player, option);
+                return;
+            }
+        }
+        if (automatic()) select(player, PrecisionAutomation.MANUAL);
+        else player.displayClientMessage(Component.translatable("precision.astratech.automation.conflict"), true);
+    }
     void unload(Player player) {
+        if (!canUse(player) || quarantined()) return;
+        if (automatic()) select(player, PrecisionAutomation.MANUAL);
         if (!canUse(player) || quarantined()) return;
         boolean completed = receipt != null;
         if (!completed && flight != null && !flight.mayCancel((ServerLevel) level)) return;
@@ -211,6 +267,7 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
         reserved.clear();
         for (int i = 0; i < OUTPUT; ++i) reserved.add(inventory.getStackInSlot(i).copy());
         order = station.prepare(reserved);
+        if (automatic() && order != null && !order.id().equals(selection.program)) order = null;
         checked = true;
         if (order == null) reserved.clear();
     }
@@ -227,7 +284,10 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
         if (blocked(true)) status = Status.FAULT;
         else {
             lastTick = level.getGameTime();
-            if (receipt != null) status = Status.COLLECT;
+            if (receipt != null) {
+                status = Status.COLLECT;
+                if (automatic() && (lastTick & 7L) == 0) outlet = dispatch();
+            }
             else {
                 preview();
                 if (order != null || lastTick >= nextIdleInspection) {
@@ -255,9 +315,90 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
                 }
             }
         }
+        if (!installed()) return;
         if (getBlockState().getValue(PrecisionMachineBlock.ACTIVE) != running)
             level.setBlock(worldPosition, getBlockState().setValue(PrecisionMachineBlock.ACTIVE, running), Block.UPDATE_CLIENTS);
         refreshSignal();
+    }
+    private int returnInlet(int source) {
+        ItemStack stack = inventory.getStackInSlot(source);
+        if (stack.isEmpty()) return -1;
+        for (int i = 0; i < station.inputs; ++i) {
+            if (selection.returnsTo(source - OUTPUT, i) && inventory.insertItem(i, stack.copyWithCount(1), true).isEmpty()) return i;
+        }
+        return -1;
+    }
+    private Outlet dispatch() {
+        // The persisted server tick gates every pass, including repeated calls after a same-tick reload.
+        for (int source = OUTPUT; source < SLOTS; ++source) {
+            int inlet = returnInlet(source);
+            if (inlet >= 0) {
+                moveOne(source, this, null, inlet);
+                return Outlet.REUSED;
+            }
+        }
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            BlockPos next = worldPosition.relative(side);
+            if (!level.hasChunkAt(next) || !(level.getBlockEntity(next) instanceof PrecisionMachineEntity target)
+                    || !target.automatic() || !target.live() || target.locked()) continue;
+            for (int source = OUTPUT; source < SLOTS; ++source) {
+                int inlet = selection.destination(source - OUTPUT, target.selection);
+                ItemStack stack = inventory.getStackInSlot(source);
+                if (inlet < 0 || stack.isEmpty() || !target.inventory.insertItem(inlet, stack.copyWithCount(1), true).isEmpty()) continue;
+                moveOne(source, target, null, inlet);
+                return Outlet.FORWARDED;
+            }
+        }
+        Direction front = getBlockState().getValue(PrecisionMachineBlock.FACING);
+        BlockPos next = worldPosition.relative(front);
+        if (!level.hasChunkAt(next)) return Outlet.UNLOADED;
+        BlockState state = level.getBlockState(next);
+        if (!state.is(Blocks.HOPPER)) return Outlet.NO_HOPPER;
+        if (!state.getValue(HopperBlock.ENABLED)) return Outlet.LOCKED;
+        if (state.getValue(HopperBlock.FACING) == front.getOpposite()) return Outlet.REVERSED;
+        if (!(level.getBlockEntity(next) instanceof HopperBlockEntity hopper)
+                || hopper.getClass() != HopperBlockEntity.class || hopper.isRemoved()
+                || hopper.saveWithoutMetadata().contains("LootTable")) return Outlet.UNAVAILABLE;
+        for (int source = OUTPUT; source < SLOTS; ++source) {
+            ItemStack stack = inventory.getStackInSlot(source);
+            if (stack.isEmpty()) continue;
+            int limit = Math.min(hopper.getMaxStackSize(), stack.getMaxStackSize());
+            for (int slot = 0; slot < hopper.getContainerSize(); ++slot) {
+                ItemStack here = hopper.getItem(slot);
+                if (here.getCount() >= limit || !hopper.canPlaceItem(slot, stack)
+                        || !here.isEmpty() && !ItemStack.isSameItemSameTags(here, stack)) continue;
+                moveOne(source, null, hopper, slot);
+                return Outlet.SENT;
+            }
+        }
+        return Outlet.FULL;
+    }
+    /** Only our own preflighted slots or a plain, unpacked vanilla hopper. Publish after both writes. */
+    private void moveOne(int source, PrecisionMachineEntity target, HopperBlockEntity hopper, int inlet) {
+        ItemStack from = inventory.getStackInSlot(source);
+        ItemStack here = target == null ? hopper.getItem(inlet) : target.inventory.getStackInSlot(inlet);
+        ItemStack after = from.copyWithCount(here.getCount() + 1);
+        ItemStack rest = from.getCount() == 1 ? ItemStack.EMPTY : from.copyWithCount(from.getCount() - 1);
+        updating = true;
+        if (target != null) target.updating = true;
+        try {
+            inventory.setStackInSlot(source, rest);
+            if (target == null) hopper.setItem(inlet, after);
+            else target.inventory.setStackInSlot(inlet, after);
+        } catch (RuntimeException failure) {
+            inventory.setStackInSlot(source, from);
+            if (target == null) hopper.setItem(inlet, here);
+            else target.inventory.setStackInSlot(inlet, here);
+            throw failure;
+        } finally {
+            updating = false;
+            if (target != null) target.updating = false;
+        }
+        if (target != null) target.reconcile(inlet);
+        reconcile(source);
+        setChanged();
+        if (target == null) hopper.setChanged();
+        else if (target != this) target.setChanged();
     }
     private void commit() {
         List<ProcessingTransaction.Consumption> inputs = new ArrayList<>();
@@ -294,6 +435,7 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
                 return;
             }
             receipt = ticket;
+            outlet = Outlet.PENDING;
             clearOrder();
             status = Status.COLLECT;
         } finally { updating = false; setChanged(); }
@@ -345,6 +487,7 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
         CompoundTag out = new CompoundTag();
         out.putInt("Version", 1);
         out.putString("Station", station.name);
+        if (automatic()) out.putString("Automatic", selection.program);
         out.putInt("Energy", energy);
         out.putInt("Received", received);
         out.putLong("ReceivedAt", receivedAt);
@@ -362,6 +505,8 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
         tag.put(KEY, quarantine == null ? saveWork() : quarantine.copy());
     }
     private void reset() {
+        selection = PrecisionAutomation.MANUAL;
+        outlet = Outlet.PENDING;
         receipt = null;
         clearOrder();
         energy = received = signal = 0;
@@ -413,6 +558,10 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
                         || !saved.getCompound("Work").equals(proof(order, reserved))) throw new IllegalArgumentException("Invalid paid steps");
             }
             if (saved.contains("Receipt")) loadReceipt(saved.getCompound("Receipt"));
+            if (saved.contains("Automatic")) {
+                selection = PrecisionAutomation.read(station, saved.getString("Automatic"));
+                if (!compatible(selection)) throw new IllegalArgumentException("Mismatched automatic charge");
+            }
             if (receipt == null && !outputsEmpty() || !saveWork().equals(saved)) throw new IllegalArgumentException("Unaccounted state");
         } catch (RuntimeException invalid) {
             reset();

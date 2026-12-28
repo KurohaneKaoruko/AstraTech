@@ -117,7 +117,9 @@ public final class PrimitiveStartContent {
         String key = "astratech:primitive_start_tip_seen";
         if (data.getBoolean(key)) return;
         player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                "message.astratech.primitive.start_hint"), false);
+                "message.astratech.primitive.start_hint",
+                net.minecraft.network.chat.Component.keybind("key.astratech.open_technology_guide"),
+                net.minecraft.network.chat.Component.translatable("gui.astratech.technology.inventory_button")), false);
         data.putBoolean(key, true);
     }
 

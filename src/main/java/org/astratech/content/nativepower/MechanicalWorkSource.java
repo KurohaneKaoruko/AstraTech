@@ -24,6 +24,13 @@ public interface MechanicalWorkSource {
     /** The unspent output allowance for this server tick. Preview calls must leave it unchanged. */
     int remainingWorkOutput();
 
+    /** Staged drives can feed the generator's next conversion tick, never an arbitrary receiver. */
+    default boolean generatorOnly() { return false; }
+
+    /** Capture an identity before a third-party FE preview; recheck the same paid pulse afterwards. */
+    default long offerGeneration() { return 0; }
+    default boolean payableAfterPreview(long lease, int offered) { return true; }
+
     /** Called on the server only after a downstream generator accepts this amount. */
     void commitWorkOutput(int accepted);
 }

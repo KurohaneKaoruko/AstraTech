@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Rock fissures$(br)Y -28 ~ 55$(br2)Chalcopyrite$(br)Chalcocite$(br)Bornite$(br)Pyrite$(br)Acanthite$(br)Stibnite$(br)Native Copper$(br)Native Silver$(br)Cinnabar"
+      "text": "Rock fissures$(br)Y -28 ~ 55$(br)Stone, andesite$(br2)Chalcopyrite$(br)Chalcocite$(br)Bornite$(br)Pyrite$(br)Acanthite$(br)Stibnite$(br)Native Copper$(br)Native Silver$(br)Cinnabar"
     },
     {
       "type": "patchouli:text",

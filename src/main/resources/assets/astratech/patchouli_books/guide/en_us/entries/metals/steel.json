@@ -5,55 +5,39 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Iron and Steel$(br2)Craft this booklet with$(br)2 paper + 1 brick.$(br2)Hematite -> reduction$(br)-> sponge iron$(br)-> carburizing ->$(br)steel.$(br2)Recover every output$(br)between the two$(br)stages."
+      "text": "Iron and steel$(br2)Craft these notes$(br)with 2 paper and$(br)1 brick.$(br2)Reduce hematite.$(br)Collect sponge iron$(br)and leftover carbon.$(br)Reload both to$(br)make steel.$(br2)Save loose steel$(br)for recasting."
     },
     {
       "type": "patchouli:text",
-      "text": "Find hematite$(br2)Look near granite in$(br)Overworld stone or$(br)deepslate, Y -48 to$(br)48.$(br)Veins are finite.$(br2)Each ore: 3770 kg,$(br)with 2262 kg Fe2O3$(br)and 1508 kg quartz."
+      "text": "Find hematite$(br2)Try mountains, stony$(br)shores, plains or$(br)forests. Check stone$(br)or deepslate next to$(br)granite, Y -48 to 48.$(br)Veins are finite.$(br2)Each 3770 kg block$(br)holds 2262 kg Fe2O3$(br)and 1508 kg quartz."
     },
     {
       "type": "patchouli:text",
-      "text": "Build a 3x3x3 retort$(br2)Controller: front$(br)middle.$(br)Leave the centre$(br)empty.$(br)Put a gas hood above$(br)the centre; use kiln$(br)bricks in 24 other$(br)cells.$(br2)Controller: IBI/IGI/IBI$(br)I: iron ingot, B: kiln$(br)bricks, G: glass."
+      "text": "Build a 3×3×3 retort$(br2)Fit the controller$(br)in the front centre.$(br)Leave the core open.$(br)Put a hood above it$(br)and kiln bricks in$(br)the other 24 cells.$(br2)Controller recipe$(br)III / BGB / III$(br)I is an iron ingot,$(br)B is kiln bricks,$(br)G is glass."
     },
     {
       "type": "patchouli:text",
-      "text": "Load and power$(br2)Right-click with feed:$(br)ore and charcoal go$(br)in$(br)separate slots. Empty$(br)hand collects$(br)products.$(br2)Supply FE to the$(br)retort:$(br)400 ticks x 16 FE =$(br)6400.$(br)Blocked outputs"
+      "text": "Load and power$(br2)Right-click to add$(br)ore, then charcoal.$(br)Use an empty hand$(br)to collect output.$(br2)Power the retort$(br)for 400 steps at$(br)16 FE each. A heat$(br)costs 6400 FE.$(br)Blocked outputs$(br)hold the charge$(br)and pause power."
     },
     {
       "type": "patchouli:text",
-      "text": "spend$(br)no feed or FE."
+      "text": "Reduce hematite$(br2)Fe2O3 + 3C$(br)→ 2Fe + 3CO$(br)Up to 10000 mol of$(br)Fe2O3 per heat.$(br2)Use hematite or$(br)Fe2O3 material with$(br)charcoal or pure C.$(br2)Raw iron and iron$(br)ore cannot go in."
     },
     {
       "type": "patchouli:text",
-      "text": "Reduce hematite$(br2)Fe2O3 + 3C -> 2Fe +$(br)3CO$(br)Up to 10000$(br)mol/batch.$(br2)Use this mod's$(br)hematite$(br)or calibrated Fe2O3;$(br)use charcoal or pure$(br) C.$(br2)Vanilla iron ore and"
+      "text": "One ore and one$(br)charcoal$(br2)Collect all 4178 kg$(br)from the retort.$(br)1120 kg sponge iron$(br)840 kg captured CO$(br)2200 kg tailings$(br)18 kg spare carbon$(br2)Tailings contain$(br)quartz, ash and$(br)unreacted Fe2O3."
     },
     {
       "type": "patchouli:text",
-      "text": "raw$(br)iron lack this ore$(br)assay."
+      "text": "Carburize iron$(br2)Reload sponge iron$(br)and spare carbon.$(br)Supply 6400 FE.$(br2)124 parts iron and$(br)1 part carbon give$(br)8 g C per kg.$(br)Each 875 kg ingot$(br)holds 868 kg of Fe$(br)and 7 kg of C.$(br)Keep spare iron$(br)and carbon."
     },
     {
       "type": "patchouli:text",
-      "text": "One ore + one$(br)charcoal$(br2)4178 kg input$(br)becomes:$(br)1120 kg sponge iron;$(br)840 kg captured CO;$(br)2200 kg reduction$(br)tails;$(br)18 kg unused carbon.$(br2)Tails retain quartz,$(br)unreacted oxide and$(br)charcoal silica ash."
+      "text": "Recast steel$(br2)Clear both inputs.$(br)Load Carbon Steel$(br)Batches only. At$(br)875 kg, recast for$(br)6400 FE per heat.$(br)Max. 64 ingots.$(br)Reuse any excess.$(br2)Sneak empty-handed$(br)to cancel and unload.$(br)Removing the retort$(br)keeps paid progress."
     },
     {
       "type": "patchouli:text",
-      "text": "Carburize$(br2)Reload sponge iron$(br)and$(br)the unused carbon$(br)into$(br)the two feed slots.$(br)Supply another 6400$(br)FE.$(br2)Fe:C mass ratio 124:1$(br)makes 0.8 wt% C steel.$(br)Each 875 kg ingot$(br)holds"
-    },
-    {
-      "type": "patchouli:text",
-      "text": "868 kg Fe + 7 kg C."
-    },
-    {
-      "type": "patchouli:text",
-      "text": "Recover all material$(br2)Fractional steel and$(br)unused feed stay in$(br)exact material$(br)batches.$(br)Steel beyond one full$(br)ingot stack stays$(br)packed.$(br2)Shift + empty hand$(br)recovers all and$(br)cancels.$(br)Breaking retains feed,"
-    },
-    {
-      "type": "patchouli:text",
-      "text": "products and paid$(br)work."
-    },
-    {
-      "type": "patchouli:text",
-      "text": "Forging steel$(br2)Steel -> 875 kg frame$(br)400 steps each:$(br)Electric: 16 FE/step$(br)Shaft: 12 FE + 1 work$(br)Supply heating FE.$(br)Drive enters rear.$(br)No work: pause.$(br)Unlink: electric.$(br)8 frames -> 7000 kg$(br)of steel structure.$(br)Quench and temper$(br)remain future work."
+      "text": "Forge steel frames$(br2)One ingot per frame.$(br)400 steps at 16 FE$(br)or 12 FE + 1 work.$(br)Align the drive and$(br)shaft at the back.$(br)A stalled shaft$(br)pauses the forge.$(br)Unlink it for FE.$(br)8 frames in a ring$(br)make a 7000 kg block.$(br)A low-pressure$(br)engine needs 2."
     }
   ],
   "sortnum": 14,

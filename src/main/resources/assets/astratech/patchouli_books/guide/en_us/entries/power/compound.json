@@ -1,0 +1,31 @@
+{
+  "name": "Steam and Compound Engines",
+  "icon": "astratech:low_pressure_steam_engine",
+  "category": "astratech:power",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "First steam engine$(br2)Forge two steel frames. Load charcoal and pure water. Allow 1 s to heat up. Align a press in front for 4 strokes per charge. Swap in a generator and add a load for up to 48 FE."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Flue and return$(br2)Ring one air block above the engine with kiln bricks. Add a lime kiln hood. Leave air above it. Use a lever on the engine for water return. Sneak-use to toggle auto return."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Twin condensers$(br2)Set a chemical manifold on a steel structure block on each side of the engine. Fit a filter housing on each outer end. Leave air above both. Keep both lines separate."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Switch to compound$(br2)Raise the straight flue to two rings. Align a generator in front. Cool the engine, take gas, ash and water, then sneak-use a tripwire hook on it. Repeat to switch back."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Two expansions$(br2)2.176 g charcoal$(br)7.2 g water reused$(br2)Steam drops from 200 to 50 to 10 kPa. Both stages give 8 strokes each. At full load get 192 FE per charge and 38.4 FE/t hot."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Shutdown$(br2)Use a generator. Check vents and load. A hopper below takes gas and ash every 32 charges. Heat lasts 2 s between runs. Steam lasts 5 s. A redstone signal vents it early."
+    }
+  ]
+}

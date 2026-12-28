@@ -27,7 +27,8 @@ public final class PrecisionMenu extends AbstractContainerMenu {
             Stream.of(OrbitalFabrication.stageIds()), Stream.of(LaunchProcess.stageIds())).flatMap(s -> s).toList();
     private static final List<String> PROGRAMS = List.of("idle", "crystal", "contact_mask", "photo_array",
             "collector_dish", "collector_satellite", "ground_test", "launch");
-    private final SimpleContainerData data = new SimpleContainerData(10);
+    private static final String AUTO = "precision.astratech.automation.";
+    private final SimpleContainerData data = new SimpleContainerData(12);
     private final Level level;
     private final BlockPos pos;
     private final PrecisionMachineEntity machine;
@@ -56,7 +57,11 @@ public final class PrecisionMenu extends AbstractContainerMenu {
             addSlot(new SlotItemHandler(items, i, x, y) {
                 @Override public boolean isActive() { return !input || i < station.inputs; }
                 @Override public boolean mayPlace(ItemStack stack) {
-                    return input && !locked() && isActive() && station.accepts(i, stack);
+                    if (!input || locked() || !isActive()) return false;
+                    if (machine != null) return machine.generation() == generation && items.isItemValid(i, stack);
+                    var selected = selection();
+                    return selected == PrecisionAutomation.MANUAL ? station.accepts(i, stack)
+                            : selected.accepts(i, stack, items::getStackInSlot);
                 }
                 @Override public int getMaxStackSize(ItemStack stack) { return Math.min(64, stack.getMaxStackSize()); }
                 @Override public boolean mayPickup(Player player) {
@@ -123,6 +128,8 @@ public final class PrecisionMenu extends AbstractContainerMenu {
         data.set(7, machine.paid() & 0xffff);
         data.set(8, machine.paid() >>> 16);
         data.set(9, PROGRAMS.indexOf(machine.program()));
+        data.set(10, machine.selection().ordinal());
+        data.set(11, machine.outlet().ordinal());
     }
     public int energy() { return data.get(0); }
     public int progress() { return data.get(1); }
@@ -131,14 +138,35 @@ public final class PrecisionMenu extends AbstractContainerMenu {
     public int paid() { return (data.get(7) & 0xffff) | data.get(8) << 16; }
     public PrecisionMachineEntity.Status status() { return PrecisionMachineEntity.Status.values()[data.get(5)]; }
     public boolean quarantined() { return machine != null ? machine.quarantined() : status() == PrecisionMachineEntity.Status.FAULT; }
-    public boolean locked() { return machine != null ? machine.locked() : progress() > 0 || quarantined(); }
+    private PrecisionAutomation selection() { return PrecisionAutomation.values()[data.get(10)]; }
+    public boolean automatic() { return selection() != PrecisionAutomation.MANUAL; }
+    public PrecisionMachineEntity.Outlet outlet() { return PrecisionMachineEntity.Outlet.values()[data.get(11)]; }
+    public boolean outletBlocked() {
+        return automatic() && status() == PrecisionMachineEntity.Status.COLLECT && outlet().blocked;
+    }
+    public boolean locked() {
+        return machine != null ? machine.locked() : progress() > 0 || quarantined()
+                || selection() != PrecisionAutomation.MANUAL && status() == PrecisionMachineEntity.Status.COLLECT;
+    }
     public Component programLabel() {
+        if (automatic()) return selection().label();
         return Component.translatable("precision.astratech.program." + PROGRAMS.get(Math.max(0, data.get(9))));
     }
     public Component stepLabel() {
         return Component.translatable("precision.astratech.step." + STEPS.get(Math.max(0, data.get(4))));
     }
     public Component statusLabel() {
+        if (automatic()) {
+            if (status() == PrecisionMachineEntity.Status.INPUT) {
+                for (int i = 0; i < station.inputs; i++)
+                    if (usesInput(i) && !getSlot(i).hasItem()) return Component.translatable(AUTO + "feed");
+                return Component.translatable(AUTO + "quantity");
+            }
+            if (status() == PrecisionMachineEntity.Status.RUNNING && selection() != PrecisionAutomation.TRIAL)
+                return stepLabel();
+            if (status() == PrecisionMachineEntity.Status.COLLECT)
+                return Component.translatable(AUTO + "outlet." + outlet().name().toLowerCase(Locale.ROOT));
+        }
         if (status() == PrecisionMachineEntity.Status.STRUCTURE) {
             var reason = PrecisionStation.Fault.values()[data.get(6)];
             String key = reason == PrecisionStation.Fault.BASE ? station.name : reason.name().toLowerCase(Locale.ROOT);
@@ -146,7 +174,26 @@ public final class PrecisionMenu extends AbstractContainerMenu {
         }
         return Component.translatable("precision.astratech.status." + status().name().toLowerCase(Locale.ROOT));
     }
+    /** Only mark unconditional exclusions. Slot 5 on the aligner depends on the bath in slot 4. */
+    public boolean usesInput(int i) {
+        if (i < 0 || i >= station.inputs) return false;
+        return switch (selection()) {
+            case MASK -> i == 0 || i == 1 || i == 4;
+            case DISH -> i < 5;
+            default -> true;
+        };
+    }
+    public Component jobHelp() {
+        if (selection() == PrecisionAutomation.TRIAL) return Component.translatable(AUTO + "trial");
+        boolean second = selection() == PrecisionAutomation.ARRAY || selection() == PrecisionAutomation.SATELLITE;
+        return Component.translatable("precision.astratech.help." + station.name + (second ? ".second" : ""));
+    }
     public Component inputLabel(int i) {
+        if (automatic()) {
+            if (!usesInput(i)) return Component.translatable(AUTO + "unused", i + 1);
+            if (selection() != PrecisionAutomation.CRYSTAL && !(selection() == PrecisionAutomation.ARRAY && i >= 2))
+                return Component.translatable(AUTO + "feed." + selection().program + "." + i);
+        }
         return Component.translatable("precision.astratech.feed." + station.name + "." + i);
     }
 }

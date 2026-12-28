@@ -290,27 +290,27 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
 
     /** Mechanical input is not FE. Simulation neither reserves downstream space nor changes accounting. */
     public int receiveWork(int maximum, Direction inputSide, boolean simulate) {
-        return receiveWork(maximum, inputSide, simulate, () -> true, false);
+        return receiveWork(maximum, inputSide, simulate, () -> true, false, false);
     }
 
     /** The network checks the live source/path after FE previews and settles payment before receiver notifications. */
-    int receiveOfferedWork(int maximum, Direction inputSide, boolean simulate, BooleanSupplier stillLive) {
-        return receiveWork(maximum, inputSide, simulate, stillLive, true);
+    int receiveOfferedWork(int maximum, Direction inputSide, boolean simulate, BooleanSupplier stillLive, boolean staged) {
+        return receiveWork(maximum, inputSide, simulate, stillLive, true, staged);
     }
 
     private int receiveWork(int maximum, Direction inputSide, boolean simulate,
-                            BooleanSupplier stillLive, boolean deferNotifications) {
+                            BooleanSupplier stillLive, boolean deferNotifications, boolean staged) {
         if (busy()) return 0;
         receivingWork = true;
         try {
-            return receiveAvailableWork(maximum, inputSide, simulate, stillLive, deferNotifications);
+            return receiveAvailableWork(maximum, inputSide, simulate, stillLive, deferNotifications, staged);
         } finally {
             receivingWork = false;
         }
     }
 
     private int receiveAvailableWork(int maximum, Direction inputSide, boolean simulate,
-                                     BooleanSupplier stillLive, boolean deferNotifications) {
+                                     BooleanSupplier stillLive, boolean deferNotifications, boolean staged) {
         if (!operational() || kind() != NativePowerKind.GENERATOR || inputSide != facing().getOpposite()) {
             return 0;
         }
@@ -323,7 +323,11 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
         if (!output.live(this)) {
             return 0;
         }
-        int feSpace = net.minecraft.util.Mth.clamp(output.storage().receiveEnergy(remainingFeOutput(), true), 0, remainingFeOutput());
+        // When the generator tick ran first its conversion slots just closed. A staged drive may
+        // queue one already-paid tick, bounded by real sink space and existing work + residual FE.
+        int budget = staged && lastServerTick == level.getGameTime()
+                ? WORK_PER_TICK * GENERATOR_FE_PER_WORK : remainingFeOutput();
+        int feSpace = net.minecraft.util.Mth.clamp(output.storage().receiveEnergy(budget, true), 0, budget);
         // A capability preview can remove/reload the source, receiver or a shaft. It cannot authorize payment
         // from the detached instances that were examined before that callback.
         if (!output.live(this) || kind() != NativePowerKind.GENERATOR || inputSide != facing().getOpposite()

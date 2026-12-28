@@ -8,6 +8,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -70,9 +71,11 @@ public final class PrecisionMachineBlock extends BaseEntityBlock {
     @Override public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                             InteractionHand hand, BlockHitResult hit) {
         if (player.isSpectator()) return InteractionResult.PASS;
+        ItemStack held = player.getItemInHand(hand);
+        if (held.is(Items.HOPPER) && player.isShiftKeyDown()) return InteractionResult.PASS;
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof PrecisionMachineEntity machine && machine.canUse(player)) {
-            ItemStack held = player.getItemInHand(hand);
-            if (held.isEmpty() && player.isShiftKeyDown()) machine.unload(player);
+            if (held.is(Items.HOPPER)) machine.cycleAutomation(player);
+            else if (held.isEmpty() && player.isShiftKeyDown()) machine.unload(player);
             else if (held.isEmpty() || !machine.insertHeld(player, held))
                 ForgeMenuOpening.open(player, machine, buffer -> buffer.writeBlockPos(pos).writeByte(station.ordinal()));
         }
@@ -96,5 +99,6 @@ public final class PrecisionMachineBlock extends BaseEntityBlock {
         lines.add(Component.translatable(station.usesFilter() ? "tooltip.astratech.precision.filter"
                 : "tooltip.astratech.launch_controller.tower"));
         lines.add(Component.translatable("tooltip.astratech.precision.controls"));
+        lines.add(Component.translatable("tooltip.astratech.precision.automation"));
     }
 }

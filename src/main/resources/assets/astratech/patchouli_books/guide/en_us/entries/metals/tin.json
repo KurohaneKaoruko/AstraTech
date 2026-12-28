@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Find tin ore$(br2)Explore new mountain$(br)or stony-shore$(br)chunks.$(br)Look at granite/stone$(br)contacts, Y -16..64.$(br)Use a pickaxe.$(br2)One finite ore batch:$(br)3014.2 kg, 10% SnO2.$(br)Crush it in the jaw$(br)crusher: 48 strokes."
+      "text": "Find cassiterite$(br2)In mountains or on$(br)stony shores, check$(br)granite touching$(br)stone at Y -16 to 64.$(br)Mine with a pick.$(br)Veins are finite.$(br)Each 3014.2 kg block$(br)holds 301.42 kg of$(br)cassiterite. At 48,$(br)crank the crusher$(br)once more to finish."
     },
     {
       "type": "patchouli:text",

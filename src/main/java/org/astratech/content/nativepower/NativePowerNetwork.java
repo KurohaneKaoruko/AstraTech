@@ -38,22 +38,34 @@ public final class NativePowerNetwork {
 
     /** Independent sources use the same shaft/receiver limits and commit only accepted work. */
     public static Result offer(MechanicalWorkSource source, int maximum, boolean simulate) {
+        return dispatch(source, maximum, simulate, false);
+    }
+
+    /** A cold governor may ask whether its first stroke has a real load. This path cannot transfer work. */
+    public static Result generatorDemand(MechanicalWorkSource source, int maximum) {
+        if (source == null || !source.generatorOnly()) return new Result(0, Status.INVALID_DATA, 0);
+        return dispatch(source, maximum, true, true);
+    }
+
+    private static Result dispatch(MechanicalWorkSource source, int maximum, boolean simulate, boolean demand) {
         if (source == null) return new Result(0, Status.INVALID_DATA, 0);
         // Downstream capability callbacks can reenter even during simulation, before source debit.
         if (!ACTIVE_OFFERS.add(source)) return new Result(0, Status.THROUGHPUT, 0);
         try {
-            return offerAvailable(source, maximum, simulate);
+            return offerAvailable(source, maximum, simulate, demand);
         } finally {
             ACTIVE_OFFERS.remove(source);
         }
     }
 
-    private static Result offerAvailable(MechanicalWorkSource source, int maximum, boolean simulate) {
+    private static Result offerAvailable(MechanicalWorkSource source, int maximum, boolean simulate, boolean demand) {
         if (source == null || !source.operational() || source.mechanicalLevel() == null || source.mechanicalLevel().isClientSide) {
             return new Result(0, Status.INVALID_DATA, 0);
         }
-        int available = source.availableWork();
-        int request = Math.min(Math.max(0, maximum), Math.min(available, source.remainingWorkOutput()));
+        boolean staged = source.generatorOnly();
+        long lease = source.offerGeneration();
+        int available = demand ? NativePowerBlockEntity.WORK_PER_TICK : source.availableWork();
+        int request = Math.min(Math.max(0, maximum), demand ? available : Math.min(available, source.remainingWorkOutput()));
         if (request == 0) {
             return new Result(0, available == 0 ? Status.NO_WORK : Status.THROUGHPUT, 0);
         }
@@ -73,7 +85,7 @@ public final class NativePowerNetwork {
             }
             BlockEntity endpoint = level.getBlockEntity(cursor);
             if (!(endpoint instanceof NativePowerBlockEntity target)) {
-                if (!(endpoint instanceof MechanicalWorkReceiver receiver)) {
+                if (staged || !(endpoint instanceof MechanicalWorkReceiver receiver)) {
                     return new Result(0, Status.NO_TARGET, step + 1);
                 }
                 if (receiver.mechanicalLevel() != level || !receiver.mechanicalPosition().equals(cursor) || !receiver.operational()) {
@@ -109,7 +121,9 @@ public final class NativePowerNetwork {
             }
             int offered = request;
             int accepted = target.receiveOfferedWork(request, direction.getOpposite(), simulate,
-                    () -> stillPayable(source, level, direction, shafts, offered));
+                    () -> stillPayable(source, level, direction, shafts, offered)
+                            && source.generatorOnly() == staged && source.offerGeneration() == lease
+                            && (demand || source.payableAfterPreview(lease, offered)), staged);
             if (accepted > 0 && !simulate) {
                 source.commitWorkOutput(accepted);
                 shafts.forEach(shaft -> shaft.commitWorkOutput(accepted));

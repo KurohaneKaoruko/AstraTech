@@ -58,6 +58,7 @@ public final class LowPressureSteamEngineContent {
                     tooltip.add(Component.translatable("tooltip.astratech.steam_engine.hood"));
                     tooltip.add(Component.translatable("tooltip.astratech.steam_engine.chamber", SteamExhaustBatch.LIMIT));
                     tooltip.add(Component.translatable("tooltip.astratech.steam_engine.stop"));
+                    tooltip.add(Component.translatable("tooltip.astratech.steam_engine.compound"));
                 }
             });
 
@@ -83,10 +84,11 @@ public final class LowPressureSteamEngineContent {
         registered = true;
     }
 
-    // Sneaking normally places a lever instead. Route this one gesture through the regular block use on both sides.
+    // Both controls are placeable items. Route only these two gestures through block use on both sides.
     private static void useReturnValve(PlayerInteractEvent.RightClickBlock event) {
         if (event.isCanceled() || event.getUseBlock() == Event.Result.DENY || event.getUseItem() == Event.Result.DENY
-                || !event.getEntity().isShiftKeyDown() || !event.getItemStack().is(Items.LEVER)
+                || !event.getEntity().isShiftKeyDown()
+                || !(event.getItemStack().is(Items.LEVER) || event.getItemStack().is(Items.TRIPWIRE_HOOK))
                 || !event.getLevel().getBlockState(event.getPos()).is(ENGINE.get())) return;
         event.setUseBlock(Event.Result.ALLOW);
         event.setUseItem(Event.Result.DENY);

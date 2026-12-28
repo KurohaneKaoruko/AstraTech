@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "石质裂隙$(br)Y -28 ~ 55$(br2)黄铜矿$(br)辉铜矿$(br)斑铜矿$(br)黄铁矿$(br)螺状硫银矿$(br)辉锑矿$(br)自然铜$(br)自然银$(br)辰砂"
+      "text": "石质裂隙$(br)Y -28 ~ 55$(br)石头、安山岩等$(br2)黄铜矿$(br)辉铜矿$(br)斑铜矿$(br)黄铁矿$(br)螺状硫银矿$(br)辉锑矿$(br)自然铜$(br)自然银$(br)辰砂"
     },
     {
       "type": "patchouli:text",

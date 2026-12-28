@@ -55,7 +55,8 @@ public final class PrimitiveGathering {
         event.setCanceled(true);
         if (!event.getLevel().isClientSide) {
             event.getEntity().displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                    "message.astratech.primitive.needs_axe"), true);
+                    "message.astratech.primitive.needs_axe",
+                    net.minecraft.network.chat.Component.keybind("key.astratech.open_technology_guide")), true);
         }
     }
 

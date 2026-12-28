@@ -34,6 +34,9 @@ public final class ElectrochemistryConnections {
     public static boolean connects(BlockState part, Direction side, BlockState neighbor) {
         boolean pipe = part.is(MaterialBlocks.CHEMICAL_MANIFOLD.get());
         if (!pipe && !part.is(MaterialBlocks.FILTER_HOUSING.get())) return false;
+        if (neighbor.getBlock() instanceof org.astratech.content.steampower.SteamEngineBlock)
+            return pipe && side.getAxis().isHorizontal()
+                    && side.getAxis() != neighbor.getValue(org.astratech.content.steampower.SteamEngineBlock.FACING).getAxis();
         if (neighbor.getBlock() instanceof org.astratech.content.precision.PrecisionMachineBlock bench)
             return bench.station.usesFilter() && side == neighbor.getValue(org.astratech.content.precision.PrecisionMachineBlock.FACING);
         if (neighbor.getBlock() instanceof ElectrochemistryMachineBlock machine) {
@@ -91,6 +94,12 @@ public final class ElectrochemistryConnections {
                 if (!connects(part, side, neighbor)) continue;
                 if (adjacent.equals(origin)) return Status.JOINED_LINES;
                 if (neighbor.getBlock() instanceof ElectrochemistryMachineBlock) return Status.SHARED_PART;
+                if (neighbor.getBlock() instanceof org.astratech.content.steampower.SteamEngineBlock) {
+                    // A socket on an old, single-cylinder engine did not reserve the neighboring line.
+                    if (level.getBlockEntity(adjacent) instanceof org.astratech.content.steampower.SteamEngineBlockEntity engine
+                            && engine.compoundEnabled()) return Status.SHARED_PART;
+                    continue;
+                }
                 if (next != null) return Status.JOINED_LINES;
                 next = adjacent;
                 successor = neighbor;

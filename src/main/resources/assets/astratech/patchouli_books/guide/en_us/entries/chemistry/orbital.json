@@ -53,11 +53,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Dyson swarm$(br2)2 collectors form an array, 8 a ring and 32 an early swarm. Each supplies 64 FE/t by day and 16 at night in clear weather. Rain halves output. Storms cut it to a quarter."
+      "text": "Satellite power$(br2)Free satellites and those in transit$(br)Clear day 64 FE/t$(br)Clear night 16 FE/t$(br2)Rain halves output. Storms cut it to a quarter. Go polar for more night power."
     },
     {
       "type": "patchouli:text",
-      "text": "Expand reception$(br2)Stations share power. Each can draw 256 FE/t. Four collectors fill one link in clear daylight. For all 2,048 FE/t from 32 collectors, build at least eight receivers."
+      "text": "More receivers$(br2)Each station takes$(br)up to 256 FE/t and$(br)stores 30,000 FE.$(br2)In clear daylight 4 free satellites fill one link. For all 2,048 FE/t from 32, use at least 8 stations."
     }
   ]
 }

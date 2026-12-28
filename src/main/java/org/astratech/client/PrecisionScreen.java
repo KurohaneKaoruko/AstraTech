@@ -90,7 +90,11 @@ public final class PrecisionScreen extends AbstractContainerScreen<PrecisionMenu
         centered(g, ui("inputs"), 45, 26, INK);
         for (int i = 0; i < PrecisionMenu.FIRST_PRODUCT; i++) {
             Slot slot = menu.getSlot(i);
-            if (slot.isActive() && !slot.hasItem()) centered(g, Component.literal(Integer.toString(i + 1)), slot.x + 8, slot.y + 4, 0xFFC7D3D5);
+            if (slot.isActive() && !slot.hasItem()) {
+                boolean used = menu.usesInput(i);
+                centered(g, Component.literal(used ? Integer.toString(i + 1) : "–"), slot.x + 8, slot.y + 4,
+                        used ? 0xFFC7D3D5 : DARK);
+            }
         }
         centered(g, Component.literal(menu.duration() == 0 ? "–" : (100 * menu.progress() / menu.duration()) + "%"), 106, 34, INK);
         if (menu.rate() > 0) centered(g, Component.literal(menu.rate() + " FE/t"), 106, 65, INK);
@@ -99,8 +103,13 @@ public final class PrecisionScreen extends AbstractContainerScreen<PrecisionMenu
             case RUNNING, COLLECT -> PHOSPHOR;
             default -> 0xFFE2E5E4;
         };
-        centered(g, menu.statusLabel(), 108, 96, color);
-        centered(g, menu.duration() == 0 ? ui("slots") : menu.stepLabel(), 108, 107, 0xFFBCCFD6);
+        if (menu.automatic()) {
+            centered(g, menu.programLabel(), 108, 96, PHOSPHOR);
+            centered(g, menu.statusLabel(), 108, 107, menu.outletBlocked() ? AMBER : color);
+        } else {
+            centered(g, menu.statusLabel(), 108, 96, color);
+            centered(g, menu.duration() == 0 ? ui("slots") : menu.stepLabel(), 108, 107, 0xFFBCCFD6);
+        }
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, INK, false);
         if (menu.duration() > 0) {
             String ticks = menu.progress() + " / " + menu.duration();
@@ -112,20 +121,45 @@ public final class PrecisionScreen extends AbstractContainerScreen<PrecisionMenu
         renderTooltip(g, mx, my);
         var hints = new ArrayList<Component>();
         if (isHovering(196, 3, 15, 14, mx, my)) {
-            hints.add(ui("help." + menu.station.name));
-            hints.add(ui("help." + menu.station.name + ".second"));
-            hints.add(ui("help.withdraw"));
+            if (menu.automatic()) {
+                hints.add(menu.jobHelp());
+                hints.add(ui("automation.switch"));
+                hints.add(ui("automation.stop"));
+            } else {
+                hints.add(ui("help." + menu.station.name));
+                hints.add(ui("help." + menu.station.name + ".second"));
+                hints.add(ui("help.withdraw"));
+            }
         } else if (isHovering(201, 27, 10, 64, mx, my) || isHovering(132, 4, 62, 12, mx, my)) {
             hints.add(ui("energy", menu.energy(), PrecisionMachineEntity.CAPACITY));
             hints.add(ui("paid", menu.paid()));
         } else if (isHovering(8, 93, 200, 24, mx, my) || isHovering(80, 28, 53, 55, mx, my)) {
-            if (menu.duration() > 0) hints.add(menu.programLabel());
-            hints.add(menu.statusLabel());
-            hints.add(ui("help.withdraw"));
+            if (menu.automatic()) {
+                if (menu.status() == PrecisionMachineEntity.Status.COLLECT) {
+                    hints.add(menu.statusLabel());
+                    hints.add(ui("automation.routing"));
+                    if (menu.outletBlocked()) hints.add(ui("automation.take"));
+                } else {
+                    if (menu.duration() > 0 && menu.status() != PrecisionMachineEntity.Status.RUNNING)
+                        hints.add(menu.stepLabel());
+                    hints.add(menu.jobHelp());
+                    hints.add(ui(menu.progress() > 0 ? "automation.stop" : "automation.routing"));
+                }
+            } else {
+                if (menu.duration() > 0) hints.add(menu.programLabel());
+                hints.add(menu.statusLabel());
+                hints.add(ui("help.withdraw"));
+            }
         } else if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.isActive()) {
             int i = hoveredSlot.index;
             if (i < PrecisionMenu.FIRST_PRODUCT) hints.add(menu.inputLabel(i));
-            else if (i < PrecisionMenu.END) hints.add(ui("outputs"));
+            else if (i < PrecisionMenu.END) {
+                if (menu.automatic()) {
+                    if (menu.outletBlocked()) hints.add(menu.statusLabel());
+                    hints.add(ui("automation.routing"));
+                    hints.add(ui("automation.take"));
+                } else hints.add(ui("outputs"));
+            }
         }
         if (!hints.isEmpty()) g.renderTooltip(font, hints.stream().flatMap(c -> font.split(c, Math.min(206, width - 16)).stream()).toList(), mx, my);
     }

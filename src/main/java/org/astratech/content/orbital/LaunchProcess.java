@@ -51,12 +51,22 @@ public final class LaunchProcess {
 
     /** The explicit trial fixture prevents an unloaded pad from starting as gases arrive. */
     public static boolean accepts(int slot, ItemStack stack) {
+        return accepts(slot, stack, false);
+    }
+
+    /** A gas packet is indivisible at the inlet. Never park a trial charge in a flight-only line. */
+    public static boolean acceptsFlight(int slot, ItemStack stack) {
+        return accepts(slot, stack, true);
+    }
+
+    private static boolean accepts(int slot, ItemStack stack, boolean flightOnly) {
         if (!validCount(stack)) return false;
+        int units = flightOnly ? FLIGHT_UNITS : TEST_UNITS;
         try {
             return switch (slot) {
-                case 0 -> cooler(stack) || OrbitalFabrication.isSatellite(stack);
-                case 1 -> gas(stack, H).totalMicrograms() >= TEST_UNITS * H_UNIT;
-                case 2 -> gas(stack, O).totalMicrograms() >= TEST_UNITS * O_UNIT;
+                case 0 -> (!flightOnly && cooler(stack)) || OrbitalFabrication.isSatellite(stack);
+                case 1 -> gas(stack, H).totalMicrograms() >= units * H_UNIT;
+                case 2 -> gas(stack, O).totalMicrograms() >= units * O_UNIT;
                 default -> false;
             };
         } catch (IllegalArgumentException | IllegalStateException | ArithmeticException invalid) {

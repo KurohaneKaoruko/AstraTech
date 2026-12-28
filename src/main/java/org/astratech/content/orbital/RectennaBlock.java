@@ -1,11 +1,16 @@
 package org.astratech.content.orbital;
 
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -63,12 +68,31 @@ public final class RectennaBlock extends BaseEntityBlock {
     }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                                        Player player, InteractionHand hand, BlockHitResult hit) {
-        return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        if (!stack.is(OrbitalContent.COLLECTOR_DISH.get()) || player.isSpectator()) {
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof RectennaEntity station) station.installTracking(player, hand);
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
                                                          Player player, BlockHitResult hit) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof RectennaEntity station) station.showStatus(player);
+        if (player.isSpectator()) return InteractionResult.PASS;
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof RectennaEntity station) {
+            if (player.isShiftKeyDown()) station.adjust(player);
+            else OrbitalMenu.open(player, station);
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+    @Override public void appendHoverText(ItemStack stack, BlockGetter context, List<Component> lines, TooltipFlag flags) {
+        super.appendHoverText(stack, context, lines, flags);
+        lines.add(Component.translatable("dyson.astratech.hint"));
+        lines.add(Component.translatable("dyson.astratech.hint_shift"));
+    }
+    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        // A damaged record travels on one sealed body, never both a regular drop and a sealed copy.
+        if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof RectennaEntity station
+                && station.quarantined()) return List.of();
+        return super.getDrops(state, params);
     }
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!state.is(next.getBlock()) && level.getBlockEntity(pos) instanceof RectennaEntity station) station.discardStoredPower();
