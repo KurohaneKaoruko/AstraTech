@@ -520,7 +520,7 @@ public final class StandardizationBlockEntity extends BlockEntity implements Mec
         }
         player.displayClientMessage(Component.translatable("message.astratech.standardization.status",
                 Component.translatable("message.astratech.standardization.status." + status.name().toLowerCase()),
-                remainder.totalMicrograms()), true);
+                org.astratech.material.MassDisplay.exact(remainder.totalMicrograms())), true);
     }
 
     public void dropContents() {

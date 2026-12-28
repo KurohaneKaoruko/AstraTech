@@ -156,6 +156,12 @@ public final class WetElectrolysisSurvivalGameTests {
         var wetH = WetGasBatchPackets.require(hydrogen, GasBatchPackets.Species.HYDROGEN);
         List<net.minecraft.network.chat.Component> tooltip = new ArrayList<>();
         org.astratech.material.MaterialTooltips.append(chlorine, tooltip);
+        h.assertTrue(tooltip.size() == 2 && tooltip.get(0).getContents()
+                        instanceof net.minecraft.network.chat.contents.TranslatableContents title
+                        && title.getKey().equals("tooltip.astratech.wet_electrolysis.summary"),
+                "Wet gas summary must be compact");
+        tooltip.clear();
+        org.astratech.material.MaterialTooltips.append(chlorine, tooltip, true);
         h.assertTrue(tooltip.size() == 4 && tooltip.get(0).getContents()
                         instanceof net.minecraft.network.chat.contents.TranslatableContents text
                         && text.getKey().equals("tooltip.astratech.wet_electrolysis.gas"),

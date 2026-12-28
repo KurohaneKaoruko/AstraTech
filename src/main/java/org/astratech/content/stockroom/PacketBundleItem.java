@@ -1,6 +1,5 @@
 package org.astratech.content.stockroom;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
@@ -134,8 +133,8 @@ public final class PacketBundleItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flags) {
         contents(stack).ifPresent(c -> {
-            String grams = BigDecimal.valueOf(c.unit().totalMicrograms(), 6).stripTrailingZeros().toPlainString();
-            lines.add(Component.translatable("tooltip.astratech.packet_bundle.unit", grams).withStyle(ChatFormatting.GRAY));
+            Component mass = org.astratech.material.MassDisplay.exact(c.unit().totalMicrograms());
+            lines.add(Component.translatable("tooltip.astratech.packet_bundle.unit", mass).withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable("tooltip.astratech.packet_bundle.unpack").withStyle(ChatFormatting.YELLOW));
             if (c.units() < CAPACITY) lines.add(Component.translatable("tooltip.astratech.packet_bundle.combine", CAPACITY)
                     .withStyle(ChatFormatting.GRAY));

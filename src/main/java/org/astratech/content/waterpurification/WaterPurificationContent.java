@@ -8,7 +8,6 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import org.astratech.platform.forge.registry.DeferredBlock;
@@ -50,7 +49,6 @@ public final class WaterPurificationContent {
         ENTITIES.register(bus);
         FEATURES.register(bus);
         bus.addListener(WaterPurificationContent::capabilities);
-        MinecraftForge.EVENT_BUS.addListener(WaterBatchReadout::tooltip);
         // NaturalWaterFluids remains deliberately unregistered: ordinary fluid transfer does not carry this contract.
     }
 

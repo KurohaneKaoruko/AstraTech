@@ -1,7 +1,7 @@
 package org.astratech.material;
 
 import java.math.BigDecimal;
-import java.math.MathContext;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import java.math.RoundingMode;
 import java.util.List;
 import java.util.Set;
@@ -22,102 +22,144 @@ public final class MaterialTooltips {
     private static final Set<String> MATERIAL_TAGS = Set.of("ingots", "nuggets", "dusts", "ores",
             "raw_materials", "storage_blocks", "gems", "plates", "rods", "wires", "silicon",
             "stones", "sands", "gravels", "bricks", "coal", "charcoals");
-    private static final MathContext MASS_DISPLAY_PRECISION = new MathContext(6, RoundingMode.HALF_UP);
-    private MaterialTooltips() {
+    private static java.util.function.BooleanSupplier detailsKey = () -> false;
+
+    private MaterialTooltips() { }
+
+    public static void setDetailsKey(java.util.function.BooleanSupplier key) {
+        detailsKey = java.util.Objects.requireNonNull(key);
     }
 
     public static void onItemTooltip(ItemTooltipEvent event) {
-        append(event.getItemStack(), event.getToolTip());
+        append(event.getItemStack(), event.getToolTip(), detailsKey.getAsBoolean());
     }
 
     public static void append(ItemStack stack, List<Component> tooltip) {
-        if (stack.isEmpty()) {
-            return;
-        }
+        append(stack, tooltip, false);
+    }
+
+    /** The event already contains block/item usage notes. Keep their first action and all warnings. */
+    public static void append(ItemStack stack, List<Component> tooltip, boolean detailed) {
+        if (stack.isEmpty()) return;
         org.astratech.content.geology.ores.MineralDeposits.hint(stack, tooltip);
         org.astratech.content.geology.NaturalFeedstockProcessing.hint(stack, tooltip);
-        if (appendWetGas(stack, tooltip) || appendProcessPacket(stack, tooltip)) {
-            return;
-        }
-        if (stack.getItem() instanceof LegacyElementItem) {
-            return;
-        }
         if (BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals("astratech:carbonated_lime_mortar")) {
             tooltip.add(Component.translatable("block.astratech.carbonated_lime_mortar.help"));
         }
-        if (MaterialProfiles.isFunctionalEquipment(stack)) return;
+        boolean more = !detailed && collapseInstructions(tooltip);
+        boolean readings = appendReadings(stack, tooltip, detailed);
+        if (!detailed && (more || readings)) {
+            tooltip.add(Component.translatable("tooltip.astratech.mass.shift_hint").withStyle(ChatFormatting.DARK_GRAY));
+        }
+    }
+
+    private static boolean collapseInstructions(List<Component> lines) {
+        boolean first = true;
+        boolean hidden = false;
+        var iterator = lines.iterator();
+        while (iterator.hasNext()) {
+            if (!(iterator.next().getContents() instanceof TranslatableContents text)) continue;
+            String key = text.getKey();
+            // Never remove names, lore, durability, progress or other mods' lines.
+            if (!(key.startsWith("tooltip.astratech.") || key.startsWith("mineral.astratech.")
+                    || key.startsWith("dyson.astratech.hint") || key.equals("message.astratech.water.no_fluid_bridge")
+                    || (key.startsWith("block.astratech.") && key.endsWith(".help")))) continue;
+            if (key.contains(".invalid") || key.contains(".legacy_recovery") || key.endsWith(".rehouse")) continue;
+            if (first) {
+                first = false;
+                continue;
+            }
+            iterator.remove();
+            hidden = true;
+        }
+        return hidden;
+    }
+
+    private static boolean appendReadings(ItemStack stack, List<Component> tooltip, boolean detailed) {
+        if (stack.getItem() instanceof LegacyElementItem || MaterialProfiles.isFunctionalEquipment(stack)) return false;
+        if (WetGasBatchPackets.isPacket(stack) && appendWetGas(stack, tooltip, detailed)) return true;
+        if (ImpurityMaterials.isImpurity(stack.getItem()) && MaterialStackData.hasCustomData(stack)) {
+            var result = org.astratech.content.waterpurification.WaterBatchReadout.append(stack, tooltip, detailed);
+            if (result != org.astratech.content.waterpurification.WaterBatchReadout.Result.OTHER) {
+                return result == org.astratech.content.waterpurification.WaterBatchReadout.Result.VALID;
+            }
+            if (appendProcessPacket(stack, tooltip)) return false;
+        }
         var profile = MaterialProfiles.find(stack);
         if (profile.isEmpty()) {
             if (MaterialProfiles.isUnprofiledPrototype(stack)) {
-                tooltip.add(Component.translatable("tooltip.astratech.prototype.creative_only")
-                        .withStyle(ChatFormatting.GOLD));
+                tooltip.add(Component.translatable("tooltip.astratech.prototype.creative_only").withStyle(ChatFormatting.GOLD));
             }
             if (isRelevantMaterial(stack)) {
                 tooltip.add(Component.translatable("tooltip.astratech.mass.unknown").withStyle(ChatFormatting.DARK_GRAY));
             }
-            return;
+            return false;
         }
-        if (!isMaterialItem(stack)) return;
+        if (!isMaterialItem(stack)) return false;
         MaterialComposition composition = profile.orElseThrow();
-        appendMaterialForms(stack, composition.totalMicrograms(), tooltip);
-        tooltip.add(Component.translatable("tooltip.astratech.mass.unit", formatMass(composition.totalMicrograms()))
-                .withStyle(ChatFormatting.AQUA));
-        appendVanillaMetalProperties(stack, composition, tooltip);
-        try {
-            long total = Math.multiplyExact(composition.totalMicrograms(), stack.getCount());
-            tooltip.add(Component.translatable("tooltip.astratech.mass.total", formatMass(total))
-                    .withStyle(ChatFormatting.DARK_GRAY));
-        } catch (ArithmeticException exception) {
-            tooltip.add(Component.translatable("tooltip.astratech.mass.overflow").withStyle(ChatFormatting.RED));
+        long unit = composition.totalMicrograms();
+        if (detailed || stack.getCount() == 1) {
+            tooltip.add(Component.translatable("tooltip.astratech.mass.unit", MassDisplay.format(unit, detailed))
+                    .withStyle(ChatFormatting.AQUA));
         }
-        tooltip.add(Component.translatable("tooltip.astratech.mass.shift_hint").withStyle(ChatFormatting.DARK_GRAY));
+        if (stack.getCount() > 1) {
+            try {
+                long total = Math.multiplyExact(unit, stack.getCount());
+                tooltip.add(Component.translatable("tooltip.astratech.mass.total", MassDisplay.format(total, detailed))
+                        .withStyle(ChatFormatting.AQUA));
+            } catch (ArithmeticException overflow) {
+                tooltip.add(Component.translatable("tooltip.astratech.mass.overflow").withStyle(ChatFormatting.RED));
+                return true;
+            }
+        }
+        if (detailed) {
+            appendVanillaMetalProperties(stack, composition, tooltip);
+            appendMaterialForms(stack, unit, tooltip);
+            appendElementBreakdown(stack, tooltip);
+        }
+        return true;
     }
 
     private static boolean appendProcessPacket(ItemStack stack, List<Component> tooltip) {
-        if (!ImpurityMaterials.isImpurity(stack.getItem()) || !MaterialStackData.hasCustomData(stack)) return false;
-        if (org.astratech.content.waterpurification.WaterBatchPackets.valid(stack)) return true;
         try {
             if (ThermalWaterPackets.isPacket(stack)) {
                 var batch = ThermalWaterPackets.require(stack);
                 tooltip.add(Component.translatable("tooltip.astratech.column.warm_water",
-                        formatMass(batch.sourceLedger().totalMicrograms()),
+                        MassDisplay.exact(batch.sourceLedger().totalMicrograms()),
                         BigDecimal.valueOf(batch.outputTemperatureMilliKelvin() - 273_150L, 3).toPlainString())
                         .withStyle(ChatFormatting.AQUA));
                 return true;
             }
             var batch = GasBatchPackets.require(stack);
             tooltip.add(Component.translatable("tooltip.astratech.column.gas", batch.species().formula(),
-                    formatMass(batch.massMicrograms())).withStyle(ChatFormatting.LIGHT_PURPLE));
+                    MassDisplay.exact(batch.massMicrograms())).withStyle(ChatFormatting.LIGHT_PURPLE));
             return true;
         } catch (IllegalArgumentException | ArithmeticException | IllegalStateException invalid) {
             return false;
         }
     }
 
-    private static boolean appendWetGas(ItemStack stack, List<Component> tooltip) {
-        if (!WetGasBatchPackets.isPacket(stack)) return false;
+    private static boolean appendWetGas(ItemStack stack, List<Component> tooltip, boolean detailed) {
         final WetGasBatchPackets.Batch batch;
         try {
             batch = WetGasBatchPackets.require(stack);
-        } catch (IllegalArgumentException | ArithmeticException exception) {
+        } catch (IllegalArgumentException | ArithmeticException invalid) {
             return false;
         }
-        tooltip.add(Component.translatable("tooltip.astratech.wet_electrolysis.gas",
-                batch.species().formula(), formatMass(batch.gasMicrograms())).withStyle(ChatFormatting.LIGHT_PURPLE));
-        tooltip.add(Component.translatable("tooltip.astratech.wet_electrolysis.water",
-                formatMass(batch.waterMicrograms())).withStyle(ChatFormatting.AQUA));
-        tooltip.add(Component.translatable("tooltip.astratech.mass.unit", formatMass(batch.ledger().totalMicrograms()))
-                .withStyle(ChatFormatting.AQUA));
-        tooltip.add(Component.translatable("tooltip.astratech.wet_electrolysis.wet_state")
-                .withStyle(ChatFormatting.GRAY));
-        return true;
-    }
-
-    private static Component formatMass(long micrograms) {
-        if (micrograms >= 1_000_000_000L) {
-            return scaledMass(micrograms, 9, "tooltip.astratech.mass.kilograms");
+        if (!detailed) {
+            tooltip.add(Component.translatable("tooltip.astratech.wet_electrolysis.summary",
+                    batch.species().formula(), MassDisplay.compact(batch.ledger().totalMicrograms()))
+                    .withStyle(ChatFormatting.AQUA));
+            return true;
         }
-        return scaledMass(micrograms, 6, "tooltip.astratech.mass.grams");
+        tooltip.add(Component.translatable("tooltip.astratech.wet_electrolysis.gas",
+                batch.species().formula(), MassDisplay.exact(batch.gasMicrograms())).withStyle(ChatFormatting.LIGHT_PURPLE));
+        tooltip.add(Component.translatable("tooltip.astratech.wet_electrolysis.water",
+                MassDisplay.exact(batch.waterMicrograms())).withStyle(ChatFormatting.AQUA));
+        tooltip.add(Component.translatable("tooltip.astratech.mass.unit", MassDisplay.exact(batch.ledger().totalMicrograms()))
+                .withStyle(ChatFormatting.AQUA));
+        tooltip.add(Component.translatable("tooltip.astratech.wet_electrolysis.wet_state").withStyle(ChatFormatting.GRAY));
+        return true;
     }
 
     private static void appendVanillaMetalProperties(ItemStack stack, MaterialComposition composition,
@@ -138,16 +180,6 @@ public final class MaterialTooltips {
                                     properties.condition().pressureKilopascal())
                             .withStyle(ChatFormatting.GRAY));
                 });
-    }
-
-    private static Component scaledMass(long micrograms, int decimalPlaces, String key) {
-        BigDecimal exact = BigDecimal.valueOf(micrograms, decimalPlaces).stripTrailingZeros();
-        // Keep integers and short decimals exact; only long fractional values need a display approximation.
-        BigDecimal displayed = exact.scale() > 0
-                ? exact.round(MASS_DISPLAY_PRECISION).stripTrailingZeros() : exact;
-        Component quantity = Component.translatable(key, displayed.toPlainString());
-        return exact.compareTo(displayed) == 0 ? quantity
-                : Component.translatable("tooltip.astratech.mass.approximate", quantity);
     }
 
     private static boolean isMaterialItem(ItemStack stack) {
@@ -215,7 +247,7 @@ public final class MaterialTooltips {
                     if (mass != null) {
                         tooltip.add(Component.translatable("tooltip.astratech.mass.element",
                                 Component.translatable("element.astratech." + element.materialId()),
-                                element.symbol(), mass).withStyle(ChatFormatting.GRAY));
+                                element.symbol(), MassDisplay.exact(mass)).withStyle(ChatFormatting.GRAY));
                     }
                 }
             } catch (ArithmeticException exception) {

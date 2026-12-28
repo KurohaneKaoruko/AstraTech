@@ -1,6 +1,5 @@
 package org.astratech.material;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -158,7 +157,7 @@ public final class MaterialCanisterItem extends Item {
         }
         long mass = load.get().totalMicrograms();
         tooltip.add(Component.translatable("tooltip.astratech.canister.amount",
-                BigDecimal.valueOf(mass, 9).stripTrailingZeros().toPlainString()).withStyle(ChatFormatting.AQUA));
+                MassDisplay.exact(mass)).withStyle(ChatFormatting.AQUA));
         if (mass < CAPACITY) tooltip.add(Component.translatable("tooltip.astratech.canister.fill"));
         if (mass > 0) {
             tooltip.add(Component.translatable("tooltip.astratech.canister.unload"));

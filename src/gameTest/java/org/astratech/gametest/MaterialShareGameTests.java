@@ -148,11 +148,30 @@ public final class MaterialShareGameTests {
         h.assertTrue(ImpurityMaterials.requireContents(packet).equals(ledger), "Packet lost its actual lots");
     }
 
+    static long readMass(Component value) {
+        var amount = (TranslatableContents) value.getContents();
+        int scale = switch (amount.getKey()) {
+            case "tooltip.astratech.mass.micrograms" -> 0;
+            case "tooltip.astratech.mass.milligrams" -> 3;
+            case "tooltip.astratech.mass.grams" -> 6;
+            case "tooltip.astratech.mass.kilograms" -> 9;
+            case "tooltip.astratech.mass.tonnes" -> 12;
+            default -> throw new AssertionError("Unknown or rounded detail " + amount);
+        };
+        return new java.math.BigDecimal((String) amount.getArgs()[0]).movePointRight(scale).longValueExact();
+    }
+
     private static void checkShares(GameTestHelper h, ItemStack stack, Map<String, String> expected) {
         var before = stack.save(new CompoundTag());
         var elements = MaterialProfiles.require(stack).times(stack.getCount()).elements();
         var forms = new HashMap<String, String>();
         for (var line : stack.getTooltipLines(null, TooltipFlag.NORMAL)) {
+            h.assertTrue(!(line.getContents() instanceof TranslatableContents text)
+                    || !text.getKey().equals("tooltip.astratech.material.form_share"), "Form leaked into compact tooltip");
+        }
+        var expanded = new ArrayList<Component>();
+        MaterialTooltips.append(stack, expanded, true);
+        for (var line : expanded) {
             if (!(line.getContents() instanceof TranslatableContents text)) continue;
             h.assertTrue(!text.getKey().equals("tooltip.astratech.mass.overflow"), "Spurious overflow");
             if (!text.getKey().equals("tooltip.astratech.material.form_share")) continue;
@@ -171,7 +190,7 @@ public final class MaterialShareGameTests {
             var a = ((TranslatableContents) line.getContents()).getArgs();
             h.assertTrue(a.length == 3 && a[0] instanceof Component label
                     && label.getContents() instanceof TranslatableContents name && name.getKey().startsWith(prefix)
-                    && a[2] instanceof Long mass && actual.put(name.getKey().substring(prefix.length()), mass) == null,
+                    && a[2] instanceof Component mass && actual.put(name.getKey().substring(prefix.length()), readMass(mass)) == null,
                     "Missing or repeated mass detail");
         }
         h.assertTrue(actual.equals(elements), "Shift details differ from the exact stack ledger");

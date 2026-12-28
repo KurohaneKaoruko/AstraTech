@@ -2,7 +2,6 @@ package org.astratech.content.standardization;
 
 
 import org.astratech.material.MaterialStackData;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -75,9 +74,7 @@ public enum MeteringProgram implements ScaleSetting {
     }
 
     static String mass(long amount) {
-        int exponent = amount >= 1_000_000_000L ? 9 : amount >= 1_000_000 ? 6 : amount >= 1000 ? 3 : 0;
-        String unit = switch (exponent) { case 9 -> " kg"; case 6 -> " g"; case 3 -> " mg"; default -> " µg"; };
-        return BigDecimal.valueOf(amount, exponent).stripTrailingZeros().toPlainString() + unit;
+        return org.astratech.material.MassDisplay.exactText(amount);
     }
 
     /** Measurement alone never grants permission to unpack a container or refine a profiled part. */

@@ -139,7 +139,7 @@ public final class WaterBatchTankBlockEntity extends WaterMachineBlockEntity {
         if (showQuarantine(player)) return;
         var message = Component.translatable(
                 "message.astratech.water.tank", tank.millibuckets(), NaturalWaterTank.CAPACITY_MB,
-                tank.ledger().totalMicrograms(), tank.batches().size());
+                org.astratech.material.MassDisplay.compact(tank.ledger().totalMicrograms()), tank.batches().size());
         for (NaturalWaterBatch batch : tank.batches()) message.append(" | ").append(WaterBatchReadout.sample(batch));
         player.displayClientMessage(message, true);
     }

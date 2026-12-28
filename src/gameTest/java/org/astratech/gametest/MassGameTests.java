@@ -379,12 +379,12 @@ public final class MassGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void registeredTooltipListenerShowsFormulaSharesAndMass(GameTestHelper helper) {
+    public static void registeredTooltipDefersFormulaSharesAndExactMass(GameTestHelper helper) {
         ItemStack stack = new ItemStack(Items.RAW_COPPER, 2);
         List<Component> tooltip = stack.getTooltipLines(null, TooltipFlag.NORMAL);
-        helper.assertTrue(countKey(tooltip, "tooltip.astratech.mass.unit") == 1, "Exactly one unit mass line must be present");
-        helper.assertTrue(countKey(tooltip, "tooltip.astratech.material.form_share") == 2,
-                "Ordinary mixed-material tooltips must show their compound forms and proportions");
+        helper.assertTrue(countKey(tooltip, "tooltip.astratech.mass.unit") == 0
+                        && countKey(tooltip, "tooltip.astratech.material.form_share") == 0,
+                "A stack shows only its combined mass until Shift is down");
         helper.assertTrue(countKey(tooltip, "tooltip.astratech.mass.element") == 0,
                 "Ordinary tooltips must keep exact element masses behind Shift");
         helper.assertTrue(countKey(tooltip, "tooltip.astratech.mass.total") == 1
@@ -394,7 +394,14 @@ public final class MassGameTests {
                 "Ordinary material tooltips must tell players where the exact element ledger appears");
         helper.assertTrue(countKey(tooltip, "tooltip.astratech.material.identity") == 0,
                 "Internal material identity and grade must not appear in player tooltips");
-        for (Component line : tooltip) {
+        var expanded = new ArrayList<Component>();
+        MaterialTooltips.append(stack, expanded, true);
+        helper.assertTrue(countKey(expanded, "tooltip.astratech.mass.unit") == 1
+                        && countKey(expanded, "tooltip.astratech.mass.total") == 1
+                        && countKey(expanded, "tooltip.astratech.material.form_share") == 2
+                        && countKey(expanded, "tooltip.astratech.mass.shift_hint") == 0,
+                "Shift must show both masses and the two forms once without a redundant hint");
+        for (Component line : expanded) {
             if (line.getContents() instanceof TranslatableContents translated
                     && translated.getKey().equals("tooltip.astratech.material.form_share")) {
                 helper.assertTrue(translated.getArgs().length == 2 && translated.getArgs()[0] instanceof String formula
@@ -416,7 +423,7 @@ public final class MassGameTests {
                 helper.assertTrue(args.length == 3 && args[0] instanceof Component elementName
                                 && elementName.getContents() instanceof TranslatableContents elementKey
                                 && elementKey.getKey().startsWith("element.astratech.")
-                                && args[1] instanceof String && args[2] instanceof Number,
+                                && args[1] instanceof String && args[2] instanceof Component,
                         "Detailed element masses must use the actual localized element, symbol and exact micrograms");
                 String id = ((TranslatableContents) ((Component) args[0]).getContents()).getKey()
                         .substring("element.astratech.".length());
@@ -424,16 +431,16 @@ public final class MassGameTests {
                 Element element = ElementCatalog.all().stream().filter(candidate -> candidate.materialId().equals(id))
                         .findFirst().orElse(null);
                 helper.assertTrue(expectedMass != null && element != null && args[1].equals(element.symbol())
-                                && ((Number) args[2]).longValue() == expectedMass
-                                && displayedElements.put(id, ((Number) args[2]).longValue()) == null,
+                                && MaterialShareGameTests.readMass((Component) args[2]) == expectedMass
+                                && displayedElements.put(id, MaterialShareGameTests.readMass((Component) args[2])) == null,
                         "Detailed tooltip must show each actual element and exact microgram mass once: " + id);
             }
         }
         helper.assertTrue(displayedElements.equals(fullStack.elements()),
                 "Shift breakdown must equal the complete exact stack ledger");
-        assertDisplayedMass(helper, new ItemStack(Items.COPPER_INGOT), "tooltip.astratech.mass.kilograms", "1008");
+        assertDisplayedMass(helper, new ItemStack(Items.COPPER_INGOT), "tooltip.astratech.mass.tonnes", "1.008");
         assertDisplayedMass(helper, new ItemStack(Items.IRON_INGOT), "tooltip.astratech.mass.kilograms", "873");
-        assertDisplayedMass(helper, new ItemStack(Items.GOLD_INGOT), "tooltip.astratech.mass.kilograms", "2160");
+        assertDisplayedMass(helper, new ItemStack(Items.GOLD_INGOT), "tooltip.astratech.mass.tonnes", "2.16");
         List<Component> paper = new ItemStack(Items.PAPER)
                 .getTooltipLines(null, TooltipFlag.NORMAL);
         helper.assertTrue(countKey(paper, "tooltip.astratech.mass.unit") == 0
@@ -447,7 +454,18 @@ public final class MassGameTests {
         MaterialStackData.set(exact, MaterialComponents.COMPOSITION, new MaterialComposition(Map.of("silicon", 1_000_000_000L)));
         assertDisplayedMass(helper, exact, "tooltip.astratech.mass.kilograms", "1");
         MaterialStackData.set(exact, MaterialComponents.COMPOSITION, new MaterialComposition(Map.of("silicon", 1_000_000_000_000L)));
-        assertDisplayedMass(helper, exact, "tooltip.astratech.mass.kilograms", "1000");
+        assertDisplayedMass(helper, exact, "tooltip.astratech.mass.tonnes", "1");
+        for (long mass : new long[]{1, 999, 1_000, 999_999, 1_000_000, 999_999_999, 1_000_000_000,
+                999_999_999_999L, 1_000_000_000_000L, Long.MAX_VALUE}) {
+            helper.assertTrue(MaterialShareGameTests.readMass(org.astratech.material.MassDisplay.exact(mass)) == mass,
+                    "SI unit boundary changed the exact quantity " + mass);
+        }
+        MaterialStackData.set(exact, MaterialComponents.COMPOSITION, new MaterialComposition(Map.of("silicon", 999_999_999L)));
+        assertDisplayedMass(helper, exact, "tooltip.astratech.mass.kilograms", "1", true);
+        MaterialStackData.set(exact, MaterialComponents.COMPOSITION, new MaterialComposition(Map.of("silicon", Long.MAX_VALUE)));
+        exact.setCount(2);
+        helper.assertTrue(countKey(exact.getTooltipLines(null, TooltipFlag.NORMAL), "tooltip.astratech.mass.overflow") == 1,
+                "Overflow must be visible and must never wrap");
         helper.succeed();
     }
 
@@ -493,10 +511,52 @@ public final class MassGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void springTooltipReadsPersistedMassOnlyOnShift(GameTestHelper h) {
+        var batch = org.astratech.content.waterpurification.NaturalWaterProfiles.sampleVariant(1, 1000);
+        var can = org.astratech.content.waterpurification.WaterBatchPackets.create(batch);
+        var before = can.save(new net.minecraft.nbt.CompoundTag());
+        var normal = can.getTooltipLines(null, TooltipFlag.NORMAL);
+        h.assertTrue(countKey(normal, "tooltip.astratech.water.packet") == 1
+                        && countKey(normal, "tooltip.astratech.water.constituents") == 0
+                        && countKey(normal, "tooltip.astratech.mass.shift_hint") == 1
+                        && countKey(normal, "tooltip.astratech.mass.unknown") == 0,
+                "A valid spring can needs one concise reading and one hint");
+        var details = new ArrayList<Component>();
+        MaterialTooltips.append(can, details, true);
+        var values = new LinkedHashMap<String, Long>();
+        for (Component line : details) {
+            if (line.getContents() instanceof TranslatableContents text
+                    && text.getKey().equals("tooltip.astratech.water.constituents")) {
+                var args = text.getArgs();
+                values.put((String) args[0], MaterialShareGameTests.readMass((Component) args[1]));
+            }
+        }
+        h.assertTrue(values.equals(Map.of("H₂O", 998_208_000L, "NaCl", 234_000L, "CaCO₃", 200_000L))
+                        && countKey(details, "tooltip.astratech.water.reference") == 1
+                        && countKey(details, "tooltip.astratech.mass.shift_hint") == 0
+                        && before.equals(can.save(new net.minecraft.nbt.CompoundTag())),
+                "Shift must read this sample without rounding or resampling");
+        var data = MaterialStackData.customData(can);
+        data.putInt("WaterPacketVersion", -1);
+        MaterialStackData.setCustomData(can, data);
+        var invalid = can.getTooltipLines(null, TooltipFlag.NORMAL);
+        h.assertTrue(countKey(invalid, "message.astratech.water.quarantined") == 1
+                        && countKey(invalid, "tooltip.astratech.water.packet") == 0,
+                "Quarantine must remain visible before Shift");
+        h.succeed();
+    }
+
     private static void assertMetalPhysicalTooltip(GameTestHelper helper, Item item, long expectedDensity,
                                                    String expectedVolume, boolean approximate) {
         ItemStack stack = new ItemStack(item);
-        List<Component> tooltip = stack.getTooltipLines(null, TooltipFlag.NORMAL);
+        List<Component> compact = stack.getTooltipLines(null, TooltipFlag.NORMAL);
+        helper.assertTrue(countKey(compact, "tooltip.astratech.physical.volume") == 0
+                        && countKey(compact, "tooltip.astratech.physical.density") == 0
+                        && countKey(compact, "tooltip.astratech.mass.total") == 0,
+                "Single items must not duplicate mass or show physical details without Shift");
+        List<Component> tooltip = new ArrayList<>();
+        MaterialTooltips.append(stack, tooltip, true);
         Component volumeLine = tooltip.stream().filter(line -> line.getContents() instanceof TranslatableContents translated
                         && translated.getKey().equals("tooltip.astratech.physical.volume"))
                 .findFirst().orElseThrow();
