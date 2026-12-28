@@ -41,7 +41,9 @@ public final class PrecisionContent {
             () -> new PrecisionMachineBlock(properties(), PrecisionStation.ALIGNER));
     public static final DeferredBlock<PhotoRelayBlock> PHOTO_RELAY = BLOCKS.register("photo_relay", () -> new PhotoRelayBlock(properties()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PrecisionMachineEntity>> ENTITY = ENTITIES.register(
-            "precision_machine", () -> BlockEntityType.Builder.of(PrecisionMachineEntity::new, CRYSTAL_PULLER.get(), CONTACT_ALIGNER.get()).build(null));
+            "precision_machine", () -> BlockEntityType.Builder.of(PrecisionMachineEntity::new, CRYSTAL_PULLER.get(), CONTACT_ALIGNER.get(),
+                    org.astratech.content.orbital.OrbitalContent.ORBITAL_WORKBENCH.get(),
+                    org.astratech.content.orbital.OrbitalContent.LAUNCH_CONTROLLER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PhotoRelayEntity>> RELAY_ENTITY = ENTITIES.register(
             "photo_relay", () -> BlockEntityType.Builder.of(PhotoRelayEntity::new, PHOTO_RELAY.get()).build(null));
     public static final DeferredHolder<MenuType<?>, MenuType<PrecisionMenu>> MENU = MENUS.register("precision_machine",

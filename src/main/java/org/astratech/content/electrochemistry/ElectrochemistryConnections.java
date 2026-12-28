@@ -34,8 +34,8 @@ public final class ElectrochemistryConnections {
     public static boolean connects(BlockState part, Direction side, BlockState neighbor) {
         boolean pipe = part.is(MaterialBlocks.CHEMICAL_MANIFOLD.get());
         if (!pipe && !part.is(MaterialBlocks.FILTER_HOUSING.get())) return false;
-        if (neighbor.getBlock() instanceof org.astratech.content.precision.PrecisionMachineBlock)
-            return side == neighbor.getValue(org.astratech.content.precision.PrecisionMachineBlock.FACING);
+        if (neighbor.getBlock() instanceof org.astratech.content.precision.PrecisionMachineBlock bench)
+            return bench.station.usesFilter() && side == neighbor.getValue(org.astratech.content.precision.PrecisionMachineBlock.FACING);
         if (neighbor.getBlock() instanceof ElectrochemistryMachineBlock machine) {
             return switch (machine.stage()) {
                 case PREPARE_BRINE -> side.getAxis().isHorizontal();

@@ -1,0 +1,58 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#orbital_base",
+    "orbital_panel": "astratech:block/orbital_panel",
+    "orbital_base": "astratech:block/orbital_base",
+    "orbital_beam": "astratech:block/orbital_beam",
+    "orbital_casting": "astratech:block/orbital_casting",
+    "orbital_hoist": "astratech:block/orbital_hoist",
+    "orbital_mirror": "astratech:block/orbital_mirror"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        26,
+        211,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  },
+  "elements": [
+    {"name": "instrument footing", "from": [0, 0, 0], "to": [16, 4, 16], "faces": {"north": {"texture": "#orbital_panel", "uv": [0, 0, 16, 4], "cullface": "north"}, "east": {"texture": "#orbital_panel", "uv": [0, 4, 16, 8], "cullface": "east"}, "south": {"texture": "#orbital_panel", "uv": [0, 8, 16, 12], "cullface": "south"}, "west": {"texture": "#orbital_panel", "uv": [0, 4, 16, 8], "cullface": "west"}, "up": {"texture": "#orbital_base", "uv": [0, 0, 16, 16]}, "down": {"texture": "#orbital_base", "uv": [0, 0, 16, 16], "cullface": "down"}}},
+    {"name": "left buttress", "from": [13, 4, 4], "to": [16, 6, 12], "faces": {"north": {"texture": "#orbital_beam", "uv": [1, 9, 4, 11]}, "east": {"texture": "#orbital_casting", "uv": [0, 0, 8, 2], "cullface": "east"}, "south": {"texture": "#orbital_beam", "uv": [12, 9, 15, 11]}, "west": {"texture": "#orbital_casting", "uv": [0, 0, 8, 2]}, "up": {"texture": "#orbital_casting", "uv": [0, 0, 3, 8]}}},
+    {"name": "left forward post", "from": [13, 6, 5], "to": [16, 13, 7], "faces": {"north": {"texture": "#orbital_casting", "uv": [0, 1, 3, 8]}, "east": {"texture": "#orbital_casting", "uv": [0, 1, 2, 8], "cullface": "east"}, "south": {"texture": "#orbital_casting", "uv": [13, 1, 16, 8]}, "west": {"texture": "#orbital_casting", "uv": [0, 1, 2, 8]}}},
+    {"name": "left rear post", "from": [13, 6, 9], "to": [16, 13, 11], "faces": {"north": {"texture": "#orbital_casting", "uv": [13, 1, 16, 8]}, "east": {"texture": "#orbital_casting", "uv": [14, 1, 16, 8], "cullface": "east"}, "south": {"texture": "#orbital_casting", "uv": [13, 1, 16, 8]}, "west": {"texture": "#orbital_casting", "uv": [14, 1, 16, 8]}}},
+    {"name": "left tie", "from": [13, 8, 7], "to": [16, 10, 9], "faces": {"east": {"texture": "#orbital_casting", "uv": [2, 0, 4, 2], "cullface": "east"}, "west": {"texture": "#orbital_casting", "uv": [2, 0, 4, 2]}, "up": {"texture": "#orbital_casting", "uv": [0, 8, 3, 10]}, "down": {"texture": "#orbital_casting", "uv": [1, 6, 4, 8]}}},
+    {"name": "left crosshead", "from": [13, 13, 5], "to": [16, 15, 11], "faces": {"north": {"texture": "#orbital_casting", "uv": [0, 0, 3, 2]}, "east": {"texture": "#orbital_casting", "uv": [0, 10, 6, 12], "cullface": "east"}, "south": {"texture": "#orbital_casting", "uv": [0, 0, 3, 2]}, "west": {"texture": "#orbital_casting", "uv": [0, 10, 6, 12]}, "up": {"texture": "#orbital_beam", "uv": [0, 3, 3, 9]}, "down": {"texture": "#orbital_casting", "uv": [12, 0, 15, 6]}}},
+    {"name": "right buttress", "from": [0, 4, 4], "to": [3, 6, 12], "faces": {"north": {"texture": "#orbital_beam", "uv": [1, 9, 4, 11]}, "east": {"texture": "#orbital_casting", "uv": [0, 0, 8, 2]}, "south": {"texture": "#orbital_beam", "uv": [12, 9, 15, 11]}, "west": {"texture": "#orbital_casting", "uv": [0, 0, 8, 2], "cullface": "west"}, "up": {"texture": "#orbital_casting", "uv": [0, 0, 3, 8]}}},
+    {"name": "right forward post", "from": [0, 6, 5], "to": [3, 13, 7], "faces": {"north": {"texture": "#orbital_casting", "uv": [0, 1, 3, 8]}, "east": {"texture": "#orbital_casting", "uv": [0, 1, 2, 8]}, "south": {"texture": "#orbital_casting", "uv": [13, 1, 16, 8]}, "west": {"texture": "#orbital_casting", "uv": [0, 1, 2, 8], "cullface": "west"}}},
+    {"name": "right rear post", "from": [0, 6, 9], "to": [3, 13, 11], "faces": {"north": {"texture": "#orbital_casting", "uv": [13, 1, 16, 8]}, "east": {"texture": "#orbital_casting", "uv": [14, 1, 16, 8]}, "south": {"texture": "#orbital_casting", "uv": [13, 1, 16, 8]}, "west": {"texture": "#orbital_casting", "uv": [14, 1, 16, 8], "cullface": "west"}}},
+    {"name": "right tie", "from": [0, 8, 7], "to": [3, 10, 9], "faces": {"east": {"texture": "#orbital_casting", "uv": [2, 0, 4, 2]}, "west": {"texture": "#orbital_casting", "uv": [2, 0, 4, 2], "cullface": "west"}, "up": {"texture": "#orbital_casting", "uv": [0, 8, 3, 10]}, "down": {"texture": "#orbital_casting", "uv": [1, 6, 4, 8]}}},
+    {"name": "right crosshead", "from": [0, 13, 5], "to": [3, 15, 11], "faces": {"north": {"texture": "#orbital_casting", "uv": [0, 0, 3, 2]}, "east": {"texture": "#orbital_casting", "uv": [0, 10, 6, 12]}, "south": {"texture": "#orbital_casting", "uv": [0, 0, 3, 2]}, "west": {"texture": "#orbital_casting", "uv": [0, 10, 6, 12], "cullface": "west"}, "up": {"texture": "#orbital_beam", "uv": [0, 3, 3, 9]}, "down": {"texture": "#orbital_casting", "uv": [12, 0, 15, 6]}}},
+    {"name": "winding drum", "from": [14, 10, 7], "to": [16, 13, 9], "faces": {"east": {"texture": "#orbital_hoist", "uv": [4, 11, 6, 14], "cullface": "east"}, "west": {"texture": "#orbital_hoist", "uv": [4, 11, 6, 14]}}},
+    {"name": "overhead rail", "from": [3, 13, 6], "to": [13, 15, 10], "faces": {"north": {"texture": "#orbital_beam", "uv": [3, 0, 13, 2]}, "south": {"texture": "#orbital_beam", "uv": [3, 0, 13, 2]}, "up": {"texture": "#orbital_beam", "uv": [3, 3, 13, 7]}, "down": {"texture": "#orbital_beam", "uv": [3, 4, 13, 8]}}},
+    {"name": "traveller", "from": [5, 15, 5], "to": [11, 16, 11], "faces": {"north": {"texture": "#orbital_hoist", "uv": [1, 0, 7, 1]}, "east": {"texture": "#orbital_hoist", "uv": [1, 0, 7, 1]}, "south": {"texture": "#orbital_hoist", "uv": [1, 0, 7, 1]}, "west": {"texture": "#orbital_hoist", "uv": [1, 0, 7, 1]}, "up": {"texture": "#orbital_hoist", "uv": [0, 0, 6, 6], "cullface": "up"}}},
+    {"name": "lift motor", "from": [5, 12, 5], "to": [11, 15, 6], "faces": {"north": {"texture": "#orbital_hoist", "uv": [0, 8, 6, 11]}, "east": {"texture": "#orbital_hoist", "uv": [0, 8, 1, 11]}, "south": {"texture": "#orbital_hoist", "uv": [0, 8, 6, 11]}, "west": {"texture": "#orbital_hoist", "uv": [0, 8, 1, 11]}, "down": {"texture": "#orbital_hoist", "uv": [7, 1, 13, 2]}}},
+    {"name": "counterweight", "from": [5, 12, 10], "to": [11, 15, 11], "faces": {"north": {"texture": "#orbital_hoist", "uv": [0, 12, 6, 15]}, "east": {"texture": "#orbital_hoist", "uv": [0, 12, 1, 15]}, "south": {"texture": "#orbital_hoist", "uv": [0, 12, 6, 15]}, "west": {"texture": "#orbital_hoist", "uv": [0, 12, 1, 15]}, "down": {"texture": "#orbital_casting", "uv": [2, 6, 8, 7]}}},
+    {"name": "spindle", "from": [7, 10, 7], "to": [9, 13, 9], "faces": {"north": {"texture": "#orbital_hoist", "uv": [2, 5, 4, 8]}, "east": {"texture": "#orbital_hoist", "uv": [2, 5, 4, 8]}, "south": {"texture": "#orbital_hoist", "uv": [2, 5, 4, 8]}, "west": {"texture": "#orbital_hoist", "uv": [2, 5, 4, 8]}}},
+    {"name": "grapple head", "from": [5, 9, 7], "to": [11, 10, 9], "faces": {"north": {"texture": "#orbital_hoist", "uv": [0, 0, 6, 1]}, "east": {"texture": "#orbital_hoist", "uv": [0, 0, 2, 1]}, "south": {"texture": "#orbital_hoist", "uv": [0, 0, 6, 1]}, "west": {"texture": "#orbital_hoist", "uv": [0, 0, 2, 1]}, "up": {"texture": "#orbital_hoist", "uv": [1, 5, 7, 7]}, "down": {"texture": "#orbital_hoist", "uv": [0, 6, 6, 8]}}},
+    {"name": "left jaw", "from": [10, 8, 7], "to": [11, 9, 9], "faces": {"north": {"texture": "#orbital_hoist", "uv": [3, 2, 4, 3]}, "east": {"texture": "#orbital_hoist", "uv": [7, 0, 9, 1]}, "south": {"texture": "#orbital_hoist", "uv": [7, 0, 8, 1]}, "west": {"texture": "#orbital_hoist", "uv": [7, 0, 9, 1]}}},
+    {"name": "right jaw", "from": [5, 8, 7], "to": [6, 9, 9], "faces": {"north": {"texture": "#orbital_hoist", "uv": [3, 2, 4, 3]}, "east": {"texture": "#orbital_hoist", "uv": [7, 0, 9, 1]}, "south": {"texture": "#orbital_hoist", "uv": [7, 0, 8, 1]}, "west": {"texture": "#orbital_hoist", "uv": [7, 0, 9, 1]}}},
+    {"name": "bearing race", "from": [3, 4, 3], "to": [13, 5, 13], "faces": {"north": {"texture": "#orbital_beam", "uv": [3, 9, 13, 10]}, "east": {"texture": "#orbital_beam", "uv": [3, 9, 13, 10]}, "south": {"texture": "#orbital_beam", "uv": [3, 9, 13, 10]}, "west": {"texture": "#orbital_beam", "uv": [3, 9, 13, 10]}, "up": {"texture": "#orbital_base", "uv": [3, 3, 13, 13]}}},
+    {"name": "hinge cradle", "from": [4, 5, 4], "to": [12, 6, 12], "faces": {"north": {"texture": "#orbital_mirror", "uv": [0, 14, 8, 15]}, "east": {"texture": "#orbital_mirror", "uv": [0, 14, 8, 15]}, "south": {"texture": "#orbital_mirror", "uv": [0, 14, 8, 15]}, "west": {"texture": "#orbital_mirror", "uv": [0, 14, 8, 15]}, "up": {"texture": "#orbital_beam", "uv": [4, 2, 12, 10]}}},
+    {"name": "port mirror stack", "from": [9, 6, 4], "to": [12, 8, 12], "faces": {"north": {"texture": "#orbital_mirror", "uv": [12, 2, 15, 4]}, "east": {"texture": "#orbital_mirror", "uv": [0, 8, 8, 10]}, "south": {"texture": "#orbital_mirror", "uv": [0, 8, 3, 10]}, "west": {"texture": "#orbital_mirror", "uv": [0, 8, 8, 10]}, "up": {"texture": "#orbital_mirror", "uv": [1, 0, 4, 8]}}},
+    {"name": "starboard mirror stack", "from": [4, 6, 4], "to": [7, 8, 12], "faces": {"north": {"texture": "#orbital_mirror", "uv": [12, 2, 15, 4]}, "east": {"texture": "#orbital_mirror", "uv": [0, 8, 8, 10]}, "south": {"texture": "#orbital_mirror", "uv": [0, 8, 3, 10]}, "west": {"texture": "#orbital_mirror", "uv": [0, 8, 8, 10]}, "up": {"texture": "#orbital_mirror", "uv": [8, 0, 11, 8]}}},
+    {"name": "locking pin", "from": [7, 6, 6], "to": [9, 7, 10], "faces": {"north": {"texture": "#orbital_hoist", "uv": [1, 0, 3, 1]}, "south": {"texture": "#orbital_hoist", "uv": [1, 0, 3, 1]}, "up": {"texture": "#orbital_hoist", "uv": [0, 1, 2, 5]}}}
+  ]
+}

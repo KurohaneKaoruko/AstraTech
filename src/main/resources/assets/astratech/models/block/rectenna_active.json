@@ -1,0 +1,7 @@
+{
+  "parent": "astratech:block/rectenna",
+  "textures": {
+    "orbital_panel": "astratech:block/orbital_panel_active",
+    "rectenna_feed": "astratech:block/rectenna_feed_active"
+  }
+}

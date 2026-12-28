@@ -76,5 +76,6 @@ public final class AstraTech {
         org.astratech.content.geology.NaturalFeedstockProcessing.register(modBus);
         org.astratech.content.primitive.PrimitiveStartContent.register(modBus);
         org.astratech.content.precision.PrecisionContent.register(modBus);
+        org.astratech.content.orbital.OrbitalContent.register(modBus);
     }
 }

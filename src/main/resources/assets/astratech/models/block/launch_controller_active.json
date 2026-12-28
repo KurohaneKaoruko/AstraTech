@@ -1,0 +1,8 @@
+{
+  "parent": "astratech:block/launch_controller",
+  "textures": {
+    "orbital_panel": "astratech:block/orbital_panel_active",
+    "launch_console": "astratech:block/launch_console_active",
+    "launch_coupler": "astratech:block/launch_coupler_active"
+  }
+}

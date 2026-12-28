@@ -1,0 +1,33 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "redstone",
+  "pattern": [
+    "FRF",
+    "WCW",
+    "PGP"
+  ],
+  "key": {
+    "F": {
+      "item": "astratech:forged_steel_frame"
+    },
+    "R": {
+      "item": "astratech:iron_rod"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "C": {
+      "item": "astratech:glass_cooler"
+    },
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "G": {
+      "item": "astratech:gold_wire"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:orbital_workbench"
+  }
+}

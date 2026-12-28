@@ -1,0 +1,33 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "redstone",
+  "pattern": [
+    "RBR",
+    "WGW",
+    "FCF"
+  ],
+  "key": {
+    "F": {
+      "item": "astratech:forged_steel_frame"
+    },
+    "R": {
+      "item": "astratech:iron_rod"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "C": {
+      "item": "astratech:glass_cooler"
+    },
+    "G": {
+      "item": "astratech:gold_wire"
+    },
+    "B": {
+      "item": "astratech:silica_glass_blank"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:launch_controller"
+  }
+}

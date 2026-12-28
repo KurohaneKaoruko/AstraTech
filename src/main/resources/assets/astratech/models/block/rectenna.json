@@ -1,0 +1,60 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#orbital_base",
+    "orbital_panel": "astratech:block/orbital_panel",
+    "orbital_base": "astratech:block/orbital_base",
+    "orbital_casting": "astratech:block/orbital_casting",
+    "orbital_beam": "astratech:block/orbital_beam",
+    "rectenna_feed": "astratech:block/rectenna_feed",
+    "rectenna_rim": "astratech:block/rectenna_rim",
+    "rectenna_mesh": "astratech:block/rectenna_mesh",
+    "rectenna_frame": "astratech:block/rectenna_frame"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        28,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  },
+  "elements": [
+    {"name": "instrument footing", "from": [2, 0, 2], "to": [14, 3, 14], "faces": {"north": {"texture": "#orbital_panel", "uv": [2, 0, 14, 3]}, "east": {"texture": "#orbital_panel", "uv": [2, 4, 14, 7]}, "south": {"texture": "#orbital_panel", "uv": [2, 8, 14, 11]}, "west": {"texture": "#orbital_panel", "uv": [2, 4, 14, 7]}, "up": {"texture": "#orbital_base", "uv": [2, 2, 14, 14]}, "down": {"texture": "#orbital_base", "uv": [2, 2, 14, 14], "cullface": "down"}}},
+    {"name": "output pair", "from": [5, 1, 14], "to": [11, 4, 16], "faces": {"north": {"texture": "#orbital_panel", "uv": [5, 8, 11, 11]}, "east": {"texture": "#orbital_panel", "uv": [5, 8, 7, 11]}, "south": {"texture": "#orbital_panel", "uv": [5, 8, 11, 11], "cullface": "south"}, "west": {"texture": "#orbital_panel", "uv": [5, 8, 7, 11]}, "up": {"texture": "#orbital_panel", "uv": [5, 9, 11, 11]}, "down": {"texture": "#orbital_casting", "uv": [5, 0, 11, 2]}}},
+    {"name": "azimuth motor", "from": [4, 3, 4], "to": [12, 6, 12], "faces": {"north": {"texture": "#orbital_casting", "uv": [4, 10, 12, 13]}, "east": {"texture": "#orbital_casting", "uv": [4, 0, 12, 3]}, "south": {"texture": "#orbital_beam", "uv": [4, 10, 12, 13]}, "west": {"texture": "#orbital_casting", "uv": [4, 0, 12, 3]}}},
+    {"name": "axis joint", "from": [6, 4, 12], "to": [10, 6, 14], "faces": {"east": {"texture": "#rectenna_feed", "uv": [0, 0, 2, 2]}, "south": {"texture": "#rectenna_feed", "uv": [0, 0, 4, 2]}, "west": {"texture": "#rectenna_feed", "uv": [0, 0, 2, 2]}, "up": {"texture": "#rectenna_feed", "uv": [0, 11, 4, 13]}, "down": {"texture": "#rectenna_feed", "uv": [0, 0, 4, 2]}}},
+    {"name": "east pivot", "from": [12, 3, 6], "to": [14, 7, 10], "faces": {"north": {"texture": "#orbital_casting", "uv": [0, 1, 2, 5]}, "east": {"texture": "#orbital_casting", "uv": [0, 2, 4, 6]}, "south": {"texture": "#orbital_casting", "uv": [14, 1, 16, 5]}}},
+    {"name": "east spindle", "from": [14, 4, 7], "to": [15, 6, 9], "faces": {"north": {"texture": "#rectenna_feed", "uv": [0, 13, 1, 15]}, "east": {"texture": "#rectenna_feed", "uv": [0, 13, 2, 15]}, "south": {"texture": "#rectenna_feed", "uv": [0, 13, 1, 15]}, "up": {"texture": "#rectenna_feed", "uv": [1, 8, 2, 10]}, "down": {"texture": "#rectenna_feed", "uv": [2, 5, 3, 7]}}},
+    {"name": "west pivot", "from": [2, 3, 6], "to": [4, 7, 10], "faces": {"north": {"texture": "#orbital_casting", "uv": [0, 1, 2, 5]}, "south": {"texture": "#orbital_casting", "uv": [14, 1, 16, 5]}, "west": {"texture": "#orbital_casting", "uv": [0, 2, 4, 6]}}},
+    {"name": "west spindle", "from": [1, 4, 7], "to": [2, 6, 9], "faces": {"north": {"texture": "#rectenna_feed", "uv": [0, 13, 1, 15]}, "south": {"texture": "#rectenna_feed", "uv": [0, 13, 1, 15]}, "west": {"texture": "#rectenna_feed", "uv": [0, 13, 2, 15]}, "up": {"texture": "#rectenna_feed", "uv": [1, 8, 2, 10]}, "down": {"texture": "#rectenna_feed", "uv": [2, 5, 3, 7]}}},
+    {"name": "receiver well", "from": [4, 6, 4], "to": [12, 8, 12], "faces": {"north": {"texture": "#rectenna_rim", "uv": [0, 9, 8, 11]}, "east": {"texture": "#rectenna_rim", "uv": [0, 9, 8, 11]}, "south": {"texture": "#rectenna_rim", "uv": [0, 9, 8, 11]}, "west": {"texture": "#rectenna_rim", "uv": [0, 9, 8, 11]}, "up": {"texture": "#rectenna_mesh", "uv": [4, 4, 12, 12]}}},
+    {"name": "north grid", "from": [4, 7, 2], "to": [12, 9, 4], "faces": {"north": {"texture": "#rectenna_rim", "uv": [0, 0, 8, 2]}, "south": {"texture": "#rectenna_rim", "uv": [0, 0, 8, 2]}, "up": {"texture": "#rectenna_mesh", "uv": [4, 2, 12, 4]}, "down": {"texture": "#rectenna_frame", "uv": [4, 2, 12, 4]}}},
+    {"name": "south grid", "from": [4, 7, 12], "to": [12, 9, 14], "faces": {"north": {"texture": "#rectenna_rim", "uv": [0, 0, 8, 2]}, "south": {"texture": "#rectenna_rim", "uv": [0, 0, 8, 2]}, "up": {"texture": "#rectenna_mesh", "uv": [4, 12, 12, 14]}, "down": {"texture": "#rectenna_frame", "uv": [4, 12, 12, 14]}}},
+    {"name": "east grid", "from": [12, 7, 2], "to": [14, 9, 14], "faces": {"north": {"texture": "#rectenna_rim", "uv": [7, 0, 9, 2]}, "east": {"texture": "#rectenna_rim", "uv": [0, 0, 12, 2]}, "south": {"texture": "#rectenna_rim", "uv": [7, 0, 9, 2]}, "west": {"texture": "#rectenna_rim", "uv": [0, 0, 12, 2]}, "up": {"texture": "#rectenna_mesh", "uv": [12, 2, 14, 14]}, "down": {"texture": "#rectenna_frame", "uv": [12, 2, 14, 14]}}},
+    {"name": "west grid", "from": [2, 7, 2], "to": [4, 9, 14], "faces": {"north": {"texture": "#rectenna_rim", "uv": [7, 0, 9, 2]}, "east": {"texture": "#rectenna_rim", "uv": [0, 0, 12, 2]}, "south": {"texture": "#rectenna_rim", "uv": [7, 0, 9, 2]}, "west": {"texture": "#rectenna_rim", "uv": [0, 0, 12, 2]}, "up": {"texture": "#rectenna_mesh", "uv": [2, 2, 4, 14]}, "down": {"texture": "#rectenna_frame", "uv": [2, 2, 4, 14]}}},
+    {"name": "north lip", "from": [4, 8, 0], "to": [12, 10, 2], "faces": {"north": {"texture": "#rectenna_rim", "uv": [0, 4, 8, 6], "cullface": "north"}, "east": {"texture": "#rectenna_rim", "uv": [7, 0, 9, 2]}, "south": {"texture": "#rectenna_rim", "uv": [0, 4, 8, 6]}, "west": {"texture": "#rectenna_rim", "uv": [7, 0, 9, 2]}, "up": {"texture": "#rectenna_mesh", "uv": [4, 0, 12, 2]}, "down": {"texture": "#rectenna_frame", "uv": [4, 0, 12, 2]}}},
+    {"name": "south lip", "from": [4, 8, 14], "to": [12, 10, 16], "faces": {"north": {"texture": "#rectenna_rim", "uv": [0, 4, 8, 6]}, "east": {"texture": "#rectenna_rim", "uv": [7, 0, 9, 2]}, "south": {"texture": "#rectenna_rim", "uv": [0, 4, 8, 6], "cullface": "south"}, "west": {"texture": "#rectenna_rim", "uv": [7, 0, 9, 2]}, "up": {"texture": "#rectenna_mesh", "uv": [4, 14, 12, 16]}, "down": {"texture": "#rectenna_frame", "uv": [4, 14, 12, 16]}}},
+    {"name": "east lip", "from": [14, 8, 4], "to": [16, 10, 12], "faces": {"north": {"texture": "#rectenna_rim", "uv": [7, 0, 9, 2]}, "east": {"texture": "#rectenna_rim", "uv": [0, 4, 8, 6], "cullface": "east"}, "south": {"texture": "#rectenna_rim", "uv": [7, 0, 9, 2]}, "west": {"texture": "#rectenna_rim", "uv": [0, 4, 8, 6]}, "up": {"texture": "#rectenna_mesh", "uv": [14, 4, 16, 12]}, "down": {"texture": "#rectenna_frame", "uv": [14, 4, 16, 12]}}},
+    {"name": "west lip", "from": [0, 8, 4], "to": [2, 10, 12], "faces": {"north": {"texture": "#rectenna_rim", "uv": [7, 0, 9, 2]}, "east": {"texture": "#rectenna_rim", "uv": [0, 4, 8, 6]}, "south": {"texture": "#rectenna_rim", "uv": [7, 0, 9, 2]}, "west": {"texture": "#rectenna_rim", "uv": [0, 4, 8, 6], "cullface": "west"}, "up": {"texture": "#rectenna_mesh", "uv": [0, 4, 2, 12]}, "down": {"texture": "#rectenna_frame", "uv": [0, 4, 2, 12]}}},
+    {"name": "east copper upright", "from": [13, 9, 7], "to": [14, 12, 9], "faces": {"north": {"texture": "#rectenna_feed", "uv": [12, 1, 13, 4]}, "east": {"texture": "#rectenna_feed", "uv": [11, 2, 13, 5]}, "south": {"texture": "#rectenna_feed", "uv": [11, 2, 12, 5]}, "west": {"texture": "#rectenna_feed", "uv": [11, 2, 13, 5]}, "up": {"texture": "#rectenna_feed", "uv": [2, 8, 3, 10]}}},
+    {"name": "east feeder", "from": [10, 11, 7], "to": [13, 12, 9], "faces": {"north": {"texture": "#rectenna_feed", "uv": [0, 13, 3, 14]}, "south": {"texture": "#rectenna_feed", "uv": [0, 13, 3, 14]}, "west": {"texture": "#rectenna_feed", "uv": [0, 13, 2, 14]}, "up": {"texture": "#rectenna_feed", "uv": [1, 13, 4, 15]}, "down": {"texture": "#rectenna_feed", "uv": [1, 14, 4, 16]}}},
+    {"name": "east high brace", "from": [10, 12, 7], "to": [11, 15, 9], "faces": {"north": {"texture": "#rectenna_feed", "uv": [11, 1, 12, 4]}, "east": {"texture": "#rectenna_feed", "uv": [11, 0, 13, 3]}, "south": {"texture": "#rectenna_feed", "uv": [11, 0, 12, 3]}, "west": {"texture": "#rectenna_feed", "uv": [11, 0, 13, 3]}, "up": {"texture": "#rectenna_feed", "uv": [2, 12, 3, 14]}}},
+    {"name": "west copper upright", "from": [2, 9, 7], "to": [3, 12, 9], "faces": {"north": {"texture": "#rectenna_feed", "uv": [12, 1, 13, 4]}, "east": {"texture": "#rectenna_feed", "uv": [11, 2, 13, 5]}, "south": {"texture": "#rectenna_feed", "uv": [11, 2, 12, 5]}, "west": {"texture": "#rectenna_feed", "uv": [11, 2, 13, 5]}, "up": {"texture": "#rectenna_feed", "uv": [2, 8, 3, 10]}}},
+    {"name": "west feeder", "from": [3, 11, 7], "to": [6, 12, 9], "faces": {"north": {"texture": "#rectenna_feed", "uv": [0, 13, 3, 14]}, "east": {"texture": "#rectenna_feed", "uv": [0, 13, 2, 14]}, "south": {"texture": "#rectenna_feed", "uv": [0, 13, 3, 14]}, "up": {"texture": "#rectenna_feed", "uv": [1, 13, 4, 15]}, "down": {"texture": "#rectenna_feed", "uv": [1, 14, 4, 16]}}},
+    {"name": "west high brace", "from": [5, 12, 7], "to": [6, 15, 9], "faces": {"north": {"texture": "#rectenna_feed", "uv": [11, 1, 12, 4]}, "east": {"texture": "#rectenna_feed", "uv": [11, 0, 13, 3]}, "south": {"texture": "#rectenna_feed", "uv": [11, 0, 12, 3]}, "west": {"texture": "#rectenna_feed", "uv": [11, 0, 13, 3]}, "up": {"texture": "#rectenna_feed", "uv": [2, 12, 3, 14]}}},
+    {"name": "feed horn", "from": [6, 13, 6], "to": [10, 15, 10], "faces": {"north": {"texture": "#rectenna_feed", "uv": [0, 8, 4, 10]}, "east": {"texture": "#rectenna_feed", "uv": [0, 8, 4, 10]}, "south": {"texture": "#rectenna_feed", "uv": [0, 8, 4, 10]}, "west": {"texture": "#rectenna_feed", "uv": [0, 8, 4, 10]}, "up": {"texture": "#rectenna_feed", "uv": [0, 0, 4, 4]}, "down": {"texture": "#rectenna_feed", "uv": [0, 0, 4, 4]}}},
+    {"name": "feed cap", "from": [7, 15, 7], "to": [9, 16, 9], "faces": {"north": {"texture": "#rectenna_feed", "uv": [1, 0, 3, 1]}, "east": {"texture": "#rectenna_feed", "uv": [1, 0, 3, 1]}, "south": {"texture": "#rectenna_feed", "uv": [1, 0, 3, 1]}, "west": {"texture": "#rectenna_feed", "uv": [1, 0, 3, 1]}, "up": {"texture": "#rectenna_feed", "uv": [1, 2, 3, 4], "cullface": "up"}}}
+  ]
+}

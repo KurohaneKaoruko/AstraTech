@@ -1,0 +1,7 @@
+{
+  "parent": "astratech:block/orbital_workbench",
+  "textures": {
+    "orbital_panel": "astratech:block/orbital_panel_active",
+    "orbital_hoist": "astratech:block/orbital_hoist_active"
+  }
+}

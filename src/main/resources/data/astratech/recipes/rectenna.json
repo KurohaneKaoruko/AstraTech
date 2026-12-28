@@ -1,0 +1,30 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "redstone",
+  "pattern": [
+    "WGW",
+    "RWR",
+    "PBP"
+  ],
+  "key": {
+    "R": {
+      "item": "astratech:iron_rod"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "G": {
+      "item": "astratech:gold_wire"
+    },
+    "B": {
+      "item": "astratech:silica_glass_blank"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:rectenna"
+  }
+}

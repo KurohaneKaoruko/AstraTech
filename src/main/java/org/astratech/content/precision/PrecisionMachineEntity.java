@@ -20,6 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
+import org.astratech.content.orbital.LaunchProcess;
+import org.astratech.content.orbital.OrbitalLedger;
 import org.astratech.content.processing.ProcessingTransaction;
 import org.astratech.platform.forge.block.entity.BlockEntity;
 
@@ -39,12 +41,13 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
     };
     private final List<ItemStack> reserved = new ArrayList<>();
     private PrecisionPlan order;
-    private boolean checked, updating, released;
+    private boolean checked, updating, released, unloaded;
     private int energy, paid, progress, received, signal;
     private long nextIdleInspection;
     private long lastTick = Long.MIN_VALUE, receivedAt = Long.MIN_VALUE;
     private Tag quarantine;
     private CompoundTag receipt;
+    private LaunchTicket flight;
     private long generation;
     private IEnergyStorage power;
     private IItemHandler top, bottom, all;
@@ -64,7 +67,10 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
     public String program() { return order == null ? "idle" : order.id(); }
     public PrecisionStation.Fault fault() { return fault; }
     public Status status() { return quarantined() ? Status.FAULT : status; }
-    public boolean quarantined() { return quarantine != null || badClock(); }
+    public boolean quarantined() { return blocked(false); }
+    private boolean blocked(boolean repairReceipt) {
+        return quarantine != null || badClock() || flight != null && !flight.consistent(level, receipt != null, repairReceipt);
+    }
     public boolean locked() { return progress != 0 || updating || quarantined(); }
     public int comparator() { return quarantined() ? 0 : receipt != null ? 15 : progress == 0 ? 0 : 1 + 13 * progress / duration(); }
     public IItemHandler items() { return all; }
@@ -73,7 +79,8 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
     ItemStackHandler playerSlots() { return inventory; }
     long generation() { return generation; }
     private boolean installed() {
-        return !released && !updating && !isRemoved() && level instanceof ServerLevel && level.hasChunkAt(worldPosition)
+        return !released && !unloaded && !updating && !isRemoved() && level instanceof ServerLevel server
+                && server.getServer().isSameThread() && level.hasChunkAt(worldPosition)
                 && level.getBlockEntity(worldPosition) == this;
     }
     private boolean badClock() {
@@ -138,6 +145,18 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
             @Override public int extractEnergy(int requested, boolean simulate) { return 0; }
         };
     }
+    @Override public void onChunkUnloaded() {
+        unloaded = true;
+        ++generation;
+        super.onChunkUnloaded();
+    }
+    @Override public void onLoad() {
+        super.onLoad();
+        if (!unloaded || released || isRemoved()) return;
+        renew();
+        unloaded = false;
+        invalidateCapabilities(worldPosition);
+    }
     @Override public void setRemoved() { ++generation; super.setRemoved(); }
     @Override public void clearRemoved() {
         boolean wasRemoved = isRemoved();
@@ -147,7 +166,7 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
     void changed(int slot) {
         if (updating) return;
         if (slot < OUTPUT && progress == 0) { checked = false; order = null; reserved.clear(); }
-        if (slot >= OUTPUT && receipt != null && outputsEmpty()) { receipt = null; status = Status.INPUT; }
+        if (slot >= OUTPUT && receipt != null && outputsEmpty()) { receipt = null; flight = null; status = Status.INPUT; }
         setChanged();
     }
     private boolean outputsEmpty() {
@@ -170,6 +189,7 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
     void unload(Player player) {
         if (!canUse(player) || quarantined()) return;
         boolean completed = receipt != null;
+        if (!completed && flight != null && !flight.mayCancel((ServerLevel) level)) return;
         if (!completed) clearOrder();
         // On the first click take only the paid products. A second click can cancel a waiting charge.
         for (int i = completed ? OUTPUT : 0; i < (completed ? SLOTS : OUTPUT); ++i) {
@@ -180,6 +200,7 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
         setChanged();
     }
     private void clearOrder() {
+        if (receipt == null) flight = null;
         progress = paid = 0;
         reserved.clear();
         order = null;
@@ -203,7 +224,7 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
     public void processTick() {
         if (!installed() || lastTick == level.getGameTime()) return;
         boolean running = false;
-        if (quarantined()) status = Status.FAULT;
+        if (blocked(true)) status = Status.FAULT;
         else {
             lastTick = level.getGameTime();
             if (receipt != null) status = Status.COLLECT;
@@ -216,11 +237,14 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
                 if (fault != PrecisionStation.Fault.READY) status = Status.STRUCTURE;
                 else if (order == null) status = Status.INPUT;
                 else if (!outputsEmpty()) status = Status.COLLECT;
+                else if (flight == null && LaunchProcess.isLaunch(order) && OrbitalLedger.get((ServerLevel) level).quarantined())
+                    status = Status.FAULT;
                 else if (progress == order.duration()) commit();
                 else {
                     int cost = order.at(progress).fePerTick();
                     if (energy < cost) status = Status.POWER;
                     else {
+                        if (progress == 0 && LaunchProcess.isLaunch(order)) flight = LaunchTicket.issue(reserved);
                         energy -= cost;
                         paid += cost;
                         ++progress;
@@ -240,6 +264,7 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
         List<ProcessingTransaction.Production> outputs = new ArrayList<>();
         for (int i = 0; i < OUTPUT; ++i) {
             if (!ItemStack.matches(reserved.get(i), inventory.getStackInSlot(i))) {
+                if (flight != null) { status = Status.FAULT; return; }
                 clearOrder(); status = Status.INPUT; setChanged(); return;
             }
             int count = order.counts().get(i);
@@ -248,11 +273,23 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
         List<ItemStack> products = order.outputs();
         for (int i = 0; i < products.size(); ++i) outputs.add(new ProcessingTransaction.Production(OUTPUT + i, products.get(i)));
         var tx = ProcessingTransaction.prepare(inventory, inputs, outputs, i -> i >= OUTPUT && i < SLOTS);
-        if (!tx.ready() || paid != order.cost()) { status = Status.FAULT; return; }
+        if (!tx.ready() || paid != order.cost() || LaunchProcess.isLaunch(order) != (flight != null)) {
+            status = Status.FAULT;
+            return;
+        }
+        var ledger = flight == null ? null : flight.preflight((ServerLevel) level);
+        if (flight != null && ledger == null) { status = Status.FAULT; return; }
         CompoundTag ticket = proof(order, reserved);
         updating = true;
         try {
             if (ProcessingTransaction.commitDetailed(tx) != ProcessingTransaction.CommitStatus.COMMITTED) {
+                status = Status.FAULT;
+                return;
+            }
+            // No slot notifications or capabilities can run between committing the inventory and the manifest.
+            if (flight != null && !flight.register(ledger)) {
+                for (int i = 0; i < OUTPUT; ++i) inventory.setStackInSlot(i, reserved.get(i).copy());
+                for (int i = OUTPUT; i < SLOTS; ++i) inventory.setStackInSlot(i, ItemStack.EMPTY);
                 status = Status.FAULT;
                 return;
             }
@@ -261,8 +298,9 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
             status = Status.COLLECT;
         } finally { updating = false; setChanged(); }
     }
-    private static CompoundTag proof(PrecisionPlan plan, List<ItemStack> inputs) {
+    private CompoundTag proof(PrecisionPlan plan, List<ItemStack> inputs) {
         CompoundTag proof = new CompoundTag();
+        if (LaunchProcess.isLaunch(plan)) proof.putUUID("Order", flight.id());
         proof.putString("Program", plan.id());
         proof.putInt("Cost", plan.cost());
         proof.putIntArray("Consumed", plan.counts());
@@ -291,6 +329,7 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
             inputs.add(stack);
         }
         PrecisionPlan plan = station.prepare(inputs);
+        if (LaunchProcess.isLaunch(plan)) flight = LaunchTicket.restore(ticket, inputs);
         if (plan == null || !ticket.equals(proof(plan, inputs))) throw new IllegalArgumentException("Changed work order");
         List<ItemStack> products = plan.outputs();
         for (int i = 0; i < PrecisionPlan.OUTPUTS; ++i) {
@@ -313,6 +352,7 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
         out.putInt("Progress", progress);
         out.putInt("Paid", paid);
         out.put("Inventory", inventory.serializeNBT());
+        if (flight != null) out.putUUID("Flight", flight.id());
         if (progress > 0) out.put("Work", proof(order, reserved));
         if (receipt != null) out.put("Receipt", receipt.copy());
         return out;
@@ -322,11 +362,11 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
         tag.put(KEY, quarantine == null ? saveWork() : quarantine.copy());
     }
     private void reset() {
+        receipt = null;
         clearOrder();
         energy = received = signal = 0;
         nextIdleInspection = 0;
         receivedAt = lastTick = Long.MIN_VALUE;
-        receipt = null;
         status = Status.INPUT;
         fault = PrecisionStation.Fault.READY;
         for (int i = 0; i < SLOTS; ++i) inventory.setStackInSlot(i, ItemStack.EMPTY);
@@ -368,6 +408,7 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
             }
             if (progress > 0) {
                 preview();
+                if (LaunchProcess.isLaunch(order)) flight = LaunchTicket.restore(saved.getCompound("Work"), reserved);
                 if (lastTick == Long.MIN_VALUE || order == null || progress > order.duration() || paid != order.paidThrough(progress)
                         || !saved.getCompound("Work").equals(proof(order, reserved))) throw new IllegalArgumentException("Invalid paid steps");
             }
@@ -379,7 +420,7 @@ public final class PrecisionMachineEntity extends BlockEntity implements MenuPro
         } finally {
             updating = false;
             renew();
-            if (level != null && !isRemoved()) invalidateCapabilities(worldPosition);
+            if (level != null && !unloaded && !isRemoved()) invalidateCapabilities(worldPosition);
         }
     }
     /** No independent block loot. Quarantined data and every pending charge travel with this one body. */

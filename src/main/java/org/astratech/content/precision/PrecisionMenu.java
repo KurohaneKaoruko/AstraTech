@@ -2,6 +2,7 @@ package org.astratech.content.precision;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -15,13 +16,17 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.items.SlotItemHandler;
+import org.astratech.content.orbital.LaunchProcess;
+import org.astratech.content.orbital.OrbitalFabrication;
 
 /** Both sides use the same slot positions. Only the server may advance a charge or change its meter. */
 public final class PrecisionMenu extends AbstractContainerMenu {
     public static final int FIRST_PRODUCT = PrecisionMachineEntity.OUTPUT, END = PrecisionMachineEntity.SLOTS;
-    private static final List<String> STEPS = List.of("idle", "float_zone", "directional_growth", "wire_saw", "lapping",
-            "glass_lap", "mask_rule", "mask_clean", "titania_film", "mask_align", "uv_expose", "copper_develop", "carrier_release");
-    private static final List<String> PROGRAMS = List.of("idle", "crystal", "contact_mask", "photo_array");
+    private static final List<String> STEPS = Stream.of(Stream.of("idle", "float_zone", "directional_growth", "wire_saw", "lapping",
+                    "glass_lap", "mask_rule", "mask_clean", "titania_film", "mask_align", "uv_expose", "copper_develop", "carrier_release"),
+            Stream.of(OrbitalFabrication.stageIds()), Stream.of(LaunchProcess.stageIds())).flatMap(s -> s).toList();
+    private static final List<String> PROGRAMS = List.of("idle", "crystal", "contact_mask", "photo_array",
+            "collector_dish", "collector_satellite", "ground_test", "launch");
     private final SimpleContainerData data = new SimpleContainerData(10);
     private final Level level;
     private final BlockPos pos;
@@ -49,7 +54,7 @@ public final class PrecisionMenu extends AbstractContainerMenu {
             int x = (input ? 17 : 139) + (i % 3) * 20;
             int y = (input ? 42 : 31) + ((input ? i : i - FIRST_PRODUCT) / 3) * 20;
             addSlot(new SlotItemHandler(items, i, x, y) {
-                @Override public boolean isActive() { return !input || station != PrecisionStation.CRYSTAL || i < 3; }
+                @Override public boolean isActive() { return !input || i < station.inputs; }
                 @Override public boolean mayPlace(ItemStack stack) {
                     return input && !locked() && isActive() && station.accepts(i, stack);
                 }

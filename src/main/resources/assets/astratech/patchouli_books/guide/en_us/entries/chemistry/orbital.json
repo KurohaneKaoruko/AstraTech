@@ -1,0 +1,63 @@
+{
+  "name": "Orbital Workshop",
+  "icon": "astratech:orbital_workbench",
+  "category": "astratech:chemistry",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Ore survey$(br2)Find native silver at Y -28 to 55 and magnesite at Y -12 to 64. Look for rutile on riverbeds and shores. Use a jaw crusher, then a mineral separator. Keep the tailings."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Make magnesium$(br2)Calcine magnesite in the mineral furnace. Use a sample on the empty scale head to set each dose. Feed 80.611 g MgO and 28 g silicon to the furnace for magnesium and silica."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Recover titanium$(br2)Load 79.867 g rutile concentrate, then 48.611 g magnesium. Collect 47.867 g titanium. Return 80.611 g MgO with fresh silicon for another batch of magnesium."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Orbital workbench$(br2)Use a steel base and a rear filter housing. Connect directly or via 1–3 horizontal manifolds. Avoid forks. Clear both tops. Use an empty hand and hover over empty slots."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Solar dish$(br2)Top row, silica glass blank, 107.8682 g silver, 47.867 g titanium. Below, 720 g pure water, forged steel frame, empty slot. Supply 14,080 FE. Collect the dish and excess."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Build a collector$(br2)Top row, dish, photosensor array, low-pressure steam engine. Below, mechanical generator, gold wire, copper wire. Supply 25,600 FE. The array tracks the sun."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Launch site$(br2)Center the controller on a 3×3 steel base in the Overworld. Stack three refractory composite blocks against its back, starting level with the controller. Keep the sky clear above it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Split water$(br2)Purify 1,000 mB of spring water. Feed the distillate into the mineral furnace. Supply 10,240 FE for 108 g hydrogen and 864 g oxygen. The excess water can cool a wafer cut."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Optional ground test$(br2)Load a water-checked glass cooler, hydrogen and oxygen in slots 1–3. Supply 6,400 FE. Collect the cooler, 108 g water and both gas remainders for launch."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Deploy a satellite$(br2)Load a collector, 96 g hydrogen and 768 g oxygen in slots 1–3. Supply 25,600 FE. After four steps take the 864 g of water."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Recycle water$(br2)Set the scale head to ceramic forming water. Load both water returns at the base. Sneak and use an empty hand on the base to reclaim all 972 g for the mineral furnace."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Orbital rectenna$(br2)Use a steel base outdoors in the Overworld. Clear glass, fluids and other blocks overhead. Connect a load to the side. Use an empty hand to inspect. A comparator reads storage."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Dyson swarm$(br2)2 collectors form an array, 8 a ring and 32 an early swarm. Each supplies 64 FE/t by day and 16 at night in clear weather. Rain halves output. Storms cut it to a quarter."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Expand reception$(br2)Stations share power. Each can draw 256 FE/t. Four collectors fill one link in clear daylight. For all 2,048 FE/t from 32 collectors, build at least eight receivers."
+    }
+  ]
+}

@@ -28,6 +28,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.astratech.content.orbital.OrbitalShapes;
 import org.astratech.platform.forge.block.BaseEntityBlock;
 import org.astratech.platform.forge.menu.ForgeMenuOpening;
 
@@ -35,7 +36,7 @@ public final class PrecisionMachineBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
     public final PrecisionStation station;
-    PrecisionMachineBlock(Properties properties, PrecisionStation station) {
+    public PrecisionMachineBlock(Properties properties, PrecisionStation station) {
         super(properties);
         this.station = station;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ACTIVE, false));
@@ -44,7 +45,12 @@ public final class PrecisionMachineBlock extends BaseEntityBlock {
         builder.add(FACING, ACTIVE);
     }
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return PrecisionShapes.shape(station == PrecisionStation.CRYSTAL, state.getValue(FACING));
+        Direction facing = state.getValue(FACING);
+        return switch (station) {
+            case CRYSTAL, ALIGNER -> PrecisionShapes.shape(station == PrecisionStation.CRYSTAL, facing);
+            case ASSEMBLY -> OrbitalShapes.shape(0, facing);
+            case LAUNCH -> OrbitalShapes.shape(1, facing);
+        };
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
@@ -87,7 +93,8 @@ public final class PrecisionMachineBlock extends BaseEntityBlock {
     @Override public void appendHoverText(ItemStack stack, BlockGetter context, List<Component> lines, TooltipFlag flags) {
         super.appendHoverText(stack, context, lines, flags);
         lines.add(Component.translatable("tooltip.astratech." + station.name));
-        lines.add(Component.translatable("tooltip.astratech.precision.filter"));
+        lines.add(Component.translatable(station.usesFilter() ? "tooltip.astratech.precision.filter"
+                : "tooltip.astratech.launch_controller.tower"));
         lines.add(Component.translatable("tooltip.astratech.precision.controls"));
     }
 }

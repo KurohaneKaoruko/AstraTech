@@ -167,6 +167,9 @@
     "astratech:roquesite_ore",
     "astratech:crystal_puller",
     "astratech:contact_aligner",
-    "astratech:photo_relay"
+    "astratech:photo_relay",
+    "astratech:orbital_workbench",
+    "astratech:launch_controller",
+    "astratech:rectenna"
   ]
 }
