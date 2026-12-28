@@ -1,0 +1,124 @@
+plugins {
+    id 'java-library'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+version = mod_version
+group = mod_group_id
+base.archivesName = mod_id
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+sourceSets {
+    gameTest {
+        compileClasspath += sourceSets.main.compileClasspath
+    }
+}
+
+// Generate an empty template using the data version shipped with Minecraft 1.20.1.
+def testTemplate = layout.buildDirectory.file('generated/gameTest/data/astratech/structures/empty.nbt')
+def generateGameTestTemplate = tasks.register('generateGameTestTemplate') {
+    outputs.file(testTemplate)
+    doLast {
+        def target = testTemplate.get().asFile
+        target.parentFile.mkdirs()
+        target.withOutputStream { raw ->
+            def out = new DataOutputStream(new java.util.zip.GZIPOutputStream(raw))
+            out.writeByte(10); out.writeUTF('')
+            out.writeByte(3); out.writeUTF('DataVersion'); out.writeInt(3465)
+            out.writeByte(9); out.writeUTF('size'); out.writeByte(3); out.writeInt(3)
+            [7, 5, 7].each { out.writeInt(it) }
+            out.writeByte(9); out.writeUTF('palette'); out.writeByte(10); out.writeInt(1)
+            out.writeByte(8); out.writeUTF('Name'); out.writeUTF('minecraft:air'); out.writeByte(0)
+            ['blocks', 'entities'].each { name ->
+                out.writeByte(9); out.writeUTF(name); out.writeByte(10); out.writeInt(0)
+            }
+            out.writeByte(0)
+            out.close()
+        }
+    }
+}
+sourceSets.gameTest.resources.srcDir(layout.buildDirectory.dir('generated/gameTest'))
+tasks.named('processGameTestResources').configure {
+    dependsOn generateGameTestTemplate
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    gameTestImplementation sourceSets.main.output
+}
+
+// Each invocation owns an isolated flat world. Never reuse a client or server save.
+def testHome = layout.buildDirectory.dir("gametest/${UUID.randomUUID()}").get().asFile
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+    runs {
+        configureEach {
+            workingDirectory project.file("run/${name}")
+            property 'forge.logging.console.level', 'info'
+            mods {
+                astratech {
+                    source sourceSets.main
+                }
+            }
+        }
+        client {}
+        server {
+            args '--nogui'
+        }
+        gameTestServer {
+            workingDirectory testHome
+            property 'astratech.testRuntime', testHome.absolutePath
+            property 'forge.enabledGameTestNamespaces', mod_id
+            mods {
+                astratech {
+                    source sourceSets.gameTest
+                }
+            }
+        }
+    }
+}
+
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst {
+        def serverConfig = new File(testHome, 'server.properties')
+        testHome.mkdirs()
+        if (new File(testHome, 'world').exists() || !serverConfig.createNewFile()) {
+            throw new GradleException("Expected a fresh GameTest directory at $testHome")
+        }
+        serverConfig.setText('''level-type=minecraft:flat
+generator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains","structure_overrides":[],"lakes":false,"features":false}
+generate-structures=false
+level-name=world
+''', 'UTF-8')
+    }
+}
+
+tasks.named('check').configure {
+    dependsOn tasks.named('gameTestClasses')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    inputs.property('mod_version', project.version)
+    inputs.property('mod_name', project.mod_name)
+    filesMatching('META-INF/mods.toml') {
+        expand(mod_version: project.version, mod_name: project.mod_name)
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    includeEmptyDirs = false
+    manifest.attributes('Implementation-Version': project.version)
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
