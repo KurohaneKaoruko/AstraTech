@@ -45,6 +45,7 @@ public final class SteamClosedLoopGameTests {
     private static SteamEngineBlockEntity install(GameTestHelper h, MaterialLedger feed) {
         h.setBlock(ENGINE.below(), Blocks.STONE);
         h.setBlock(ENGINE, LowPressureSteamEngineContent.ENGINE.get().defaultBlockState().setValue(SteamEngineBlock.FACING, Direction.EAST));
+        org.astratech.gametest.TestStackData.buildSteamBoiler(h, ENGINE, Direction.EAST);
         SteamEngineBlockEntity engine = TestStackData.getBlockEntity(h, ENGINE);
         h.assertTrue(!engine.autoReturn() && engine.items().insertItem(FUEL, new ItemStack(Items.CHARCOAL), false).isEmpty()
                 && engine.items().insertItem(WATER, ImpurityMaterials.create(feed), false).isEmpty(), "First load defaults to manual return");

@@ -42,6 +42,7 @@ public final class SteamControlsGameTests {
     private static SteamEngineBlockEntity install(GameTestHelper h, long waterMass) {
         h.setBlock(ENGINE.below(), Blocks.STONE);
         h.setBlock(ENGINE, LowPressureSteamEngineContent.ENGINE.get().defaultBlockState().setValue(SteamEngineBlock.FACING, Direction.EAST));
+        org.astratech.gametest.TestStackData.buildSteamBoiler(h, ENGINE, Direction.EAST);
         SteamEngineBlockEntity engine = TestStackData.getBlockEntity(h, ENGINE);
         var water = MaterialLedger.of(MaterialDefinitions.lot(MaterialCatalog.WATER, waterMass), waterMass);
         h.assertTrue(engine.items().insertItem(FUEL, new ItemStack(Items.CHARCOAL), false).isEmpty()

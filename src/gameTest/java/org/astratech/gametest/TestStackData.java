@@ -36,6 +36,18 @@ import net.minecraft.resources.RegistryOps;
 public final class TestStackData {
     private static final String BLOCK_ENTITY_TAG = "BlockEntityTag";
 
+    /** Independent fixture matching the player's boiler and open condenser blueprint. */
+    public static void buildSteamBoiler(GameTestHelper h, BlockPos controller, Direction front) {
+        BlockPos boiler = controller.relative(front.getOpposite());
+        BlockPos condenser = controller.relative(front.getOpposite(), 2);
+        h.setBlock(boiler, org.astratech.registry.MaterialBlocks.STEEL_STRUCTURE_BLOCK.get());
+        h.setBlock(boiler.below(), org.astratech.registry.ModContent.KILN_BRICKS.get());
+        h.setBlock(boiler.above(), org.astratech.registry.ModContent.KILN_BRICKS.get());
+        h.setBlock(condenser, net.minecraft.world.level.block.Blocks.CAULDRON);
+        h.setBlock(condenser.below(), org.astratech.registry.ModContent.KILN_BRICKS.get());
+        h.setBlock(condenser.above(), net.minecraft.world.level.block.Blocks.AIR);
+    }
+
     private TestStackData() {
     }
 

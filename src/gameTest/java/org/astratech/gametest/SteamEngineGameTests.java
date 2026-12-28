@@ -605,8 +605,8 @@ public final class SteamEngineGameTests {
         ItemStack body = recipe.assemble(input, helper.getLevel().registryAccess());
         MaterialComposition sum = MaterialComposition.ZERO;
         for (ItemStack part : parts) sum = sum.plus(MaterialProfiles.require(part));
-        MaterialComposition expected = new MaterialComposition(Map.of("iron", 4_355_000_000_000L,
-                "carbon", 14_000_000_000L, "copper", 1_764_000_000_000L, "aluminium", 432_000_000_000L,
+        MaterialComposition expected = new MaterialComposition(Map.of("iron", 88_365_500_000L,
+                "carbon", 284_000_000L, "copper", 35_280_000_000L, "aluminium", 432_000_000_000L,
                 "silicon", 1_960_000_000_000L, "oxygen", 2_624_000_000_000L));
         helper.assertTrue(recipe.matches(input, helper.getLevel()) && body.is(LowPressureSteamEngineContent.ENGINE_ITEM.get())
                         && body.getCount() == 1 && expected.equals(sum) && MaterialProfiles.require(body).equals(sum)
@@ -622,6 +622,7 @@ public final class SteamEngineGameTests {
 
     private static SteamEngineBlockEntity engine(GameTestHelper helper) {
         helper.setBlock(ENGINE, LowPressureSteamEngineContent.ENGINE.get().defaultBlockState().setValue(SteamEngineBlock.FACING, Direction.EAST));
+        org.astratech.gametest.TestStackData.buildSteamBoiler(helper, ENGINE, Direction.EAST);
         return org.astratech.gametest.TestStackData.getBlockEntity(helper, ENGINE);
     }
 

@@ -50,10 +50,10 @@ public final class SteelCampaignGameTests {
     static final String KEY = "SteelState";
     static final BlockPos FRONT = new BlockPos(3, 2, 3);
     static final BlockPos HOOD = FRONT.south().above();
-    static final int COST = 102_400;
+    static final int COST = 115_200;
     static final long PER_ORE = 4_178_000_000_000L;
-    static final long INGOT = 875_000_000_000L;
-    static final long OFFCUT = 28_225_806_000L;
+    static final long INGOT = 17_750_000_000L;
+    static final long OFFCUT = 4_475_806_000L;
 
     private SteelCampaignGameTests() { }
 
@@ -157,26 +157,28 @@ public final class SteelCampaignGameTests {
     static List<ItemStack> expectProducts(GameTestHelper h, SteelRetortBlockEntity r, int batches) {
         var items = port(r);
         List<ItemStack> out = new ArrayList<>();
-        for (int slot = 2; slot < 8; slot++) {
+        var all = MaterialLedger.EMPTY;
+        int ingotCount = 0;
+        for (int slot = 2; slot < SteelRetortBlockEntity.SLOTS; slot++) {
             ItemStack preview = items.extractItem(slot, 64, true);
             h.assertTrue(!preview.isEmpty() && preview.getCount() <= preview.getMaxStackSize()
-                            && ItemStack.matches(preview, items.getStackInSlot(slot)), "Exact, non-mutating output preview at " + slot);
+                            && ItemStack.matches(preview, items.getStackInSlot(slot)), "Exact physical output preview at " + slot);
+            if (preview.is(SteelContent.STEEL_INGOT.get())) ingotCount += preview.getCount();
+            all = all.plus(read(preview));
             out.add(preview);
         }
         int units = batches * 7;
         var input = read(ore(units)).plus(read(fuel(units)));
         var reduced = SteelProcess.prepare(ore(1), fuel(1)).products();
         var carburized = SteelProcess.prepare(reduced.get(0), reduced.get(3)).products();
-        var expected = List.of(metal(INGOT * 9 * batches), read(reduced.get(1)).times(units),
+        var expected = List.of(metal(INGOT * 445 * batches), read(reduced.get(1)).times(units),
                 read(reduced.get(2)).times(units), metal(OFFCUT * batches),
                 read(carburized.get(2)).times(units), read(carburized.get(3)).times(units));
-        var all = MaterialLedger.EMPTY;
-        for (int i = 0; i < 6; i++) {
-            var stack = out.get(i);
-            var reference = i == 0 ? ingots(9 * batches) : ImpurityMaterials.create(expected.get(i));
-            h.assertTrue(ItemStack.matches(stack, reference) && read(stack).equals(expected.get(i)),
-                    "Every physical packet is the exact single-heat lot at output " + i);
-            all = all.plus(read(stack));
+        h.assertTrue(ingotCount == 445 * batches, "All calibrated ingots occupy legal output stacks");
+        for (int i = 1; i < 6; i++) {
+            var stack = items.getStackInSlot(2 + i);
+            h.assertTrue(ItemStack.matches(stack, ImpurityMaterials.create(expected.get(i))) && read(stack).equals(expected.get(i)),
+                    "Every coproduct retains the actual single-heat lot at output " + i);
         }
         h.assertTrue(input.totalMicrograms() == units * PER_ORE && all.totalMicrograms() == input.totalMicrograms()
                         && all.elementalComposition().equals(input.elementalComposition())
@@ -257,7 +259,7 @@ public final class SteelCampaignGameTests {
         } catch (RuntimeException | Error failure) { players.close(); throw failure; }
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 1700)
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 2000)
     public static void sevenChargesRetainAllProductsAfterLowPowerAndShellRepair(GameTestHelper h) {
         var first = start(h, 7);
         supply(h, power(first), 63);
@@ -297,16 +299,16 @@ public final class SteelCampaignGameTests {
             h.runAfterDelay(670, () -> {
                 h.assertTrue(r.progress() == 1501 && power(r).getEnergyStored() == 0 && port(r).getStackInSlot(2).isEmpty(),
                         "No outputs escape midway through the last recast");
-                supply(h, power(r), 6336);
+                supply(h, power(r), 19136);
             });
-            h.runAfterDelay(780, () -> {
+            h.runAfterDelay(980, () -> {
                 expectProducts(h, r, 1);
                 h.assertTrue(r.progress() == 0 && power(r).getEnergyStored() == 0
                                 && port(r).getStackInSlot(0).isEmpty() && port(r).getStackInSlot(1).isEmpty()
                                 && state(r).getInt("CampaignPaidFE") == 0 && state(r).getCompound("Batch").isEmpty(),
-                        "16 fully paid single-heat equivalents, all six outputs and no open work");
-                System.out.println("STEEL_CAMPAIGN_HEAT_PASS ore=7 charcoal=7 steps=1600 FE=102400 ingots=9 packets=5"
-                        + " steel_tail_ug=28225806000 iron_tail_ug=448 total_ug=29246000000000");
+                        "18 fully paid single-heat equivalents, all six outputs and no open work");
+                System.out.println("STEEL_CAMPAIGN_HEAT_PASS ore=7 charcoal=7 steps=1800 FE=115200 ingots=445 packets=5"
+                        + " steel_tail_ug=4475806000 iron_tail_ug=448 total_ug=29246000000000");
                 h.succeed();
             });
         });
@@ -326,7 +328,7 @@ public final class SteelCampaignGameTests {
         stale(h, old, fe);
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 1660)
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 1860)
     public static void fullOutputHoldsTheActualLastPaymentWithoutRebilling(GameTestHelper h) {
         var r = start(h, 7);
         supply(h, power(r), 32_000);
@@ -342,35 +344,34 @@ public final class SteelCampaignGameTests {
                     if (sent < COST && power(r).getEnergyStored() < 512) {
                         sent += supply(h, power(r), Math.min(512, COST - sent));
                     }
-                    if (r.progress() != 1600) return;
+                    if (r.progress() != 1800) return;
                     h.assertTrue(sent == COST && power(r).getEnergyStored() == 0 && state(r).getInt("CampaignPaidFE") == COST,
-                            "Every one of the 1600 steps was paid by the real FE capability");
+                            "Every one of the 1800 steps was paid by the real FE capability");
                     var full = r.saveWithFullMetadata();
-                    putSlot(full, 2, ingots(56));
+                    putSlot(full, 2, ingots(1));
                     restore(h, r, full);
                     blocked = 1;
                     return;
                 }
                 if (blocked <= 6) {
-                    h.assertTrue(r.progress() == 1600 && r.result() == MaterialProcessRuntime.Result.OUTPUT_BLOCKED
+                    h.assertTrue(r.progress() == 1800 && r.result() == MaterialProcessRuntime.Result.OUTPUT_BLOCKED
                                     && power(r).getEnergyStored() == 0 && state(r).getInt("CampaignPaidFE") == COST
-                                    && port(r).getStackInSlot(2).getCount() == 56 && port(r).getStackInSlot(3).isEmpty()
+                                    && port(r).getStackInSlot(2).getCount() == 1 && port(r).getStackInSlot(3).isEmpty()
                                     && port(r).getStackInSlot(0).getCount() == 7 && port(r).getStackInSlot(1).getCount() == 7,
-                            "Eight free ingot spaces cannot hold a nine-ingot crop");
+                            "A 64-ingot output needs its whole reserved stack");
                     if (++blocked == 7) {
-                        h.assertTrue(ItemStack.matches(port(r).extractItem(2, 1, false), ingots(1)), "Free the ninth space");
+                        h.assertTrue(ItemStack.matches(port(r).extractItem(2, 1, false), ingots(1)), "Free the reserved stack");
                     }
                     return;
                 }
-                h.assertTrue(port(r).getStackInSlot(2).getCount() == 64 && r.progress() == 0 && power(r).getEnergyStored() == 0
-                        && ItemStack.matches(port(r).extractItem(2, 55, false), ingots(55)), "One unpaid commit tick only");
+                h.assertTrue(port(r).getStackInSlot(2).getCount() == 64 && r.progress() == 0 && power(r).getEnergyStored() == 0, "One unpaid commit tick only");
                 expectProducts(h, r, 1);
-                System.out.println("STEEL_CAMPAIGN_BLOCK_PASS occupied=56 released=1 blocked_ticks=6 paid_FE=102400 final=64 extra_FE=0");
+                System.out.println("STEEL_CAMPAIGN_BLOCK_PASS occupied=1 released=1 blocked_ticks=6 paid_FE=115200 final=64 extra_FE=0");
                 h.succeed();
             }
         }
         var proof = new Paid();
-        h.startSequence().thenIdle(1).thenExecuteFor(1655, proof::tick);
+        h.startSequence().thenIdle(1).thenExecuteFor(1855, proof::tick);
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 90)

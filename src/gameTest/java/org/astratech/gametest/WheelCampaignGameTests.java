@@ -37,9 +37,9 @@ import org.astratech.material.MaterialLot;
 public final class WheelCampaignGameTests {
     private WheelCampaignGameTests() { }
 
-    @GameTest(template = "empty", batch = "water_steel_campaign", timeoutTicks = 1910)
+    @GameTest(template = "empty", batch = "water_steel_campaign", timeoutTicks = 2110)
     public static void sevenOreCampaignRestartsOnTwentyFourNaturalWatercourses(GameTestHelper h) {
-        new Campaign(h).start(1820);
+        new Campaign(h).start(2020);
     }
 
     private static final class Campaign extends WheelLineGameTests.Run {
@@ -146,7 +146,7 @@ public final class WheelCampaignGameTests {
             if (furnace.result() == MaterialProcessRuntime.Result.COMPLETED) {
                 commits++;
                 completedAt = tick;
-                h.assertTrue(commits == 1 && previous == 1600 && progress == 0 && paid == 1600,
+                h.assertTrue(commits == 1 && previous == 1800 && progress == 0 && paid == 1800,
                         "Only one fully paid campaign may commit");
             } else {
                 int step = progress - previous;
@@ -182,12 +182,15 @@ public final class WheelCampaignGameTests {
                     "Pooling gangue and ash would lose source lots even when elemental accounting balances");
             var gangue = MaterialLedger.of(MaterialLot.fixed(MaterialCatalog.IRON_OXIDE), 662_000_000_000L)
                     .plus(silica);
-            return List.of(MaterialLedger.of(SteelMaterials.steelLot(), 7_875_000_000_000L),
+            var outputs = new ArrayList<>(List.of(MaterialLedger.of(SteelMaterials.steelLot(), 1_136_000_000_000L),
                     MaterialLedger.of(MaterialLot.fixed(SiliconContent.CARBON_MONOXIDE), 5_880_000_000_000L),
                     MaterialLedger.of(MaterialLot.mixture(SteelMaterials.IRON_TAILINGS, gangue), 15_400_000_000_000L),
-                    MaterialLedger.of(SteelMaterials.steelLot(), 28_225_806_000L),
+                    MaterialLedger.of(SteelMaterials.steelLot(), 4_475_806_000L),
                     MaterialLedger.of(SteelMaterials.reducedIronLot(), 448L),
-                    MaterialLedger.of(MaterialLot.fixed(MaterialDefinitions.pureElement("carbon")), 62_774_193_552L));
+                    MaterialLedger.of(MaterialLot.fixed(MaterialDefinitions.pureElement("carbon")), 62_774_193_552L)));
+            for (int i = 0; i < 6; i++) outputs.add(MaterialLedger.of(SteelMaterials.steelLot(),
+                    17_750_000_000L * (i == 5 ? 61 : 64)));
+            return List.copyOf(outputs);
         }
 
         private void collect() {
@@ -214,24 +217,24 @@ public final class WheelCampaignGameTests {
                     h.assertTrue(pending.remove(actual), "No duplicated, altered or merged product in the operator inventory");
                     all = all.plus(actual);
                 }
-                h.assertTrue(ingots == 9 && pending.isEmpty() && all.totalMicrograms() == inputs.totalMicrograms()
+                h.assertTrue(ingots == 445 && pending.isEmpty() && all.totalMicrograms() == inputs.totalMicrograms()
                                 && all.elementalComposition().equals(inputs.elementalComposition()),
-                        "Nine ingots and the five distinct lots reach a survival operator via a single hatch withdrawal");
+                        "445 calibrated ingots and the five distinct lots reach a survival operator via a single hatch withdrawal");
             }
-            for (int i = 0; i < 8; i++) h.assertTrue(furnace.items().getStackInSlot(i).isEmpty(), "Drain every campaign slot");
+            for (int i = 0; i < SteelRetortBlockEntity.SLOTS; i++) h.assertTrue(furnace.items().getStackInSlot(i).isEmpty(), "Drain every campaign slot");
         }
 
         @Override void finish() {
             a.checkFlow(true);
             b.checkFlow(true);
-            h.assertTrue(commits == 1 && paid == 1600 && previous == 0 && stalls >= 36 && fullRate == 1579,
+            h.assertTrue(commits == 1 && paid == 1800 && previous == 0 && stalls >= 36 && fullRate == 1779,
                     "The dual row sustains 64 FE steps after an actual interruption");
             collect();
             int generated = (a.turns + b.turns) * 12;
             System.out.println("WHEEL_CAMPAIGN_PASS ticks=" + tick + " wheels=24 peak=72 full_ticks=" + fullRate
                     + " outage=" + stalls + " restored_paid=450 complete=" + completedAt + " heat_FE=" + paid * 64
                     + " emitted_FE=" + generated + " reserve_FE=" + (generated - paid * 64)
-                    + " ingots=9 packets=5 ug=" + inputs.totalMicrograms());
+                    + " ingots=445 packets=5 ug=" + inputs.totalMicrograms());
         }
     }
 

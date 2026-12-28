@@ -76,37 +76,20 @@ public final class InteropConservationGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void actualBlockIngotAndExistingNuggetLoopsConserveEveryItem(GameTestHelper helper) {
-        for (String metal : List.of("copper", "iron", "gold")) {
-            String ingot = "minecraft:" + metal + "_ingot";
-            String unpack = metal.equals("copper") ? ingot : ingot + "_from_" + metal + "_block";
-            String pack = "minecraft:" + metal + "_block";
-            if (!present(helper, pack, unpack)) {
-                LogUtils.getLogger().info("ASTRATECH_INTEROP_CONSERVATION_SKIP: {} vanilla form loop removed by datapack; not evaluated", metal);
-                continue;
-            }
-            boolean nuggets = !metal.equals("copper")
-                    && present(helper, "minecraft:" + metal + "_nugget", ingot + "_from_nuggets");
-            if (!metal.equals("copper") && !nuggets) {
-                LogUtils.getLogger().info("ASTRATECH_INTEROP_CONSERVATION_SKIP: {} nugget route removed by datapack; block/ingot loop still evaluated", metal);
-            }
-            ItemStack start = stack(pack);
-            List<ItemStack> current = List.of(start.copy());
-            for (int cycle = 0; cycle < CYCLES; cycle++) {
-                current = traverse(helper, unpack, current, 1);
-                helper.assertTrue(quantity(current) == 9, "Actual block unpacking must produce nine ingots: " + metal);
-                if (nuggets) {
-                    current = traverse(helper, "minecraft:" + metal + "_nugget", current, 1);
-                    helper.assertTrue(quantity(current) == 81, "Actual nine-ingot route must produce 81 legal nugget items: " + metal);
-                    current = traverse(helper, ingot + "_from_nuggets", current, 9);
-                    helper.assertTrue(quantity(current) == 9, "All 81 nuggets must be consumed into nine ingots: " + metal);
-                }
-                // Copper has no vanilla nugget; its actual route is block -> nine ingots -> block.
-                current = traverse(helper, pack, current, 9);
-                assertInventoryEquals(helper, start, current, metal + " vanilla form cycle " + cycle);
-            }
-            LogUtils.getLogger().info("ASTRATECH_INTEROP_CONSERVATION_PASS: {} actual block/ingot{} loop, {} cycles",
-                    metal, nuggets ? "/nugget" : "", CYCLES);
+    public static void loadedColdStorageLoopsAreRemovedAndHotCastingClosesEveryLot(GameTestHelper helper) {
+        for (var disabled : org.astratech.integration.MetalFormRecipes.DISABLED) {
+            helper.assertTrue(helper.getLevel().getRecipeManager().byKey(disabled).isEmpty(),
+                    "Uncalibrated cold storage conversion must be absent " + disabled);
+        }
+        for (var item : List.of(Items.IRON_BLOCK, Items.COPPER_BLOCK, Items.GOLD_BLOCK)) {
+            ItemStack source = new ItemStack(item);
+            var input = org.astratech.content.processing.MaterialStackPacking.readCanonicalStack(source);
+            var plan = org.astratech.content.tinbronze.MetalCastingProcess.prepare(source, ItemStack.EMPTY, 0);
+            helper.assertTrue(plan != null && plan.definition().durationTicks() == 400, "Casting requires its paid heat");
+            var products = org.astratech.material.MaterialLedger.EMPTY;
+            for (var product : plan.products()) products = products.plus(
+                    org.astratech.content.processing.MaterialStackPacking.readCanonicalStack(product));
+            helper.assertTrue(products.equals(input), "The metal and exact casting heel retain every input lot");
         }
         helper.succeed();
     }

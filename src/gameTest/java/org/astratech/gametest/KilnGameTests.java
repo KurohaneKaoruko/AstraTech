@@ -58,7 +58,7 @@ public final class KilnGameTests {
         helper.runAfterDelay(430, () -> {
             assertStack(helper, kiln, KilnBlockEntity.INPUT, Items.RAW_COPPER, 0);
             assertStack(helper, kiln, KilnBlockEntity.REDUCTANT, Items.CHARCOAL, 0);
-            assertStack(helper, kiln, KilnBlockEntity.OUTPUT, Items.COPPER_INGOT, 4);
+            assertCopperBatch(helper, kiln);
             assertStack(helper, kiln, KilnBlockEntity.RESIDUE, ModContent.COPPER_SLAG.get(), 1);
             MaterialComposition products = material(kiln.automationInventory().getStackInSlot(KilnBlockEntity.OUTPUT))
                     .plus(material(kiln.automationInventory().getStackInSlot(KilnBlockEntity.RESIDUE)))
@@ -123,7 +123,7 @@ public final class KilnGameTests {
         helper.runAfterDelay(490, () -> {
             assertStack(helper, kiln, KilnBlockEntity.INPUT, Items.RAW_COPPER, 0);
             assertStack(helper, kiln, KilnBlockEntity.REDUCTANT, Items.CHARCOAL, 0);
-            assertStack(helper, kiln, KilnBlockEntity.OUTPUT, Items.COPPER_INGOT, 4);
+            assertCopperBatch(helper, kiln);
             assertStack(helper, kiln, KilnBlockEntity.RESIDUE, ModContent.COPPER_SLAG.get(), 1);
             helper.succeed();
         });
@@ -148,7 +148,7 @@ public final class KilnGameTests {
             KilnBlockEntity restored = org.astratech.gametest.TestStackData.getBlockEntity(helper, controller);
             assertStack(helper, restored, KilnBlockEntity.INPUT, Items.RAW_COPPER, 0);
             assertStack(helper, restored, KilnBlockEntity.REDUCTANT, Items.CHARCOAL, 0);
-            assertStack(helper, restored, KilnBlockEntity.OUTPUT, Items.COPPER_INGOT, 4);
+            assertCopperBatch(helper, restored);
             assertStack(helper, restored, KilnBlockEntity.RESIDUE, ModContent.COPPER_SLAG.get(), 1);
             helper.succeed();
         });
@@ -235,6 +235,14 @@ public final class KilnGameTests {
 
     private static MaterialComposition material(ItemStack stack) {
         return MaterialProfiles.find(stack).orElseThrow().times(stack.getCount());
+    }
+
+    private static void assertCopperBatch(GameTestHelper helper, KilnBlockEntity kiln) {
+        var actual = kiln.automationInventory().getStackInSlot(KilnBlockEntity.OUTPUT);
+        var ledger = org.astratech.material.ImpurityMaterials.requireContents(actual);
+        helper.assertTrue(actual.getCount() == 1 && ledger.totalMicrograms() == 4_032_000_000_000L
+                        && ledger.elementalComposition().equals(new MaterialComposition(java.util.Map.of("copper", 4_032_000_000_000L))),
+                "The real copper batch preserves all 4032 kg for later mould casting");
     }
 
     private static void assertStack(GameTestHelper helper, KilnBlockEntity kiln, int slot,

@@ -273,9 +273,9 @@ public final class BrineSurvivalChainGameTests {
             body = MaterialProfiles.require(station);
             h.assertTrue(body.equals(fullInput) && !MaterialProfiles.isRefiningAllowed(station)
                             && body.equals(new MaterialComposition(Map.of(
-                                    "iron", 1_746_000_000_000L, "copper", 252_000_000_000L,
+                                    "iron", 35_433_000_000L, "copper", 5_040_000_000L,
                                     "aluminium", 216_000_000_000L, "silicon", 980_000_000_000L, "oxygen", 1_312_000_000_000L))),
-                    "The crafted body contains the independent 4506 kg Fe/Cu/Al/Si/O bill with no lost engineering materials");
+                    "The crafted body contains the independent 2548.473 kg Fe/Cu/Al/Si/O bill with no lost engineering materials");
             BlockPos support = h.absolutePos(MIX.below());
             player.setPos(support.getX() + 0.5, support.getY() + 1, support.getZ() - 2.5);
             player.setItemInHand(InteractionHand.MAIN_HAND, station);

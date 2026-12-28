@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0-alpha.30",
+  "source_commit": "b5fe5d3e25a575c5afcfbe70b22cffd7dee4dcc4",
+  "jar_sha256": "fc0092ac5a461d604da34748d19b2ee4e4d09e0231b71b00bc1791598218135b",
+  "capture": "Production Forge 47.4.32, isolated client, real inputs and one paid tick per retort. Modes 0 campaign, 1 carburizing, 2 recasting.",
+  "files": {
+    "legacy-0.snbt": "78b03c3e8300c785e73251ae9b9acf4a34091d589cd0b2583f2470e8f8051b5f",
+    "legacy-1.snbt": "4e2a955b10803e3f3f6761580f6e7a1f7826d97e92ead75e2cdde2ba55361b0c",
+    "legacy-2.snbt": "cdc9b7b60273bb5839dc35d9022d4b184d8d2eba2f75ed70b88a9238fa719af3"
+  }
+}

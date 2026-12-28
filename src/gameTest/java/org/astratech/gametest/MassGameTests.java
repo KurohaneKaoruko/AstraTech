@@ -59,9 +59,9 @@ public final class MassGameTests {
 
     @GameTest(template = "empty")
     public static void canonicalMetalAndStandardSiliconMassesRemainExact(GameTestHelper helper) {
-        assertMass(helper, new ItemStack(Items.IRON_INGOT), Map.of("iron", 873_000_000_000L));
-        assertMass(helper, new ItemStack(Items.COPPER_INGOT), Map.of("copper", 1_008_000_000_000L));
-        assertMass(helper, new ItemStack(Items.GOLD_INGOT), Map.of("gold", 2_160_000_000_000L));
+        assertMass(helper, new ItemStack(Items.IRON_INGOT), Map.of("iron", 17_716_500_000L));
+        assertMass(helper, new ItemStack(Items.COPPER_INGOT), Map.of("copper", 20_160_000_000L));
+        assertMass(helper, new ItemStack(Items.GOLD_INGOT), Map.of("gold", 43_470_000_000L));
         assertMass(helper, StandardMaterials.gram(MaterialDefinitions.pureElement("silicon")), Map.of("silicon", 1_000_000L));
         assertMass(helper, StandardMaterials.kilogram(MaterialDefinitions.pureElement("silicon")), Map.of("silicon", 1_000_000_000L));
         var siliconId = ResourceLocation.parse("ae2:silicon");
@@ -75,19 +75,19 @@ public final class MassGameTests {
 
     @GameTest(template = "empty")
     public static void cubicMetreAnchorsAndRecipeRatiosAreExact(GameTestHelper helper) {
-        assertMass(helper, new ItemStack(Items.COPPER_BLOCK), Map.of("copper", 9_072_000_000_000L));
-        assertMass(helper, new ItemStack(Items.IRON_BLOCK), Map.of("iron", 7_857_000_000_000L));
-        assertMass(helper, new ItemStack(Items.GOLD_BLOCK), Map.of("gold", 19_440_000_000_000L));
-        assertMass(helper, new ItemStack(Items.IRON_NUGGET), Map.of("iron", 97_000_000_000L));
-        assertMass(helper, new ItemStack(Items.GOLD_NUGGET), Map.of("gold", 240_000_000_000L));
+        assertMass(helper, new ItemStack(Items.COPPER_BLOCK), Map.of("copper", 8_960_000_000_000L));
+        assertMass(helper, new ItemStack(Items.IRON_BLOCK), Map.of("iron", 7_874_000_000_000L));
+        assertMass(helper, new ItemStack(Items.GOLD_BLOCK), Map.of("gold", 19_320_000_000_000L));
+        assertMass(helper, new ItemStack(Items.IRON_NUGGET), Map.of("iron", 98_425_000L));
+        assertMass(helper, new ItemStack(Items.GOLD_NUGGET), Map.of("gold", 241_500_000L));
         for (Item[] units : new Item[][] {{Items.COPPER_INGOT, Items.COPPER_BLOCK},
                 {Items.IRON_INGOT, Items.IRON_BLOCK}, {Items.GOLD_INGOT, Items.GOLD_BLOCK}}) {
-            helper.assertTrue(profile(units[0]).times(9).equals(profile(units[1])), "Nine ingots must equal one full block");
+            helper.assertTrue(profile(units[0]).times(4000).equals(profile(units[1]).times(9)), "Mould volume must be 9/4000 of a cubic metre");
         }
-        helper.assertTrue(profile(Items.IRON_NUGGET).times(9).equals(profile(Items.IRON_INGOT)), "Iron nuggets must divide exactly");
-        helper.assertTrue(profile(Items.GOLD_NUGGET).times(9).equals(profile(Items.GOLD_INGOT)), "Gold nuggets must divide exactly");
+        helper.assertTrue(profile(Items.IRON_NUGGET).times(180).equals(profile(Items.IRON_INGOT)), "Iron nuggets must divide exactly");
+        helper.assertTrue(profile(Items.GOLD_NUGGET).times(180).equals(profile(Items.GOLD_INGOT)), "Gold nuggets must divide exactly");
         ItemStack stack = new ItemStack(Items.COPPER_INGOT, 64);
-        helper.assertTrue(MaterialProfiles.require(stack).totalMicrograms() == 1_008_000_000_000L,
+        helper.assertTrue(MaterialProfiles.require(stack).totalMicrograms() == 20_160_000_000L,
                 "Profile lookup must be per item even when the stack holds 64");
         helper.assertTrue(!MaterialStackData.has(stack, MaterialComponents.COMPOSITION), "Vanilla storage keys must retain their components");
         helper.assertTrue(profile(Items.CLAY_BALL).times(4).equals(profile(Items.CLAY)), "Four clay balls must equal the clay block");
@@ -113,7 +113,9 @@ public final class MassGameTests {
                 "carbon", 378_000_000_000L, "silicon", 14_000_000_000L, "oxygen", 16_000_000_000L));
         MaterialComposition input = profile(Items.RAW_COPPER).times(4).plus(profile(Items.CHARCOAL));
         MaterialComposition emissions = new MaterialComposition(Map.of("carbon", 378_000_000_000L, "oxygen", 1_008_000_000_000L));
-        MaterialComposition output = profile(Items.COPPER_INGOT).times(4)
+        var recipe = (org.astratech.content.kiln.KilnRecipe) helper.getLevel().getRecipeManager()
+                .byKey(ResourceLocation.parse("astratech:copper_reduction")).orElseThrow();
+        MaterialComposition output = MaterialProfiles.require(recipe.result()).times(recipe.result().getCount())
                 .plus(MaterialProfiles.require(astratechItem("copper_slag"))).plus(emissions);
         helper.assertTrue(input.totalMicrograms() == 5_808_000_000_000L && input.equals(output),
                 "The full 5808 kg batch must balance per element, including ash and stored emissions");
@@ -438,9 +440,9 @@ public final class MassGameTests {
         }
         helper.assertTrue(displayedElements.equals(fullStack.elements()),
                 "Shift breakdown must equal the complete exact stack ledger");
-        assertDisplayedMass(helper, new ItemStack(Items.COPPER_INGOT), "tooltip.astratech.mass.tonnes", "1.008");
-        assertDisplayedMass(helper, new ItemStack(Items.IRON_INGOT), "tooltip.astratech.mass.kilograms", "873");
-        assertDisplayedMass(helper, new ItemStack(Items.GOLD_INGOT), "tooltip.astratech.mass.tonnes", "2.16");
+        assertDisplayedMass(helper, new ItemStack(Items.COPPER_INGOT), "tooltip.astratech.mass.kilograms", "20.16");
+        assertDisplayedMass(helper, new ItemStack(Items.IRON_INGOT), "tooltip.astratech.mass.kilograms", "17.7165");
+        assertDisplayedMass(helper, new ItemStack(Items.GOLD_INGOT), "tooltip.astratech.mass.kilograms", "43.47");
         List<Component> paper = new ItemStack(Items.PAPER)
                 .getTooltipLines(null, TooltipFlag.NORMAL);
         helper.assertTrue(countKey(paper, "tooltip.astratech.mass.unit") == 0
@@ -471,14 +473,14 @@ public final class MassGameTests {
 
     @GameTest(template = "empty")
     public static void vanillaMetalFormsShowConditionedDensityAndDerivedVolume(GameTestHelper helper) {
-        assertMetalPhysicalTooltip(helper, Items.COPPER_BLOCK, 9_072L, "1", false);
-        assertMetalPhysicalTooltip(helper, Items.COPPER_INGOT, 9_072L, "0.111111", true);
-        assertMetalPhysicalTooltip(helper, Items.IRON_BLOCK, 7_857L, "1", false);
-        assertMetalPhysicalTooltip(helper, Items.IRON_INGOT, 7_857L, "0.111111", true);
-        assertMetalPhysicalTooltip(helper, Items.IRON_NUGGET, 7_857L, "0.0123457", true);
-        assertMetalPhysicalTooltip(helper, Items.GOLD_BLOCK, 19_440L, "1", false);
-        assertMetalPhysicalTooltip(helper, Items.GOLD_INGOT, 19_440L, "0.111111", true);
-        assertMetalPhysicalTooltip(helper, Items.GOLD_NUGGET, 19_440L, "0.0123457", true);
+        assertMetalPhysicalTooltip(helper, Items.COPPER_BLOCK, 8_960L, "1", false);
+        assertMetalPhysicalTooltip(helper, Items.COPPER_INGOT, 8_960L, "2.25", false);
+        assertMetalPhysicalTooltip(helper, Items.IRON_BLOCK, 7_874L, "1", false);
+        assertMetalPhysicalTooltip(helper, Items.IRON_INGOT, 7_874L, "2.25", false);
+        assertMetalPhysicalTooltip(helper, Items.IRON_NUGGET, 7_874L, "12.5", false);
+        assertMetalPhysicalTooltip(helper, Items.GOLD_BLOCK, 19_320L, "1", false);
+        assertMetalPhysicalTooltip(helper, Items.GOLD_INGOT, 19_320L, "2.25", false);
+        assertMetalPhysicalTooltip(helper, Items.GOLD_NUGGET, 19_320L, "12.5", false);
 
         List<Component> unrelated = new ItemStack(Items.STONE)
                 .getTooltipLines(null, TooltipFlag.NORMAL);
@@ -486,7 +488,7 @@ public final class MassGameTests {
                         && countKey(unrelated, "tooltip.astratech.physical.density") == 0,
                 "Uncalibrated non-metal items must not receive guessed density or volume values");
         helper.assertTrue(MaterialPhysicalProperties.densityKgPerCubicMeter("copper",
-                                MaterialPhysicalProperties.STANDARD_REFERENCE).orElseThrow() == 9_072L
+                                MaterialPhysicalProperties.STANDARD_REFERENCE).orElseThrow() == 8_960L
                         && MaterialPhysicalProperties.densityKgPerCubicMeter("copper",
                                 new MaterialPhysicalProperties.ReferenceCondition(300_000, 200_000)).isEmpty(),
                 "Density lookup must use an exact temperature/pressure key and never silently extrapolate");
@@ -568,7 +570,8 @@ public final class MassGameTests {
             volumeValue = (Component) ((TranslatableContents) volumeValue.getContents()).getArgs()[0];
         }
         helper.assertTrue(volumeValue.getContents() instanceof TranslatableContents quantity
-                        && quantity.getKey().equals("tooltip.astratech.physical.cubic_meters")
+                        && quantity.getKey().equals("tooltip.astratech.physical." + (expectedVolume.equals("1") ? "cubic_meters"
+                                : expectedVolume.equals("2.25") ? "litres" : "cubic_centimetres"))
                         && quantity.getArgs()[0].equals(expectedVolume),
                 "Wrong derived volume for " + BuiltInRegistries.ITEM.getKey(item));
         Component densityLine = tooltip.stream().filter(line -> line.getContents() instanceof TranslatableContents translated

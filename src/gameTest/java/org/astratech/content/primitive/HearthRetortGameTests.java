@@ -653,6 +653,12 @@ public final class HearthRetortGameTests {
                     + " total_ug=" + sum(r.stock).totalMicrograms());
             h.setBlock(ENGINE.below(), Blocks.STONE);
             h.setBlock(ENGINE, LowPressureSteamEngineContent.ENGINE.get());
+            h.setBlock(ENGINE.south().below(), ModContent.KILN_BRICKS.get());
+            h.setBlock(ENGINE.south(2).below(), ModContent.KILN_BRICKS.get());
+            h.setBlock(ENGINE.south(), org.astratech.registry.MaterialBlocks.STEEL_STRUCTURE_BLOCK.get());
+            h.setBlock(ENGINE.south().above(), ModContent.KILN_BRICKS.get());
+            h.setBlock(ENGINE.south(2), Blocks.CAULDRON);
+            h.setBlock(ENGINE.south(2).above(), Blocks.AIR);
             r.engine = (SteamEngineBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(ENGINE));
         });
         r.at(2724, () -> {

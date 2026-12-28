@@ -93,6 +93,7 @@ public final class SteamExhaustGameTests {
                 hopper = TestStackData.getBlockEntity(h, HOPPER);
             } else h.setBlock(HOPPER, Blocks.STONE);
             h.setBlock(ENGINE, LowPressureSteamEngineContent.ENGINE.get().defaultBlockState().setValue(SteamEngineBlock.FACING, Direction.EAST));
+            org.astratech.gametest.TestStackData.buildSteamBoiler(h, ENGINE, Direction.EAST);
             h.setBlock(GENERATOR, NativePowerContent.MECHANICAL_GENERATOR.get().defaultBlockState().setValue(NativePowerBlock.FACING, Direction.EAST));
             h.setBlock(BUFFER, NativePowerContent.POWER_BUFFER.get().defaultBlockState().setValue(NativePowerBlock.FACING, Direction.EAST));
             engine = TestStackData.getBlockEntity(h, ENGINE);

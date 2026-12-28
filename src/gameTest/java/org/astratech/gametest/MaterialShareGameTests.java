@@ -44,16 +44,16 @@ public final class MaterialShareGameTests {
         var carbon = packetFrom(h, reduction, element("carbon"), 18_000_000_000L);
         var smelt = SteelProcess.prepare(sponge, carbon);
         var alloy = SteelMaterials.steelLot();
-        var offcut = packetFrom(h, smelt, alloy, 254_032_258_000L);
+        var offcut = packetFrom(h, smelt, alloy, 10_782_258_000L);
         checkShares(h, offcut, STEEL);
         var four = ImpurityMaterials.requireContents(offcut).times(4);
         var recast = SteelProcess.prepare(ImpurityMaterials.create(four), ItemStack.EMPTY);
         h.assertTrue(recast != null && recast.mode() == SteelProcess.Mode.RECASTING, "Missing recasting plan");
-        var tail = packetFrom(h, recast, alloy, 141_129_032_000L);
+        var tail = packetFrom(h, recast, alloy, 7_629_032_000L);
         var ingot = recast.products().stream().filter(s -> s.is(SteelContent.STEEL_INGOT.get()))
                 .findFirst().orElseThrow();
-        h.assertTrue(ingot.getCount() == 1 && MaterialProfiles.require(ingot).elements().equals(
-                Map.of("iron", 868_000_000_000L, "carbon", 7_000_000_000L)), "Wrong ingot assay");
+        h.assertTrue(ingot.getCount() == 2 && MaterialProfiles.require(ingot).elements().equals(
+                Map.of("iron", 17_608_000_000L, "carbon", 142_000_000L)), "Wrong ingot assay");
         h.assertTrue(MaterialProfiles.refiningLedger(ingot).orElseThrow()
                 .plus(ImpurityMaterials.requireContents(tail)).equals(four), "Lost recast material");
         checkShares(h, ingot, STEEL);
@@ -63,7 +63,7 @@ public final class MaterialShareGameTests {
         var bronze = Map.of("Cu", "90%", "Sn", "10%");
         checkShares(h, new ItemStack(TinBronzeContent.BRONZE_ROD_BLANK.get()), bronze);
         checkShares(h, new ItemStack(TinBronzeContent.BRONZE_ROD.get()), bronze);
-        System.out.println("MATERIAL_SHARE_STEEL_PASS Fe=99.2% C=0.8% ingot_ug=875000000000 tail_ug=141129032000 Cu=90% Sn=10%");
+        System.out.println("MATERIAL_SHARE_STEEL_PASS Fe=99.2% C=0.8% ingot_ug=17750000000 count=2 tail_ug=7629032000 Cu=90% Sn=10%");
         h.succeed();
     }
 

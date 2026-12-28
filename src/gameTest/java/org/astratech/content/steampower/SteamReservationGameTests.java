@@ -24,6 +24,7 @@ public final class SteamReservationGameTests {
     public static void resumeProportionalHeatingWithoutResamplingItsWater(GameTestHelper h) {
         var pos = new BlockPos(2, 2, 2);
         h.setBlock(pos, LowPressureSteamEngineContent.ENGINE.get());
+        org.astratech.gametest.TestStackData.buildSteamBoiler(h, pos, net.minecraft.core.Direction.NORTH);
         var engine = (SteamEngineBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(pos));
         var fuel = new ItemStack(Items.CHARCOAL);
         var dose = SteamEngineProcess.WATER_PER_CHARGE;

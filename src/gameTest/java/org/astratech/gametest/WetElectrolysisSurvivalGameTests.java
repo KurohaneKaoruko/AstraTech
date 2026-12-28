@@ -116,9 +116,11 @@ public final class WetElectrolysisSurvivalGameTests {
                 List.of(plate.copy(), wire.copy(), plate.copy(), plate.copy(), vessel, plate.copy(), wire.copy(), core, ItemStack.EMPTY));
         MaterialComposition terminal = MaterialProfiles.require(body);
         for (ItemStack returned : fabrication.retained) terminal = terminal.plus(read(returned).elementalComposition());
-        h.assertTrue(terminal.equals(fabrication.source) && MaterialProfiles.require(body).totalMicrograms() == 6_825_684_000_000L
+        // 7 ceramic units at 627 kg, 5 half-ingot iron plates, 2 eighth-ingot copper wires,
+        // and the separately manufactured 2.184 kg carbon anode.
+        h.assertTrue(terminal.equals(fabrication.source) && MaterialProfiles.require(body).totalMicrograms() == 4_440_515_250_000L
                         && !MaterialProfiles.isRefiningAllowed(body),
-                "All raw fabrication inputs equal the 6825.684 kg machine plus exact charcoal, forming-water and test-water returns");
+                "All raw fabrication inputs equal the 4440.51525 kg machine plus exact charcoal, forming-water and test-water returns");
         place(h, body);
         ElectrochemistryFixtures.gasLines(h, CELL, Direction.NORTH, Direction.SOUTH);
         ElectrochemistryMachineBlockEntity cell = org.astratech.gametest.TestStackData.getBlockEntity(h, CELL);

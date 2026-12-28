@@ -59,7 +59,7 @@ import static org.astratech.content.steampower.SteamEngineBlockEntity.*;
 public final class CompoundSteamGameTests {
     static final String BATCH = "compound_steam";
     static final BlockPos ENGINE = new BlockPos(2, 1, 2), GEN = ENGINE.east(), BANK = ENGINE.east(2), LOAD = BANK.south();
-    static final BlockPos HOPPER = ENGINE.below(), CHEST = HOPPER.west(), STOP = ENGINE.west(), VENT = ENGINE.south(2).above();
+    static final BlockPos HOPPER = ENGINE.below(), CHEST = HOPPER.east(), STOP = ENGINE.west().north(), VENT = ENGINE.south(2).above();
     static final long HEAT = 66_124_800L, WORK = 140_000L;
 
     static ItemStack packet(String phase, long mass) {
@@ -89,10 +89,11 @@ public final class CompoundSteamGameTests {
             fuel = read(new ItemStack(Items.CHARCOAL)).partition(2_176_000L * charges).portion();
             if (transport) {
                 h.setBlock(CHEST, Blocks.CHEST);
-                h.setBlock(HOPPER, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.WEST));
+                h.setBlock(HOPPER, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.EAST));
             }
             if (generatorFirst) generator();
             h.setBlock(ENGINE, LowPressureSteamEngineContent.ENGINE.get().defaultBlockState().setValue(SteamEngineBlock.FACING, Direction.EAST));
+            org.astratech.gametest.TestStackData.buildSteamBoiler(h, ENGINE, Direction.EAST);
             if (!generatorFirst) generator();
             h.setBlock(BANK, NativePowerContent.POWER_BUFFER.get().defaultBlockState().setValue(NativePowerBlock.FACING, Direction.SOUTH));
             generator = TestStackData.getBlockEntity(h, GEN);
