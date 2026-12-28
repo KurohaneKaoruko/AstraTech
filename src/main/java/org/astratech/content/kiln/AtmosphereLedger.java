@@ -11,7 +11,7 @@ public final class AtmosphereLedger extends SavedData {
     private MaterialComposition emitted = new MaterialComposition(java.util.Map.of());
 
     public static AtmosphereLedger get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(AtmosphereLedger::load, AtmosphereLedger::new,
+        return org.astratech.platform.forge.registry.LegacyPayloads.ledger(level, AtmosphereLedger::load, AtmosphereLedger::new,
                 "astratech_atmosphere");
     }
 

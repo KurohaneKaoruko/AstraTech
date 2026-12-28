@@ -742,6 +742,7 @@ public final class PotteryHearthEntity extends BlockEntity {
     }
 
     @Override public void load(CompoundTag tag) {
+        tag = org.astratech.platform.forge.registry.LegacyPayloads.read(tag);
         super.load(tag);
         slots.clear();
         ContainerHelper.loadAllItems(tag, slots);

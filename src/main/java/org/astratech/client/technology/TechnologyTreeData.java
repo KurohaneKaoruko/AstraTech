@@ -96,7 +96,7 @@ public final class TechnologyTreeData {
                 return unavailable("empty");
             }
             return new TechnologyTreeData(nodes, structures(root), string(root, "scope", ""),
-                    string(root, "dependencySemantics", ""), strings(root, "eraOrder"), "");
+                    string(root, "dependencySemantics", ""), strings(root, root.has("chapterOrder") ? "chapterOrder" : "eraOrder"), "");
         } catch (IOException | RuntimeException exception) {
             return unavailable("invalid");
         }
@@ -105,8 +105,8 @@ public final class TechnologyTreeData {
     private static TechnologyNode parseNode(JsonObject object, boolean english) {
         String id = string(object, "id", "");
         String name = firstString(object, id, "name", "Name", "名称");
-        String era = string(object, "era", "unknown");
-        // TechnologyNode's existing display-group slot carries the source era. It is never an unlock gate.
+        String era = string(object, "chapter", string(object, "era", "unknown"));
+        // TechnologyNode's existing display-group slot carries the source chapter or era. It is never an unlock gate.
         String englishName = string(object, "name_en", name);
         JsonObject details = english && object.has("en") && object.get("en").isJsonObject() ? object.getAsJsonObject("en") : object;
         return new TechnologyNode(id, english ? englishName : name, englishName,

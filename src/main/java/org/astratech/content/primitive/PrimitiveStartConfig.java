@@ -20,7 +20,7 @@ public final class PrimitiveStartConfig {
         ENABLED = builder.comment("Enable the primitive opening in AstraTech. Applies to all survival worlds; creative is exempt.",
                         "Disable when another mod supplies the opening progression. Existing items and machines are retained.",
                         "Restart the world/server after changing this setting. Pack presets belong in defaultconfigs/.")
-                .worldRestart().define("enabled", true);
+                .worldRestart().define("enabled", org.astratech.platform.forge.registry.LegacyPayloads::openingDefault);
         builder.pop();
         SPEC = builder.build();
     }

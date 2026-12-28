@@ -43,6 +43,7 @@ public final class KnappingCoreItem extends Item {
     // on deserialization, before a hopper or an inventory click can split it. All fragments share one claim.
     @Override public void verifyTagAfterLoad(CompoundTag tag) {
         super.verifyTagAfterLoad(tag);
+        org.astratech.platform.forge.registry.LegacyPayloads.knapping(tag);
         if (tag.size() == 1 && validStrokes(tag)) tag.putUUID(LEGACY, UUID.randomUUID());
     }
 
@@ -161,7 +162,7 @@ public final class KnappingCoreItem extends Item {
         private final CompoundTag used;
         private LegacyClaims(CompoundTag used) { this.used = used; }
         static LegacyClaims get(ServerLevel level) {
-            return level.getServer().overworld().getDataStorage().computeIfAbsent(LegacyClaims::load,
+            return org.astratech.platform.forge.registry.LegacyPayloads.ledger(level.getServer().overworld(), LegacyClaims::load,
                     () -> new LegacyClaims(new CompoundTag()), "astratech_knapping_legacy");
         }
         static LegacyClaims load(CompoundTag tag) { return new LegacyClaims(tag.getCompound("Redeemed").copy()); }

@@ -102,7 +102,20 @@ public final class TechnologyTreeScreen extends Screen {
         graphics.fill(0, 0, width, bottom, 0xFF171B1D);
         graphics.fill(0, bottom - 1, width, bottom, 0xFF5A4938);
         graphics.drawString(font, clip(title.getString(), Math.max(0, width - 180)), 14, 9, TEXT, false);
-        if (height >= 260) graphics.drawString(font, clip(text("subtitle").getString(), width - 28), 14, 30, MUTED, false);
+
+        if (height >= 260 && orderedEras.size() == 4) {
+            int slot = (width - 24) / 4;
+            for (int i = 0; i < 4; i++) {
+                int x = 12 + i * slot;
+                boolean selected = eraFilterIndex == i;
+                graphics.fill(x, 28, x + slot - 3, 46, selected ? 0xFF57402F : 0xFF283138);
+                graphics.fill(x, 44, x + slot - 3, 46, selected ? COPPER : 0xFF46555C);
+                String label = (i + 1) + "  " + text("route." + orderedEras.get(i)).getString();
+                graphics.drawCenteredString(font, clip(label, slot - 7), x + (slot - 3) / 2, 32, selected ? COPPER : TEXT);
+            }
+        } else if (height >= 260) {
+            graphics.drawString(font, clip(text("subtitle").getString(), width - 28), 14, 30, MUTED, false);
+        }
         int referenceX = width - 112;
         graphics.fill(referenceX, 7, referenceX + 76, 26, 0xFF303638);
         graphics.drawString(font, clip(Component.translatable("gui.astratech.element_reference.open").getString(), 66),
@@ -869,6 +882,16 @@ public final class TechnologyTreeScreen extends Screen {
         }
         if (!data.isAvailable()) {
             return true;
+        }
+        if (height >= 260 && orderedEras.size() == 4) {
+            int slot = (width - 24) / 4;
+            for (int i = 0; i < 4; i++) {
+                if (!contains(12 + i * slot, 28, slot - 3, 18, mouseX, mouseY)) continue;
+                eraFilterIndex = eraFilterIndex == i ? -1 : i;
+                branchIndex = branchScroll = graphScrollX = graphScrollY = 0;
+                selectFirstVisibleNode();
+                return true;
+            }
         }
         if (lastBranchPanel != null && contains(lastBranchPanel.x(), lastBranchPanel.y(),
                 lastBranchPanel.width(), lastBranchPanel.height(), mouseX, mouseY)

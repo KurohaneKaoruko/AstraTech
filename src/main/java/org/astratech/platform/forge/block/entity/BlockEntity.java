@@ -19,6 +19,7 @@ public abstract class BlockEntity extends net.minecraft.world.level.block.entity
 
     @Override
     public final void load(CompoundTag tag) {
+        tag = org.astratech.platform.forge.registry.LegacyPayloads.read(tag);
         super.load(tag);
         loadAdditional(tag, level == null ? RegistryAccess.EMPTY : level.registryAccess());
     }
@@ -31,7 +32,7 @@ public abstract class BlockEntity extends net.minecraft.world.level.block.entity
 
     /** Test and migration bridge for callers that need to exercise only the custom payload. */
     public final void loadCustomOnly(CompoundTag tag, RegistryAccess registries) {
-        loadAdditional(tag, registries == null ? RegistryAccess.EMPTY : registries);
+        loadAdditional(org.astratech.platform.forge.registry.LegacyPayloads.read(tag), registries == null ? RegistryAccess.EMPTY : registries);
     }
 
     /** Registry-aware overload retained for the cross-version test surface. */

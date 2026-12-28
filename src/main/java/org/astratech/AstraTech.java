@@ -78,5 +78,7 @@ public final class AstraTech {
         org.astratech.content.primitive.PrimitiveStartContent.register(modBus);
         org.astratech.content.precision.PrecisionContent.register(modBus);
         org.astratech.content.orbital.OrbitalContent.register(modBus);
+        modBus.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST,
+                org.astratech.platform.forge.registry.LegacyRegistryAliases::registerAliases);
     }
 }

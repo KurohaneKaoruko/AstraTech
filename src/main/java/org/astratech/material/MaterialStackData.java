@@ -13,12 +13,12 @@ public final class MaterialStackData {
     }
 
     public static <T> boolean has(ItemStack stack, MaterialComponentKey<T> key) {
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = org.astratech.platform.forge.registry.LegacyPayloads.stackTag(stack);
         return tag != null && tag.contains(key.name());
     }
 
     public static <T> T get(ItemStack stack, MaterialComponentKey<T> key) {
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = org.astratech.platform.forge.registry.LegacyPayloads.stackTag(stack);
         if (tag == null || !tag.contains(key.name())) {
             return null;
         }
@@ -26,6 +26,7 @@ public final class MaterialStackData {
     }
 
     public static <T> void set(ItemStack stack, MaterialComponentKey<T> key, T value) {
+        org.astratech.platform.forge.registry.LegacyPayloads.upgrade(stack);
         if (value == null) {
             remove(stack, key);
             return;
@@ -36,7 +37,8 @@ public final class MaterialStackData {
     }
 
     public static <T> void remove(ItemStack stack, MaterialComponentKey<T> key) {
-        CompoundTag tag = stack.getTag();
+        org.astratech.platform.forge.registry.LegacyPayloads.upgrade(stack);
+        CompoundTag tag = org.astratech.platform.forge.registry.LegacyPayloads.stackTag(stack);
         if (tag == null) {
             return;
         }
@@ -45,18 +47,19 @@ public final class MaterialStackData {
     }
 
     public static boolean hasCustomData(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = org.astratech.platform.forge.registry.LegacyPayloads.stackTag(stack);
         return tag != null && tag.contains(CUSTOM_DATA, 10);
     }
 
     public static CompoundTag customData(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = org.astratech.platform.forge.registry.LegacyPayloads.stackTag(stack);
         return tag == null || !tag.contains(CUSTOM_DATA, 10) ? null : tag.getCompound(CUSTOM_DATA).copy();
     }
 
     public static void setCustomData(ItemStack stack, CompoundTag data) {
+        org.astratech.platform.forge.registry.LegacyPayloads.upgrade(stack);
         if (data == null) {
-            CompoundTag tag = stack.getTag();
+            CompoundTag tag = org.astratech.platform.forge.registry.LegacyPayloads.stackTag(stack);
             if (tag != null) {
                 tag.remove(CUSTOM_DATA);
                 clearIfEmpty(stack, tag);
@@ -67,7 +70,7 @@ public final class MaterialStackData {
     }
 
     public static int materialEntryCount(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = org.astratech.platform.forge.registry.LegacyPayloads.stackTag(stack);
         if (tag == null) {
             return 0;
         }
@@ -83,7 +86,7 @@ public final class MaterialStackData {
     }
 
     public static boolean hasOnly(ItemStack stack, MaterialComponentKey<?>... allowed) {
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = org.astratech.platform.forge.registry.LegacyPayloads.stackTag(stack);
         if (tag == null) {
             return true;
         }
@@ -103,7 +106,7 @@ public final class MaterialStackData {
     }
 
     public static String describe(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = org.astratech.platform.forge.registry.LegacyPayloads.stackTag(stack);
         return tag == null ? "{}" : tag.toString();
     }
 

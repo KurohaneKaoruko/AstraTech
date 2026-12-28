@@ -60,7 +60,7 @@ public final class OrbitalLedger extends SavedData {
 
     public static OrbitalLedger get(ServerLevel level) {
         if (!supported(level)) return new OrbitalLedger(false);
-        var ledger = level.getDataStorage().computeIfAbsent(OrbitalLedger::load, OrbitalLedger::new, DATA_NAME);
+        var ledger = org.astratech.platform.forge.registry.LegacyPayloads.ledger(level, OrbitalLedger::load, OrbitalLedger::new, DATA_NAME);
         ledger.owner = level;
         return ledger;
     }

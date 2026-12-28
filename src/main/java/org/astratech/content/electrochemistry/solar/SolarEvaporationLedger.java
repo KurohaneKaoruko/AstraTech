@@ -21,7 +21,7 @@ public final class SolarEvaporationLedger extends SavedData {
     public SolarEvaporationLedger() { }
 
     public static SolarEvaporationLedger get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(SolarEvaporationLedger::load, SolarEvaporationLedger::new,
+        return org.astratech.platform.forge.registry.LegacyPayloads.ledger(level, SolarEvaporationLedger::load, SolarEvaporationLedger::new,
                 DATA_NAME);
     }
 

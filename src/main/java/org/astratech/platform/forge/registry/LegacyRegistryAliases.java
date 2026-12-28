@@ -1,43 +1,58 @@
 package org.astratech.platform.forge.registry;
 
 import java.util.Map;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
-import net.minecraftforge.registries.MissingMappingsEvent;
 import net.minecraftforge.registries.ForgeRegistry;
+import net.minecraftforge.registries.IForgeRegistry;
+import net.minecraftforge.registries.MissingMappingsEvent;
 import net.minecraftforge.registries.RegisterEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.registries.RegistryManager;
+import org.astratech.AstraTech;
 
-/** Preserves old sample IDs by remapping retired vanilla-metal duplicates to their canonical items. */
-@EventBusSubscriber(modid = "astratech", bus = EventBusSubscriber.Bus.MOD)
+/** Old save references are readers only. The registries contain one object under its current name. */
 public final class LegacyRegistryAliases {
-    private static final Map<ResourceLocation, Item> ITEM_ALIASES = Map.of(
-            new ResourceLocation("astratech", "iron_sample"), Items.IRON_INGOT,
-            new ResourceLocation("astratech", "copper_sample"), Items.COPPER_INGOT,
-            new ResourceLocation("astratech", "gold_sample"), Items.GOLD_INGOT);
+    private static final String OLD = "infinitetech";
+    private static final Map<String, String> INGOTS = Map.of("iron_sample", "iron_ingot",
+            "copper_sample", "copper_ingot", "gold_sample", "gold_ingot");
 
-    private LegacyRegistryAliases() {
-    }
+    private LegacyRegistryAliases() { }
 
-    /** Registry aliases also cover stacks read without an old world's missing-mapping snapshot. */
-    @SubscribeEvent
+    /** Run at LOWEST after the deferred registry entries have been installed. */
     public static void registerAliases(RegisterEvent event) {
-        if (!Registries.ITEM.equals(event.getRegistryKey())) return;
-        if (!(event.getForgeRegistry() instanceof ForgeRegistry<?> registry)) {
-            throw new IllegalStateException("Item aliases require the Forge item registry");
+        if (!(event.getForgeRegistry() instanceof ForgeRegistry<?> registry)) return;
+        for (ResourceLocation id : registry.getKeys()) {
+            if (!AstraTech.MOD_ID.equals(id.getNamespace())) continue;
+            ResourceLocation legacy = new ResourceLocation(OLD, id.getPath());
+            if (!registry.containsKey(legacy)) registry.addAlias(legacy, id);
         }
-        ITEM_ALIASES.forEach((legacy, item) -> registry.addAlias(legacy, BuiltInRegistries.ITEM.getKey(item)));
+        if (!event.getRegistryKey().equals(Registries.ITEM)) return;
+        INGOTS.forEach((sample, ingot) -> {
+            var vanilla = new ResourceLocation("minecraft", ingot);
+            registry.addAlias(new ResourceLocation(OLD, sample), vanilla);
+            registry.addAlias(new ResourceLocation(AstraTech.MOD_ID, sample), vanilla);
+        });
     }
 
     public static void missingMappings(MissingMappingsEvent event) {
-        if (!Registries.ITEM.equals(event.getKey())) return;
-        for (MissingMappingsEvent.Mapping<Item> mapping : event.getAllMappings(Registries.ITEM)) {
-            Item replacement = ITEM_ALIASES.get(mapping.getKey());
-            if (replacement != null) mapping.remap(replacement);
+        remap(event, event.getRegistry());
+    }
+
+    private static <T> void remap(MissingMappingsEvent event, IForgeRegistry<T> staging) {
+        IForgeRegistry<T> live = RegistryManager.ACTIVE.getRegistry(staging.getRegistryKey());
+        if (live == null) return;
+        for (var mapping : event.getAllMappings(staging.getRegistryKey())) {
+            ResourceLocation key = mapping.getKey();
+            boolean old = OLD.equals(key.getNamespace());
+            if (!old && !AstraTech.MOD_ID.equals(key.getNamespace())) continue;
+            ResourceLocation target;
+            if (event.getKey().equals(Registries.ITEM) && INGOTS.containsKey(key.getPath())) {
+                target = new ResourceLocation("minecraft", INGOTS.get(key.getPath()));
+            } else if (old) {
+                target = new ResourceLocation(AstraTech.MOD_ID, key.getPath());
+            } else continue;
+            // getValue() by itself can silently yield a registry's default (air).
+            if (live.getKeys().contains(target)) mapping.remap(live.getValue(target));
         }
     }
 }
