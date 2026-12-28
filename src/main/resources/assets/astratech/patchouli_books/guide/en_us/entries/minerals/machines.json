@@ -76,7 +76,42 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Build a 3×3×3 cube.$(br)Base front centre$(br)holds the furnace,$(br)facing out. Leave$(br)the core empty.$(br)Top centre holds$(br)the gas hood. Fill$(br)the rest with kiln$(br)lining bricks.$(br2)Supply 32 FE/tick."
+      "text": "Start at 3×3×3.$(br)Fit the furnace at$(br)the front of the base.$(br)Start one block back$(br)and one up. Join 1–9$(br)air blocks on that$(br)level. Turns are fine.$(br)Seal all sides and$(br)corners with kiln$(br)lining bricks. Fit one$(br)hood over any cell.$(br)Supply 32 FE/t.$(br)Repair to resume."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Bent chamber",
+      "multiblock": {
+        "pattern": [
+          [
+            "BBB  ",
+            "BBBBB",
+            "BBBBB",
+            "BBBHB",
+            "  BBB"
+          ],
+          [
+            "BBB  ",
+            "B BBB",
+            "B   B",
+            "BBB B",
+            "  BBB"
+          ],
+          [
+            "BBB  ",
+            "0BBBB",
+            "BBBBB",
+            "BBBBB",
+            "  BBB"
+          ]
+        ],
+        "mapping": {
+          "B": "astratech:kiln_bricks",
+          "H": "astratech:lime_kiln_gas_hood",
+          "0": "astratech:malachite_calciner_controller[facing=north]"
+        }
+      },
+      "enable_visualize": true
     },
     {
       "type": "patchouli:text",

@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#filter_housing",
+    "filter_housing": "astratech:block/filter_housing",
+    "joint_rail": "astratech:block/joint_rail",
+    "joint_screen": "astratech:block/joint_screen",
+    "joint_trim": "astratech:block/joint_trim"
+  },
+  "elements": [
+    {"from": [5, 5, 2.5], "to": [11, 11, 3], "faces": {"north": {"texture": "#joint_screen", "uv": [0, 0, 6, 6]}}},
+    {"from": [4.25, 4.5, 2.25], "to": [5.0, 11.5, 3], "faces": {"north": {"texture": "#joint_rail", "uv": [6, 8, 8, 15]}, "east": {"texture": "#joint_rail", "uv": [6, 8, 8, 15]}, "west": {"texture": "#joint_rail", "uv": [6, 8, 8, 15]}, "up": {"texture": "#joint_rail", "uv": [7, 2, 8, 3]}, "down": {"texture": "#joint_rail", "uv": [7, 2, 8, 3]}}},
+    {"from": [11, 4.5, 2.25], "to": [11.75, 11.5, 3], "faces": {"north": {"texture": "#joint_rail", "uv": [6, 8, 8, 15]}, "east": {"texture": "#joint_rail", "uv": [6, 8, 8, 15]}, "west": {"texture": "#joint_rail", "uv": [6, 8, 8, 15]}, "up": {"texture": "#joint_rail", "uv": [7, 2, 8, 3]}, "down": {"texture": "#joint_rail", "uv": [7, 2, 8, 3]}}},
+    {"from": [5, 4.5, 2.25], "to": [11, 5.0, 3], "faces": {"north": {"texture": "#joint_trim", "uv": [5, 9, 11, 10]}, "up": {"texture": "#joint_trim", "uv": [5, 9, 11, 10]}, "down": {"texture": "#joint_trim", "uv": [5, 9, 11, 10]}}},
+    {"from": [5, 11, 2.25], "to": [11, 11.5, 3], "faces": {"north": {"texture": "#joint_trim", "uv": [5, 9, 11, 10]}, "up": {"texture": "#joint_trim", "uv": [5, 9, 11, 10]}, "down": {"texture": "#joint_trim", "uv": [5, 9, 11, 10]}}}
+  ]
+}

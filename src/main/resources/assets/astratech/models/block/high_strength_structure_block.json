@@ -1,4 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": { "all": "astratech:block/high_strength_structure_block" }
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "astratech:block/high_strength_structure_block",
+    "end": "astratech:block/high_strength_structure_block_end"
+  }
 }

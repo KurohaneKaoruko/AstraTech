@@ -147,21 +147,32 @@ public final class ElectrochemistryProcess {
 
     /** Stops at Na2CO3. An actual older lime-kiln canonical CO2 packet is also a supported CO2 feed. */
     public static Plan absorbCarbonDioxide(ItemStack liquor, ItemStack carbonDioxide) {
-        Dose liquorDose = takeSolution(liquor, ElectrochemistryMaterials.CELL_LIQUOR, cellLiquorContents());
         Dose gasDose = carbonDioxide != null && MaterialStackData.hasCustomData(carbonDioxide)
                 ? takeGas(carbonDioxide, GasBatchPackets.Species.CARBON_DIOXIDE, 44_000L)
                 : takePure(carbonDioxide, MaterialCatalog.CARBON_DIOXIDE, 44_000L);
+        Carbonation reaction = carbonate(liquor, gasDose.consumed());
+        return finish(Stage.ABSORB_CARBON_DIOXIDE, List.of(liquor, carbonDioxide),
+                List.of(Port.CARBONATED_CELL_LIQUOR), List.of(reaction.solution()),
+                List.of(reaction.remainder(), gasDose.remainder()), 0);
+    }
+
+    record Carbonation(ItemStack solution, ItemStack remainder) { }
+
+    /** The gas inlet owns its own assay. Share only the liquid reaction with the flue contactor. */
+    static Carbonation carbonate(ItemStack liquor, MaterialLedger reactedGas) {
+        if (reactedGas.amountsMicrograms().keySet().stream().anyMatch(lot -> !lot.identity().equals(MaterialCatalog.CARBON_DIOXIDE))) {
+            throw new IllegalArgumentException("Only carbon dioxide reacts in the carbonate step");
+        }
+        Dose liquorDose = takeSolution(liquor, ElectrochemistryMaterials.CELL_LIQUOR, cellLiquorContents());
         MaterialLedger actualLiquor = solutionContents(liquorDose.consumed(), ElectrochemistryMaterials.CELL_LIQUOR);
         requireReactionDose(only(actualLiquor, ElectrochemistryMaterials.SODIUM_HYDROXIDE),
                 ElectrochemistryMaterials.SODIUM_HYDROXIDE, 80_000L);
-        requireReactionDose(gasDose.consumed(), MaterialCatalog.CARBON_DIOXIDE, 44_000L);
+        requireReactionDose(reactedGas, MaterialCatalog.CARBON_DIOXIDE, 44_000L);
         MaterialLedger liquid = compound(ElectrochemistryMaterials.SODIUM_CARBONATE, 106_000L)
                 .plus(only(actualLiquor, MaterialCatalog.SODIUM_CHLORIDE))
                 .plus(only(actualLiquor, MaterialCatalog.WATER)).plus(compound(MaterialCatalog.WATER, 18_000L));
         ItemStack solution = packet(ElectrochemistryMaterials.solution(ElectrochemistryMaterials.CARBONATED_CELL_LIQUOR, liquid));
-        return finish(Stage.ABSORB_CARBON_DIOXIDE, List.of(liquor, carbonDioxide),
-                List.of(Port.CARBONATED_CELL_LIQUOR), List.of(solution),
-                List.of(liquorDose.remainder(), gasDose.remainder()), 0);
+        return new Carbonation(solution, liquorDose.remainder());
     }
 
     public static MaterialLedger calciumLiquorContents() {

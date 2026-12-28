@@ -3,9 +3,11 @@ package org.astratech.content.standardization;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.BlockItem;
+import org.astratech.platform.forge.block.ItemInteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.BlockGetter;
@@ -25,6 +27,16 @@ public final class PortioningHeadBlock extends org.astratech.platform.forge.bloc
     public PortioningHeadBlock(Properties properties) { super(properties); }
 
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return SHAPE; }
+    @Override protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level world, BlockPos pos,
+            Player player, InteractionHand hand, BlockHitResult hit) {
+        if (held.getItem() instanceof BlockItem) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        if (!world.isClientSide) {
+            if (world.getBlockEntity(pos.below()) instanceof ProcessScaleEntity scale) scale.select(player, held);
+            else player.displayClientMessage(Component.translatable("tooltip.astratech.scale.head"), true);
+        }
+        return ItemInteractionResult.sidedSuccess(world.isClientSide);
+    }
+
     @Override protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (!world.isClientSide) {
             if (world.getBlockEntity(pos.below()) instanceof ProcessScaleEntity scale) scale.select(player);
@@ -35,6 +47,8 @@ public final class PortioningHeadBlock extends org.astratech.platform.forge.bloc
 
     @Override public void appendHoverText(ItemStack stack, net.minecraft.world.level.BlockGetter context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("tooltip.astratech.scale.head"));
+        tooltip.add(Component.translatable("tooltip.astratech.scale.reverse"));
+        tooltip.add(Component.translatable("tooltip.astratech.scale.sample"));
         tooltip.add(Component.translatable("tooltip.astratech.scale.shaft"));
         tooltip.add(Component.translatable("tooltip.astratech.scale.outlets"));
     }

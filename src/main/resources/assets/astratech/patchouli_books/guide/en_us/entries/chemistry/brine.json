@@ -5,6 +5,14 @@
   "pages": [
     {
       "type": "patchouli:text",
+      "text": "Brine works$(br2)Fit a side filter directly or via 1–2 manifolds.$(br2)Cell. Run 1–3 level manifolds from each of two sides. Keep lines apart. Leave air above both ends.$(br2)Collect below."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Routing$(br2)Keep runs level. Turn corners without joining pipes. Each outlet has a bright rim.$(br2)Rebuild a broken line to continue. A hopper below collects products."
+    },
+    {
+      "type": "patchouli:text",
       "text": "Mineral lining$(br2)Crush and sort bauxite for gibbsite, then calcine for alumina. Keep all water and tailings.$(br2)Select Lining quartz and Lining alumina on the process scale: 525 kg quartz and 102 kg alumina per lining mix."
     },
     {
@@ -73,7 +81,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Two branches$(br2)Feed acid and calcite$(br)to the reactor. Keep$(br)the calcium chloride$(br)solution. Send the CO₂$(br) and cell liquor to the$(br) carbonator. Neither$(br)needs power."
+      "text": "Digestion$(br2)Feed acid and calcite to the reactor. Keep the calcium chloride solution.$(br2)Feed pure CO₂ and cell liquor to the carbonator. Digestion and the pure gas route need no power."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Steam exhaust$(br2)Run 1–3 manifolds sideways from the tower head. End in a filter housing with air above it.$(br2)Feed cell liquor and exhaust. Pay 120 FE per pass. Reuse gas until only nitrogen remains."
     },
     {
       "type": "patchouli:text",

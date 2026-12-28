@@ -3,6 +3,8 @@
   "values": [
     "astratech:hand_drive",
     "astratech:hematite_ore",
+    "astratech:quartz_ore",
+    "astratech:halite_ore",
     "astratech:native_shaft",
     "astratech:electric_motor",
     "astratech:mechanical_generator",

@@ -1,1 +1,60 @@
-{"parent":"minecraft:block/cube_all","textures":{"all":"astratech:block/chemical_manifold"}}
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#chemical_manifold",
+    "chemical_manifold": "astratech:block/chemical_manifold",
+    "joint_lock": "astratech:block/joint_lock",
+    "joint_rail": "astratech:block/joint_rail",
+    "joint_seal": "astratech:block/joint_seal",
+    "joint_sieve": "astratech:block/joint_sieve",
+    "joint_trim": "astratech:block/joint_trim",
+    "wetshop_boss": "astratech:block/wetshop_boss",
+    "wetshop_enamel": "astratech:block/wetshop_enamel",
+    "wetshop_iron": "astratech:block/wetshop_iron",
+    "wetshop_porcelain": "astratech:block/wetshop_porcelain"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        222,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.77,
+        0.77,
+        0.77
+      ]
+    }
+  },
+  "elements": [
+    {"from": [4, 0, 4], "to": [5.5, 0.75, 12], "faces": {"north": {"texture": "#joint_rail", "uv": [7, 2, 9, 3]}, "east": {"texture": "#joint_rail", "uv": [4, 2, 12, 3]}, "south": {"texture": "#joint_rail", "uv": [7, 2, 9, 3]}, "west": {"texture": "#joint_rail", "uv": [4, 2, 12, 3]}, "up": {"texture": "#wetshop_boss", "uv": [6, 3, 8, 11]}, "down": {"texture": "#joint_rail", "uv": [5, 8, 8, 16], "cullface": "down"}}},
+    {"from": [4.125, 0.75, 4.5], "to": [5.375, 4, 11.5], "faces": {"north": {"texture": "#wetshop_iron", "uv": [6, 8, 8, 11]}, "east": {"texture": "#joint_rail", "uv": [4, 2, 11, 5]}, "south": {"texture": "#wetshop_iron", "uv": [6, 8, 8, 11]}, "west": {"texture": "#joint_rail", "uv": [4, 2, 11, 5]}}},
+    {"from": [10.5, 0, 4], "to": [12.0, 0.75, 12], "faces": {"north": {"texture": "#joint_rail", "uv": [7, 2, 9, 3]}, "east": {"texture": "#joint_rail", "uv": [4, 2, 12, 3]}, "south": {"texture": "#joint_rail", "uv": [7, 2, 9, 3]}, "west": {"texture": "#joint_rail", "uv": [4, 2, 12, 3]}, "up": {"texture": "#wetshop_boss", "uv": [6, 3, 8, 11]}, "down": {"texture": "#joint_rail", "uv": [5, 8, 8, 16], "cullface": "down"}}},
+    {"from": [10.625, 0.75, 4.5], "to": [11.875, 4, 11.5], "faces": {"north": {"texture": "#wetshop_iron", "uv": [6, 8, 8, 11]}, "east": {"texture": "#joint_rail", "uv": [4, 2, 11, 5]}, "south": {"texture": "#wetshop_iron", "uv": [6, 8, 8, 11]}, "west": {"texture": "#joint_rail", "uv": [4, 2, 11, 5]}}},
+    {"from": [3.5, 4, 3.5], "to": [12.5, 5, 12.5], "faces": {"north": {"texture": "#joint_rail", "uv": [3, 2, 12, 3]}, "east": {"texture": "#joint_rail", "uv": [3, 2, 12, 3]}, "south": {"texture": "#joint_rail", "uv": [3, 2, 12, 3]}, "west": {"texture": "#joint_rail", "uv": [3, 2, 12, 3]}, "up": {"texture": "#wetshop_enamel", "uv": [3, 3, 12, 12]}, "down": {"texture": "#joint_seal", "uv": [0, 0, 6, 6]}}},
+    {"from": [4, 5, 4], "to": [12, 11, 12], "faces": {"north": {"texture": "#chemical_manifold", "uv": [0, 0, 8, 6]}, "east": {"texture": "#chemical_manifold", "uv": [0, 0, 8, 6]}, "south": {"texture": "#chemical_manifold", "uv": [0, 0, 8, 6]}, "west": {"texture": "#chemical_manifold", "uv": [0, 0, 8, 6]}}},
+    {"from": [3, 5, 3], "to": [4, 11, 4], "faces": {"north": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "east": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "south": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "west": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "up": {"texture": "#joint_rail", "uv": [7, 2, 8, 3]}, "down": {"texture": "#joint_rail", "uv": [7, 2, 8, 3]}}},
+    {"from": [3, 5, 12], "to": [4, 11, 13], "faces": {"north": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "east": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "south": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "west": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "up": {"texture": "#joint_rail", "uv": [7, 2, 8, 3]}, "down": {"texture": "#joint_rail", "uv": [7, 2, 8, 3]}}},
+    {"from": [12, 5, 3], "to": [13, 11, 4], "faces": {"north": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "east": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "south": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "west": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "up": {"texture": "#joint_rail", "uv": [7, 2, 8, 3]}, "down": {"texture": "#joint_rail", "uv": [7, 2, 8, 3]}}},
+    {"from": [12, 5, 12], "to": [13, 11, 13], "faces": {"north": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "east": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "south": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "west": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "up": {"texture": "#joint_rail", "uv": [7, 2, 8, 3]}, "down": {"texture": "#joint_rail", "uv": [7, 2, 8, 3]}}},
+    {"from": [3.5, 11, 3.5], "to": [12.5, 12, 12.5], "faces": {"north": {"texture": "#joint_rail", "uv": [3, 2, 12, 3]}, "east": {"texture": "#joint_rail", "uv": [3, 2, 12, 3]}, "south": {"texture": "#joint_rail", "uv": [3, 2, 12, 3]}, "west": {"texture": "#joint_rail", "uv": [3, 2, 12, 3]}, "up": {"texture": "#wetshop_enamel", "uv": [3, 3, 12, 12]}, "down": {"texture": "#wetshop_enamel", "uv": [3, 3, 12, 12]}}},
+    {"from": [5.5, 5.5, 3.5], "to": [10.5, 10.5, 4], "faces": {"north": {"texture": "#wetshop_enamel", "uv": [5, 5, 10, 10]}, "east": {"texture": "#wetshop_iron", "uv": [6, 8, 8, 13]}, "west": {"texture": "#wetshop_iron", "uv": [6, 8, 8, 13]}, "up": {"texture": "#wetshop_iron", "uv": [5, 2, 10, 3]}, "down": {"texture": "#wetshop_iron", "uv": [5, 2, 10, 3]}}},
+    {"from": [6, 6, 3], "to": [10, 10, 3.5], "faces": {"north": {"texture": "#joint_lock", "uv": [0, 0, 5, 5]}, "east": {"texture": "#joint_trim", "uv": [7, 9, 8, 13]}, "west": {"texture": "#joint_trim", "uv": [7, 9, 8, 13]}, "up": {"texture": "#joint_trim", "uv": [6, 9, 10, 10]}, "down": {"texture": "#joint_trim", "uv": [6, 9, 10, 10]}}},
+    {"from": [12, 5.25, 5.25], "to": [12.5, 10.75, 10.75], "faces": {"east": {"texture": "#joint_seal", "uv": [0, 0, 6, 6]}, "south": {"texture": "#wetshop_iron", "uv": [6, 8, 8, 14]}, "north": {"texture": "#wetshop_iron", "uv": [6, 8, 8, 14]}, "up": {"texture": "#wetshop_iron", "uv": [5, 2, 11, 3], "rotation": 90}, "down": {"texture": "#wetshop_iron", "uv": [5, 2, 11, 3], "rotation": 270}}},
+    {"from": [12.5, 6, 6], "to": [15.25, 10, 10], "faces": {"south": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 12]}, "north": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 12]}, "up": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 11], "rotation": 90}, "down": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 11], "rotation": 270}}},
+    {"from": [15.25, 5, 5], "to": [16, 11, 11], "faces": {"east": {"texture": "#joint_seal", "uv": [0, 0, 6, 6], "cullface": "east"}, "south": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "west": {"texture": "#joint_seal", "uv": [0, 0, 6, 6]}, "north": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "up": {"texture": "#joint_rail", "uv": [5, 2, 11, 3], "rotation": 90}, "down": {"texture": "#joint_rail", "uv": [5, 2, 11, 3], "rotation": 270}}},
+    {"from": [5.5, 5.5, 12], "to": [10.5, 10.5, 12.5], "faces": {"south": {"texture": "#wetshop_enamel", "uv": [5, 5, 10, 10]}, "west": {"texture": "#wetshop_iron", "uv": [6, 8, 8, 13]}, "east": {"texture": "#wetshop_iron", "uv": [6, 8, 8, 13]}, "up": {"texture": "#wetshop_iron", "uv": [5, 2, 10, 3], "rotation": 180}, "down": {"texture": "#wetshop_iron", "uv": [5, 2, 10, 3], "rotation": 180}}},
+    {"from": [6, 6, 12.5], "to": [10, 10, 13], "faces": {"south": {"texture": "#joint_lock", "uv": [0, 0, 5, 5]}, "west": {"texture": "#joint_trim", "uv": [7, 9, 8, 13]}, "east": {"texture": "#joint_trim", "uv": [7, 9, 8, 13]}, "up": {"texture": "#joint_trim", "uv": [6, 9, 10, 10], "rotation": 180}, "down": {"texture": "#joint_trim", "uv": [6, 9, 10, 10], "rotation": 180}}},
+    {"from": [3.5, 5.25, 5.25], "to": [4, 10.75, 10.75], "faces": {"west": {"texture": "#joint_seal", "uv": [0, 0, 6, 6]}, "north": {"texture": "#wetshop_iron", "uv": [6, 8, 8, 14]}, "south": {"texture": "#wetshop_iron", "uv": [6, 8, 8, 14]}, "up": {"texture": "#wetshop_iron", "uv": [5, 2, 11, 3], "rotation": 270}, "down": {"texture": "#wetshop_iron", "uv": [5, 2, 11, 3], "rotation": 90}}},
+    {"from": [0.75, 6, 6], "to": [3.5, 10, 10], "faces": {"north": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 12]}, "south": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 12]}, "up": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 11], "rotation": 270}, "down": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 11], "rotation": 90}}},
+    {"from": [0, 5, 5], "to": [0.75, 11, 11], "faces": {"west": {"texture": "#joint_seal", "uv": [0, 0, 6, 6], "cullface": "west"}, "north": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "east": {"texture": "#joint_seal", "uv": [0, 0, 6, 6]}, "south": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "up": {"texture": "#joint_rail", "uv": [5, 2, 11, 3], "rotation": 270}, "down": {"texture": "#joint_rail", "uv": [5, 2, 11, 3], "rotation": 90}}},
+    {"from": [5, 12, 5], "to": [11, 12.5, 11], "faces": {"north": {"texture": "#wetshop_iron", "uv": [5, 2, 11, 3]}, "east": {"texture": "#wetshop_iron", "uv": [5, 2, 11, 3]}, "south": {"texture": "#wetshop_iron", "uv": [5, 2, 11, 3]}, "west": {"texture": "#wetshop_iron", "uv": [5, 2, 11, 3]}, "up": {"texture": "#wetshop_enamel", "uv": [5, 5, 11, 11]}}},
+    {"from": [5.5, 12.5, 5.5], "to": [10.5, 13, 10.5], "faces": {"north": {"texture": "#joint_trim", "uv": [5, 9, 10, 10]}, "east": {"texture": "#joint_trim", "uv": [5, 9, 10, 10]}, "south": {"texture": "#joint_trim", "uv": [5, 9, 10, 10]}, "west": {"texture": "#joint_trim", "uv": [5, 9, 10, 10]}, "up": {"texture": "#joint_sieve", "uv": [0, 0, 6, 6]}}}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#chemical_manifold",
+    "chemical_manifold": "astratech:block/chemical_manifold",
+    "joint_rail": "astratech:block/joint_rail",
+    "joint_seal": "astratech:block/joint_seal",
+    "wetshop_iron": "astratech:block/wetshop_iron",
+    "wetshop_porcelain": "astratech:block/wetshop_porcelain"
+  },
+  "elements": [
+    {"from": [5.25, 5.25, 3.5], "to": [10.75, 10.75, 4], "faces": {"north": {"texture": "#joint_seal", "uv": [0, 0, 6, 6]}, "east": {"texture": "#wetshop_iron", "uv": [6, 8, 8, 14]}, "west": {"texture": "#wetshop_iron", "uv": [6, 8, 8, 14]}, "up": {"texture": "#wetshop_iron", "uv": [5, 2, 11, 3]}, "down": {"texture": "#wetshop_iron", "uv": [5, 2, 11, 3]}}},
+    {"from": [6, 6, 0.75], "to": [10, 10, 3.5], "faces": {"east": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 12]}, "west": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 12]}, "up": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 11]}, "down": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 11]}}},
+    {"from": [5, 5, 0], "to": [11, 11, 0.75], "faces": {"north": {"texture": "#joint_seal", "uv": [0, 0, 6, 6], "cullface": "north"}, "east": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "south": {"texture": "#joint_seal", "uv": [0, 0, 6, 6]}, "west": {"texture": "#joint_rail", "uv": [6, 8, 8, 14]}, "up": {"texture": "#joint_rail", "uv": [5, 2, 11, 3]}, "down": {"texture": "#joint_rail", "uv": [5, 2, 11, 3]}}}
+  ]
+}

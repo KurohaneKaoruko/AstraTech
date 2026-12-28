@@ -3,6 +3,8 @@
   "values": [
     "astratech:water_wheel",
     "astratech:hematite_ore",
+    "astratech:quartz_ore",
+    "astratech:halite_ore",
     "astratech:chemical_vessel",
     "astratech:carbonated_lime_mortar",
     "astratech:silicon_reduction_furnace",

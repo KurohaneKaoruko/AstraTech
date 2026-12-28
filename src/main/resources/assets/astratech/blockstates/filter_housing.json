@@ -1,1 +1,87 @@
-{"variants":{"":{"model":"astratech:block/filter_housing"}}}
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "astratech:block/filter_housing_body"
+      }
+    },
+    {
+      "apply": {
+        "model": "astratech:block/filter_housing_arm"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "astratech:block/filter_housing_blank"
+      },
+      "when": {
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "astratech:block/filter_housing_arm",
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "astratech:block/filter_housing_blank",
+        "y": 90
+      },
+      "when": {
+        "east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "astratech:block/filter_housing_arm",
+        "y": 180
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "astratech:block/filter_housing_blank",
+        "y": 180
+      },
+      "when": {
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "astratech:block/filter_housing_arm",
+        "y": 270
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "astratech:block/filter_housing_blank",
+        "y": 270
+      },
+      "when": {
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "astratech:block/filter_housing_down"
+      },
+      "when": {
+        "down": "true"
+      }
+    }
+  ]
+}

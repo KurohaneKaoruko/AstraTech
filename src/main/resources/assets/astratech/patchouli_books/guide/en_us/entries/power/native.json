@@ -5,6 +5,18 @@
   "pages": [
     {
       "type": "patchouli:text",
+      "text": "Continuous power$(br2)Drive a generator from the rear with steam. Sneak-use a lever on the engine for auto-return.$(br2)Select 40 or 32 charges at a scale."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Flue$(br2)Ring 1–4 air blocks above the engine with kiln bricks. Cap with a lime kiln gas hood. Leave air on top.$(br2)Take gas and ash early or wait for 32 charges."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Offset hood$(br2)Build at least two courses. Extend the top air space one block sideways. Seal the old top, sides and new floor with kiln bricks. Cap the new outlet."
+    },
+    {
+      "type": "patchouli:text",
       "text": "Shafts and power$(br2)A hand drive or motor$(br)can drive a press or$(br)standardization$(br)machine directly via$(br)aligned shafts.$(br2)For FE, use a$(br)generator$(br)with a buffer or load$(br)in front."
     },
     {

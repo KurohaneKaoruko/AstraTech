@@ -25,7 +25,7 @@ public final class ProcessScaleEntity extends BlockEntity implements MechanicalW
     private static final String DATA = "ProcessScale";
     private static final String[] PORTS = {"Feed", "Dose", "Coolant"};
     private final ItemStack[] inventory = {ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY};
-    private MeteringProgram program = MeteringProgram.ABSORBER;
+    private ScaleSetting program = MeteringProgram.ABSORBER;
     private MeteringProgram.Cut preview;
     private long lastStroke = Long.MIN_VALUE;
     private boolean released;
@@ -98,13 +98,20 @@ public final class ProcessScaleEntity extends BlockEntity implements MechanicalW
         player.displayClientMessage(Component.translatable("message.astratech.scale." + key, program.label()), true);
     }
 
-    public void select(Player player) {
+    public void select(Player player) { select(player, ItemStack.EMPTY); }
+
+    void select(Player player, ItemStack sample) {
         if (!allowed(player) || !fitted()) return;
         if (occupied() || !inventory[0].isEmpty()) {
             report(player, "unload");
             return;
         }
-        program = program.next();
+        ScaleSetting next = sample.isEmpty() ? program.step(player.isShiftKeyDown()) : MineralDose.fromSample(sample);
+        if (next == null) {
+            player.displayClientMessage(Component.translatable("message.astratech.scale.no_sample"), true);
+            return;
+        }
+        program = next;
         setChanged();
         report(player, "mode");
     }
@@ -246,7 +253,7 @@ public final class ProcessScaleEntity extends BlockEntity implements MechanicalW
                     || !data.getAllKeys().equals(Set.of("Version", "Program", "LastStroke", "Feed", "Dose", "Coolant"))) {
                 throw new IllegalArgumentException("Unknown metering data");
             }
-            program = MeteringProgram.valueOf(data.getString("Program"));
+            program = ScaleSetting.restore(data.getString("Program"));
             lastStroke = data.getLong("LastStroke");
             if (lastStroke < 0 && lastStroke != Long.MIN_VALUE) throw new IllegalArgumentException("Invalid stroke clock");
             for (int slot = 0; slot < PORTS.length; slot++) {
@@ -256,6 +263,7 @@ public final class ProcessScaleEntity extends BlockEntity implements MechanicalW
                 else if (!program.validOutput(stack, slot)) throw new IllegalArgumentException("Invalid metered output");
                 inventory[slot] = stack;
             }
+            if (occupied() && lastStroke == Long.MIN_VALUE) throw new IllegalArgumentException("Output without a paid stroke");
             if (!data.equals(state(registries))) throw new IllegalArgumentException("Unrecognized scale payload");
             preview = program.prepare(inventory[0]);
         } catch (RuntimeException invalid) {

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#filter_housing",
+    "filter_housing": "astratech:block/filter_housing",
+    "joint_rail": "astratech:block/joint_rail",
+    "joint_seal": "astratech:block/joint_seal",
+    "wetshop_porcelain": "astratech:block/wetshop_porcelain"
+  },
+  "elements": [
+    {"from": [5.5, 0, 5.5], "to": [10.5, 0.75, 10.5], "faces": {"north": {"texture": "#joint_rail", "uv": [5, 2, 10, 3]}, "east": {"texture": "#joint_rail", "uv": [5, 2, 10, 3]}, "south": {"texture": "#joint_rail", "uv": [5, 2, 10, 3]}, "west": {"texture": "#joint_rail", "uv": [5, 2, 10, 3]}, "up": {"texture": "#joint_rail", "uv": [5, 2, 10, 7]}, "down": {"texture": "#joint_seal", "uv": [0, 0, 6, 6], "cullface": "down"}}},
+    {"from": [6, 0.75, 6], "to": [10, 2, 10], "faces": {"north": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 9]}, "east": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 9]}, "south": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 9]}, "west": {"texture": "#wetshop_porcelain", "uv": [5, 8, 9, 9]}}}
+  ]
+}

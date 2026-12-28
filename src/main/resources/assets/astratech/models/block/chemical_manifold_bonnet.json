@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#chemical_manifold",
+    "chemical_manifold": "astratech:block/chemical_manifold",
+    "joint_sieve": "astratech:block/joint_sieve",
+    "joint_trim": "astratech:block/joint_trim",
+    "wetshop_enamel": "astratech:block/wetshop_enamel",
+    "wetshop_iron": "astratech:block/wetshop_iron"
+  },
+  "elements": [
+    {"from": [5, 12, 5], "to": [11, 12.5, 11], "faces": {"north": {"texture": "#wetshop_iron", "uv": [5, 2, 11, 3]}, "east": {"texture": "#wetshop_iron", "uv": [5, 2, 11, 3]}, "south": {"texture": "#wetshop_iron", "uv": [5, 2, 11, 3]}, "west": {"texture": "#wetshop_iron", "uv": [5, 2, 11, 3]}, "up": {"texture": "#wetshop_enamel", "uv": [5, 5, 11, 11]}}},
+    {"from": [5.5, 12.5, 5.5], "to": [10.5, 13, 10.5], "faces": {"north": {"texture": "#joint_trim", "uv": [5, 9, 10, 10]}, "east": {"texture": "#joint_trim", "uv": [5, 9, 10, 10]}, "south": {"texture": "#joint_trim", "uv": [5, 9, 10, 10]}, "west": {"texture": "#joint_trim", "uv": [5, 9, 10, 10]}, "up": {"texture": "#joint_sieve", "uv": [0, 0, 6, 6]}}}
+  ]
+}

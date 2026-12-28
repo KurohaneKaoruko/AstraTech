@@ -2,22 +2,31 @@ package org.astratech.content.silicon;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 import org.astratech.content.chemistry.ChemistryContent;
 import org.astratech.content.processing.ProcessingStructure;
+import org.astratech.content.processing.ProcessingStructure.Inspection;
+import org.astratech.content.processing.SealedFurnaceChamber;
 import org.astratech.registry.MaterialBlocks;
 
-/** 3x3x3 shell: 24 hot-face blocks, one front controller, one gas hood and one clear reaction chamber. */
+/** A single connected, one-block-high reaction space with a continuous refractory envelope. */
 public final class SiliconFurnaceStructure {
+    private static final SealedFurnaceChamber CHAMBER = new SealedFurnaceChamber(
+            () -> SiliconContent.FURNACE.get(), SealedFurnaceChamber.Port.SIDE,
+            () -> MaterialBlocks.HIGH_STRENGTH_STRUCTURE_BLOCK.get(),
+            Optional.of(new ProcessingStructure.RatingRequirement(2_000, 100)));
+
     private SiliconFurnaceStructure() { }
 
-    public static ProcessingStructure.Inspection inspect(Level level, BlockPos controller, Direction front) {
-        return ProcessingStructure.inspect(level, controller, front, pattern());
+    public static Inspection inspect(Level level, BlockPos controller, Direction front) {
+        return CHAMBER.inspect(level, controller, front);
     }
 
+    /** Minimal construction example for existing callers. Runtime inspection discovers the actual chamber. */
     public static List<ProcessingStructure.Requirement> pattern() {
         List<ProcessingStructure.Requirement> pattern = new ArrayList<>();
         for (int y = -1; y <= 1; y++) {

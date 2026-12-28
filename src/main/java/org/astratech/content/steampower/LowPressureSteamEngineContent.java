@@ -55,6 +55,8 @@ public final class LowPressureSteamEngineContent {
                     tooltip.add(Component.translatable("tooltip.astratech.steam_engine.collect"));
                     tooltip.add(Component.translatable("tooltip.astratech.steam_engine.return"));
                     tooltip.add(Component.translatable("tooltip.astratech.steam_engine.auto_return"));
+                    tooltip.add(Component.translatable("tooltip.astratech.steam_engine.hood"));
+                    tooltip.add(Component.translatable("tooltip.astratech.steam_engine.chamber", SteamExhaustBatch.LIMIT));
                     tooltip.add(Component.translatable("tooltip.astratech.steam_engine.stop"));
                 }
             });

@@ -49,9 +49,13 @@ public final class ElectrochemistryMachineContent {
 
     private ElectrochemistryMachineContent() { }
     private static DeferredBlock<ElectrochemistryMachineBlock> block(String id, Stage stage) {
-        return BLOCKS.register(id, () -> new ElectrochemistryMachineBlock(stage,
-                BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(4.0F, 8.0F)
-                        .sound(SoundType.STONE).pushReaction(PushReaction.BLOCK)));
+        return BLOCKS.register(id, () -> {
+            BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(4.0F, 8.0F).sound(SoundType.STONE).pushReaction(PushReaction.BLOCK);
+            if (stage == Stage.PREPARE_BRINE || stage == Stage.ELECTROLYZE
+                    || stage == Stage.ABSORB_CARBON_DIOXIDE) properties.noOcclusion();
+            return new ElectrochemistryMachineBlock(stage, properties);
+        });
     }
     private static DeferredItem<BlockItem> item(String id, DeferredBlock<ElectrochemistryMachineBlock> block) {
         return ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties().stacksTo(1)));
@@ -76,7 +80,7 @@ public final class ElectrochemistryMachineContent {
         bus.addListener(ElectrochemistryMachineContent::creative);
     }
     private static void capabilities(RegisterCapabilitiesEvent event) {
-        org.astratech.platform.forge.capability.ForgeBlockEntityCapabilities.register(ForgeCapabilities.ITEM_HANDLER, ENTITY, (entity, side) -> entity.items());
+        org.astratech.platform.forge.capability.ForgeBlockEntityCapabilities.register(ForgeCapabilities.ITEM_HANDLER, ENTITY, (entity, side) -> entity.items(side));
         org.astratech.platform.forge.capability.ForgeBlockEntityCapabilities.register(ForgeCapabilities.ENERGY, ENTITY, (entity, side) -> entity.energyStorage());
     }
     private static void creative(BuildCreativeModeTabContentsEvent event) {

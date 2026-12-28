@@ -47,6 +47,13 @@
       "mapping": {"B": "astratech:kiln_bricks", "H": "astratech:lime_kiln_gas_hood", "0": "astratech:malachite_calciner_controller[facing=north]"}
     },
     {
+      "id": "mineral_furnace_bend",
+      "name": "折弯炉膛示例",
+      "name_en": "Bent chamber",
+      "layers": [[" BBBB", " BBBB", "BBBBB", "BBBB ", "B0BB "], [" BBBB", " B..B", "BB.BB", "B..B ", "BBBB "], [" BBBB", " BBHB", "BBBBB", "BBBB ", "BBBB "]],
+      "mapping": {"B": "astratech:kiln_bricks", "H": "astratech:lime_kiln_gas_hood", "0": "astratech:malachite_calciner_controller[facing=north]", ".": "minecraft:air"}
+    },
+    {
       "id": "metallurgical_retort", "name": "电热冶金炉", "name_en": "Electrically Heated Metallurgical Retort",
       "layers": [["AAA", "AAA", "A0A"], ["AAA", "A A", "AAA"], ["AAA", "AHA", "AAA"]],
       "mapping": {"A": "astratech:kiln_bricks", "H": "astratech:lime_kiln_gas_hood", "0": "astratech:metallurgical_retort[facing=north]"}
@@ -228,10 +235,10 @@
     {
       "id": "brine_resources", "name": "配卤与日晒结晶", "name_en": "Brine and Solar Crystallization", "era": "early_foundations", "branch": "resources", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
       "requiresAll": ["water_treatment", "glass_ceramics"], "requiresAny": [],
-      "inputs": ["234 mg 盐或 292.5 mg 破碎岩盐、666 mg 纯水"], "outputs": ["900 mg 卤水，岩盐路线另得 58.5 mg 石膏滤饼"], "equipment": ["配卤站、日晒结晶盘"],
-      "recipes": ["astratech:brine_preparation_station", "astratech:solar_crystallization_tray"],
-      "compatibility": ["standalone", "exact_material_contract"], "notes": "净化矿泉水可得盐和纯水。卤水可直接电解，或在晴天露天日晒，收取 117 mg 盐晶和 450 mg 母液。工艺秤选“合并母液”，装入两支黄盖小瓶可得 900 mg 卤水。",
-      "en": {"inputs": ["234 mg salt or 292.5 mg crushed halite, plus 666 mg pure water"], "outputs": ["900 mg brine, plus 58.5 mg gypsum cake when using halite"], "equipment": ["Brine preparation station and solar crystallization tray"], "notes": "Purify spring water for salt and water. Electrolyze brine or sun-dry it for 117 mg salt and 450 mg mother liquor. Select Combine mother liquor on a process scale and load two yellow-capped vials for 900 mg brine."}
+      "inputs": ["234 mg 盐或 292.5 mg 破碎岩盐、666 mg 纯水"], "outputs": ["900 mg 卤水，岩盐路线另得 58.5 mg 石膏滤饼"], "equipment": ["配卤站、过滤器外壳、日晒结晶盘"],
+      "recipes": ["astratech:brine_preparation_station", "astratech:filter_housing", "astratech:solar_crystallization_tray"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "净化矿泉水可得盐和纯水。配卤站侧面接过滤器外壳，可用一到两节化学汇流管水平转接。底部可用漏斗收取产物。卤水可直接电解，或在晴天露天日晒，收取 117 mg 盐晶和 450 mg 母液。工艺秤选“合并母液”，装入两支黄盖小瓶可得 900 mg 卤水。",
+      "en": {"inputs": ["234 mg salt or 292.5 mg crushed halite, plus 666 mg pure water"], "outputs": ["900 mg brine, plus 58.5 mg gypsum cake when using halite"], "equipment": ["Brine station, filter housing and solar crystallization tray"], "notes": "Purify spring water for salt and water. Connect a filter housing to one side directly or via one or two level manifolds. Collect products below. Electrolyze brine or sun-dry it for 117 mg salt and 450 mg mother liquor. Select Combine mother liquor on a process scale and load two yellow-capped vials for 900 mg brine."}
     },
     {
       "id": "atmospheric_gases", "name": "空气与天然气体分离", "name_en": "Air and Natural Gas Separation", "era": "electricity_chemistry", "branch": "resources", "stage": "industrial", "status": "planned", "designState": "macro_designed",
@@ -244,9 +251,9 @@
       "id": "industrial_mineral_groups", "name": "石英、方解石与石灰", "name_en": "Quartz, Calcite and Lime", "era": "early_foundations", "branch": "resources", "stage": "workshop", "status": "in_progress", "designState": "partial_implementation",
       "requiresAll": ["clay_refractories"], "requiresAny": [],
       "inputs": ["石英矿、铝土矿、原版方解石或分离天然原料"], "outputs": ["石英、氧化铝、生石灰、二氧化碳与保留的水和尾矿"], "equipment": ["颚式破碎机、矿物分选台、矿物电炉、石灰窑、集气罩"],
-      "recipes": ["astratech:malachite_calciner_controller"], "structures": ["mineral_furnace"],
-      "compatibility": ["standalone", "exact_material_contract"], "notes": "原版方解石可进石灰窑，每100 g得56 g生石灰和44 g二氧化碳。铝土矿在花岗岩风化层Y48至125，破碎、分选得三水铝石，矿物电炉煅烧为氧化铝和水；保留全部尾矿。氧化铝和分离石英可送工程零件加工台配炉衬。",
-      "en": {"inputs": ["Quartz ore, bauxite, vanilla calcite or separated natural feedstock"], "outputs": ["Quartz, alumina, quicklime, carbon dioxide and retained water/tailings"], "equipment": ["Jaw crusher, mineral sorter, mineral furnace, lime kiln and gas hood"], "notes": "Feed vanilla calcite to the lime kiln: 100 g yields 56 g quicklime and 44 g CO2. Find bauxite in weathered granite at Y48 to 125. Crush, sort for gibbsite, then calcine in the mineral furnace for alumina and water; keep all tailings. Alumina and separated quartz feed the component station's lining blend."}
+      "recipes": ["astratech:malachite_calciner_controller"], "structures": ["mineral_furnace", "mineral_furnace_bend"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "原版方解石可进石灰窑，每100 g得56 g生石灰和44 g二氧化碳。铝土矿在花岗岩风化层Y48至125，破碎、分选得三水铝石，矿物电炉煅烧为氧化铝和水；保留全部尾矿。氧化铝和分离石英可送工程零件加工台配炉衬。矿物炉从底层正面进料。控制器后上方留空，同层可连 1–9 格，允许转弯。用炉衬砖块封严顶底、侧壁和边角，任一炉膛格正上方装一个石灰窑集气罩。每刻 32 FE，修好缺口后续烧。",
+      "en": {"inputs": ["Quartz ore, bauxite, vanilla calcite or separated natural feedstock"], "outputs": ["Quartz, alumina, quicklime, carbon dioxide and retained water/tailings"], "equipment": ["Jaw crusher, mineral sorter, mineral furnace, lime kiln and gas hood"], "notes": "Feed vanilla calcite to the lime kiln: 100 g yields 56 g quicklime and 44 g CO2. Find bauxite in weathered granite at Y48 to 125. Crush, sort for gibbsite, then calcine in the mineral furnace for alumina and water; keep all tailings. Alumina and separated quartz feed the component station's lining blend. Feed from the front of the base. Join 1–9 air blocks on one level starting one block behind and above the furnace. Bends are fine. Seal every face and corner with kiln lining bricks. Fit one lime kiln gas hood over any chamber cell. Supply 32 FE/t. Repair gaps to resume."}
     },
     {
       "id": "specialty_metal_sources", "name": "有色、贵金属与特种金属来源组", "name_en": "Nonferrous, Precious, and Specialty Metal Sources", "era": "electricity_chemistry", "branch": "resources", "stage": "industrial", "status": "planned", "designState": "macro_designed",
@@ -407,10 +414,10 @@
     {
       "id": "electrochemistry", "name": "隔膜电解", "name_en": "Diaphragm Electrolysis", "era": "electricity_chemistry", "branch": "electrical", "stage": "industrial", "status": "in_progress", "designState": "partial_implementation",
       "requiresAll": ["brine_resources", "electrical_distribution"], "requiresAny": [],
-      "inputs": ["900 mg 卤水、电力"], "outputs": ["槽碱液、湿氢、湿氯"], "equipment": ["隔膜电解槽、隔膜电极芯"],
-      "recipes": ["astratech:diaphragm_electrolyzer", "astratech:diaphragm_cell_core"],
-      "compatibility": ["standalone", "exact_material_contract"], "notes": "成形铁阴极配焙烧炭复合阳极、一片通水检查陶瓷隔膜和两条通水检查陶瓷导气通道，装成隔膜电极芯。首次预热用 720 FE，随后每批 1,200 FE。两种湿气送吸收器，槽碱液留给碳酸化塔。",
-      "en": {"inputs": ["900 mg brine and power"], "outputs": ["Cell liquor, wet hydrogen and wet chlorine"], "equipment": ["Diaphragm electrolyzer and electrode core"], "notes": "Assemble a core with an iron cathode, baked carbon anode, tested ceramic diaphragm and two tested gas channels. Supply 720 FE for the initial warm-up and 1,200 FE per batch. Send both wet gases to the absorber and keep the liquor for carbonation."}
+      "inputs": ["900 mg 卤水、电力"], "outputs": ["槽碱液、湿氢、湿氯"], "equipment": ["隔膜电解槽、隔膜电极芯、两路化学汇流管"],
+      "recipes": ["astratech:diaphragm_electrolyzer", "astratech:diaphragm_cell_core", "astratech:chemical_manifold"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "成形铁阴极配焙烧炭复合阳极、一片通水检查陶瓷隔膜和两条通水检查陶瓷导气通道，装成隔膜电极芯。任选两侧，各接 1–3 节化学汇流管。管路可水平转弯，不可相连或分叉。两路末端上方各留一格空气。首次预热 720 FE，每批 1,200 FE。冷启动先备 40 炉蒸汽。两种湿气送吸收器，槽碱液留给碳酸化塔。",
+      "en": {"inputs": ["900 mg brine and power"], "outputs": ["Cell liquor, wet hydrogen and wet chlorine"], "equipment": ["Diaphragm electrolyzer, electrode core and two manifold runs"], "notes": "Assemble a core with an iron cathode, baked carbon anode, tested ceramic diaphragm and two tested gas channels. Run 1–3 manifolds from each of two sides. Bend horizontally without joining or branching. Leave air above each end. A cold start takes 40 full steam charges for 720 FE of heat and 1,200 FE of work. Send both wet gases to the absorber and keep the liquor for carbonation."}
     },
     {
       "id": "batteries_power_conditioning", "name": "储能与电源调理", "name_en": "Energy Storage and Power Conditioning", "era": "electricity_chemistry", "branch": "electrical", "stage": "industrial", "status": "planned", "designState": "macro_designed",
@@ -464,10 +471,10 @@
     {
       "id": "inorganic_chemistry", "name": "酸解、碳酸化与沉淀", "name_en": "Digestion, Carbonation and Precipitation", "era": "electricity_chemistry", "branch": "chemistry", "stage": "industrial", "status": "in_progress", "designState": "partial_implementation",
       "requiresAll": ["basic_acids_bases", "industrial_mineral_groups"], "requiresAny": [],
-      "inputs": ["盐酸、方解石、槽碱液"], "outputs": ["氯化钙溶液、含盐碳酸钠溶液、沉淀和回流卤水"], "equipment": ["方解石酸解釜、槽液碳酸化塔、沉淀过滤器"],
-      "recipes": ["astratech:calcite_acid_reactor", "astratech:cell_liquor_carbonator"],
-      "compatibility": ["standalone", "exact_material_contract"], "notes": "把酸解产生的二氧化碳通入槽碱液。将两路溶液送入过滤器，每批消耗 480 FE，回收 100 mg 碳酸钙。",
-      "en": {"inputs": ["Aqueous acid, calcite and cell liquor"], "outputs": ["Calcium chloride solution, carbonated liquor, precipitate and return brine"], "equipment": ["Calcite reactor, carbonator and precipitation filter"], "notes": "Send carbon dioxide from digestion to the cell liquor. Filter both solutions together for 480 FE to recover 100 mg of calcium carbonate."}
+      "inputs": ["盐酸、方解石、槽碱液，可选蒸汽机烟气"], "outputs": ["氯化钙溶液、含盐碳酸钠溶液、沉淀、回流卤水和烟气路线的尾气"], "equipment": ["方解石酸解釜、槽液碳酸化塔、沉淀过滤器"],
+      "recipes": ["astratech:calcite_acid_reactor", "astratech:cell_liquor_carbonator", "astratech:chemical_manifold", "astratech:filter_housing", "astratech:chemical_collector"],
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "塔下垫炉衬砖块，顶部装化学汇流管。酸解所得纯二氧化碳可直接通入槽碱液，无需供电。改用蒸汽机烟气时，从塔顶水平接 1–3 节汇流管，末端接过滤器外壳并在上方留空。每批用 120 FE 吸收 44 mg 二氧化碳。混合尾气可回投，直至只剩氮气。将两路溶液送入过滤器，每批消耗 480 FE，回收 100 mg 碳酸钙。",
+      "en": {"inputs": ["Acid, calcite, cell liquor and optional steam exhaust"], "outputs": ["Calcium chloride solution, carbonated liquor, precipitate, return brine and any remaining gas"], "equipment": ["Calcite reactor, carbonator and precipitation filter"], "notes": "Set the tower on kiln bricks and cap it with a manifold. Feed cell liquor and pure CO₂ from digestion without power. For steam exhaust, run 1–3 level manifolds from the head to a filter housing with air above it. Each pass uses 120 FE to absorb 44 mg of CO₂. Reuse the gas until only nitrogen remains. Filter both solutions together for 480 FE to recover 100 mg of calcium carbonate."}
     },
     {
       "id": "wet_extraction", "name": "浸出、萃取与金属分离", "name_en": "Leaching, Extraction, and Metal Separation", "era": "electricity_chemistry", "branch": "chemistry", "stage": "industrial", "status": "planned", "designState": "macro_designed",
@@ -528,10 +535,10 @@
     {
       "id": "basic_metrology", "name": "工艺秤与定量分装", "name_en": "Process Scale and Dosing", "era": "early_foundations", "branch": "precision", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
       "requiresAll": ["copper_forms"], "requiresAny": [],
-      "inputs": ["铁板、铁杆、铜板、铜线、铁锭、铜锭和玻璃坯"], "outputs": ["整组重量、罐重与净重、18档定量分装"], "equipment": ["工艺秤、定量分装单元、普通工作台"],
+      "inputs": ["铁板、铁杆、铜板、铜线、铁锭、铜锭和玻璃坯"], "outputs": ["整组重量、罐重与净重、20 档定量与 4 种样品分装"], "equipment": ["工艺秤、定量分装单元、普通工作台"],
       "recipes": ["astratech:process_scale", "astratech:portioning_unit"],
-      "compatibility": ["standalone", "exact_material_contract"], "notes": "手持物品右键称重。普通工作台无序合成分装单元：2铁锭、2铜锭、1铜线、1玻璃坯，装在秤顶。清空后空手右键顶部选档；底部取主料，潜行空手取回余料。末尾四档为1620 kg玻璃石英、525 kg炉衬石英、102 kg炉衬氧化铝、1008 kg铸锭铜。",
-      "en": {"inputs": ["Iron plates/rods, copper plates/wire, iron/copper ingots and glass blank"], "outputs": ["Stack mass, tare, net mass and 18 dose settings"], "equipment": ["Process scale, portioning unit and ordinary crafting table"], "notes": "Right-click with an item to weigh it. Craft the portioning unit shapelessly: 2 iron ingots, 2 copper ingots, 1 copper wire and 1 glass blank. Fit it above the scale; empty it and use the head to select a dose. Collect below; sneak-empty to recover tails. The last four settings meter 1620 kg glass quartz, 525 kg lining quartz, 102 kg lining alumina and 1008 kg casting copper."}
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "手持物品右键称重。普通工作台无序合成分装单元：2铁锭、2铜锭、1铜线、1玻璃坯，装在秤顶。清空后空手右键顶部选档；底部取主料，潜行空手取回余料。第 15–18 档可称取玻璃石英、炉衬石英、炉衬氧化铝和铸锭铜。潜行空手右键秤头反向选档。末两档分装 32 炉或 40 炉木炭，分别为 69.632 克和 87.04 克。清空秤盘和出口，拿样品右击定量头，可选硅 28 g、氧化镁 80.611 g、金红石 79.867 g 或镁 48.611 g。再点底座送入原料，空手分料。",
+      "en": {"inputs": ["Iron plates/rods, copper plates/wire, iron/copper ingots and glass blank"], "outputs": ["Stack mass, tare, net mass, 20 settings and 4 sample doses"], "equipment": ["Process scale, portioning unit and ordinary crafting table"], "notes": "Right-click with an item to weigh it. Craft the portioning unit shapelessly: 2 iron ingots, 2 copper ingots, 1 copper wire and 1 glass blank. Fit it above the scale; empty it and use the head to select a dose. Collect below; sneak-empty to recover tails. Settings 15–18 meter 1620 kg glass quartz, 525 kg lining quartz, 102 kg lining alumina and 1008 kg casting copper. Sneak-use the empty head to go back. The last two settings give 69.632 g or 87.04 g of charcoal for 32 or 40 charges. Empty the scale and output. Use a sample on the head to select silicon 28 g, magnesium oxide 80.611 g, rutile 79.867 g or magnesium 48.611 g. Load the base, then use an empty hand to portion."}
     },
     {
       "id": "precision_metrology", "name": "比较计量、显微观察与校准", "name_en": "Comparative Metrology, Microscopy, and Calibration", "era": "precision_high_purity", "branch": "precision", "stage": "precision", "status": "planned", "designState": "macro_designed",
@@ -602,8 +609,8 @@
       "requiresAll": ["crushing_screening", "electrical_distribution", "gas_capture"], "requiresAny": [],
       "inputs": ["石英、木炭或纯碳、12,800 FE"], "outputs": ["硅料、一氧化碳瓶、尾料"], "equipment": ["硅碳热还原电炉、标准化分装机"],
       "recipes": ["astratech:silicon_reduction_furnace"], "structures": ["silicon_furnace"],
-      "compatibility": ["standalone", "exact_material_contract"], "notes": "用 24 个耐火复合结构块围成 3×3×3 炉体，中心留空，正面中央装控制器，顶部中央放石灰窑集气罩。破碎一块石英矿，取石英晶簇入炉。每炉用一块木炭，每刻 32 FE，持续 400 刻。把剩余石英放回左槽，三炉共得 989.324 kg 硅。",
-      "en": {"inputs": ["Quartz, charcoal or carbon and 12,800 FE"], "outputs": ["Silicon, a carbon monoxide cylinder and residual feed"], "equipment": ["Silicon reduction furnace and standardization machine"], "notes": "Build a hollow 3×3×3 shell with 24 Refractory Composite Structure Blocks. Center the controller on the front and a Lime Kiln Gas Hood on top. Crush one quartz ore and load the crystals. Use one charcoal and 32 FE/t for 400 ticks per batch. Reload spare quartz on the left for a total of 989.324 kg of silicon in three batches."}
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "最小炉体为 3×3×3，正面中央装控制器，另用 24 个耐火复合结构块和一个石灰窑集气罩。控制器背后留 1–9 格同层相连的空气，可转弯。用耐火复合结构块封严顶底、侧壁和边角，集气罩装在任一炉膛格正上方。断电或破损会暂停，修好后续炼。破碎一块石英矿，取石英晶簇入炉。每炉用一块木炭，每刻 32 FE，持续 400 刻。把剩余石英放回左槽，三炉共得 989.324 kg 硅。",
+      "en": {"inputs": ["Quartz, charcoal or carbon and 12,800 FE"], "outputs": ["Silicon, a carbon monoxide cylinder and residual feed"], "equipment": ["Silicon reduction furnace and standardization machine"], "notes": "Start with a hollow 3×3×3 shell of 24 Refractory Composite Structure Blocks, a front controller and one Lime Kiln Gas Hood. Join 1–9 air blocks behind the controller on one level. Turns are fine. Seal all faces and corners. Fit the hood over any chamber cell. Restore power or repair gaps to resume. Crush one quartz ore and load the crystals. Use one charcoal and 32 FE/t for 400 ticks per batch. Reload spare quartz on the left for a total of 989.324 kg of silicon in three batches."}
     },
     {
       "id": "silicon_purification", "name": "电子级硅提纯", "name_en": "Electronic-Grade Silicon Purification", "era": "semiconductor_ic", "branch": "semiconductors", "stage": "semiconductor", "status": "planned", "designState": "research_pending",
@@ -820,6 +827,7 @@
       "requiresAll": ["bloomery_steel", "water_treatment", "rotary_transmission"], "requiresAny": [],
       "recipes": [
         "astratech:low_pressure_steam_engine",
+        "astratech:round1_lime_kiln_gas_hood_from_cobblestone",
         "astratech:native_shaft",
         "astratech:manual_forming_press",
         "astratech:forming/copper_plate"
@@ -838,7 +846,7 @@
       "equipment": [
         "低压蒸汽机组、手动成形机、拉杆"
       ],
-      "notes": "净化矿泉水，备好两件锻钢构件。机组正面同向直连成形机，或接最多16根同向轴。先放铜锭选压板，再给机组装木炭和纯水。加热1秒，余汽5秒后散热。持拉杆右键回水，潜行右键切换自动回水。空手收烟气和灰后续烧。五批出两张铜板。红石信号暂停加热。",
+      "notes": "净化矿泉水，备好两件锻钢构件。机组正面同向直连成形机，或接最多16根同向轴。先放铜锭选压板，再给机组装木炭和纯水。加热1秒，余汽5秒后散热。持拉杆右键回水，潜行右键切换自动回水。空手收烟气和灰后续烧。五批出两张铜板。红石信号暂停加热。机顶留 1–4 格空气，四面围炉衬砖。两层以上可把顶层空腔向侧面延一格，封好侧壁、底面和原顶。出口盖石灰窑集气罩，罩顶留空。自动回水时每 32 炉合收烟气和灰。",
       "en": {
         "inputs": [
           "7.2 g pure water and 2.176 g charcoal per charge"
@@ -849,7 +857,7 @@
         "equipment": [
           "Steam engine, manual forming press and lever"
         ],
-        "notes": "Purify spring water and forge two steel frames. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating."
+        "notes": "Purify spring water and forge two steel frames. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating. Ring 1–4 air blocks above with kiln bricks. At two or more layers, the top air space can extend one block sideways. Seal sides, floor and old roof. Cap the outlet with a lime kiln gas hood and leave air above it. Auto-return groups 32 charges of exhaust."
       },
       "primitiveStart": {
         "requiresAll": [
@@ -866,7 +874,7 @@
         "equipment": [
           "低压蒸汽机组、手动成形机、拉杆"
         ],
-        "notes": "烧陶台烘干泥巴收纯水，用竖炉热锻两件钢构件。机组正面同向直连成形机，或接最多16根同向轴。先放铜锭选压板，再给机组装木炭和纯水。加热1秒，余汽5秒后散热。持拉杆右键回水，潜行右键切换自动回水。空手收烟气和灰后续烧。五批出两张铜板。红石信号暂停加热。",
+        "notes": "烧陶台烘干泥巴收纯水，用竖炉热锻两件钢构件。机组正面同向直连成形机，或接最多16根同向轴。先放铜锭选压板，再给机组装木炭和纯水。加热1秒，余汽5秒后散热。持拉杆右键回水，潜行右键切换自动回水。空手收烟气和灰后续烧。五批出两张铜板。红石信号暂停加热。机顶留 1–4 格空气，四面围炉衬砖。两层以上可把顶层空腔向侧面延一格，封好侧壁、底面和原顶。出口盖石灰窑集气罩，罩顶留空。自动回水时每 32 炉合收烟气和灰。",
         "en": {
           "inputs": [
             "7.2 g pure water and 2.176 g charcoal per charge"
@@ -877,7 +885,7 @@
           "equipment": [
             "Steam engine, manual forming press and lever"
           ],
-          "notes": "Dry mud on the pottery hearth for water. Forge two steel frames at the bloomery. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating."
+          "notes": "Dry mud on the pottery hearth for water. Forge two steel frames at the bloomery. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating. Ring 1–4 air blocks above with kiln bricks. At two or more layers, the top air space can extend one block sideways. Seal sides, floor and old roof. Cap the outlet with a lime kiln gas hood and leave air above it. Auto-return groups 32 charges of exhaust."
         }
       }
     },

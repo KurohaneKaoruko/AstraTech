@@ -29,6 +29,7 @@ import org.astratech.material.ImpurityMaterials;
 import org.astratech.material.MaterialCanisterItem;
 import org.astratech.material.MaterialComponents;
 import org.astratech.material.MaterialDefinitions;
+import org.astratech.material.MaterialForms;
 import org.astratech.material.MaterialLedger;
 import org.astratech.material.StandardMaterials;
 import org.astratech.registry.MaterialItems;
@@ -44,7 +45,7 @@ public final class StandardizationBlockEntity extends BlockEntity implements Mec
     private boolean notifyAfterPayment;
     private final WorkshopLine line = new WorkshopLine();
     private final ProcessingInventory inventory = new ProcessingInventory(INPUT_SLOTS, OUTPUT_SLOTS,
-            (slot, stack) -> slot == SHELL_SLOT && emptyShell(stack) || validInput(stack),
+            this::acceptsInput,
             this::inventoryChanged, () -> !committing && operational());
     private MaterialLedger remainder = MaterialLedger.EMPTY;
     private Tag quarantinedRemainder;
@@ -63,12 +64,18 @@ public final class StandardizationBlockEntity extends BlockEntity implements Mec
         return stack.is(MaterialItems.MATERIAL_CANISTER.get()) && stack.getCount() == 1 && !stack.hasTag();
     }
 
+    private boolean acceptsInput(int slot, ItemStack stack) {
+        return !MaterialForms.containsMixedGases(remainder)
+                && (slot == SHELL_SLOT && emptyShell(stack) || validInput(stack));
+    }
+
     private static boolean validInput(ItemStack stack) {
         if (stack.getItem() instanceof MaterialCanisterItem) {
             return MaterialCanisterItem.contents(stack).filter(load -> load.totalMicrograms() > 0).isPresent();
         }
         try {
             MaterialLedger ledger = MaterialStackPacking.readCanonicalStack(stack);
+            if (MaterialForms.containsMixedGases(ledger)) return false;
             var particles = MaterialStackData.get(stack, MaterialComponents.STANDARD_PARTICLE_COUNT);
             if (particles != null && StandardMaterials.isStandardItem(stack.getItem())) {
                 return MaterialDefinitions.standardUnitParticleCount(StandardMaterials.requireLot(stack).identity(),
@@ -147,7 +154,7 @@ public final class StandardizationBlockEntity extends BlockEntity implements Mec
     }
 
     private Status process(boolean simulate, boolean shaft) {
-        if (quarantinedRemainder != null) return Status.INVALID_MATERIAL;
+        if (quarantinedRemainder != null || MaterialForms.containsMixedGases(remainder)) return Status.INVALID_MATERIAL;
         long now = level.getGameTime();
         if (lastOperation != Long.MIN_VALUE && now - lastOperation < OPERATION_INTERVAL) return Status.RATE_LIMITED;
         ItemStack shell = inventory.menuInventory().getStackInSlot(SHELL_SLOT);
@@ -166,19 +173,24 @@ public final class StandardizationBlockEntity extends BlockEntity implements Mec
         MaterialStackPacking.PackingPlan packed;
         List<ItemStack> products;
         try {
-            MaterialLedger total = remainder;
+            MaterialLedger unit = MaterialLedger.EMPTY;
             if (canister) {
                 var payload = MaterialCanisterItem.contents(feed);
                 if (payload.isEmpty() || payload.get().totalMicrograms() == 0) return Status.INVALID_MATERIAL;
-                total = total.plus(payload.get());
+                unit = payload.get();
             } else if (!feed.isEmpty()) {
-                MaterialLedger unit = MaterialStackPacking.readCanonicalStack(feed.copyWithCount(1));
+                unit = MaterialStackPacking.readCanonicalStack(feed.copyWithCount(1));
                 if (shaft && unit.amountsMicrograms().isEmpty()) return Status.IDLE;
-                total = total.plus(unit);
             }
-            packed = MaterialStackPacking.prepareWholeStandardUnits(total);
+            if (MaterialForms.containsMixedGases(unit)) return Status.INVALID_MATERIAL;
+            // Different pure gases arriving separately must never share an internal tail. Return the
+            // previous lot intact, reserving space for it in the same transaction as the new feed.
+            MaterialLedger total = remainder.plus(unit);
+            boolean returnTail = MaterialForms.containsMixedGases(total);
+            packed = MaterialStackPacking.prepareWholeStandardUnits(returnTail ? unit : total);
             if (!packed.ready()) return Status.INVALID_MATERIAL;
             products = new ArrayList<>(packed.stacks());
+            if (returnTail) products.add(ImpurityMaterials.create(remainder));
         } catch (IllegalArgumentException | ArithmeticException invalidLedger) {
             return Status.INVALID_MATERIAL;
         }
@@ -267,6 +279,17 @@ public final class StandardizationBlockEntity extends BlockEntity implements Mec
                 ItemStack stack = inventory.menuInventory().extractItem(slot, 64, false);
                 if (!stack.isEmpty()) collected.add(stack);
             }
+            // Preserve each old input stack and the complete paid ledger. Neither is a packing job.
+            for (int slot = 0; slot < INPUT_SLOTS; slot++) {
+                ItemStack stored = inventory.menuInventory().getStackInSlot(slot);
+                if (!mixedGas(stored)) continue;
+                inventory.menuInventory().setStackInSlot(slot, ItemStack.EMPTY);
+                collected.add(stored);
+            }
+            if (MaterialForms.containsMixedGases(remainder)) {
+                collected.add(ImpurityMaterials.create(remainder));
+                remainder = MaterialLedger.EMPTY;
+            }
             ItemStack shell = inventory.menuInventory().getStackInSlot(SHELL_SLOT);
             if (collected.isEmpty() && emptyShell(shell)) {
                 inventory.menuInventory().setStackInSlot(SHELL_SLOT, ItemStack.EMPTY);
@@ -276,16 +299,42 @@ public final class StandardizationBlockEntity extends BlockEntity implements Mec
             if (collected.isEmpty()) return;
             setChanged();
             for (ItemStack stack : collected) {
-                if (!player.addItem(stack) && !stack.isEmpty()) player.drop(stack, false);
+                player.addItem(stack);
+                if (!stack.isEmpty()) player.drop(stack, false);
             }
         } finally {
             committing = false;
         }
     }
 
+    private static boolean mixedGas(ItemStack stack) {
+        if (stack.isEmpty() || stack.getItem() instanceof MaterialCanisterItem) return false;
+        try {
+            return MaterialForms.containsMixedGases(MaterialStackPacking.readCanonicalStack(stack.copyWithCount(1)));
+        } catch (IllegalArgumentException | ArithmeticException invalid) {
+            return false;
+        }
+    }
+
+    private boolean storedMixedGas() {
+        if (MaterialForms.containsMixedGases(remainder)) return true;
+        for (int slot = 0; slot < INPUT_SLOTS; slot++) {
+            if (mixedGas(inventory.menuInventory().getStackInSlot(slot))) return true;
+        }
+        return false;
+    }
+
     public void showStatus(Player player) {
+        showStatus(player, ItemStack.EMPTY);
+    }
+
+    void showStatus(Player player, ItemStack rejected) {
         if (quarantinedRemainder != null) {
             player.displayClientMessage(Component.translatable("message.astratech.standardization.quarantined"), true);
+            return;
+        }
+        if (mixedGas(rejected) || storedMixedGas()) {
+            player.displayClientMessage(Component.translatable("message.astratech.mixed_gas_requires_separation"), true);
             return;
         }
         player.displayClientMessage(Component.translatable("message.astratech.standardization.status",

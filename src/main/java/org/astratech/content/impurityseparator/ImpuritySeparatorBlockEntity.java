@@ -22,6 +22,7 @@ import org.astratech.content.processing.ProcessingInventory;
 import org.astratech.content.processing.ProcessingStructure;
 import org.astratech.content.processing.ProcessingTransaction;
 import org.astratech.material.ImpurityMaterials;
+import org.astratech.material.MaterialForms;
 import org.astratech.material.MaterialLedger;
 
 /** Separates ledger lots without changing their canonical identities; player operation remains available. */
@@ -33,7 +34,8 @@ public final class ImpuritySeparatorBlockEntity extends BlockEntity {
 
     private boolean committing;
     private final ProcessingInventory inventory = new ProcessingInventory(1, OUTPUT_SLOTS,
-            stack -> ImpurityMaterials.contents(stack).filter(contents -> !contents.amountsMicrograms().isEmpty()).isPresent(),
+            stack -> ImpurityMaterials.contents(stack).filter(contents -> !contents.amountsMicrograms().isEmpty()
+                    && !MaterialForms.containsMixedGases(contents)).isPresent(),
             this::inventoryChanged, this::accessible);
     private long lastOperation = Long.MIN_VALUE;
     private Status status = Status.INCOMPLETE;
@@ -177,6 +179,7 @@ public final class ImpuritySeparatorBlockEntity extends BlockEntity {
     private static List<ItemStack> separate(ItemStack stack) {
         MaterialLedger input = ImpurityMaterials.requireContents(stack);
         if (input.amountsMicrograms().isEmpty()) throw new IllegalArgumentException("Empty packet");
+        if (MaterialForms.containsMixedGases(input)) throw new IllegalArgumentException("Mixed gas in a solids separator");
         var plan = MaterialStackPacking.prepareWholeStandardUnits(input);
         if (!plan.ready()) throw new IllegalArgumentException(plan.detail());
         List<ItemStack> products = new ArrayList<>();
@@ -195,6 +198,13 @@ public final class ImpuritySeparatorBlockEntity extends BlockEntity {
 
     public void collectOutputs(Player player) {
         if (!canUse(player)) return;
+        // Older saves can contain a gas batch in the normally non-extractable input slot.
+        ItemStack retained = inventory.menuInventory().getStackInSlot(INPUT);
+        if (mixedGas(retained)) {
+            inventory.menuInventory().setStackInSlot(INPUT, ItemStack.EMPTY);
+            player.addItem(retained);
+            if (!retained.isEmpty()) player.drop(retained, false);
+        }
         for (int slot = OUTPUT_START; slot < OUTPUT_START + OUTPUT_SLOTS; slot++) {
             ItemStack stack = inventory.menuInventory().extractItem(slot, 64, false);
             if (!stack.isEmpty() && !player.addItem(stack) && !stack.isEmpty()) {
@@ -203,7 +213,19 @@ public final class ImpuritySeparatorBlockEntity extends BlockEntity {
         }
     }
 
+    private static boolean mixedGas(ItemStack stack) {
+        return ImpurityMaterials.contents(stack).filter(MaterialForms::containsMixedGases).isPresent();
+    }
+
     public void showStatus(Player player) {
+        showStatus(player, ItemStack.EMPTY);
+    }
+
+    void showStatus(Player player, ItemStack rejected) {
+        if (mixedGas(rejected) || mixedGas(inventory.menuInventory().getStackInSlot(INPUT))) {
+            player.displayClientMessage(Component.translatable("message.astratech.mixed_gas_requires_separation"), true);
+            return;
+        }
         Component detail = status == Status.INCOMPLETE ? inspect().message()
                 : Component.translatable("message.astratech.impurity_separator.status." + status.name().toLowerCase());
         player.displayClientMessage(detail, true);

@@ -31,7 +31,7 @@ import org.astratech.material.MaterialProfiles;
 import org.astratech.material.StandardMaterials;
 
 /** Fixed stops on the metering head. Every cut is made from the actual input, including its rounding tail. */
-public enum MeteringProgram {
+public enum MeteringProgram implements ScaleSetting {
     ABSORBER(MaterialCatalog.WATER, 198_000L - 2 * WetGasBatchPackets.WATER_PER_GAS_DOSE, ThermalWaterPackets.COOLANT_MICROGRAMS),
     BRINE(MaterialCatalog.WATER, BrineSeparation.WATER_MICROGRAMS),
     STEAM(MaterialCatalog.WATER, SteamEngineProcess.WATER_PER_CHARGE),
@@ -49,7 +49,9 @@ public enum MeteringProgram {
     GLASS_QUARTZ(MaterialCatalog.QUARTZ, QuartzGlassProcess.CHARGE_MICROGRAMS),
     LINING_QUARTZ(MaterialCatalog.QUARTZ, MineralLiningProcess.QUARTZ_MICROGRAMS),
     LINING_ALUMINA(MaterialCatalog.ALUMINIUM_OXIDE, MineralLiningProcess.ALUMINA_MICROGRAMS),
-    CASTING_COPPER(RecoveredCopperCastingProcess.COPPER, RecoveredCopperCastingProcess.CHARGE_MICROGRAMS);
+    CASTING_COPPER(RecoveredCopperCastingProcess.COPPER, RecoveredCopperCastingProcess.CHARGE_MICROGRAMS),
+    CHARCOAL_32(MaterialCatalog.CHARCOAL_MIX, 32 * SteamEngineProcess.FUEL_PER_CHARGE),
+    CHARCOAL_40(MaterialCatalog.CHARCOAL_MIX, 40 * SteamEngineProcess.FUEL_PER_CHARGE);
 
     private final MaterialIdentity identity;
     private final long first, second;
@@ -61,8 +63,13 @@ public enum MeteringProgram {
         this.second = second;
     }
 
-    MeteringProgram next() { return values()[(ordinal() + 1) % values().length]; }
-    Component label() {
+    @Override public MeteringProgram step(boolean reverse) {
+        MeteringProgram[] programs = values();
+        return programs[Math.floorMod(ordinal() + (reverse ? -1 : 1), programs.length)];
+    }
+
+    private boolean boilerFuel() { return identity.equals(MaterialCatalog.CHARCOAL_MIX); }
+    @Override public Component label() {
         String masses = mass(first) + (second == 0 ? "" : " + " + mass(second));
         return Component.translatable("message.astratech.scale." + name().toLowerCase(Locale.ROOT), masses);
     }
@@ -98,14 +105,14 @@ public enum MeteringProgram {
         }
     }
 
-    MaterialLedger source(ItemStack stack) {
+    @Override public MaterialLedger source(ItemStack stack) {
         if (stack.isEmpty() || stack.getCount() != 1 || MaterialStackData.hasCustomData(stack)
                 || !(ImpurityMaterials.isImpurity(stack.getItem()) || stack.is(Items.CALCITE) || stack.is(Items.CHARCOAL))) {
             throw new IllegalArgumentException("Expected one plain material batch or a calibrated solid");
         }
         MaterialLedger ledger = MaterialStackPacking.readCanonicalStack(stack);
         if (ledger.amountsMicrograms().isEmpty() || ledger.amountsMicrograms().keySet().stream()
-                .anyMatch(lot -> !lot.identity().equals(identity)) || this == CHARCOAL && !SteamEngineProcess.acceptsFuel(stack)) {
+                .anyMatch(lot -> !lot.identity().equals(identity)) || boilerFuel() && !SteamEngineProcess.acceptsFuel(stack)) {
             throw new IllegalArgumentException("Unexpected metering feed");
         }
         if (this == CARBON && !ledger.amountsMicrograms().keySet().stream().allMatch(lot -> lot.constituents().amountsMicrograms().isEmpty())) {
@@ -130,7 +137,7 @@ public enum MeteringProgram {
         return actual;
     }
 
-    List<ItemStack> returnFeed(ItemStack feed) {
+    @Override public List<ItemStack> returnFeed(ItemStack feed) {
         if (this != MOTHER || feed.isEmpty()) return List.of(feed);
         List<ItemStack> packets = new ArrayList<>(2);
         for (var entry : source(feed).amountsMicrograms().entrySet()) {
@@ -144,7 +151,7 @@ public enum MeteringProgram {
     record Cut(ItemStack remainder, ItemStack dose, ItemStack coolant) { }
 
     /** Accept more of the selected species only until the first full stroke is available. */
-    ItemStack accumulate(ItemStack feed, ItemStack offered) {
+    @Override public ItemStack accumulate(ItemStack feed, ItemStack offered) {
         if (offered.isEmpty() || offered.getCount() > offered.getMaxStackSize()) return ItemStack.EMPTY;
         try {
             ItemStack unit = offered.copyWithCount(1);
@@ -152,7 +159,7 @@ public enum MeteringProgram {
             if (this == MOTHER && added.totalMicrograms() != first / 2) return ItemStack.EMPTY;
             if (!feed.isEmpty()) {
                 MaterialLedger held = source(feed);
-                if (held.totalMicrograms() >= first + second || this == CHARCOAL) return ItemStack.EMPTY;
+                if (held.totalMicrograms() >= first + second || boilerFuel()) return ItemStack.EMPTY;
                 added = held.plus(added);
                 unit = ImpurityMaterials.create(added);
             }
@@ -164,7 +171,8 @@ public enum MeteringProgram {
 
     private boolean fits(MaterialLedger portion) {
         return switch (this) {
-            case ABSORBER, SOLVENT, FLOW_TEST, CHARCOAL -> true;
+            case ABSORBER, SOLVENT, FLOW_TEST -> true;
+            case CHARCOAL, CHARCOAL_32, CHARCOAL_40 -> SteamEngineProcess.acceptsFuel(ImpurityMaterials.create(portion));
             case STEAM -> SteamEngineProcess.validateCharge(portion, SteamEngineProcess.WORK_PER_CHARGE);
             default -> portion.elementalComposition().equals(ElectrochemistryMaterials.compoundLedger(identity, first).elementalComposition());
         };
@@ -191,7 +199,7 @@ public enum MeteringProgram {
         return feed.partition(first);
     }
 
-    Cut prepare(ItemStack stack) {
+    @Override public Cut prepare(ItemStack stack) {
         if (stack.isEmpty()) return null;
         try {
             var source = source(stack);
@@ -208,7 +216,6 @@ public enum MeteringProgram {
             if (!source.elementalComposition().equals(a.portion().elementalComposition()
                     .plus(b.portion().elementalComposition()).plus(b.remainder().elementalComposition()))) return null;
             ItemStack dose = ImpurityMaterials.create(a.portion());
-            if (this == CHARCOAL && !SteamEngineProcess.acceptsFuel(dose)) return null;
             ItemStack tail = b.remainder().amountsMicrograms().isEmpty() ? ItemStack.EMPTY : ImpurityMaterials.create(b.remainder());
             if (!tail.isEmpty()) source(tail);
             return new Cut(tail, dose, second == 0 ? ItemStack.EMPTY : ImpurityMaterials.create(b.portion()));
@@ -217,7 +224,7 @@ public enum MeteringProgram {
         }
     }
 
-    boolean validOutput(ItemStack stack, int slot) {
+    @Override public boolean validOutput(ItemStack stack, int slot) {
         long mass = slot == 1 ? first : second;
         if (mass <= 0 || !ImpurityMaterials.isImpurity(stack.getItem())) return false;
         if (this == MOTHER) return SolarCrystallizationProcess.accepts(stack)

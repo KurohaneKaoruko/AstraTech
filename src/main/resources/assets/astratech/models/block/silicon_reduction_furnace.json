@@ -1,8 +1,43 @@
 {
-  "parent": "minecraft:block/orientable",
+  "parent": "minecraft:block/block",
   "textures": {
-    "front": "astratech:block/silicon_reduction_furnace_front",
-    "side": "astratech:block/silicon_reduction_furnace_side",
-    "top": "astratech:block/silicon_reduction_furnace_top"
-  }
+    "particle": "#silicon_reduction_furnace_side",
+    "electric_furnace_hot_face": "astratech:block/electric_furnace_hot_face",
+    "silicon_reduction_furnace_front": "astratech:block/silicon_reduction_furnace_front",
+    "silicon_reduction_furnace_side": "astratech:block/silicon_reduction_furnace_side",
+    "silicon_reduction_furnace_top": "astratech:block/silicon_reduction_furnace_top"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        27,
+        212,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.63,
+        0.63,
+        0.63
+      ]
+    }
+  },
+  "elements": [
+    {"name": "top rail", "from": [0, 14, 0], "to": [16, 16, 16], "faces": {"north": {"texture": "#silicon_reduction_furnace_front", "uv": [0, 0, 16, 2], "cullface": "north"}, "east": {"texture": "#silicon_reduction_furnace_side", "uv": [0, 0, 16, 2], "cullface": "east"}, "south": {"texture": "#electric_furnace_hot_face", "uv": [0, 0, 16, 2], "cullface": "south"}, "west": {"texture": "#silicon_reduction_furnace_side", "uv": [0, 0, 16, 2], "cullface": "west"}, "up": {"texture": "#silicon_reduction_furnace_top", "uv": [0, 0, 16, 16], "cullface": "up"}, "down": {"texture": "#silicon_reduction_furnace_side", "uv": [0, 0, 16, 16]}}},
+    {"name": "cast foot", "from": [0, 0, 0], "to": [16, 1, 16], "faces": {"north": {"texture": "#silicon_reduction_furnace_front", "uv": [0, 15, 16, 16], "cullface": "north"}, "east": {"texture": "#silicon_reduction_furnace_side", "uv": [0, 15, 16, 16], "cullface": "east"}, "south": {"texture": "#electric_furnace_hot_face", "uv": [0, 15, 16, 16], "cullface": "south"}, "west": {"texture": "#silicon_reduction_furnace_side", "uv": [0, 15, 16, 16], "cullface": "west"}, "up": {"texture": "#silicon_reduction_furnace_side", "uv": [0, 0, 16, 16]}, "down": {"texture": "#silicon_reduction_furnace_top", "uv": [0, 0, 16, 16], "cullface": "down"}}},
+    {"name": "left jamb", "from": [14, 1, 0], "to": [16, 14, 16], "faces": {"north": {"texture": "#silicon_reduction_furnace_front", "uv": [0, 2, 2, 15], "cullface": "north"}, "east": {"texture": "#silicon_reduction_furnace_side", "uv": [0, 2, 16, 15], "cullface": "east"}, "south": {"texture": "#electric_furnace_hot_face", "uv": [14, 2, 16, 15], "cullface": "south"}, "west": {"texture": "#silicon_reduction_furnace_side", "uv": [0, 2, 16, 15]}}},
+    {"name": "right jamb", "from": [0, 1, 0], "to": [2, 14, 16], "faces": {"north": {"texture": "#silicon_reduction_furnace_front", "uv": [14, 2, 16, 15], "cullface": "north"}, "east": {"texture": "#silicon_reduction_furnace_side", "uv": [0, 2, 16, 15]}, "south": {"texture": "#electric_furnace_hot_face", "uv": [0, 2, 2, 15], "cullface": "south"}, "west": {"texture": "#silicon_reduction_furnace_side", "uv": [0, 2, 16, 15], "cullface": "west"}}},
+    {"name": "lintel", "from": [2, 12, 1], "to": [14, 14, 16], "faces": {"north": {"texture": "#silicon_reduction_furnace_front", "uv": [2, 2, 14, 4]}, "south": {"texture": "#electric_furnace_hot_face", "uv": [2, 2, 14, 4], "cullface": "south"}, "down": {"texture": "#silicon_reduction_furnace_side", "uv": [2, 0, 14, 15]}}},
+    {"name": "jacket", "from": [2, 4, 1], "to": [14, 6, 16], "faces": {"north": {"texture": "#silicon_reduction_furnace_front", "uv": [2, 10, 14, 12]}, "south": {"texture": "#electric_furnace_hot_face", "uv": [2, 10, 14, 12], "cullface": "south"}, "up": {"texture": "#silicon_reduction_furnace_side", "uv": [2, 1, 14, 16]}}},
+    {"name": "left hinge", "from": [12, 6, 0], "to": [14, 12, 16], "faces": {"north": {"texture": "#silicon_reduction_furnace_front", "uv": [2, 4, 4, 10], "cullface": "north"}, "south": {"texture": "#electric_furnace_hot_face", "uv": [12, 4, 14, 10], "cullface": "south"}, "west": {"texture": "#silicon_reduction_furnace_side", "uv": [0, 4, 16, 10]}, "up": {"texture": "#silicon_reduction_furnace_side", "uv": [12, 0, 14, 16]}, "down": {"texture": "#silicon_reduction_furnace_side", "uv": [12, 0, 14, 16]}}},
+    {"name": "right latch", "from": [2, 6, 0], "to": [4, 12, 16], "faces": {"north": {"texture": "#silicon_reduction_furnace_front", "uv": [12, 4, 14, 10], "cullface": "north"}, "east": {"texture": "#silicon_reduction_furnace_side", "uv": [0, 4, 16, 10]}, "south": {"texture": "#electric_furnace_hot_face", "uv": [2, 4, 4, 10], "cullface": "south"}, "up": {"texture": "#silicon_reduction_furnace_side", "uv": [2, 0, 4, 16]}, "down": {"texture": "#silicon_reduction_furnace_side", "uv": [2, 0, 4, 16]}}},
+    {"name": "sight glass", "from": [4, 6, 2], "to": [12, 12, 16], "faces": {"north": {"texture": "#silicon_reduction_furnace_front", "uv": [4, 4, 12, 10]}, "south": {"texture": "#electric_furnace_hot_face", "uv": [4, 4, 12, 10], "cullface": "south"}}},
+    {"name": "porcelain left", "from": [11, 1, 1], "to": [14, 4, 16], "faces": {"north": {"texture": "#silicon_reduction_furnace_front", "uv": [2, 12, 5, 15]}, "south": {"texture": "#electric_furnace_hot_face", "uv": [11, 12, 14, 15], "cullface": "south"}}},
+    {"name": "bus", "from": [5, 1, 0], "to": [11, 4, 16], "faces": {"north": {"texture": "#silicon_reduction_furnace_front", "uv": [5, 12, 11, 15], "cullface": "north"}, "east": {"texture": "#silicon_reduction_furnace_side", "uv": [0, 12, 16, 15]}, "south": {"texture": "#electric_furnace_hot_face", "uv": [5, 12, 11, 15], "cullface": "south"}, "west": {"texture": "#silicon_reduction_furnace_side", "uv": [0, 12, 16, 15]}, "up": {"texture": "#silicon_reduction_furnace_side", "uv": [5, 0, 11, 16]}}},
+    {"name": "porcelain right", "from": [2, 1, 1], "to": [5, 4, 16], "faces": {"north": {"texture": "#silicon_reduction_furnace_front", "uv": [11, 12, 14, 15]}, "south": {"texture": "#electric_furnace_hot_face", "uv": [2, 12, 5, 15], "cullface": "south"}}}
+  ]
 }

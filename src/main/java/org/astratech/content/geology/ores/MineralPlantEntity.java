@@ -3,6 +3,7 @@ package org.astratech.content.geology.ores;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
@@ -17,7 +18,6 @@ import org.astratech.platform.forge.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.items.IItemHandler;
-import org.astratech.content.chemistry.ChemistryContent;
 import org.astratech.content.mineralprocessing.MineralProcessingContent;
 import org.astratech.content.processing.MaterialProcessRuntime;
 import org.astratech.content.processing.MaterialProcessRuntime.Result;
@@ -25,6 +25,7 @@ import org.astratech.content.processing.ProcessingBatch;
 import org.astratech.content.processing.ProcessingInventory;
 import org.astratech.content.processing.ProcessingStructure;
 import org.astratech.content.processing.ProcessingStructure.Requirement;
+import org.astratech.content.processing.SealedFurnaceChamber;
 import org.astratech.material.MaterialNames;
 import org.astratech.registry.MaterialBlocks;
 import org.astratech.registry.ModContent;
@@ -32,11 +33,14 @@ import org.astratech.registry.ModContent;
 /** Two independent machines sharing the existing paid, atomic material transaction runner. */
 public final class MineralPlantEntity extends BlockEntity {
     public static final int CAPACITY = 48000;
+    private static final SealedFurnaceChamber FURNACE = new SealedFurnaceChamber(
+            () -> MaterialBlocks.MALACHITE_CALCINER_CONTROLLER.get(), SealedFurnaceChamber.Port.BASE,
+            () -> ModContent.KILN_BRICKS.get(), Optional.empty());
     private final boolean sorter;
     private final ProcessingInventory inventory;
     private final ProcessingBatch batch = new ProcessingBatch();
     private final boolean[] outputs;
-    private final List<Requirement> structure;
+    private final List<Requirement> sorterParts;
     private boolean released;
     private int energy;
     private int received;
@@ -45,9 +49,15 @@ public final class MineralPlantEntity extends BlockEntity {
     private Result last = Result.IDLE;
     private MineralProcesses.Plan cached;
     private int selected;
-    private final IEnergyStorage power = new IEnergyStorage() {
+    private IItemHandler items;
+    private IEnergyStorage power;
+
+    // An in-place reload reuses the block entity. A handle to the old batch must never
+    // become a handle to the fresh one, even when an automation neighbour caches it.
+    private final class EnergyPort implements IEnergyStorage {
+        private boolean live() { return this == power && available(); }
         @Override public int receiveEnergy(int request, boolean simulate) {
-            if (!available() || request <= 0) return 0;
+            if (!live() || request <= 0) return 0;
             long now = level.getGameTime();
             int used = now == receivedAt ? received : 0;
             int amount = Math.min(CAPACITY - energy, Math.min(2000 - used, request));
@@ -60,11 +70,39 @@ public final class MineralPlantEntity extends BlockEntity {
             return amount;
         }
         @Override public int extractEnergy(int maxExtract, boolean simulate) { return 0; }
-        @Override public int getEnergyStored() { return energy; }
+        @Override public int getEnergyStored() { return live() ? energy : 0; }
         @Override public int getMaxEnergyStored() { return CAPACITY; }
-        @Override public boolean canReceive() { return available(); }
+        @Override public boolean canReceive() { return live(); }
         @Override public boolean canExtract() { return false; }
-    };
+    }
+
+    private final class ItemPort implements IItemHandler {
+        private final IItemHandler delegate = inventory.automationInventory();
+        @Override public int getSlots() { return delegate.getSlots(); }
+        @Override public int getSlotLimit(int slot) { return delegate.getSlotLimit(slot); }
+        @Override public boolean isItemValid(int slot, ItemStack stack) {
+            return this == items && delegate.isItemValid(slot, stack);
+        }
+        @Override public ItemStack getStackInSlot(int slot) {
+            return this == items ? delegate.getStackInSlot(slot).copy() : ItemStack.EMPTY;
+        }
+        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return this == items ? delegate.insertItem(slot, stack.copy(), simulate) : stack;
+        }
+        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return this == items ? delegate.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
+        }
+    }
+
+    private void renewPorts() {
+        power = new EnergyPort();
+        items = new ItemPort();
+    }
+
+    @Override public void setRemoved() {
+        renewPorts();
+        super.setRemoved();
+    }
 
     public MineralPlantEntity(BlockPos pos, BlockState state) {
         super(MineralDeposits.PLANT.get(), pos, state);
@@ -72,7 +110,8 @@ public final class MineralPlantEntity extends BlockEntity {
         inventory = new ProcessingInventory(sorter ? 1 : 2, 8, this::validInput, this::dirty, this::available);
         outputs = new boolean[inventory.menuInventory().getSlots()];
         Arrays.fill(outputs, inventory.outputStart(), outputs.length, true);
-        structure = structure(sorter);
+        sorterParts = sorter ? sorterStructure() : List.of();
+        renewPorts();
     }
 
     private void dirty() { cached = null; setChanged(); }
@@ -81,7 +120,7 @@ public final class MineralPlantEntity extends BlockEntity {
                 && level.getBlockEntity(worldPosition) == this;
     }
     public IEnergyStorage power() { return power; }
-    public IItemHandler items() { return inventory.automationInventory(); }
+    public IItemHandler items() { return items; }
     public int progress() { return batch.progress(); }
     public int selectedProcess() { return selected; }
     public boolean selectNextProcess() {
@@ -94,26 +133,19 @@ public final class MineralPlantEntity extends BlockEntity {
     }
     public int cost() { return sorter ? 16 : 32; }
     public ProcessingStructure.Inspection inspect() {
-        return ProcessingStructure.inspect(level, worldPosition, getBlockState().getValue(MineralPlantBlock.FACING), structure);
+        var front = getBlockState().getValue(MineralPlantBlock.FACING);
+        return sorter ? ProcessingStructure.inspect(level, worldPosition, front, sorterParts)
+                : FURNACE.inspect(level, worldPosition, front);
     }
 
     private static Requirement part(int x, int y, int z, Block block) {
         return Requirement.block(x, y, z, block, block.getName());
     }
-    private static List<Requirement> structure(boolean sorter) {
-        if (sorter) return List.of(part(-1, 0, 0, MineralProcessingContent.FINE_CHUTE.get()),
+    private static List<Requirement> sorterStructure() {
+        return List.of(part(-1, 0, 0, MineralProcessingContent.FINE_CHUTE.get()),
                 part(1, 0, 0, MineralProcessingContent.COARSE_CHUTE.get()),
                 part(0, 1, 0, MineralProcessingContent.SIZING_SCREEN.get()),
                 part(0, 0, 1, Blocks.IRON_BLOCK));
-        var parts = new ArrayList<Requirement>();
-        for (int i = 0; i < 27; i++) {
-            int x = i % 3 - 1, z = i / 3 % 3, y = i / 9;
-            if (x == 0 && z == 0 && y == 0) continue;
-            if (x == 0 && z == 1 && y == 1) parts.add(Requirement.air(x, y, z));
-            else if (x == 0 && z == 1 && y == 2) parts.add(part(x, y, z, ChemistryContent.LIME_KILN_GAS_HOOD.get()));
-            else parts.add(part(x, y, z, ModContent.KILN_BRICKS.get()));
-        }
-        return List.copyOf(parts);
     }
 
     private boolean validInput(int slot, ItemStack stack) {
@@ -258,5 +290,8 @@ public final class MineralPlantEntity extends BlockEntity {
         receivedAt = tag.getLong("ReceivedAt");
         workedAt = tag.getLong("WorkedAt");
         cached = null;
+        last = Result.IDLE;
+        renewPorts();
+        if (level != null) invalidateCapabilities(worldPosition);
     }
 }

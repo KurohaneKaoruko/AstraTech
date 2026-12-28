@@ -83,7 +83,7 @@ public final class ImpuritySeparatorBlock extends BaseEntityBlock {
             if (machine.insertFromPlayer(player, stack)) {
                 return ItemInteractionResult.sidedSuccess(false);
             }
-            machine.showStatus(player);
+            machine.showStatus(player, stack);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }

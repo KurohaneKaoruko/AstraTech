@@ -1,8 +1,46 @@
 {
-  "parent": "minecraft:block/orientable",
+  "parent": "minecraft:block/block",
   "textures": {
-    "front": "astratech:block/malachite_calciner_controller",
-    "side": "astratech:block/malachite_calciner_controller_side",
-    "top": "astratech:block/malachite_calciner_controller_top"
-  }
+    "particle": "#malachite_calciner_controller_side",
+    "malachite_calciner_controller": "astratech:block/malachite_calciner_controller",
+    "malachite_calciner_controller_side": "astratech:block/malachite_calciner_controller_side",
+    "malachite_calciner_controller_top": "astratech:block/malachite_calciner_controller_top"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        27,
+        212,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.63,
+        0.63,
+        0.63
+      ]
+    }
+  },
+  "elements": [
+    {"name": "upper rail", "from": [0, 14, 0], "to": [16, 16, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [0, 0, 16, 2], "cullface": "north"}, "east": {"texture": "#malachite_calciner_controller_side", "uv": [0, 0, 16, 2], "cullface": "east"}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [0, 0, 16, 2], "cullface": "south"}, "west": {"texture": "#malachite_calciner_controller_side", "uv": [0, 0, 16, 2], "cullface": "west"}, "up": {"texture": "#malachite_calciner_controller_top", "uv": [0, 0, 16, 16], "cullface": "up"}}},
+    {"name": "sill", "from": [0, 0, 0], "to": [16, 1, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [0, 15, 16, 16], "cullface": "north"}, "east": {"texture": "#malachite_calciner_controller_side", "uv": [0, 15, 16, 16], "cullface": "east"}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [0, 15, 16, 16], "cullface": "south"}, "west": {"texture": "#malachite_calciner_controller_side", "uv": [0, 15, 16, 16], "cullface": "west"}, "up": {"texture": "#malachite_calciner_controller_side", "uv": [0, 0, 16, 16]}, "down": {"texture": "#malachite_calciner_controller_top", "uv": [0, 0, 16, 16], "cullface": "down"}}},
+    {"name": "left post", "from": [14, 1, 0], "to": [16, 14, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [0, 2, 2, 15], "cullface": "north"}, "east": {"texture": "#malachite_calciner_controller_side", "uv": [0, 2, 16, 15], "cullface": "east"}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [14, 2, 16, 15], "cullface": "south"}, "west": {"texture": "#malachite_calciner_controller_side", "uv": [0, 2, 16, 15]}}},
+    {"name": "right post", "from": [0, 1, 0], "to": [2, 14, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [14, 2, 16, 15], "cullface": "north"}, "east": {"texture": "#malachite_calciner_controller_side", "uv": [0, 2, 16, 15]}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [0, 2, 2, 15], "cullface": "south"}, "west": {"texture": "#malachite_calciner_controller_side", "uv": [0, 2, 16, 15], "cullface": "west"}}},
+    {"name": "brick arch", "from": [2, 12, 0], "to": [14, 14, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [2, 2, 14, 4], "cullface": "north"}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [2, 2, 14, 4], "cullface": "south"}, "down": {"texture": "#malachite_calciner_controller_side", "uv": [2, 0, 14, 16]}}},
+    {"name": "left brick", "from": [12, 7, 0], "to": [14, 12, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [2, 4, 4, 9], "cullface": "north"}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [12, 4, 14, 9], "cullface": "south"}, "west": {"texture": "#malachite_calciner_controller_side", "uv": [0, 4, 16, 9]}}},
+    {"name": "right brick", "from": [2, 7, 0], "to": [4, 12, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [12, 4, 14, 9], "cullface": "north"}, "east": {"texture": "#malachite_calciner_controller_side", "uv": [0, 4, 16, 9]}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [2, 4, 4, 9], "cullface": "south"}}},
+    {"name": "upper seat", "from": [4, 10, 1], "to": [12, 12, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [4, 4, 12, 6]}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [4, 4, 12, 6], "cullface": "south"}, "down": {"texture": "#malachite_calciner_controller_side", "uv": [4, 0, 12, 15]}}},
+    {"name": "hinge", "from": [10, 7, 1], "to": [12, 10, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [4, 6, 6, 9]}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [10, 6, 12, 9], "cullface": "south"}, "west": {"texture": "#malachite_calciner_controller_side", "uv": [1, 6, 16, 9]}}},
+    {"name": "sample slit", "from": [6, 7, 2], "to": [10, 10, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [6, 6, 10, 9]}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [6, 6, 10, 9], "cullface": "south"}}},
+    {"name": "lock", "from": [4, 7, 1], "to": [6, 10, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [10, 6, 12, 9]}, "east": {"texture": "#malachite_calciner_controller_side", "uv": [0, 6, 15, 9]}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [4, 6, 6, 9], "cullface": "south"}}},
+    {"name": "door clamp", "from": [2, 6, 0], "to": [14, 7, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [2, 9, 14, 10], "cullface": "north"}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [2, 9, 14, 10], "cullface": "south"}, "up": {"texture": "#malachite_calciner_controller_side", "uv": [2, 0, 14, 16]}, "down": {"texture": "#malachite_calciner_controller_side", "uv": [2, 0, 14, 16]}}},
+    {"name": "hearth", "from": [2, 4, 1], "to": [14, 6, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [2, 10, 14, 12]}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [2, 10, 14, 12], "cullface": "south"}, "down": {"texture": "#malachite_calciner_controller_side", "uv": [2, 0, 14, 15]}}},
+    {"name": "left terminal", "from": [11, 1, 0], "to": [14, 4, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [2, 12, 5, 15], "cullface": "north"}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [11, 12, 14, 15], "cullface": "south"}, "west": {"texture": "#malachite_calciner_controller_side", "uv": [0, 12, 16, 15]}, "up": {"texture": "#malachite_calciner_controller_side", "uv": [11, 0, 14, 16]}}},
+    {"name": "insulator", "from": [5, 1, 2], "to": [11, 4, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [5, 12, 11, 15]}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [5, 12, 11, 15], "cullface": "south"}}},
+    {"name": "right terminal", "from": [2, 1, 0], "to": [5, 4, 16], "faces": {"north": {"texture": "#malachite_calciner_controller", "uv": [11, 12, 14, 15], "cullface": "north"}, "east": {"texture": "#malachite_calciner_controller_side", "uv": [0, 12, 16, 15]}, "south": {"texture": "#malachite_calciner_controller_side", "uv": [2, 12, 5, 15], "cullface": "south"}, "up": {"texture": "#malachite_calciner_controller_side", "uv": [2, 0, 5, 16]}}}
+  ]
 }

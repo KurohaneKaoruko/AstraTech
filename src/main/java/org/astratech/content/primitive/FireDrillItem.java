@@ -62,10 +62,14 @@ public final class FireDrillItem extends Item {
             player.stopUsingItem();
             return;
         }
-        if (remaining % 20 == 0) {
-            player.displayClientMessage(Component.translatable("message.astratech.fire_drill.progress",
-                    (IGNITION_TICKS - remaining) / 20, IGNITION_TICKS / 20), true);
+        if (remaining > 0 && remaining % 20 == 0) {
+            showProgress(player, IGNITION_TICKS - remaining);
         }
+    }
+
+    private static void showProgress(Player player, int elapsedTicks) {
+        player.displayClientMessage(Component.translatable("message.astratech.fire_drill.progress",
+                elapsedTicks / 20, IGNITION_TICKS / 20), true);
     }
 
     @Override
@@ -77,6 +81,8 @@ public final class FireDrillItem extends Item {
         if (attempt == null || server.getGameTime() - attempt.started() < IGNITION_TICKS) return stack;
         if (pos == null) return stack;
         if (server.setBlock(pos, server.getBlockState(pos).setValue(CampfireBlock.LIT, true), 3)) {
+            // Normal use ticks end at remaining == 1. Only a successful ignition earns the last second.
+            showProgress(player, IGNITION_TICKS);
             server.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.6F, 1.2F);
             server.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
             player.causeFoodExhaustion(0.5F);

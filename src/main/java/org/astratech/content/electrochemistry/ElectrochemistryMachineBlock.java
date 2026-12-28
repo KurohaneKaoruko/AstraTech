@@ -71,8 +71,11 @@ public final class ElectrochemistryMachineBlock extends BaseEntityBlock {
         super.appendHoverText(stack, context, tooltip, flag);
         if (stage == Stage.PREPARE_BRINE) {
             tooltip.add(Component.translatable("tooltip.astratech.brine_preparation.assembly"));
+            tooltip.add(Component.translatable("tooltip.astratech.brine_preparation.filter"));
         } else if (stage == Stage.ELECTROLYZE) {
             tooltip.add(Component.translatable("tooltip.astratech.wet_electrolysis.assembly"));
+            tooltip.add(Component.translatable("tooltip.astratech.wet_electrolysis.lines"));
+            tooltip.add(Component.translatable("tooltip.astratech.wet_electrolysis.outlets"));
             tooltip.add(Component.translatable("tooltip.astratech.wet_electrolysis.model"));
         } else if (stage == Stage.SYNTHESIZE_AND_ABSORB) {
             tooltip.add(Component.translatable("tooltip.astratech.controlled_absorption.operation"));
@@ -80,12 +83,20 @@ public final class ElectrochemistryMachineBlock extends BaseEntityBlock {
         } else {
             tooltip.add(Component.translatable("tooltip.astratech.column." + ElectrochemistryPrototypeMaterials.itemPath(stage)));
             tooltip.add(Component.translatable("tooltip.astratech.column." + (stage == Stage.PRECIPITATE_CALCITE ? "filter" : "manifold")));
+            if (stage == Stage.ABSORB_CARBON_DIOXIDE) {
+                tooltip.add(Component.translatable("tooltip.astratech.flue_contact.assembly"));
+                tooltip.add(Component.translatable("tooltip.astratech.flue_contact.demister"));
+                tooltip.add(Component.translatable("tooltip.astratech.flue_contact.operation"));
+            }
             if (stage == Stage.CONCENTRATE_BRINE) {
                 tooltip.add(Component.translatable("tooltip.astratech.column.air"));
                 tooltip.add(Component.translatable("tooltip.astratech.column.coolant"));
             }
         }
         tooltip.add(Component.translatable("tooltip.astratech.electrochemistry_machine.operation"));
+        if (stage == Stage.PREPARE_BRINE || stage == Stage.ELECTROLYZE || stage == Stage.SYNTHESIZE_AND_ABSORB) {
+            tooltip.add(Component.translatable("tooltip.astratech.electrochemistry_machine.hopper"));
+        }
         if (stage == Stage.ELECTROLYZE) tooltip.add(Component.translatable("tooltip.astratech.electrochemistry_machine.power"));
         if (stage == Stage.PREPARE_BRINE) {
             tooltip.add(Component.translatable("tooltip.astratech.brine_preparation.separation"));

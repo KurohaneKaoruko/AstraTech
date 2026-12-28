@@ -1,5 +1,7 @@
 package org.astratech.registry;
 
+import org.astratech.content.electrochemistry.ChemicalConnectionBlock;
+
 import java.util.Set;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -72,8 +74,8 @@ public final class MaterialBlocks {
             pipeStructure(MapColor.COLOR_GRAY));
 
     // Chemical and metrology stations and their structure parts.
-    public static final DeferredBlock<Block> CHEMICAL_MANIFOLD = BLOCKS.registerSimpleBlock("chemical_manifold",
-            pipeStructure(MapColor.COLOR_GRAY));
+    public static final DeferredBlock<Block> CHEMICAL_MANIFOLD = BLOCKS.register("chemical_manifold",
+            () -> new ChemicalConnectionBlock(pipeStructure(MapColor.COLOR_GRAY), false));
     public static final DeferredBlock<Block> CHEMICAL_VESSEL = BLOCKS.register("chemical_vessel",
             () -> new org.astratech.content.chemistry.LimeVesselBlock(
                     metalStructure(MapColor.COLOR_GRAY, 3.0F)
@@ -84,8 +86,8 @@ public final class MaterialBlocks {
     public static final DeferredBlock<Block> CHEMICAL_COLLECTOR = BLOCKS.register("chemical_collector",
             () -> new ElectrochemistryMachineBlock(Stage.PRECIPITATE_CALCITE, metalStructure(MapColor.COLOR_GRAY, 2.5F)
                     .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
-    public static final DeferredBlock<Block> FILTER_HOUSING = BLOCKS.registerSimpleBlock("filter_housing",
-            metalStructure(MapColor.COLOR_GRAY, 2.5F));
+    public static final DeferredBlock<Block> FILTER_HOUSING = BLOCKS.register("filter_housing",
+            () -> new ChemicalConnectionBlock(metalStructure(MapColor.COLOR_GRAY, 2.5F), true));
     public static final DeferredBlock<Block> PROCESS_SCALE = BLOCKS.register("process_scale",
             () -> new ProcessScaleBlock(metalStructure(MapColor.COLOR_GRAY, 2.0F).noOcclusion()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));

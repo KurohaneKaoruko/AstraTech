@@ -10,6 +10,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -68,9 +69,12 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
     public static final int ABSORBER_CONTROL_CAPACITY = ControlledAbsorptionProcess.CONTROL_FE;
     public static final int COOLING_TICKS = 80;
     public enum Result { IDLE, INVALID_INPUT, HEATING, NEEDS_FE, NEEDS_BASE, NEEDS_MANIFOLD, NEEDS_FILTER, NEEDS_AIR, PROGRESSED, OUTPUT_BLOCKED, COMPLETED,
-        INVALIDATED, INPUT_CHANGED, INVENTORY_CHANGED, INVALID_TRANSACTION, COMMIT_FAILED }
+        INVALIDATED, INPUT_CHANGED, INVENTORY_CHANGED, INVALID_TRANSACTION, COMMIT_FAILED,
+        NEEDS_SIDE_FILTER, NEEDS_GAS_LINES, BLOCKED_VENT, SHARED_PART, JOINED_LINES, LINE_TOO_LONG, UNLOADED_LINE,
+        NEEDS_CONTACT, NEEDS_DEMISTER, BLOCKED_DEMISTER, CONTACT_TOO_LONG }
 
     private final Stage stage;
+    private final int[] productSlots;
     private final ProcessingBatch batch = new ProcessingBatch();
     private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
         @Override public int getSlotLimit(int slot) {
@@ -95,16 +99,19 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
     private Tag loadedState;
     private Result result = Result.IDLE;
     private IItemHandler items;
+    private IItemHandler bottom;
     private IEnergyStorage power;
 
     public ElectrochemistryMachineBlockEntity(BlockPos pos, BlockState state) {
         super(ElectrochemistryMachineContent.ENTITY.get(), pos, state);
         if (!(state.getBlock() instanceof ElectrochemistryMachineBlock block)) throw new IllegalArgumentException("Unknown chemical station block");
         stage = block.stage();
+        productSlots = productSlots(stage);
         renewCapabilities();
     }
     public Stage stage() { return stage; }
     public IItemHandler items() { return items; }
+    IItemHandler items(Direction side) { return side == Direction.DOWN ? bottom : items; }
     public IEnergyStorage energyStorage() { return power; }
     public int progress() { return batch.progress(); }
     public int temperatureMilliKelvin() { return temperature; }
@@ -113,17 +120,18 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
     private static void checkSlot(int slot) { if (slot < 0 || slot >= SLOTS) throw new IllegalArgumentException("Invalid chemical port"); }
     private int[] inputSlots() {
         return switch (stage) {
-            case PREPARE_BRINE, ACID_DIGEST_CALCITE, ABSORB_CARBON_DIOXIDE, PRECIPITATE_CALCITE -> new int[]{INPUT_0, INPUT_1};
+            case PREPARE_BRINE, ACID_DIGEST_CALCITE, PRECIPITATE_CALCITE -> new int[]{INPUT_0, INPUT_1};
+            case ABSORB_CARBON_DIOXIDE -> new int[]{INPUT_0, INPUT_1, INPUT_2};
             case ELECTROLYZE, CONCENTRATE_BRINE -> new int[]{INPUT_0};
             case SYNTHESIZE_AND_ABSORB -> ControlledAbsorptionProcess.INPUT_CHANNELS.stream().mapToInt(Integer::intValue).toArray();
         };
     }
-    private int[] productSlots() {
+    private static int[] productSlots(Stage stage) {
         return switch (stage) {
             case PREPARE_BRINE, ACID_DIGEST_CALCITE, PRECIPITATE_CALCITE, CONCENTRATE_BRINE -> new int[]{PRODUCT_0, PRODUCT_1};
             case ELECTROLYZE -> new int[]{PRODUCT_0, PRODUCT_1, PRODUCT_2};
             case SYNTHESIZE_AND_ABSORB -> ControlledAbsorptionProcess.PRODUCT_CHANNELS.stream().mapToInt(Integer::intValue).toArray();
-            case ABSORB_CARBON_DIOXIDE -> new int[]{PRODUCT_0};
+            case ABSORB_CARBON_DIOXIDE -> new int[]{PRODUCT_0, PRODUCT_1};
         };
     }
     private boolean isInputSlot(int slot) {
@@ -131,17 +139,27 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
         return false;
     }
     private boolean isProductSlot(int slot) {
-        for (int product : productSlots()) if (product == slot) return true;
+        for (int product : productSlots) if (product == slot) return true;
         return false;
     }
     private static int energyCapacity(Stage stage) {
         return switch (stage) {
             case ELECTROLYZE, PRECIPITATE_CALCITE, CONCENTRATE_BRINE -> CAPACITY;
             case SYNTHESIZE_AND_ABSORB -> ABSORBER_CONTROL_CAPACITY;
+            case ABSORB_CARBON_DIOXIDE -> SteamFlueContactProcess.REQUIRED_FE;
             default -> 0;
         };
     }
     private boolean hasEnergyPort() { return energyCapacity(stage) > 0; }
+    private boolean contactsFlue() {
+        return stage == Stage.ABSORB_CARBON_DIOXIDE && !inventory.getStackInSlot(INPUT_2).isEmpty();
+    }
+    private int receiveRoom() {
+        if (stage != Stage.ABSORB_CARBON_DIOXIDE) return energyCapacity(stage) - energy;
+        // Do not pull power for a pure-gas run, or charge another batch before this one commits.
+        return contactsFlue() ? Math.max(0, SteamFlueContactProcess.REQUIRED_FE
+                - batch.progress() * SteamFlueContactProcess.FE_PER_TICK - energy) : 0;
+    }
     private void cancelWork() {
         batch.cancel();
         absorberArmed = false;
@@ -182,18 +200,24 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
             if (!busy) flushChanged();
         }
     }
-    /** Each capability lease expires on load/removal; old references never attach themselves to restored inventory. */
-    private void renewCapabilities() {
-        final long lease = ++generation;
-        items = new IItemHandler() {
+    /** Keep the six physical addresses. Slot 4, for example, is coolant input on the absorber. */
+    private IItemHandler itemView(long lease, boolean productsOnly) {
+        return new IItemHandler() {
             private boolean live() { return lease == generation && available(); }
+            private boolean visible(int slot) { return !productsOnly || isProductSlot(slot); }
             @Override public int getSlots() { return SLOTS; }
             @Override public int getSlotLimit(int slot) { return inventory.getSlotLimit(slot); }
-            @Override public ItemStack getStackInSlot(int slot) { checkSlot(slot); return live() ? inventory.getStackInSlot(slot).copy() : ItemStack.EMPTY; }
-            @Override public boolean isItemValid(int slot, ItemStack stack) { checkSlot(slot); return live() && acceptsInput(slot, stack); }
+            @Override public ItemStack getStackInSlot(int slot) {
+                checkSlot(slot);
+                return visible(slot) && live() ? inventory.getStackInSlot(slot).copy() : ItemStack.EMPTY;
+            }
+            @Override public boolean isItemValid(int slot, ItemStack stack) {
+                checkSlot(slot);
+                return !productsOnly && live() && acceptsInput(slot, stack);
+            }
             @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
                 checkSlot(slot);
-                if (!live() || !isInputSlot(slot)) return stack;
+                if (productsOnly || !live() || !isInputSlot(slot)) return stack;
                 if (simulate) return inventory.insertItem(slot, stack, true);
                 busy = true;
                 try { return inventory.insertItem(slot, stack, false); }
@@ -201,8 +225,8 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
             }
             @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
                 checkSlot(slot);
-                if (!live() || amount <= 0) return ItemStack.EMPTY;
-                if (simulate) return inventory.extractItem(slot, amount, true);
+                if (amount <= 0 || !visible(slot) || !live()) return ItemStack.EMPTY;
+                if (simulate) return inventory.extractItem(slot, amount, true).copy();
                 busy = true;
                 try {
                     ItemStack taken = inventory.extractItem(slot, amount, false);
@@ -211,13 +235,19 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
                 } finally { busy = false; flushChanged(); }
             }
         };
+    }
+    /** Each capability lease expires on load/removal; old references never attach themselves to restored inventory. */
+    private void renewCapabilities() {
+        final long lease = ++generation;
+        items = itemView(lease, false);
+        bottom = itemView(lease, true);
         power = new IEnergyStorage() {
             private boolean live() { return lease == generation && hasEnergyPort() && available(); }
             @Override public int receiveEnergy(int maximum, boolean simulate) {
                 if (!live() || maximum <= 0) return 0;
                 long now = level.getGameTime();
                 int used = receiveTick == now ? receivedThisTick : 0;
-                int received = Math.min(Math.min(maximum, MAX_RECEIVE - used), energyCapacity(stage) - energy);
+                int received = Math.min(Math.min(maximum, MAX_RECEIVE - used), receiveRoom());
                 if (!simulate && received > 0) {
                     busy = true;
                     try {
@@ -233,7 +263,7 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
             @Override public int getEnergyStored() { return live() ? energy : 0; }
             @Override public int getMaxEnergyStored() { return energyCapacity(stage); }
             @Override public boolean canExtract() { return false; }
-            @Override public boolean canReceive() { return live(); }
+            @Override public boolean canReceive() { return live() && (stage != Stage.ABSORB_CARBON_DIOXIDE || contactsFlue()); }
         };
         if (level != null) capabilitiesDirty = true;
     }
@@ -258,9 +288,13 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
                     default -> false;
                 };
                 case ACID_DIGEST_CALCITE -> pure(stack, slot == INPUT_0 ? ElectrochemistryMaterials.HYDROCHLORIC_ACID_SOLUTION : MaterialCatalog.CALCIUM_CARBONATE);
-                case ABSORB_CARBON_DIOXIDE -> slot == INPUT_0 ? pure(stack, ElectrochemistryMaterials.CELL_LIQUOR)
-                        : MaterialStackData.hasCustomData(stack) ? gas(stack, Species.CARBON_DIOXIDE)
-                        : pure(stack, MaterialCatalog.CARBON_DIOXIDE);
+                case ABSORB_CARBON_DIOXIDE -> switch (slot) {
+                    case INPUT_0 -> pure(stack, ElectrochemistryMaterials.CELL_LIQUOR);
+                    case INPUT_1 -> !contactsFlue() && (MaterialStackData.hasCustomData(stack)
+                            ? gas(stack, Species.CARBON_DIOXIDE) : pure(stack, MaterialCatalog.CARBON_DIOXIDE));
+                    case INPUT_2 -> inventory.getStackInSlot(INPUT_1).isEmpty() && SteamFlueContactProcess.accepts(stack);
+                    default -> false;
+                };
                 case PRECIPITATE_CALCITE -> slot == INPUT_0
                         ? ElectrochemistryProcess.validSolution(stack, ElectrochemistryMaterials.CALCIUM_CHLORIDE_SOLUTION,
                                 ElectrochemistryProcess.calciumLiquorContents())
@@ -293,8 +327,10 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
                 case ACID_DIGEST_CALCITE -> slot == PRODUCT_0 ? solutionProduct(stack, ElectrochemistryMaterials.CALCIUM_CHLORIDE_SOLUTION,
                         compound(ElectrochemistryMaterials.CALCIUM_CHLORIDE, 111_000L).plus(compound(MaterialCatalog.WATER, 216_000L)))
                         : gasProduct(stack, Species.CARBON_DIOXIDE, 44_000L, GasBatchPackets.CALCITE_ACID_DIGESTION);
-                case ABSORB_CARBON_DIOXIDE -> solutionProduct(stack, ElectrochemistryMaterials.CARBONATED_CELL_LIQUOR,
-                        ElectrochemistryProcess.carbonatedCellLiquorContents());
+                case ABSORB_CARBON_DIOXIDE -> slot == PRODUCT_0
+                        ? solutionProduct(stack, ElectrochemistryMaterials.CARBONATED_CELL_LIQUOR,
+                                ElectrochemistryProcess.carbonatedCellLiquorContents())
+                        : SteamFlueContactProcess.isTail(stack);
                 case PRECIPITATE_CALCITE -> slot == PRODUCT_0
                         ? org.astratech.material.ImpurityMaterials.requireContents(stack).equals(compound(MaterialCatalog.CALCIUM_CARBONATE, 100_000L))
                         : solutionProduct(stack, ElectrochemistryMaterials.RETURN_BRINE, ElectrochemistryProcess.returnBrineContents());
@@ -357,6 +393,11 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
 
     private MachinePlan plan(RegistryAccess registries) {
         ItemStack feed = inventory.getStackInSlot(INPUT_0);
+        if (contactsFlue()) {
+            var plan = SteamFlueContactProcess.prepare(feed, inventory.getStackInSlot(INPUT_2));
+            return new MachinePlan(plan.definition(), plan.inputs(), plan.products(), plan.remainders(),
+                    SteamFlueContactProcess.WORK_TICKS, 0, SteamFlueContactProcess.FE_PER_TICK, plan.snapshot());
+        }
         if (stage == Stage.CONCENTRATE_BRINE && ThermalWaterPackets.isPacket(feed)) return coolWater(feed, registries);
         if (stage == Stage.SYNTHESIZE_AND_ABSORB) {
             ControlledAbsorptionProcess.Plan plan = ControlledAbsorptionProcess.synthesizeAndAbsorb(
@@ -373,8 +414,8 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
     private ProcessingTransaction.Prepared transaction(MachinePlan plan) {
         List<ProcessingTransaction.Consumption> inputs = new ArrayList<>();
         List<ProcessingTransaction.Production> outputs = new ArrayList<>();
-        int[] inputSlots = inputSlots();
-        int[] productSlots = productSlots();
+        int[] inputSlots = stage == Stage.ABSORB_CARBON_DIOXIDE
+                ? new int[]{INPUT_0, contactsFlue() ? INPUT_2 : INPUT_1} : inputSlots();
         if (plan.inputs().size() != inputSlots.length || plan.remainders().size() != inputSlots.length
                 || plan.products().size() > productSlots.length) {
             throw new IllegalArgumentException("Process plan does not fit this machine stage's ports");
@@ -393,12 +434,16 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
         }
         return ProcessingTransaction.prepare(inventory, inputs, outputs, slot -> isInputSlot(slot) || isProductSlot(slot));
     }
-    private Result columnFault() {
+    private Result structureFault() {
+        if (stage == Stage.PREPARE_BRINE || stage == Stage.ELECTROLYZE) {
+            return ElectrochemistryConnections.inspect(level, worldPosition, stage).fault();
+        }
         if (!stage.recovery() && stage != Stage.ACID_DIGEST_CALCITE && stage != Stage.ABSORB_CARBON_DIOXIDE) return null;
         if (!level.getBlockState(worldPosition.below()).is(ModContent.KILN_BRICKS.get())) return Result.NEEDS_BASE;
         BlockState head = level.getBlockState(worldPosition.above());
         if (stage == Stage.PRECIPITATE_CALCITE) return head.is(MaterialBlocks.FILTER_HOUSING.get()) ? null : Result.NEEDS_FILTER;
         if (!head.is(MaterialBlocks.CHEMICAL_MANIFOLD.get())) return Result.NEEDS_MANIFOLD;
+        if (contactsFlue()) return SteamFlueContactStructure.fault(level, worldPosition.above());
         if (stage == Stage.CONCENTRATE_BRINE && (!level.getBlockState(worldPosition.above(2)).isAir()
                 || level.dimensionType().ultraWarm())) return Result.NEEDS_AIR;
         return null;
@@ -416,7 +461,7 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
                 result = Result.IDLE;
                 return;
             }
-            Result fault = columnFault();
+            Result fault = structureFault();
             if (fault != null) { result = fault; return; }
             lastProcessTick = level.getGameTime();
             changed();
@@ -498,9 +543,13 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
         for (ItemStack taken : collected) if (!player.addItem(taken) && !taken.isEmpty()) player.drop(taken, false);
         Component status = quarantine == null ? Component.translatableWithFallback("message.astratech.electrochemistry_machine." + result.name().toLowerCase(Locale.ROOT), result.name())
                 : Component.translatableWithFallback("message.astratech.electrochemistry_machine.quarantined", "Unknown saved data sealed; dismantle to retain it");
-        if (quarantine == null && result != Result.COMPLETED && result != Result.OUTPUT_BLOCKED) {
-            Result fault = columnFault();
+        if (quarantine == null && (stage == Stage.PREPARE_BRINE || stage == Stage.ELECTROLYZE || contactsFlue()
+                || result != Result.COMPLETED && result != Result.OUTPUT_BLOCKED)) {
+            Result fault = structureFault();
             if (fault != null) status = Component.translatable("message.astratech.electrochemistry_machine." + fault.name().toLowerCase(Locale.ROOT));
+            else if (ElectrochemistryConnections.Status.wasFault(result) || result == Result.NEEDS_CONTACT
+                    || result == Result.NEEDS_DEMISTER || result == Result.BLOCKED_DEMISTER || result == Result.CONTACT_TOO_LONG)
+                status = Component.translatable("message.astratech.electrochemistry_machine.lines_ready");
             else if (stage == Stage.SYNTHESIZE_AND_ABSORB && inventory.getStackInSlot(INPUT_2).isEmpty())
                 status = Component.translatable("message.astratech.electrochemistry_machine.needs_solvent");
             else if (stage == Stage.SYNTHESIZE_AND_ABSORB && inventory.getStackInSlot(ABSORBER_COOLANT).isEmpty())
@@ -528,7 +577,10 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
     @Override public void onLoad() { super.onLoad(); checkClock(); }
     private CompoundTag state(RegistryAccess registries) {
         CompoundTag state = new CompoundTag();
-        state.putInt("Version", stage == Stage.ELECTROLYZE || stage == Stage.SYNTHESIZE_AND_ABSORB ? 2 : 1);
+        boolean contact = stage == Stage.ABSORB_CARBON_DIOXIDE && (contactsFlue()
+                || !inventory.getStackInSlot(PRODUCT_1).isEmpty() || receiveTick != Long.MIN_VALUE);
+        state.putInt("Version", stage == Stage.ELECTROLYZE || stage == Stage.SYNTHESIZE_AND_ABSORB || contact ? 2 : 1);
+        if (contact) state.putString("Model", SteamFlueContactProcess.MODEL);
         if (stage == Stage.ELECTROLYZE) state.putString("Model", WetGasBatchPackets.MODEL);
         if (stage == Stage.SYNTHESIZE_AND_ABSORB) {
             state.putString("Model", ControlledAbsorptionProcess.MODEL);
@@ -583,11 +635,13 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
             if (raw == null) return;
             boolean cell = stage == Stage.ELECTROLYZE;
             boolean absorber = stage == Stage.SYNTHESIZE_AND_ABSORB;
-            Set<String> expectedFields = cell ? CELL_STATE_FIELDS : absorber ? ABSORBER_STATE_FIELDS : STATE_FIELDS;
-            int expectedVersion = cell || absorber ? 2 : 1;
+            boolean contact = stage == Stage.ABSORB_CARBON_DIOXIDE && raw instanceof CompoundTag data && data.getInt("Version") == 2;
+            Set<String> expectedFields = cell || contact ? CELL_STATE_FIELDS : absorber ? ABSORBER_STATE_FIELDS : STATE_FIELDS;
+            int expectedVersion = cell || absorber || contact ? 2 : 1;
             if (!(raw instanceof CompoundTag stored)
                     || !stored.getAllKeys().equals(expectedFields)
                     || !stored.contains("Version", Tag.TAG_INT) || stored.getInt("Version") != expectedVersion
+                    || contact && !SteamFlueContactProcess.MODEL.equals(stored.getString("Model"))
                     || cell && (!stored.contains("Model", Tag.TAG_STRING)
                     || !stored.getString("Model").equals(WetGasBatchPackets.MODEL))
                     || absorber && (!stored.contains("Model", Tag.TAG_STRING)
@@ -629,6 +683,9 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
                 }
                 decoded[slot] = stack;
             }
+            if (stage == Stage.ABSORB_CARBON_DIOXIDE && !decoded[INPUT_1].isEmpty() && !decoded[INPUT_2].isEmpty()) {
+                throw new IllegalArgumentException("Pure carbon dioxide and flue gas cannot share an intake");
+            }
             for (int slot = 0; slot < SLOTS; slot++) inventory.setStackInSlot(slot, decoded[slot]);
             if (!inventory.serializeNBT().equals(savedInventory)) throw new IllegalArgumentException("Unknown nested item data");
             batch.load(stored.getCompound("Batch"), registries);
@@ -657,6 +714,11 @@ public final class ElectrochemistryMachineBlockEntity extends BlockEntity {
             lastProcessTick = stored.getLong("LastProcessTick");
             receiveTick = stored.getLong("ReceiveTick");
             receivedThisTick = stored.getInt("ReceivedThisTick");
+            if (stage == Stage.ABSORB_CARBON_DIOXIDE && (energy > 0 && receiveTick == Long.MIN_VALUE
+                    || contactsFlue() && (energy + batch.progress() * SteamFlueContactProcess.FE_PER_TICK > SteamFlueContactProcess.REQUIRED_FE
+                    || batch.progress() > 0 && receiveTick == Long.MIN_VALUE))) {
+                throw new IllegalArgumentException("Invalid contactor power reservation");
+            }
             absorberArmed = absorber && stored.getBoolean("Armed");
             if (futureClock() || !state(registries).equals(stored)) throw new IllegalArgumentException("Noncanonical chemical station state");
             if (migrated != null) batch.load(migrated, registries);

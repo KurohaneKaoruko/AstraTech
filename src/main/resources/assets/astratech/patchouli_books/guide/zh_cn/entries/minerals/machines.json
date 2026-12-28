@@ -76,7 +76,42 @@
     },
     {
       "type": "patchouli:text",
-      "text": "炉体装配$(br2)搭三层，长宽各3格。$(br)底层前排中间放电炉$(br)正面向外。$(br)中层正中央留空。$(br)顶层正中央装集气罩。$(br)其余填炉衬砖块。$(br2)接入32 FE/刻。"
+      "text": "炉体装配$(br2)最小炉体 3×3×3。$(br)底层正面中央放电炉。$(br)后方一格再向上$(br)一格是炉膛起点。$(br)同层留 1–9 格空气，$(br)相邻连通，可转弯。$(br)炉衬砖块封严六面$(br)和边角。任一炉膛格$(br)上方装一个集气罩。$(br2)每刻用 32 FE。$(br)修好缺口即可续烧。"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "折弯炉膛示例",
+      "multiblock": {
+        "pattern": [
+          [
+            "BBB  ",
+            "BBBBB",
+            "BBBBB",
+            "BBBHB",
+            "  BBB"
+          ],
+          [
+            "BBB  ",
+            "B BBB",
+            "B   B",
+            "BBB B",
+            "  BBB"
+          ],
+          [
+            "BBB  ",
+            "0BBBB",
+            "BBBBB",
+            "BBBBB",
+            "  BBB"
+          ]
+        ],
+        "mapping": {
+          "B": "astratech:kiln_bricks",
+          "H": "astratech:lime_kiln_gas_hood",
+          "0": "astratech:malachite_calciner_controller[facing=north]"
+        }
+      },
+      "enable_visualize": true
     },
     {
       "type": "patchouli:text",

@@ -1,6 +1,7 @@
 package org.astratech.material;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -95,6 +96,23 @@ public final class MaterialForms {
         Units units = UNITS.get(identity);
         if (units == null) throw new IllegalArgumentException("Unregistered elemental material: " + identity);
         return (kilogram ? units.kilogram : units.gram).get();
+    }
+
+    /** Follow physical mixtures only. Atoms bound in a formula (e.g. H and O in water) are not free gases. */
+    public static boolean containsMixedGases(MaterialLedger ledger) {
+        return !ledger.amountsMicrograms().isEmpty() && containsMixedGases(ledger, new HashSet<>());
+    }
+
+    private static boolean containsMixedGases(MaterialLedger ledger, Set<MaterialIdentity> species) {
+        for (MaterialLot lot : ledger.amountsMicrograms().keySet()) {
+            MaterialIdentity id = lot.identity();
+            if (id.kind() == MaterialKind.MIXTURE) {
+                if (containsMixedGases(lot.constituents(), species)) return true;
+            } else if (PHASES.get(id) == Phase.GAS && species.add(id) && species.size() > 1) {
+                return true;
+            }
+        }
+        return false;
     }
 
     static Item carrier(MaterialLedger ledger, Seal seal) {

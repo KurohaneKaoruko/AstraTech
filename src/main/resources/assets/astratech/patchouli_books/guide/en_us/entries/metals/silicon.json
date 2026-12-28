@@ -13,7 +13,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Build the furnace$(br2)Use 24 Refractory$(br)Composite Structure$(br)Blocks for a hollow$(br)3×3×3 shell. Center$(br)the controller on$(br)the front and a Lime$(br)Kiln Gas Hood on top.$(br2)Right-click with an$(br)empty hand to check$(br)for missing parts."
+      "text": "Build the furnace$(br)Use 24 Refractory$(br)Composite Structure$(br)Blocks to make a$(br)hollow 3×3×3 shell.$(br)Place the controller$(br)at front center.$(br)Extend or bend the$(br)core on one level$(br)(1–9 air blocks).$(br)Fit one Lime Kiln$(br)Gas Hood above$(br)any air block. Seal$(br)all gaps to resume."
     },
     {
       "type": "patchouli:text",

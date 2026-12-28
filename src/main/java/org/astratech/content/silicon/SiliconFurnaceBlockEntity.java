@@ -145,7 +145,8 @@ public final class SiliconFurnaceBlockEntity extends BlockEntity implements Menu
         if (!available() || lastProcessTick == level.getGameTime()) return;
         lastProcessTick = level.getGameTime(); // Multiple capability callers cannot multiply the heat budget.
         if (!inspection().formed()) {
-            batch.cancel();
+            // A damaged shell or absent neighboring chunk pauses the existing reservation.
+            // Feed removal still cancels it, and the snapshot is checked again on repair.
             update(MaterialProcessRuntime.Result.NEEDS_STRUCTURE);
             return;
         }
