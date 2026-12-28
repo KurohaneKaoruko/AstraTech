@@ -87,12 +87,12 @@ public final class NativePowerBlock extends BaseEntityBlock {
 
     @Override
     public boolean hasAnalogOutputSignal(BlockState state) {
-        return state.is(NativePowerContent.POWER_BUFFER.get());
+        return state.is(NativePowerContent.POWER_BUFFER.get()) || state.is(NativePowerContent.MECHANICAL_GENERATOR.get());
     }
 
     @Override
     public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
-        return state.is(NativePowerContent.POWER_BUFFER.get())
+        return hasAnalogOutputSignal(state)
                 && level.getBlockEntity(pos) instanceof NativePowerBlockEntity machine
                 ? machine.comparatorSignal() : 0;
     }

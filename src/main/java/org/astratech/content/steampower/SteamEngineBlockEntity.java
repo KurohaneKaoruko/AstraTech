@@ -23,6 +23,7 @@ import net.minecraftforge.items.ItemStackHandler;
 import org.astratech.content.nativepower.MechanicalWorkSource;
 import org.astratech.content.nativepower.NativePowerNetwork;
 import org.astratech.material.MaterialLedger;
+import org.astratech.material.MaterialForms;
 
 /** Finite closed steam charges: burning imports air once; accepted shaft strokes never consume water. */
 public final class SteamEngineBlockEntity extends BlockEntity implements MechanicalWorkSource {
@@ -33,6 +34,7 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
     public static final int ASH = 3;
     public static final int CONDENSATE = 4;
     public static final int SLOTS = 5;
+    private static final String RETURN_VALVE = "ReturnValve";
     private static final Set<String> FIELDS = Set.of("Version", "Inventory", "Progress", "HeatingSnapshot",
             "LastProcessTick", "LastOutputTick", "ChargeBornTick", "WorkReserve", "InternalWater", "ImportedAir",
             "ChemicalHeat", "ShaftEnergy", "RejectedHeat");
@@ -42,6 +44,8 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
     private long lastProcessTick = Long.MIN_VALUE;
     private long lastOutputTick = Long.MIN_VALUE;
     private long chargeBornTick = Long.MIN_VALUE;
+    private long lastValveTick = Long.MIN_VALUE;
+    private boolean autoReturn;
     private long chemicalHeat;
     private long shaftEnergy;
     private long rejectedHeat;
@@ -55,6 +59,7 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
     private boolean dirty;
     private long generation;
     private IItemHandler items;
+    private NativePowerNetwork.Status driveStatus;
 
     private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
         @Override public boolean isItemValid(int slot, ItemStack stack) {
@@ -84,6 +89,7 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
     public long chemicalHeatMilliJoules() { return chemicalHeat; }
     public boolean quarantined() { return quarantine != null; }
     public long chargeBornTick() { return chargeBornTick; }
+    public boolean autoReturn() { return autoReturn; }
     @Override public Direction facing() { return getBlockState().getValue(SteamEngineBlock.FACING); }
 
     private static void checkSlot(int slot) {
@@ -123,7 +129,7 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
     }
     private boolean futureClock() {
         return level != null && (lastProcessTick > level.getGameTime() || lastOutputTick > level.getGameTime()
-                || chargeBornTick > level.getGameTime());
+                || chargeBornTick > level.getGameTime() || lastValveTick > level.getGameTime());
     }
     private boolean available() { return installed() && !busy && quarantine == null && !futureClock(); }
     @Override public boolean operational() { return available(); }
@@ -171,8 +177,14 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
             // Source and heat accounting is complete before motion or comparator observers can inspect it.
             flushChanged();
             BlockState state = getBlockState();
-            level.setBlock(worldPosition, state.setValue(SteamEngineBlock.ROTATION,
-                    (state.getValue(SteamEngineBlock.ROTATION) + 1) % 4), Block.UPDATE_CLIENTS);
+            int phase = (state.getValue(SteamEngineBlock.ROTATION) + 1) % 4;
+            level.setBlock(worldPosition, state.setValue(SteamEngineBlock.ROTATION, phase), Block.UPDATE_CLIENTS);
+            if (phase == 0 && level instanceof ServerLevel server) {
+                server.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, worldPosition.getX() + .5,
+                        worldPosition.getY() + 1.02, worldPosition.getZ() + .5, 3, .06, .05, .06, .025);
+                server.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH,
+                        net.minecraft.sounds.SoundSource.BLOCKS, .12F, 1.6F);
+            }
         } finally {
             busy = false;
         }
@@ -181,7 +193,18 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
     private SteamEngineProcess.Plan plan() {
         return SteamEngineProcess.prepare(inventory.getStackInSlot(FUEL), inventory.getStackInSlot(WATER));
     }
-    private boolean chargeOutputsFit(SteamEngineProcess.Plan plan) {
+    private SteamEngineProcess.Plan reservedPlan(RegistryAccess registries) {
+        SteamEngineProcess.Plan candidate = plan();
+        if (progress == 0 || candidate != null && MaterialForms.matchesReservation(heatingSnapshot, candidate.snapshot(registries))) {
+            return candidate;
+        }
+        SteamEngineProcess.Plan previous = SteamEngineProcess.prepare(inventory.getStackInSlot(FUEL),
+                inventory.getStackInSlot(WATER), true);
+        return previous != null && MaterialForms.matchesReservation(heatingSnapshot, previous.snapshot(registries))
+                ? previous : null;
+    }
+
+    private boolean chargeOutputsFit() {
         return inventory.getStackInSlot(FLUE).isEmpty() && inventory.getStackInSlot(ASH).isEmpty()
                 && inventory.getStackInSlot(CONDENSATE).isEmpty();
     }
@@ -204,16 +227,21 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
                     dirty = true;
                 }
                 if (workReserve == 0 && lastOutputTick != now && condensateFits()) {
-                    inventory.setStackInSlot(CONDENSATE, SteamEngineProcess.condensate(internalWater));
+                    // Plan the whole return before exposing either slot to automation. An unmergeable charge stays collectible.
+                    ItemStack dose = SteamEngineProcess.condensate(internalWater);
+                    ItemStack returned = autoReturn ? SteamCondensateReturn.prepare(inventory.getStackInSlot(WATER), dose)
+                            : ItemStack.EMPTY;
+                    if (returned.isEmpty()) inventory.setStackInSlot(CONDENSATE, dose);
+                    else inventory.setStackInSlot(WATER, returned);
                     internalWater = MaterialLedger.EMPTY;
                     chargeBornTick = Long.MIN_VALUE;
                     lastProcessTick = now;
                     loadedState = null;
                     dirty = true;
                 }
-            } else {
+            } else if (!level.hasNeighborSignal(worldPosition) && chargeOutputsFit()) {
                 SteamEngineProcess.Plan candidate;
-                try { candidate = plan(); }
+                try { candidate = reservedPlan(level.registryAccess()); }
                 catch (IllegalArgumentException | ArithmeticException missingFeed) { candidate = null; }
                 if (candidate == null) {
                     if (progress > 0) {
@@ -224,34 +252,25 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
                         dirty = true;
                     }
                 } else {
-                    CompoundTag snapshot = candidate.snapshot(level.registryAccess());
-                    if (progress > 0 && !heatingSnapshot.equals(snapshot)) {
-                        progress = 0;
-                        heatingSnapshot = new CompoundTag();
-                        lastProcessTick = now;
-                        loadedState = null;
-                        dirty = true;
-                    } else if (chargeOutputsFit(candidate)) {
-                        if (progress == 0) heatingSnapshot = snapshot;
-                        lastProcessTick = now;
-                        loadedState = null;
-                        dirty = true;
-                        if (progress + 1 >= SteamEngineProcess.HEATING_TICKS) {
-                            try { commitCharge(candidate, now); }
-                            catch (IllegalArgumentException | ArithmeticException invalidCharge) {
-                                // No inventory write occurs before all fallible heat/ledger calculations finish.
-                                progress = 0;
-                                heatingSnapshot = new CompoundTag();
-                            }
-                        } else progress++;
-                    }
+                    if (progress == 0) heatingSnapshot = candidate.snapshot(level.registryAccess());
+                    lastProcessTick = now;
+                    loadedState = null;
+                    dirty = true;
+                    if (progress + 1 >= SteamEngineProcess.HEATING_TICKS) {
+                        try { commitCharge(candidate, now); }
+                        catch (IllegalArgumentException | ArithmeticException invalidCharge) {
+                            // All fallible heat and ledger calculations precede inventory writes.
+                            progress = 0;
+                            heatingSnapshot = new CompoundTag();
+                        }
+                    } else progress++;
                 }
             }
         } finally {
             try { flushChanged(); }
             finally { busy = false; }
         }
-        if (availableWork() > 0) NativePowerNetwork.offer(this, 1, false);
+        if (availableWork() > 0) driveStatus = NativePowerNetwork.offer(this, 1, false).status();
     }
 
     private void commitCharge(SteamEngineProcess.Plan plan, long now) {
@@ -274,6 +293,7 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
         inventory.setStackInSlot(FLUE, flue);
         inventory.setStackInSlot(ASH, ash);
         internalWater = chargeWater;
+        driveStatus = null;
         importedAir = nextAir;
         chemicalHeat = nextChemical;
         rejectedHeat = nextRejected;
@@ -283,11 +303,68 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
         heatingSnapshot = new CompoundTag();
     }
 
+    private String toggleReturnValve() {
+        long now = level.getGameTime();
+        if (lastValveTick != now) {
+            lastValveTick = now;
+            autoReturn = !autoReturn;
+            loadedState = null;
+            changed();
+        }
+        return autoReturn ? "auto_on" : "auto_off";
+    }
+
+    private String returnCondensate() {
+        ItemStack output = inventory.getStackInSlot(CONDENSATE);
+        if (output.isEmpty()) return status();
+        if (progress != 0) return "return_blocked";
+        ItemStack merged = SteamCondensateReturn.prepare(inventory.getStackInSlot(WATER), output);
+        if (merged.isEmpty()) return "return_blocked";
+        busy = true;
+        try {
+            inventory.setStackInSlot(WATER, merged);
+            inventory.setStackInSlot(CONDENSATE, ItemStack.EMPTY);
+            loadedState = null;
+        } finally {
+            try { flushChanged(); }
+            finally { busy = false; }
+        }
+        return chargeOutputsFit() ? "returned" : "returned_collect";
+    }
+
+    private String status() {
+        if (quarantine != null || futureClock()) return "quarantined";
+        if (!internalWater.amountsMicrograms().isEmpty()) {
+            if (!condensateFits()) return "output_blocked";
+            if (workReserve == 0 || expired()) return "condensing";
+            if (driveStatus == NativePowerNetwork.Status.WRONG_DIRECTION) return "alignment";
+            if (driveStatus == NativePowerNetwork.Status.TOO_LONG) return "shaft_length";
+            if (driveStatus == NativePowerNetwork.Status.NO_TARGET || driveStatus == NativePowerNetwork.Status.UNLOADED
+                    || driveStatus == NativePowerNetwork.Status.STOPPED || driveStatus == NativePowerNetwork.Status.OUTPUT_FULL
+                    || driveStatus == NativePowerNetwork.Status.INVALID_DATA) return "no_load";
+            if (driveStatus == NativePowerNetwork.Status.WAITING_WORK && (lastOutputTick < chargeBornTick
+                    || level.getGameTime() - lastOutputTick > 4)) return "no_load";
+            return "charged";
+        }
+        ItemStack output = inventory.getStackInSlot(CONDENSATE);
+        if (!output.isEmpty()) return SteamCondensateReturn.prepare(inventory.getStackInSlot(WATER), output).isEmpty()
+                ? "return_blocked" : "return_ready";
+        if (!chargeOutputsFit()) return "collect_outputs";
+        if (level.hasNeighborSignal(worldPosition)) return "stopped";
+        if (inventory.getStackInSlot(FUEL).isEmpty()) return "need_fuel";
+        if (inventory.getStackInSlot(WATER).isEmpty()) return "need_water";
+        if (progress > 0) return "heating";
+        return plan() == null ? "insufficient" : "idle";
+    }
+
     public void interact(Player player, ItemStack held) {
         if (level == null || level.isClientSide || player.level() != level || !player.isAlive() || player.isSpectator()
                 || player.distanceToSqr(worldPosition.getCenter()) > 64) return;
+        String feedback = null;
         if (available()) {
-            if (held.isEmpty()) {
+            if (held.is(Items.LEVER)) {
+                feedback = player.isShiftKeyDown() ? toggleReturnValve() : returnCondensate();
+            } else if (held.isEmpty()) {
                 int first = player.isShiftKeyDown() ? FUEL : FLUE;
                 if (first == FUEL) { progress = 0; heatingSnapshot = new CompoundTag(); }
                 for (int slot = first; slot < SLOTS; slot++) {
@@ -301,10 +378,10 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
                 }
             }
         }
-        String status = quarantine != null ? "quarantined" : !internalWater.amountsMicrograms().isEmpty()
-                ? workReserve == 0 || expired() ? "condensing" : condensateFits() ? "charged" : "output_blocked"
-                : progress > 0 ? "heating" : "idle";
-        player.displayClientMessage(Component.translatableWithFallback("message.astratech.steam_engine.status",
+        String status = feedback == null ? status() : feedback;
+        boolean showAuto = autoReturn && !status.equals("auto_on");
+        player.displayClientMessage(Component.translatableWithFallback("message.astratech.steam_engine."
+                + (showAuto ? "auto_status" : "status"),
                 "%s | %s/%s heating ticks | %s shaft work", Component.translatable("message.astratech.steam_engine." + status),
                 progress, SteamEngineProcess.HEATING_TICKS, workReserve), true);
     }
@@ -359,6 +436,13 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
         state.putLong("LastProcessTick", lastProcessTick);
         state.putLong("LastOutputTick", lastOutputTick);
         state.putLong("ChargeBornTick", chargeBornTick);
+        // Keep untouched engines byte-compatible with the manual-only format.
+        if (lastValveTick != Long.MIN_VALUE) {
+            CompoundTag valve = new CompoundTag();
+            valve.putBoolean("Enabled", autoReturn);
+            valve.putLong("LastToggle", lastValveTick);
+            state.put(RETURN_VALVE, valve);
+        }
         state.putInt("WorkReserve", workReserve);
         state.put("InternalWater", MaterialLedger.CODEC.encodeStart(NbtOps.INSTANCE, internalWater).result().orElseThrow());
         state.put("ImportedAir", MaterialLedger.CODEC.encodeStart(NbtOps.INSTANCE, importedAir).result().orElseThrow());
@@ -373,9 +457,12 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
     }
 
     private void clearState() {
+        driveStatus = null;
         for (int slot = 0; slot < SLOTS; slot++) inventory.setStackInSlot(slot, ItemStack.EMPTY);
         progress = workReserve = 0;
         lastProcessTick = lastOutputTick = chargeBornTick = Long.MIN_VALUE;
+        lastValveTick = Long.MIN_VALUE;
+        autoReturn = false;
         chemicalHeat = shaftEnergy = rejectedHeat = 0;
         internalWater = importedAir = MaterialLedger.EMPTY;
         heatingSnapshot = new CompoundTag();
@@ -392,7 +479,8 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
         loadedState = raw == null ? null : raw.copy();
         try {
             if (raw == null) return;
-            if (!(raw instanceof CompoundTag state) || !state.getAllKeys().equals(FIELDS)
+            if (!(raw instanceof CompoundTag state) || !state.getAllKeys().containsAll(FIELDS)
+                    || state.getAllKeys().size() != FIELDS.size() + (state.contains(RETURN_VALVE) ? 1 : 0)
                     || !state.contains("Version", Tag.TAG_INT) || state.getInt("Version") != 1
                     || !state.contains("Inventory", Tag.TAG_COMPOUND) || !state.contains("HeatingSnapshot", Tag.TAG_COMPOUND)
                     || !state.contains("Progress", Tag.TAG_INT) || !state.contains("WorkReserve", Tag.TAG_INT)) {
@@ -407,6 +495,14 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
             lastProcessTick = state.getLong("LastProcessTick");
             lastOutputTick = state.getLong("LastOutputTick");
             chargeBornTick = state.getLong("ChargeBornTick");
+            if (state.contains(RETURN_VALVE)) {
+                CompoundTag valve = state.getCompound(RETURN_VALVE);
+                lastValveTick = valve.getLong("LastToggle");
+                autoReturn = valve.getBoolean("Enabled");
+                if (lastValveTick < 0 || !valve.contains("LastToggle", Tag.TAG_LONG) || !valve.contains("Enabled", Tag.TAG_BYTE)) {
+                    throw new IllegalArgumentException("Invalid condensate return valve");
+                }
+            }
             chemicalHeat = state.getLong("ChemicalHeat");
             shaftEnergy = state.getLong("ShaftEnergy");
             rejectedHeat = state.getLong("RejectedHeat");
@@ -415,7 +511,7 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
             heatingSnapshot = state.getCompound("HeatingSnapshot").copy();
             validateState(registries);
             if (!state(registries).equals(state)) throw new IllegalArgumentException("Noncanonical steam-engine state");
-            if (progress > 0) heatingSnapshot = plan().snapshot(registries);
+            if (progress > 0) heatingSnapshot = reservedPlan(registries).snapshot(registries);
         } catch (RuntimeException invalid) {
             quarantine = raw == null ? tag.copy() : raw.copy();
             clearState();
@@ -488,8 +584,7 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
                 || !importedAir.equals(SteamEngineProcess.importedAirPerCharge().times(paidCharges))) {
             throw new IllegalArgumentException("Steam heat or imported air does not reconstruct paid charges");
         }
-        if (progress > 0 && (lastProcessTick == Long.MIN_VALUE
-                || !org.astratech.material.MaterialForms.matchesReservation(heatingSnapshot, plan().snapshot(registries)))) {
+        if (progress > 0 && (lastProcessTick == Long.MIN_VALUE || reservedPlan(registries) == null)) {
             throw new IllegalArgumentException("Steam heating reservation changed");
         }
     }

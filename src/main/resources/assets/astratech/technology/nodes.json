@@ -323,6 +323,7 @@
     },
     {
       "id": "manual_forming", "name": "手动成形", "name_en": "Manual Forming", "era": "metallurgy", "branch": "mechanics", "stage": "workshop", "status": "implemented", "designState": "implemented_baseline",
+      "primitiveStart": {"requiresAll": ["first_bloom_iron", "first_copper_cast", "clay_refractories"]},
       "requiresAll": ["vanilla_iron_supply", "charcoal_copper_reduction"], "requiresAny": [],
       "inputs": ["铁锭、铜锭、金属杆或铁粒"], "outputs": ["金属板、杆、线及空罐"], "equipment": ["工作台、手动成形机"],
       "recipes": ["astratech:manual_forming_press", "astratech:forming/copper_plate", "astratech:forming/copper_rod", "astratech:forming/copper_wire", "astratech:forming/material_canister"],
@@ -382,31 +383,34 @@
     {
       "id": "electromechanical_generation", "name": "第一台发电机", "name_en": "First Generator", "era": "electricity_chemistry", "branch": "electrical", "stage": "industrial", "status": "implemented", "designState": "implemented_baseline",
       "requiresAll": ["rotary_transmission", "clay_refractories"], "requiresAny": [],
-      "inputs": ["机械功、铜板、铜线、铁锭、炉衬砖块"], "outputs": ["每单位机械功产生 12 FE"], "equipment": ["手摇动力机、铜传动轴、机械发电机"],
-      "compatibility": ["standalone", "energy_contract"], "notes": "将手摇动力机、轴、发电机同向直排。发电机正面紧贴用电设备，手摇一次可发 48 FE。",
-      "en": {"inputs": ["Mechanical work, copper plates, wire, iron ingots and kiln bricks"], "outputs": ["12 FE per unit of work"], "equipment": ["Hand drive, copper shaft and mechanical generator"], "notes": "Align the hand drive, shaft and generator. Place a load against the generator front. One turn supplies up to 48 FE."}
+      "recipes": ["astratech:forming/copper_plate", "astratech:forming/copper_wire", "astratech:mechanical_generator", "astratech:water_purification_controller_assembly"],
+      "inputs": ["机械功、铜板、铜线、铁锭、炉衬砖块"], "outputs": ["每单位机械功产生 12 FE"], "equipment": ["手摇动力机或其他轴动力源、机械发电机"],
+      "compatibility": ["standalone", "energy_contract"], "notes": "将手摇机、水轮、风轮或蒸汽机组同向接到发电机后轴，正面紧贴用电设备。手摇一次或满载一炉可发 48 FE。净水机装入一批矿泉水，九炉供电后剩 32 FE。比较器显示最近一刻实收电量，48 FE 满格，保持半秒。",
+      "en": {"inputs": ["Mechanical work, copper plates, wire, iron ingots and kiln bricks"], "outputs": ["12 FE per unit of work"], "equipment": ["Hand drive or other shaft source and mechanical generator"], "notes": "Drive the rear shaft by hand, water, wind or steam. Fit a load against the front. One crank or one full steam charge gives 48 FE. Nine charges purify one batch of spring water and leave 32 FE. A comparator holds the last delivery for half a second. 48 FE gives full signal."}
     },
     {
       "id": "electrical_distribution", "name": "储电与定向供电", "name_en": "Power Storage and Distribution", "era": "electricity_chemistry", "branch": "electrical", "stage": "industrial", "status": "implemented", "designState": "implemented_baseline",
       "requiresAll": ["electromechanical_generation"], "requiresAny": [],
+      "recipes": ["astratech:power_buffer", "astratech:forming/iron_plate", "astratech:component_workstation"],
       "inputs": ["发电机或相邻 FE 电源"], "outputs": ["最多储存 16,000 FE"], "equipment": ["电力缓冲器"],
-      "compatibility": ["standalone", "energy_contract"], "notes": "前面输出，其他面输入。比较器读取电量。拆机前先用完储电。",
-      "en": {"inputs": ["Generator or adjacent FE source"], "outputs": ["Up to 16,000 FE of storage"], "equipment": ["Power buffer"], "notes": "The front supplies power and the other faces accept it. Read the charge with a comparator. Use up stored power before dismantling."}
+      "compatibility": ["standalone", "energy_contract"], "notes": "前面输出，其他面输入。比较器读取储量。潜行空手右键切换联锁。信号连续两刻达到 8 接通，降至 4 断开。拆机前用完余电。把工程零件加工台接到输出端，空台潜行空手切到铁阴极，装一张铁板，40 步用 640 FE。",
+      "en": {"inputs": ["Generator or adjacent FE source"], "outputs": ["Up to 16,000 FE of storage"], "equipment": ["Power buffer"], "notes": "Power goes out the front and in elsewhere. A comparator reads charge. Sneak-use with an empty hand to toggle the relay. Two ticks at 8 or above connect it, two at 4 or below disconnect it. Drain before removal. Connect a component workstation. Sneak-use the empty station to select cathodes. One iron plate takes 40 steps and 640 FE."}
     },
     {
       "id": "electric_motors", "name": "电动机", "name_en": "Electric Motors", "era": "electricity_chemistry", "branch": "electrical", "stage": "industrial", "status": "implemented", "designState": "implemented_baseline",
       "requiresAll": ["electrical_distribution", "rotary_transmission"], "requiresAny": [],
+      "recipes": ["astratech:electric_motor", "astratech:native_shaft", "astratech:manual_forming_press"],
       "inputs": ["电力"], "outputs": ["每 20 FE 输出 1 单位机械功"], "equipment": ["电动机、传动轴"],
-      "compatibility": ["standalone", "energy_contract"], "notes": "将轴接在电动机正面，末端连接需要机械功的设备。清空下游出料口可恢复供力。",
-      "en": {"inputs": ["Electrical power"], "outputs": ["1 work unit per 20 FE"], "equipment": ["Electric motor and shaft"], "notes": "Connect the shaft to the front of the motor and a mechanical load at its end. Clear blocked outputs to resume work."}
+      "compatibility": ["standalone", "energy_contract"], "notes": "将电动机背面接到缓冲器正面，前方同向接成形机。压一枚铜锭需 20 次冲程，共 400 FE。出料受阻时先收成品。",
+      "en": {"inputs": ["Electrical power"], "outputs": ["1 work unit per 20 FE"], "equipment": ["Electric motor and shaft"], "notes": "Place the motor behind an aligned press with its rear against the buffer output. Pressing a copper ingot takes 20 strokes and 400 FE. Collect finished parts to clear the outlet."}
     },
     {
       "id": "electrochemistry", "name": "隔膜电解", "name_en": "Diaphragm Electrolysis", "era": "electricity_chemistry", "branch": "electrical", "stage": "industrial", "status": "in_progress", "designState": "partial_implementation",
       "requiresAll": ["brine_resources", "electrical_distribution"], "requiresAny": [],
       "inputs": ["900 mg 卤水、电力"], "outputs": ["槽碱液、湿氢、湿氯"], "equipment": ["隔膜电解槽、隔膜电极芯"],
       "recipes": ["astratech:diaphragm_electrolyzer", "astratech:diaphragm_cell_core"],
-      "compatibility": ["standalone", "exact_material_contract"], "notes": "首次预热用 720 FE，随后每批 1,200 FE。两种湿气送吸收器，槽碱液留给碳酸化塔。",
-      "en": {"inputs": ["900 mg brine and power"], "outputs": ["Cell liquor, wet hydrogen and wet chlorine"], "equipment": ["Diaphragm electrolyzer and electrode core"], "notes": "Supply 720 FE for the initial warm-up and 1,200 FE per batch. Send both wet gases to the absorber and keep the liquor for carbonation."}
+      "compatibility": ["standalone", "exact_material_contract"], "notes": "成形铁阴极配焙烧炭复合阳极、一片通水检查陶瓷隔膜和两条通水检查陶瓷导气通道，装成隔膜电极芯。首次预热用 720 FE，随后每批 1,200 FE。两种湿气送吸收器，槽碱液留给碳酸化塔。",
+      "en": {"inputs": ["900 mg brine and power"], "outputs": ["Cell liquor, wet hydrogen and wet chlorine"], "equipment": ["Diaphragm electrolyzer and electrode core"], "notes": "Assemble a core with an iron cathode, baked carbon anode, tested ceramic diaphragm and two tested gas channels. Supply 720 FE for the initial warm-up and 1,200 FE per batch. Send both wet gases to the absorber and keep the liquor for carbonation."}
     },
     {
       "id": "batteries_power_conditioning", "name": "储能与电源调理", "name_en": "Energy Storage and Power Conditioning", "era": "electricity_chemistry", "branch": "electrical", "stage": "industrial", "status": "planned", "designState": "macro_designed",
@@ -814,9 +818,68 @@
     {
       "id": "steam_power", "name": "低压蒸汽动力", "name_en": "Low-Pressure Steam", "era": "mechanical_power", "branch": "energy", "stage": "industrial", "status": "implemented", "designState": "implemented_baseline",
       "requiresAll": ["bloomery_steel", "water_treatment", "rotary_transmission"], "requiresAny": [],
-      "inputs": ["每批 7.2 g 纯水、2.176 g 木炭"], "outputs": ["最多 4 单位机械功、冷凝水、烟气和灰分"], "equipment": ["低压蒸汽机组、传动轴"],
-      "compatibility": ["standalone", "energy_contract", "exact_material_contract"], "notes": "接好输出轴，清空产物槽。加热 20 刻后开始供力。为冷凝水留出空间，收回后可再次装料。",
-      "en": {"inputs": ["7.2 g pure water and 2.176 g charcoal per charge"], "outputs": ["Up to 4 work units, condensate, flue gas and ash"], "equipment": ["Low-pressure steam engine and shaft"], "notes": "Connect the output shaft and clear the product slots. Heating takes 20 ticks. Leave room for condensate and reuse it in the next charge."}
+      "recipes": [
+        "astratech:low_pressure_steam_engine",
+        "astratech:native_shaft",
+        "astratech:manual_forming_press",
+        "astratech:forming/copper_plate"
+      ],
+      "compatibility": [
+        "standalone",
+        "energy_contract",
+        "exact_material_contract"
+      ],
+      "inputs": [
+        "每批 7.2 克纯水、2.176 克木炭"
+      ],
+      "outputs": [
+        "最多 4 次冲程、冷凝水、烟气和灰分"
+      ],
+      "equipment": [
+        "低压蒸汽机组、手动成形机、拉杆"
+      ],
+      "notes": "净化矿泉水，备好两件锻钢构件。机组正面同向直连成形机，或接最多16根同向轴。先放铜锭选压板，再给机组装木炭和纯水。加热1秒，余汽5秒后散热。持拉杆右键回水，潜行右键切换自动回水。空手收烟气和灰后续烧。五批出两张铜板。红石信号暂停加热。",
+      "en": {
+        "inputs": [
+          "7.2 g pure water and 2.176 g charcoal per charge"
+        ],
+        "outputs": [
+          "Up to 4 strokes, condensate, flue gas and ash"
+        ],
+        "equipment": [
+          "Steam engine, manual forming press and lever"
+        ],
+        "notes": "Purify spring water and forge two steel frames. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating."
+      },
+      "primitiveStart": {
+        "requiresAll": [
+          "first_forged_steel",
+          "rotary_transmission",
+          "hearth_pottery"
+        ],
+        "inputs": [
+          "每批 7.2 克纯水、2.176 克木炭"
+        ],
+        "outputs": [
+          "最多 4 次冲程、冷凝水、烟气和灰分"
+        ],
+        "equipment": [
+          "低压蒸汽机组、手动成形机、拉杆"
+        ],
+        "notes": "烧陶台烘干泥巴收纯水，用竖炉热锻两件钢构件。机组正面同向直连成形机，或接最多16根同向轴。先放铜锭选压板，再给机组装木炭和纯水。加热1秒，余汽5秒后散热。持拉杆右键回水，潜行右键切换自动回水。空手收烟气和灰后续烧。五批出两张铜板。红石信号暂停加热。",
+        "en": {
+          "inputs": [
+            "7.2 g pure water and 2.176 g charcoal per charge"
+          ],
+          "outputs": [
+            "Up to 4 strokes, condensate, flue gas and ash"
+          ],
+          "equipment": [
+            "Steam engine, manual forming press and lever"
+          ],
+          "notes": "Dry mud on the pottery hearth for water. Forge two steel frames at the bloomery. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating."
+        }
+      }
     },
     {
       "id": "solar_electric", "name": "可选光伏与分布式可再生供电", "name_en": "Optional Photovoltaics and Distributed Renewable Power", "era": "semiconductor_ic", "branch": "energy", "stage": "semiconductor", "status": "planned", "designState": "macro_designed",

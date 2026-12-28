@@ -1,5 +1,8 @@
 package org.astratech.content.nativepower;
 
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BooleanSupplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,12 +18,13 @@ import net.minecraft.world.level.block.Block;
 import org.astratech.platform.forge.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.energy.EnergyStorage;
 import net.minecraftforge.energy.IEnergyStorage;
 import org.astratech.content.control.NativeBufferRelayControl;
 import org.astratech.content.nativepower.NativePowerNetwork.Status;
 
-/** Server-owned mechanical buffers and ordinary NeoForge FE storage; no Create or process internals. */
+/** Server-owned mechanical buffers and ordinary Forge FE storage; no Create or process internals. */
 public final class NativePowerBlockEntity extends BlockEntity implements MechanicalWorkSource {
     public static final int DATA_VERSION = 1;
     public static final int HAND_INTERVAL = 8;
@@ -35,7 +39,36 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
     private final StoredEnergy energy;
     private final NativeBufferRelayControl relay = new NativeBufferRelayControl();
     private int lastComparatorSignal = -1;
-    private final IEnergyStorage exposedEnergy = new IEnergyStorage() {
+    // A short-lived indication of actual deliveries, independent of stored or offered power.
+    private static final int METER_HOLD_TICKS = 10;
+    private long meteredTick = Long.MIN_VALUE;
+    private int meteredFE;
+    private long portVersion;
+    private Port unsidedPort = new Port(true, true);
+    private Port inputPort = new Port(true, false);
+    private Port outputPort = new Port(false, true);
+
+    private void renewPorts() {
+        portVersion++;
+        unsidedPort = new Port(true, true);
+        inputPort = new Port(true, false);
+        outputPort = new Port(false, true);
+    }
+
+    private final class Port implements IEnergyStorage {
+        private final long version = portVersion;
+        private final boolean input;
+        private final boolean output;
+
+        private Port(boolean input, boolean output) {
+            this.input = input;
+            this.output = output;
+        }
+
+        private boolean live() {
+            return version == portVersion && operational();
+        }
+
         @Override
         public int receiveEnergy(int maximum, boolean simulate) {
             if (!canReceive()) {
@@ -59,6 +92,7 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
             if (extracted > 0 && !simulate) {
                 beginAccounting();
                 sentFE += extracted;
+                recordDelivery();
                 setChanged();
             }
             return extracted;
@@ -66,27 +100,27 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
 
         @Override
         public int getEnergyStored() {
-            return storedEnergy();
+            return live() ? storedEnergy() : 0;
         }
 
         @Override
         public int getMaxEnergyStored() {
-            return kind().energyCapacity();
+            return live() ? kind().energyCapacity() : 0;
         }
 
         @Override
         public boolean canExtract() {
-            return operational() && !transferring && remainingFeOutput() > 0
+            return output && live() && !busy() && remainingFeOutput() > 0
                     && relayAllowsOutput()
                     && (kind() == NativePowerKind.BUFFER || kind() == NativePowerKind.GENERATOR);
         }
 
         @Override
         public boolean canReceive() {
-            return operational() && remainingFeInput() > 0
+            return input && live() && !busy() && remainingFeInput() > 0
                     && (kind() == NativePowerKind.MOTOR || kind() == NativePowerKind.BUFFER);
         }
-    };
+    }
 
     private int work;
     private long budgetTick = Long.MIN_VALUE;
@@ -102,6 +136,12 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
     private boolean disposed;
     private boolean transferring;
     private boolean receivingWork;
+    private boolean unloaded;
+    private Delivery pending;
+
+    private boolean busy() {
+        return transferring || receivingWork || pending != null && pending.active;
+    }
 
     public NativePowerBlockEntity(BlockPos pos, BlockState state) {
         super(NativePowerContent.MACHINE_ENTITY.get(), pos, state);
@@ -118,7 +158,10 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
     public void setBlockState(BlockState state) {
         Direction previous = facing();
         super.setBlockState(state);
-        if (previous != facing()) invalidateCapabilities(worldPosition);
+        if (previous != facing()) {
+            renewPorts();
+            invalidateCapabilities(worldPosition);
+        }
     }
 
     public NativePowerKind kind() {
@@ -163,7 +206,24 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
         return true;
     }
 
+    private void recordDelivery() {
+        if (kind() != NativePowerKind.GENERATOR) return;
+        meteredTick = budgetTick;
+        meteredFE = sentFE;
+    }
+
+    /** Last active tick, held for half a second so even a hand crank can pulse a comparator. */
+    public int recentOutputFE() {
+        if (meteredTick == Long.MIN_VALUE || !operational()) return 0;
+        long age = level.getGameTime() - meteredTick;
+        return age >= 0 && age < METER_HOLD_TICKS ? meteredFE : 0;
+    }
+
     public int comparatorSignal() {
+        if (kind() == NativePowerKind.GENERATOR) {
+            int peak = WORK_PER_TICK * GENERATOR_FE_PER_WORK;
+            return (recentOutputFE() * 15 + peak - 1) / peak;
+        }
         return kind() == NativePowerKind.BUFFER && !disposed && quarantined == null
                 ? NativeBufferRelayControl.comparatorSignal(storedEnergy(), kind().energyCapacity()) : 0;
     }
@@ -186,7 +246,7 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
     }
 
     public boolean operational() {
-        return !disposed && quarantined == null && level != null && !level.isClientSide && !isRemoved()
+        return !disposed && !unloaded && quarantined == null && level != null && !level.isClientSide && !isRemoved()
                 && level.hasChunkAt(worldPosition) && level.getBlockEntity(worldPosition) == this;
     }
 
@@ -196,20 +256,17 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
             return null;
         }
         if (side == null) {
-            return exposedEnergy;
+            return unsidedPort;
         }
         if (kind() == NativePowerKind.MOTOR) {
-            return side == facing() ? null : exposedEnergy;
+            return side == facing() ? null : inputPort;
         }
         if (kind() == NativePowerKind.GENERATOR) {
-            return side == facing() ? exposedEnergy : null;
+            return side == facing() ? outputPort : null;
         }
         // Separate directional wrappers prevent receiving into the buffer's output or pulling from its input.
         return side == facing() ? outputPort : inputPort;
     }
-
-    private final IEnergyStorage inputPort = new Port(false);
-    private final IEnergyStorage outputPort = new Port(true);
 
     /** Actual player action; the block owns its cooldown and finite reserve across all players and saves. */
     public boolean crank(Player player) {
@@ -243,7 +300,7 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
 
     private int receiveWork(int maximum, Direction inputSide, boolean simulate,
                             BooleanSupplier stillLive, boolean deferNotifications) {
-        if (receivingWork) return 0;
+        if (busy()) return 0;
         receivingWork = true;
         try {
             return receiveAvailableWork(maximum, inputSide, simulate, stillLive, deferNotifications);
@@ -263,13 +320,13 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
             return 0;
         }
         Output output = findOutput();
-        if (output.storage() == null) {
+        if (!output.live(this)) {
             return 0;
         }
         int feSpace = net.minecraft.util.Mth.clamp(output.storage().receiveEnergy(remainingFeOutput(), true), 0, remainingFeOutput());
         // A capability preview can remove/reload the source, receiver or a shaft. It cannot authorize payment
         // from the detached instances that were examined before that callback.
-        if (!operational() || kind() != NativePowerKind.GENERATOR || inputSide != facing().getOpposite()
+        if (!output.live(this) || kind() != NativePowerKind.GENERATOR || inputSide != facing().getOpposite()
                 || !stillLive.getAsBoolean()) return 0;
         request = Math.min(request, Math.min(kind().workCapacity() - work, remainingWorkInput()));
         int demand = Math.max(0, (feSpace - storedEnergy()) / GENERATOR_FE_PER_WORK - work);
@@ -359,12 +416,13 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, NativePowerBlockEntity machine) {
-        if (!machine.operational() || machine.lastServerTick == level.getGameTime()) {
+        if (!machine.operational() || machine.busy() || machine.lastServerTick == level.getGameTime()) {
             return;
         }
         if (machine.kind() == NativePowerKind.SHAFT) {
             return;
         }
+        long version = machine.portVersion;
         machine.lastServerTick = level.getGameTime();
         if (machine.redstoneRelayEnabled()) {
             boolean loaded = machine.relayNeighborhoodLoaded();
@@ -372,16 +430,17 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
         }
         switch (machine.kind()) {
             case HAND_DRIVE, MOTOR -> NativePowerNetwork.offer(machine, WORK_PER_TICK, false);
-            case GENERATOR -> machine.generate();
-            case BUFFER -> machine.pushStoredEnergy();
+            case GENERATOR, BUFFER -> machine.deliverEnergy();
             default -> { }
         }
+        if (machine.portVersion != version || !machine.operational()) return;
         machine.setChanged();
         machine.updateComparator();
     }
 
     private void updateComparator() {
-        if (level != null && !level.isClientSide && kind() == NativePowerKind.BUFFER) {
+        if (level != null && !level.isClientSide
+                && (kind() == NativePowerKind.BUFFER || kind() == NativePowerKind.GENERATOR)) {
             int signal = comparatorSignal();
             if (signal != lastComparatorSignal) {
                 lastComparatorSignal = signal;
@@ -390,97 +449,149 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
         }
     }
 
-    private record Output(IEnergyStorage storage, Status status) {
+    private record Output(IEnergyStorage storage, Status status, long version, long tick,
+                          net.minecraft.world.level.block.entity.BlockEntity target,
+                          LazyOptional<IEnergyStorage> capability) {
+        boolean live(NativePowerBlockEntity source) {
+            return storage != null && source.portVersion == version && source.operational()
+                    && source.level.getGameTime() == tick && capability.isPresent() && !target.isRemoved()
+                    && source.level.hasChunkAt(target.getBlockPos())
+                    && source.level.getBlockEntity(target.getBlockPos()) == target;
+        }
     }
 
     private Output findOutput() {
+        long version = portVersion;
+        long tick = level.getGameTime();
         BlockPos outputPos = worldPosition.relative(facing());
         if (!level.hasChunkAt(outputPos)) {
-            return new Output(null, Status.UNLOADED);
+            return new Output(null, Status.UNLOADED, version, tick, null, LazyOptional.empty());
         }
         net.minecraft.world.level.block.entity.BlockEntity targetEntity = level.getBlockEntity(outputPos);
-        IEnergyStorage target = targetEntity == null ? null
-                : targetEntity.getCapability(ForgeCapabilities.ENERGY, facing().getOpposite()).orElse(null);
-        return new Output(target, target == null ? Status.NO_TARGET : Status.READY);
+        LazyOptional<IEnergyStorage> capability = targetEntity == null ? LazyOptional.empty()
+                : targetEntity.getCapability(ForgeCapabilities.ENERGY, facing().getOpposite());
+        IEnergyStorage target = capability.orElse(null);
+        return new Output(target, target == null ? Status.NO_TARGET : Status.READY, version, tick, targetEntity, capability);
     }
 
     Status outputStatus() {
-        if (!operational()) {
-            return Status.INVALID_DATA;
-        }
-        Output output = findOutput();
-        if (output.storage() == null) {
-            return output.status();
-        }
-        if (remainingWorkInput() == 0 || remainingFeOutput() < GENERATOR_FE_PER_WORK) {
-            return Status.THROUGHPUT;
-        }
-        return output.storage().receiveEnergy(GENERATOR_FE_PER_WORK, true) < GENERATOR_FE_PER_WORK
-                ? Status.OUTPUT_FULL : Status.WAITING_WORK;
-    }
-
-    private void generate() {
-        // A partial receive from a third-party sink is retained as already-converted FE, never refunded as work.
-        pushStoredEnergy();
-        if (storedEnergy() > 0 || work == 0) {
-            return;
-        }
-        Output output = findOutput();
-        if (output.storage() == null) {
-            return;
-        }
+        if (!operational()) return Status.INVALID_DATA;
+        if (busy()) return Status.THROUGHPUT;
+        // Inspection calls third-party capabilities too. A receiver cannot pull FE or recurse while queried.
         transferring = true;
         try {
-            while (work > 0 && current(convertedWork) < WORK_PER_TICK
-                    && remainingFeOutput() >= GENERATOR_FE_PER_WORK) {
-                if (output.storage().receiveEnergy(GENERATOR_FE_PER_WORK, true) < GENERATOR_FE_PER_WORK) {
-                    break;
-                }
-                int accepted = net.minecraft.util.Mth.clamp(output.storage().receiveEnergy(GENERATOR_FE_PER_WORK, false),
-                        0, GENERATOR_FE_PER_WORK);
-                if (accepted == 0) {
-                    break;
-                }
-                beginAccounting();
-                work--;
-                convertedWork++;
-                sentFE += accepted;
-                energy.restore(GENERATOR_FE_PER_WORK - accepted);
-                markMotion();
-                setChanged();
-                if (storedEnergy() > 0) {
-                    break;
-                }
+            Output output = findOutput();
+            if (output.storage() == null) return output.status();
+            if (!output.live(this)) return Status.NO_TARGET;
+            boolean generator = kind() == NativePowerKind.GENERATOR;
+            int minimum = generator && storedEnergy() == 0 ? GENERATOR_FE_PER_WORK : 1;
+            if (remainingFeOutput() < minimum || generator && remainingWorkInput() == 0 && work == 0) {
+                return Status.THROUGHPUT;
+            }
+            int space = output.storage().receiveEnergy(minimum, true);
+            if (!output.live(this)) return Status.NO_TARGET;
+            if (space < minimum) return Status.OUTPUT_FULL;
+            if (storedEnergy() > 0 || work > 0) return Status.READY;
+            return generator ? Status.WAITING_WORK : Status.NO_FE;
+        } finally {
+            transferring = false;
+        }
+    }
+
+    // Keep the same loaded endpoint, Forge lease, source version and tick from preview through debit.
+    private void deliverEnergy() {
+        if (!relayAllowsOutput() || remainingFeOutput() == 0 || (storedEnergy() == 0 && work == 0)) return;
+        transferring = true;
+        try {
+            Output output = findOutput();
+            if (!output.live(this)) return;
+            if (storedEnergy() > 0) {
+                int offered = Math.min(storedEnergy(), remainingFeOutput());
+                int planned = net.minecraft.util.Mth.clamp(output.storage().receiveEnergy(offered, true), 0, offered);
+                if (planned == 0 || !output.live(this) || !relayAllowsOutput()
+                        || storedEnergy() < planned || remainingFeOutput() < planned) return;
+                send(output, planned, false);
+            }
+            // A partial generator delivery leaves FE, which must leave before converting any further work.
+            while (output.live(this) && kind() == NativePowerKind.GENERATOR && storedEnergy() == 0 && work > 0
+                    && current(convertedWork) < WORK_PER_TICK && remainingFeOutput() >= GENERATOR_FE_PER_WORK) {
+                if (output.storage().receiveEnergy(GENERATOR_FE_PER_WORK, true) < GENERATOR_FE_PER_WORK
+                        || !output.live(this) || work == 0 || storedEnergy() != 0
+                        || remainingFeOutput() < GENERATOR_FE_PER_WORK) return;
+                if (send(output, GENERATOR_FE_PER_WORK, true) < GENERATOR_FE_PER_WORK) return;
             }
         } finally {
             transferring = false;
         }
     }
 
-    private void pushStoredEnergy() {
-        if (!relayAllowsOutput() || storedEnergy() == 0 || remainingFeOutput() == 0) {
-            return;
+    // Debit before the external commit so a synchronous save can never replay the offered balance.
+    private int send(Output output, int amount, boolean convert) {
+        beginAccounting();
+        if (convert) {
+            work--;
+            convertedWork++;
+        } else {
+            amount = energy.extractEnergy(amount, false);
+            if (amount == 0) return 0;
         }
-        Output output = findOutput();
-        if (output.storage() == null) {
-            return;
-        }
-        int offered = Math.min(storedEnergy(), remainingFeOutput());
-        int planned = net.minecraft.util.Mth.clamp(output.storage().receiveEnergy(offered, true), 0, offered);
-        if (planned == 0) {
-            return;
-        }
-        transferring = true;
+        sentFE += amount;
+        Level sourceLevel = level;
+        Delivery delivery = new Delivery();
+        pending = delivery;
         try {
-            int accepted = net.minecraft.util.Mth.clamp(output.storage().receiveEnergy(planned, false), 0, planned);
-            if (accepted > 0) {
-                energy.extractEnergy(accepted, false);
-                beginAccounting();
-                sentFE += accepted;
-                setChanged();
+            int accepted = net.minecraft.util.Mth.clamp(output.storage().receiveEnergy(amount, false), 0, amount);
+            // Only the original body, or a synchronous reload of this exact debit, owns the refund.
+            if (sourceLevel.hasChunkAt(worldPosition)
+                    && sourceLevel.getBlockEntity(worldPosition) instanceof NativePowerBlockEntity owner
+                    && owner.pending == delivery && owner.operational()) {
+                owner.pending = null;
+                owner.sentFE -= amount - accepted;
+                if (accepted > 0) owner.recordDelivery();
+                if (convert && accepted == 0) {
+                    owner.work++;
+                    owner.convertedWork--;
+                } else {
+                    owner.energy.restore(owner.storedEnergy() + amount - accepted);
+                    if (convert) owner.markMotion();
+                }
+                owner.setChanged();
             }
+            return accepted;
         } finally {
-            transferring = false;
+            delivery.finish();
+            if (pending == delivery) pending = null;
+        }
+    }
+
+    // Allocate a token only on save inside receiveEnergy(false). No token can be redeemed after it returns.
+    private static final class Delivery {
+        private static final Map<UUID, Delivery> SAVED = new ConcurrentHashMap<>();
+        private UUID token;
+        private CompoundTag debited;
+        private boolean active = true;
+
+        void save(CompoundTag data) {
+            if (token == null) {
+                token = UUID.randomUUID();
+                debited = data.copy();
+                SAVED.put(token, this);
+            }
+            data.putUUID("Delivery", token);
+        }
+
+        static Delivery restore(CompoundTag data) {
+            if (!data.hasUUID("Delivery")) return null;
+            Delivery delivery = SAVED.get(data.getUUID("Delivery"));
+            if (delivery == null) return null;
+            CompoundTag snapshot = data.copy();
+            snapshot.remove("Delivery");
+            return delivery.debited.equals(snapshot) ? delivery : null;
+        }
+
+        void finish() {
+            active = false;
+            if (token != null) SAVED.remove(token);
         }
     }
 
@@ -492,21 +603,18 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
             case HAND_DRIVE -> work == 0 ? Status.NEEDS_HAND : NativePowerNetwork.offer(this, 1, true).status();
             case MOTOR -> storedEnergy() < MOTOR_FE_PER_WORK ? Status.NO_FE : NativePowerNetwork.offer(this, 1, true).status();
             case SHAFT -> current(sentWork) > 0 ? Status.READY : Status.STOPPED;
-            case GENERATOR -> work > 0 && outputStatus() == Status.WAITING_WORK ? Status.READY : outputStatus();
-            case BUFFER -> bufferStatus();
+            case GENERATOR, BUFFER -> outputStatus();
         };
     }
 
-    private Status bufferStatus() {
-        Output output = findOutput();
-        if (output.storage() == null) {
-            return output.status();
-        }
-        return output.storage().receiveEnergy(1, true) == 0 ? Status.OUTPUT_FULL
-                : storedEnergy() == 0 ? Status.NO_FE : Status.READY;
-    }
-
     public void showStatus(Player player) {
+        if (kind() == NativePowerKind.GENERATOR) {
+            player.displayClientMessage(Component.translatable("gui.astratech.native_power.generator",
+                    Component.translatable("direction.astratech.native_power." + facing().getSerializedName()),
+                    recentOutputFE(), storedEnergy(), work,
+                    Component.translatable("gui.astratech.native_power.state." + status().name().toLowerCase(java.util.Locale.ROOT))), true);
+            return;
+        }
         boolean moving = level != null && lastMotionTick != Long.MIN_VALUE
                 && level.getGameTime() - lastMotionTick <= 2;
         player.displayClientMessage(Component.translatable("gui.astratech.native_power.status",
@@ -552,12 +660,25 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
         data.putLong("LastCrankTick", lastCrankTick);
         data.putLong("LastMotionTick", lastMotionTick);
         data.putLong("LastServerTick", lastServerTick);
+        if (pending != null && pending.active) pending.save(data);
         tag.put(DATA_KEY, data);
         if (kind() == NativePowerKind.BUFFER) tag.put("BufferRelay", relay.save());
     }
 
     protected void loadAdditional(CompoundTag tag, RegistryAccess registries) {
         super.loadAdditional(tag, registries);
+        renewPorts();
+        pending = null;
+        meteredTick = Long.MIN_VALUE;
+        lastComparatorSignal = -1;
+        try {
+            readPower(tag);
+        } finally {
+            if (level != null && !isRemoved()) invalidateCapabilities(worldPosition);
+        }
+    }
+
+    private void readPower(CompoundTag tag) {
         disposed = false;
         energy.restore(0);
         work = 0;
@@ -589,23 +710,29 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
         lastCrankTick = data.getLong("LastCrankTick");
         lastMotionTick = data.getLong("LastMotionTick");
         lastServerTick = data.getLong("LastServerTick");
+        pending = Delivery.restore(data);
     }
 
     @Override
     public void onLoad() {
         super.onLoad();
+        unloaded = false;
         relay.resetLiveState();
         lastComparatorSignal = -1;
     }
 
     @Override
     public void setRemoved() {
+        renewPorts();
         relay.resetLiveState();
         super.setRemoved();
     }
 
     @Override
     public void onChunkUnloaded() {
+        unloaded = true;
+        meteredTick = Long.MIN_VALUE;
+        renewPorts();
         relay.resetLiveState();
         super.onChunkUnloaded();
     }
@@ -635,44 +762,6 @@ public final class NativePowerBlockEntity extends BlockEntity implements Mechani
 
         void restore(int amount) {
             energy = amount;
-        }
-    }
-
-    private final class Port implements IEnergyStorage {
-        private final boolean output;
-
-        private Port(boolean output) {
-            this.output = output;
-        }
-
-        @Override
-        public int receiveEnergy(int maximum, boolean simulate) {
-            return output ? 0 : exposedEnergy.receiveEnergy(maximum, simulate);
-        }
-
-        @Override
-        public int extractEnergy(int maximum, boolean simulate) {
-            return output ? exposedEnergy.extractEnergy(maximum, simulate) : 0;
-        }
-
-        @Override
-        public int getEnergyStored() {
-            return exposedEnergy.getEnergyStored();
-        }
-
-        @Override
-        public int getMaxEnergyStored() {
-            return exposedEnergy.getMaxEnergyStored();
-        }
-
-        @Override
-        public boolean canExtract() {
-            return output && exposedEnergy.canExtract();
-        }
-
-        @Override
-        public boolean canReceive() {
-            return !output && exposedEnergy.canReceive();
         }
     }
 }

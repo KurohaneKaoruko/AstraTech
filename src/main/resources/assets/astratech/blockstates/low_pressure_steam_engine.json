@@ -1,8 +1,195 @@
 {
-  "variants": {
-    "facing=north": {"model": "astratech:block/low_pressure_steam_engine"},
-    "facing=east": {"model": "astratech:block/low_pressure_steam_engine", "y": 90},
-    "facing=south": {"model": "astratech:block/low_pressure_steam_engine", "y": 180},
-    "facing=west": {"model": "astratech:block/low_pressure_steam_engine", "y": 270}
-  }
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "rotation": "0"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "rotation": "0"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "rotation": "0"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "rotation": "0"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "rotation": "1"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "rotation": "1"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "rotation": "1"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "rotation": "1"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "rotation": "2"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "rotation": "2"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "rotation": "2"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "rotation": "2"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "rotation": "3"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "rotation": "3"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "rotation": "3"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "rotation": "3"
+      },
+      "apply": {
+        "model": "astratech:block/low_pressure_steam_engine_motion_3",
+        "y": 270
+      }
+    }
+  ]
 }

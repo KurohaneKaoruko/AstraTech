@@ -19,6 +19,10 @@ public final class NativePowerBlockItem extends BlockItem {
         super.appendHoverText(stack, context, tooltip, flag);
         tooltip.add(Component.translatable("tooltip.astratech.native_power."
                 + BuiltInRegistries.BLOCK.getKey(getBlock()).getPath()));
+        if (getBlock() == NativePowerContent.MECHANICAL_GENERATOR.get()) {
+            tooltip.add(Component.translatable("tooltip.astratech.native_power.generation"));
+            tooltip.add(Component.translatable("tooltip.astratech.native_power.meter"));
+        }
         tooltip.add(Component.translatable("tooltip.astratech.native_power.direction"));
     }
 }

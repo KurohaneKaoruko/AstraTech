@@ -82,7 +82,7 @@ public final class TechnologyTreeData {
                     if (!primitive && object.has("primitiveOnly") && object.get("primitiveOnly").getAsBoolean()) continue;
                     if (primitive && object.has("primitiveStart") && object.get("primitiveStart").isJsonObject()) {
                         var opening = object.getAsJsonObject("primitiveStart");
-                        for (String key : List.of("inputs", "outputs", "equipment", "notes", "recipes", "en")) {
+                        for (String key : List.of("inputs", "outputs", "equipment", "notes", "recipes", "en", "requiresAll", "requiresAny")) {
                             if (opening.has(key)) object.add(key, opening.get(key));
                         }
                     }

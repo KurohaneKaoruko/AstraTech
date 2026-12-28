@@ -123,11 +123,17 @@ public final class SteamEngineProcess {
 
     /** Invalid or indivisible feeds return null before any inventory or environmental input is changed. */
     public static Plan prepare(ItemStack fuel, ItemStack water) {
+        return prepare(fuel, water, false);
+    }
+
+    // Old in-flight reservations used a proportional split even when a full dose was present.
+    static Plan prepare(ItemStack fuel, ItemStack water, boolean proportional) {
         try {
             MaterialLedger actualFuel = readFuel(fuel);
             MaterialLedger actualWater = readSteamWater(water);
             MaterialLedger.Partition fuelSplit = actualFuel.partition(FUEL_PER_CHARGE);
-            MaterialLedger.Partition waterSplit = actualWater.partition(WATER_PER_CHARGE);
+            MaterialLedger.Partition waterSplit = proportional ? actualWater.partition(WATER_PER_CHARGE)
+                    : SteamCondensateReturn.draw(actualWater);
             MaterialLedger burned = requireFuelDose(fuelSplit.portion());
             requireWaterDose(waterSplit.portion());
             MaterialLedger ash = only(burned, MaterialCatalog.SILICON_DIOXIDE);
