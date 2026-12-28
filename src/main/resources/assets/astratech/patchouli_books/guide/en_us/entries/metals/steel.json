@@ -29,23 +29,23 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Carburize iron$(br2)Reload sponge iron$(br)and spare carbon.$(br)Supply 6400 FE.$(br2)124 parts iron and$(br)1 part carbon give$(br)8 g C per kg.$(br)Each 875 kg ingot$(br)holds 868 kg of Fe$(br)and 7 kg of C.$(br)Keep spare iron$(br)and carbon."
+      "text": "Carburize iron$(br2)Reload sponge iron$(br)and spare carbon.$(br)Supply 6400 FE.$(br2)124 parts iron and$(br)1 part carbon give$(br)8 g C per kg.$(br)Each 17.75 kg ingot$(br)holds 17.608 kg of Fe$(br)and 142 g of C.$(br)Keep spare iron$(br)and carbon."
     },
     {
       "type": "patchouli:text",
-      "text": "Recast steel$(br2)Clear both inputs.$(br)Load Carbon Steel$(br)Batches only. At$(br)875 kg, recast for$(br)6400 FE per heat.$(br)Max. 64 ingots.$(br)Reuse any excess.$(br2)Sneak empty-handed$(br)to cancel and unload.$(br)Removing the retort$(br)keeps paid progress."
+      "text": "Recast steel$(br2)Clear both inputs.$(br)Load Carbon Steel$(br)Batches only. At$(br)17.75 kg, recast for$(br)6400 FE per heat.$(br)Max. 64 ingots.$(br)Reuse any excess.$(br2)Sneak empty-handed$(br)to cancel and unload.$(br)Removing the retort$(br)keeps paid progress."
     },
     {
       "type": "patchouli:text",
-      "text": "Forge steel frames$(br2)One ingot per frame.$(br)400 steps at 16 FE$(br)or 12 FE + 1 work.$(br)Align the drive and$(br)shaft at the back.$(br)A stalled shaft$(br)pauses the forge.$(br)Unlink it for FE.$(br)8 frames in a ring$(br)make a 7000 kg block.$(br)A low-pressure$(br)engine needs 2."
+      "text": "Forge steel frames$(br2)One ingot per frame.$(br)400 steps at 16 FE$(br)or 12 FE + 1 work.$(br)Align the drive and$(br)shaft at the back.$(br)A stalled shaft$(br)pauses the forge.$(br)Unlink it for FE.$(br)8 frames in a ring$(br)make a 142 kg block.$(br)A low-pressure$(br)engine needs 2."
     },
     {
       "type": "patchouli:text",
-      "text": "Batch smelting$(br2)Empty the retort.$(br)Use string on the$(br)hood top to switch$(br)modes. Add 7 blocks$(br)of hematite and$(br)7 charcoal on top.$(br2)Reduce, carburize$(br)and recast to get$(br)9 steel ingots.$(br)Use an empty hand$(br)on top to collect."
+      "text": "Batch smelting$(br2)Empty the retort.$(br)Use string on the$(br)hood top to switch$(br)modes. Add 7 blocks$(br)of hematite and$(br)7 charcoal on top.$(br2)Reduce, carburize$(br)and recast to get$(br)445 steel ingots.$(br)Use an empty hand$(br)on top to collect."
     },
     {
       "type": "patchouli:text",
-      "text": "Continuous power$(br2)Power the front.$(br)1600 steps at 64 FE$(br)cost 102400 FE.$(br)Slow feeds build$(br)up a charge.$(br2)Load 49 ore and$(br)49 charcoal for$(br)63 steel ingots.$(br)Collect spare iron,$(br)steel, carbon, gas$(br)and tailings."
+      "text": "Continuous power$(br2)Power the front. Pay 1800 steps at 64 FE each, 115200 FE in total. The 445 ingots occupy seven stacks. Collect them before another batch. Keep the 4.475806 kg steel heel, spare iron, carbon, gas and tailings for later use."
     }
   ],
   "sortnum": 14,

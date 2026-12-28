@@ -56,6 +56,39 @@
   ],
   "structures": [
     {
+      "id": "steam_boiler_condenser",
+      "name": "低压锅炉、汽缸与冷凝组件",
+      "name_en": "Boiler, cylinder and condenser",
+      "layers": [
+        [
+          "   ",
+          "   ",
+          " B ",
+          " B "
+        ],
+        [
+          " G ",
+          " 0 ",
+          " S ",
+          " F "
+        ],
+        [
+          "   ",
+          "   ",
+          " B ",
+          " A "
+        ]
+      ],
+      "mapping": {
+        "0": "astratech:low_pressure_steam_engine[facing=north]",
+        "G": "astratech:native_shaft[facing=north]",
+        "B": "astratech:kiln_bricks",
+        "S": "astratech:steel_structure_block",
+        "F": "minecraft:cauldron",
+        "A": "minecraft:air"
+      }
+    },
+    {
       "id": "clay_bloomery",
       "name": "营火与陶土竖炉",
       "name_en": "Campfire and Clay Bloomery",
@@ -71,8 +104,8 @@
         ]
       ],
       "mapping": {
-        "F": "minecraft:campfire[lit=true]",
         "0": "astratech:clay_bloomery",
+        "F": "minecraft:campfire[lit=true]",
         ".": "minecraft:air"
       }
     },
@@ -92,8 +125,8 @@
         ]
       ],
       "mapping": {
-        "F": "minecraft:campfire[lit=true]",
         "0": "astratech:pottery_hearth",
+        "F": "minecraft:campfire[lit=true]",
         ".": "minecraft:air"
       }
     },
@@ -119,8 +152,8 @@
         ]
       ],
       "mapping": {
-        "A": "astratech:kiln_bricks",
         "0": "astratech:reduction_kiln[facing=north]",
+        "A": "astratech:kiln_bricks",
         ".": "minecraft:air"
       }
     },
@@ -139,11 +172,11 @@
         ]
       ],
       "mapping": {
+        "0": "astratech:residue_sorting_bench[facing=north]",
         "D": "minecraft:iron_block",
         "f": "astratech:fine_chute",
         "c": "astratech:coarse_chute",
-        "S": "astratech:sizing_screen",
-        "0": "astratech:residue_sorting_bench[facing=north]"
+        "S": "astratech:sizing_screen"
       }
     },
     {
@@ -181,6 +214,7 @@
         ]
       ],
       "mapping": {
+        "0": "astratech:hand_jaw_crusher[facing=north]",
         "=": "minecraft:cobblestone",
         "I": "astratech:crusher_frame",
         "L": "astratech:crusher_jaw[facing=east]",
@@ -190,7 +224,6 @@
         "c": "astratech:coarse_chute",
         "D": "astratech:crusher_drive",
         "h": "astratech:feed_hopper",
-        "0": "astratech:hand_jaw_crusher[facing=north]",
         ".": "minecraft:air"
       }
     },
@@ -216,9 +249,9 @@
         ]
       ],
       "mapping": {
+        "0": "astratech:malachite_calciner_controller[facing=north]",
         "B": "astratech:kiln_bricks",
         "H": "astratech:lime_kiln_gas_hood",
-        "0": "astratech:malachite_calciner_controller[facing=north]",
         ".": "minecraft:air"
       }
     },
@@ -250,9 +283,9 @@
         ]
       ],
       "mapping": {
+        "0": "astratech:malachite_calciner_controller[facing=north]",
         "B": "astratech:kiln_bricks",
         "H": "astratech:lime_kiln_gas_hood",
-        "0": "astratech:malachite_calciner_controller[facing=north]",
         ".": "minecraft:air"
       }
     },
@@ -278,10 +311,10 @@
         ]
       ],
       "mapping": {
+        "0": "astratech:crystal_puller[facing=north]",
         "B": "astratech:high_strength_structure_block",
         "P": "astratech:chemical_manifold",
         "F": "astratech:filter_housing",
-        "0": "astratech:crystal_puller[facing=north]",
         ".": "minecraft:air"
       }
     },
@@ -307,10 +340,10 @@
         ]
       ],
       "mapping": {
+        "0": "astratech:contact_aligner[facing=north]",
         "B": "astratech:steel_structure_block",
         "P": "astratech:chemical_manifold",
         "F": "astratech:filter_housing",
-        "0": "astratech:contact_aligner[facing=north]",
         ".": "minecraft:air"
       }
     },
@@ -336,9 +369,9 @@
         ]
       ],
       "mapping": {
+        "0": "astratech:orbital_workbench[facing=north]",
         "B": "astratech:steel_structure_block",
         "F": "astratech:filter_housing",
-        "0": "astratech:orbital_workbench[facing=north]",
         "A": "minecraft:air"
       }
     },
@@ -369,9 +402,9 @@
         ]
       ],
       "mapping": {
+        "0": "astratech:launch_controller[facing=north]",
         "B": "astratech:steel_structure_block",
         "T": "astratech:high_strength_structure_block",
-        "0": "astratech:launch_controller[facing=north]",
         "A": "minecraft:air"
       }
     },
@@ -397,8 +430,8 @@
         ]
       ],
       "mapping": {
-        "B": "astratech:steel_structure_block",
         "0": "astratech:rectenna[facing=north]",
+        "B": "astratech:steel_structure_block",
         "A": "minecraft:air"
       }
     },
@@ -427,14 +460,14 @@
         ]
       ],
       "mapping": {
+        "0": "astratech:contact_aligner[facing=north]",
         "B": "astratech:steel_structure_block",
         "T": "astratech:high_strength_structure_block",
         "F": "astratech:filter_housing",
         "A": "minecraft:air",
         "H": "minecraft:hopper[facing=north]",
         "R": "minecraft:barrel",
-        "C": "astratech:crystal_puller[facing=north]",
-        "0": "astratech:contact_aligner[facing=north]"
+        "C": "astratech:crystal_puller[facing=north]"
       }
     },
     {
@@ -468,6 +501,7 @@
         ]
       ],
       "mapping": {
+        "0": "astratech:launch_controller[facing=north]",
         "B": "astratech:steel_structure_block",
         "T": "astratech:high_strength_structure_block",
         "F": "astratech:filter_housing",
@@ -475,8 +509,7 @@
         "H": "minecraft:hopper[facing=north]",
         "R": "minecraft:barrel",
         "D": "astratech:orbital_workbench[facing=north]",
-        "M": "astratech:orbital_workbench[facing=north]",
-        "0": "astratech:launch_controller[facing=north]"
+        "M": "astratech:orbital_workbench[facing=north]"
       }
     },
     {
@@ -486,22 +519,32 @@
       "layers": [
         [
           "   ",
+          "   ",
+          " B ",
+          " B "
+        ],
+        [
+          " G ",
           " 0 ",
-          " G "
+          " S ",
+          " K "
         ],
         [
           " B ",
           "BAB",
-          " B "
+          " B ",
+          " A "
         ],
         [
           "   ",
           " H ",
+          "   ",
           "   "
         ],
         [
           "   ",
           " A ",
+          "   ",
           "   "
         ]
       ],
@@ -510,7 +553,9 @@
         "G": "astratech:mechanical_generator[facing=north]",
         "B": "astratech:kiln_bricks",
         "H": "astratech:lime_kiln_gas_hood",
-        "A": "minecraft:air"
+        "A": "minecraft:air",
+        "S": "astratech:steel_structure_block",
+        "K": "minecraft:cauldron"
       }
     },
     {
@@ -521,31 +566,37 @@
         [
           "  C  ",
           " SPS ",
-          "     "
+          "  B  ",
+          "  B  "
         ],
         [
-          "     ",
+          "  G  ",
           "FM0MF",
-          "  G  "
+          "  S  ",
+          "  K  "
         ],
         [
           "  B  ",
           "ABABA",
-          "  B  "
+          "  B  ",
+          "  A  "
         ],
         [
           "  B  ",
           " BAB ",
-          "  B  "
+          "  B  ",
+          "     "
         ],
         [
           "     ",
           "  H  ",
+          "     ",
           "     "
         ],
         [
           "     ",
           "  A  ",
+          "     ",
           "     "
         ]
       ],
@@ -558,8 +609,9 @@
         "S": "astratech:steel_structure_block",
         "M": "astratech:chemical_manifold",
         "F": "astratech:filter_housing",
-        "P": "minecraft:hopper[facing=south]",
-        "C": "minecraft:chest[facing=south]"
+        "P": "minecraft:hopper[facing=north]",
+        "C": "minecraft:chest[facing=south]",
+        "K": "minecraft:cauldron"
       }
     },
     {
@@ -584,9 +636,9 @@
         ]
       ],
       "mapping": {
+        "0": "astratech:metallurgical_retort[facing=north]",
         "A": "astratech:kiln_bricks",
         "H": "astratech:lime_kiln_gas_hood",
-        "0": "astratech:metallurgical_retort[facing=north]",
         ".": "minecraft:air"
       }
     },
@@ -612,9 +664,9 @@
         ]
       ],
       "mapping": {
+        "0": "astratech:silicon_reduction_furnace[facing=north]",
         "A": "astratech:high_strength_structure_block",
         "H": "astratech:lime_kiln_gas_hood",
-        "0": "astratech:silicon_reduction_furnace[facing=north]",
         ".": "minecraft:air"
       }
     }
@@ -1815,7 +1867,7 @@
         "equipment": [
           "Jaw crusher, mineral sorter, mineral furnace, lime kiln and gas hood"
         ],
-        "notes": "Feed vanilla calcite to the lime kiln: 100 g yields 56 g quicklime and 44 g CO2. Find bauxite in weathered granite at Y48 to 125. Crush, sort for gibbsite, then calcine in the mineral furnace for alumina and water; keep all tailings. Alumina and separated quartz feed the component station's lining blend. Feed from the front of the base. Join 1–9 air blocks on one level starting one block behind and above the furnace. Bends are fine. Seal every face and corner with kiln lining bricks. Fit one lime kiln gas hood over any chamber cell. Supply 32 FE/t. Repair gaps to resume. Rerun primary cuprite tailings once. A hearth batch costs 7680 FE. Reduce the concentrate in the electric mineral furnace with leftover carbon. Fire the calcite in the lime kiln. Combine recovered copper with casting returns on the process scale. Meter 1008 kg and cast an ingot at the component workstation."
+        "notes": "Feed vanilla calcite to the lime kiln: 100 g yields 56 g quicklime and 44 g CO2. Find bauxite in weathered granite at Y48 to 125. Crush, sort for gibbsite, then calcine in the mineral furnace for alumina and water; keep all tailings. Alumina and separated quartz feed the component station's lining blend. Feed from the front of the base. Join 1–9 air blocks on one level starting one block behind and above the furnace. Bends are fine. Seal every face and corner with kiln lining bricks. Fit one lime kiln gas hood over any chamber cell. Supply 32 FE/t. Repair gaps to resume. Rerun primary cuprite tailings once. A hearth batch costs 7680 FE. Reduce the concentrate in the electric mineral furnace with leftover carbon. Fire the calcite in the lime kiln. Combine recovered copper with casting returns on the process scale. Meter 20.16 kg and cast an ingot at the component workstation."
       },
       "chapter": "workshop"
     },
@@ -1987,7 +2039,7 @@
         "standalone",
         "exact_material_contract"
       ],
-      "notes": "搭建 3×3×3 炉体，中心留空，顶面中央放集气罩。每刻 16 FE，连续加工 400 刻。",
+      "notes": "搭建 3×3×3 炉体，中心留空，顶面中央放集气罩。每刻 16 FE，连续加工 400 刻。 清空进料后，可在面板选择锭、粒或块，主料投入铁、铜、金金属料进行热浇铸。每炉最多 64 件，保留全部余金属。",
       "en": {
         "inputs": [
           "271.278 kg cassiterite concentrate, 408 kg charcoal and 6,400 FE"
@@ -1998,7 +2050,7 @@
         "equipment": [
           "Metallurgical retort and gas hood"
         ],
-        "notes": "Build a 3×3×3 retort with a clear center and a hood in the top center. Supply 16 FE per tick for 400 ticks."
+        "notes": "Build a 3×3×3 retort with a clear center and a hood in the top center. Supply 16 FE per tick for 400 ticks. Clear both inputs, select ingots, nuggets or blocks on the panel, then load iron, copper or gold metal for thermal casting. Cast up to 64 items per heat and keep the entire heel."
       },
       "chapter": "workshop"
     },
@@ -2076,7 +2128,7 @@
         "standalone",
         "exact_material_contract"
       ],
-      "notes": "单炉消耗 6,400 FE。用木炭还原赤铁矿，再把海绵铁与余碳装回炉中渗碳。清空进料槽后逐份装入碳钢料，满 875 kg 可返铸，每炉最多 64 锭，余钢留到下一炉。取空整炉，持线右击集气罩顶面可切换批量炼钢。右击罩顶装入 7 块赤铁矿和 7 份木炭，经 1,600 步产出 9 锭钢，每步 64 FE。空手右击罩顶收料。每锭热锻 400 步，每步 16 FE，接轴后每步 12 FE 加 1 单位机械功。想留出两件锻钢构件造蒸汽机，可收好七炉简易炼铁余下的海绵铁。切回单炉，用批量炼钢的余碳逐份渗碳，收回余碳继续用。先合四份碳钢料返铸，取余钢与后三份及一批炼钢剩下的碳钢料再返铸，两锭都送去热锻。",
+      "notes": "单炉消耗 6,400 FE。用木炭还原赤铁矿，再把海绵铁与余碳装回炉中渗碳。钢锭每件 17.75 kg，含铁 17.608 kg、碳 142 g。清空进料槽后逐份装入碳钢料，满一锭质量可返铸，每炉最多 64 锭，余钢留到下一炉。取空整炉，持线右击集气罩顶面切换批量炼钢。右击罩顶装入 7 块赤铁矿和 7 份木炭，经 1,800 步产出 445 锭钢及 4.475806 kg 余钢，每步 64 FE。空手右击罩顶收料，保留余铁、余碳、炉气与尾料。每锭热锻 400 步，每步 16 FE，接轴后每步 12 FE 加 1 单位机械功。早期先用陶土竖炉还原、渗碳与热锻，积累构件造蒸汽机和锅炉壳。",
       "en": {
         "inputs": [
           "Hematite with charcoal, iron with carbon, or Carbon Steel Batches alone",
@@ -2088,7 +2140,7 @@
         "equipment": [
           "Steel retort and forging furnace"
         ],
-        "notes": "Each single heat costs 6,400 FE. Reduce hematite with charcoal, then reload the sponge iron and spare carbon to make steel. Clear both inputs and add Carbon Steel Batches alone to reach 875 kg. Recast up to 64 ingots at a time and reuse the excess. Empty the retort and use string on the hood top to switch to batch mode. Load 7 hematite blocks and 7 charcoal through the hood to make 9 steel ingots in 1,600 steps at 64 FE each. Use an empty hand on top to collect. Forging takes 400 steps per ingot at 16 FE each or 12 FE plus one shaft work unit. For two extra engine frames, save the sponge iron left over from seven bloomery heats. In single mode, carburize each portion with the unused carbon from a steel batch, feeding the carbon back each time. Recast four portions of loose steel. Recast the remainder with the other three portions and the batch offcut. Hot-forge both ingots."
+        "notes": "Each single heat costs 6,400 FE. Reduce hematite with charcoal, then reload sponge iron and spare carbon to carburize it. Each 17.75 kg steel ingot contains 17.608 kg iron and 142 g carbon. Clear both inputs and combine Carbon Steel Batches for recasting. Each heat casts up to 64 ingots and retains the exact heel. Empty the retort and use string on the hood top to select batch mode. Load 7 hematite blocks and 7 charcoal through the hood. Pay 1,800 steps at 64 FE each to obtain 445 ingots and 4.475806 kg of loose steel. Use an empty hand on top to collect all steel, iron, carbon, gas and tailings. Hot forging takes 400 steps at 16 FE each, or 12 FE and one shaft work unit. Start with clay bloomery reduction, carburization and forging to make the frames for the first steam engine and boiler shell."
       },
       "chapter": "workshop"
     },
@@ -2354,7 +2406,7 @@
         "standalone",
         "exact_material_contract"
       ],
-      "notes": "一锭压20次得2板，或压10次得4杆，每杆压10次得2线。赤铜矿在浅部氧化带Y32至94，经颚破、重选、加木炭矿物还原得到铜。六块矿得1036.8 kg铜；工艺秤铸锭铜档分1008 kg，加工台选回收铜浇铸，只装主料，2560 FE得一原版锭，余铜取回。三杆与两铁锭装传动轴。",
+      "notes": "一锭压20次得2板，或压10次得4杆，每杆压10次得2线。赤铜矿在浅部氧化带Y32至94，经颚破、重选、加木炭矿物还原得到铜。六块矿得1036.8 kg铜；工艺秤铸锭铜档分20.16 kg，加工台选回收铜浇铸，只装主料，2560 FE得一原版锭，余铜取回。三杆与两铁锭装传动轴。",
       "en": {
         "inputs": [
           "Copper ingot, rod or explicitly separated recovered copper"
@@ -2365,7 +2417,7 @@
         "equipment": [
           "Manual forming press, process scale and component workstation"
         ],
-        "notes": "One ingot gives 2 plates in 20 strokes or 4 rods in 10; each rod gives 2 wires in another 10. Find cuprite at Y32 to 94 in oxidized outcrops. Crush, gravity-sort and reduce with charcoal in the mineral furnace. Six ores yield 1036.8 kg copper. Meter 1008 kg with Casting copper. Select Recovered copper casting, feed only, 2560 FE per vanilla ingot; recover the tail. Three rods and two iron ingots make a shaft."
+        "notes": "One ingot gives 2 plates in 20 strokes or 4 rods in 10; each rod gives 2 wires in another 10. Find cuprite at Y32 to 94 in oxidized outcrops. Crush, gravity-sort and reduce with charcoal in the mineral furnace. Six ores yield 1036.8 kg copper. Meter 20.16 kg with Casting copper. Select Recovered copper casting, feed only, 2560 FE per vanilla ingot; recover the tail. Three rods and two iron ingots make a shaft."
       },
       "chapter": "workshop"
     },
@@ -5694,6 +5746,7 @@
         "astratech:forming/copper_plate"
       ],
       "structures": [
+        "steam_boiler_condenser",
         "steam_stack"
       ],
       "compatibility": [
@@ -5710,7 +5763,7 @@
       "equipment": [
         "低压蒸汽机组、手动成形机、拉杆"
       ],
-      "notes": "净化矿泉水，备好两件锻钢构件。机组正面同向直连成形机，或接最多16根同向轴。先放铜锭选压板，再给机组装木炭和纯水。加热1秒，余汽5秒后散热。持拉杆右键回水，潜行右键切换自动回水。空手收烟气和灰后续烧。五批出两张铜板。红石信号暂停加热。机顶留 1–4 格空气，四面围炉衬砖。两层以上可把顶层空腔向侧面延一格，封好侧壁、底面和原顶。出口盖石灰窑集气罩，罩顶留空。自动回水时每 32 炉合收烟气和灰。",
+      "notes": "汽缸控制器正面接传动轴，后方依次放钢结构块作锅炉壳、空炼药锅作冷凝组件。两块底部放炉衬砖，锅炉壳顶部再加一块炉衬砖，冷凝组件上方留空。结构缺失时停止加热和传动，原料与已付进度保留。净化矿泉水，备好两件锻钢构件。机组正面同向直连成形机，或接最多16根同向轴。先放铜锭选压板，再给机组装木炭和纯水。加热1秒，余汽5秒后散热。持拉杆右键回水，潜行右键切换自动回水。空手收烟气和灰后续烧。五批出两张铜板。红石信号暂停加热。机顶留 1–4 格空气，四面围炉衬砖。两层以上可把顶层空腔向侧面延一格，封好侧壁、底面和原顶。出口盖石灰窑集气罩，罩顶留空。自动回水时每 32 炉合收烟气和灰。",
       "en": {
         "inputs": [
           "7.2 g pure water and 2.176 g charcoal per charge"
@@ -5721,7 +5774,7 @@
         "equipment": [
           "Steam engine, manual forming press and lever"
         ],
-        "notes": "Purify spring water and forge two steel frames. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating. Ring 1–4 air blocks above with kiln bricks. At two or more layers, the top air space can extend one block sideways. Seal sides, floor and old roof. Cap the outlet with a lime kiln gas hood and leave air above it. Auto-return groups 32 charges of exhaust."
+        "notes": "Face the cylinder controller toward its shaft. Behind it place a steel structure block as the boiler shell, then a empty cauldron as the condenser. Put kiln bricks below both and above the boiler shell. Leave air above the condenser. Missing parts pause heating and shaft work while retaining feed and paid progress. Purify spring water and forge two steel frames. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating. Ring 1–4 air blocks above with kiln bricks. At two or more layers, the top air space can extend one block sideways. Seal sides, floor and old roof. Cap the outlet with a lime kiln gas hood and leave air above it. Auto-return groups 32 charges of exhaust."
       },
       "primitiveStart": {
         "requiresAll": [
@@ -5738,7 +5791,7 @@
         "equipment": [
           "低压蒸汽机组、手动成形机、拉杆"
         ],
-        "notes": "烧陶台烘干泥巴收纯水，用竖炉热锻两件钢构件。机组正面同向直连成形机，或接最多16根同向轴。先放铜锭选压板，再给机组装木炭和纯水。加热1秒，余汽5秒后散热。持拉杆右键回水，潜行右键切换自动回水。空手收烟气和灰后续烧。五批出两张铜板。红石信号暂停加热。机顶留 1–4 格空气，四面围炉衬砖。两层以上可把顶层空腔向侧面延一格，封好侧壁、底面和原顶。出口盖石灰窑集气罩，罩顶留空。自动回水时每 32 炉合收烟气和灰。",
+        "notes": "汽缸控制器正面接传动轴，后方依次放钢结构块作锅炉壳、过滤壳体作冷凝组件。两块底部放炉衬砖，锅炉壳顶部再加一块炉衬砖，冷凝组件上方留空。结构缺失时停止加热和传动，原料与已付进度保留。烧陶台烘干泥巴收纯水，用竖炉热锻两件钢构件。机组正面同向直连成形机，或接最多16根同向轴。先放铜锭选压板，再给机组装木炭和纯水。加热1秒，余汽5秒后散热。持拉杆右键回水，潜行右键切换自动回水。空手收烟气和灰后续烧。五批出两张铜板。红石信号暂停加热。机顶留 1–4 格空气，四面围炉衬砖。两层以上可把顶层空腔向侧面延一格，封好侧壁、底面和原顶。出口盖石灰窑集气罩，罩顶留空。自动回水时每 32 炉合收烟气和灰。",
         "en": {
           "inputs": [
             "7.2 g pure water and 2.176 g charcoal per charge"
@@ -5749,7 +5802,7 @@
           "equipment": [
             "Steam engine, manual forming press and lever"
           ],
-          "notes": "Dry mud on the pottery hearth for water. Forge two steel frames at the bloomery. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating. Ring 1–4 air blocks above with kiln bricks. At two or more layers, the top air space can extend one block sideways. Seal sides, floor and old roof. Cap the outlet with a lime kiln gas hood and leave air above it. Auto-return groups 32 charges of exhaust."
+          "notes": "Face the cylinder controller toward its shaft. Behind it place a steel structure block as the boiler shell, then a filter housing as the condenser. Put kiln bricks below both and above the boiler shell. Leave air above the condenser. Missing parts pause heating and shaft work while retaining feed and paid progress. Dry mud on the pottery hearth for water. Forge two steel frames at the bloomery. Face the press the same way in front of the engine. Leave no gap or fit up to 16 aligned shafts. Load copper and select plates. Add charcoal and water. Heat takes 1 s. Steam cools after 5 s. Use a lever to return water, or sneak-use it for automatic return. Take gas and ash to resume. Five charges yield two plates. Redstone pauses heating. Ring 1–4 air blocks above with kiln bricks. At two or more layers, the top air space can extend one block sideways. Seal sides, floor and old roof. Cap the outlet with a lime kiln gas hood and leave air above it. Auto-return groups 32 charges of exhaust."
         }
       },
       "chapter": "workshop"
@@ -5779,7 +5832,7 @@
       "equipment": [
         "低压蒸汽机组、机械发电机、化学汇流管、过滤器外壳、钢质结构块"
       ],
-      "notes": "让机组和正前方的发电机同向，接好用电设备。两侧各垫一块钢质结构块，上放汇流管，向外接过滤器外壳。支路独用，壳顶留空。机顶围两层炉衬砖，中心留空，上盖集气罩。冷机取清烟气、灰和冷凝水，潜行持绊线钩右击机组。复胀只带发电机，自动回水。下接漏斗收烟气和灰。红石停火泄压，余汽也会在 5 秒后散失。",
+      "notes": "先按低压锅炉蓝图建好后置锅炉和空炼药锅，两者下垫炉衬砖，锅炉上加炉衬砖，炼药锅上方留空。让机组和正前方的发电机同向，接好用电设备。两侧各垫一块钢质结构块，上放汇流管，向外接过滤器外壳。支路独用，壳顶留空。机顶围两层炉衬砖，中心留空，上盖集气罩。冷机取清烟气、灰和冷凝水，潜行持绊线钩右击机组。复胀只带发电机，自动回水。下接漏斗收烟气和灰。红石停火泄压，余汽也会在 5 秒后散失。",
       "recipes": [
         "astratech:low_pressure_steam_engine",
         "astratech:mechanical_generator",
@@ -5808,7 +5861,7 @@
         "equipment": [
           "Low-pressure steam engine, generator, chemical manifolds, filter housings and steel structure blocks"
         ],
-        "notes": "Align a generator in front of the engine and connect a load. On each side put a manifold on a steel structure block and a filter housing outboard. Keep both branches separate and the housings clear above. Ring two empty cells above the engine with kiln bricks and cap the flue with a hood. Let the engine cool, collect gas, ash and condensate, then sneak-use a tripwire hook on it. Compound mode drives only generators and returns water automatically. Use a hopper below for exhaust. Redstone cuts the fire and vents pressure. Unused steam goes cold in 5 s."
+        "notes": "Keep the rear steel boiler and empty cauldron on their kiln-brick foundations, with one brick above the boiler and air above the cauldron. Align a generator in front of the engine and connect a load. On each side put a manifold on a steel structure block and a filter housing outboard. Keep both branches separate and the housings clear above. Ring two empty cells above the engine with kiln bricks and cap the flue with a hood. Let the engine cool, collect gas, ash and condensate, then sneak-use a tripwire hook on it. Compound mode drives only generators and returns water automatically. Use a hopper below for exhaust. Redstone cuts the fire and vents pressure. Unused steam goes cold in 5 s."
       },
       "chapter": "workshop"
     },

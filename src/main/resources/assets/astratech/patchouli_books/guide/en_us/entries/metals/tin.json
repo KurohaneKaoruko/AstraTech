@@ -37,11 +37,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Reduce the$(br)concentrate$(br2)271.278 kg SnO2 +$(br)408 kg charcoal$(br)gives:$(br)112 kg tin ingot$(br)101.678 kg tin tail$(br)100.8 kg captured CO$(br)334.8 kg carbon tail$(br)30 kg silica ash.$(br2)Collect all 5 streams.$(br)No extra carbon fuel."
+      "text": "Reduce concentrate$(br2)271.278 kg SnO2 +$(br)408 kg charcoal give$(br)64 tin ingots,$(br)143.36 kg in total,$(br)70.318 kg tin heel,$(br)100.8 kg captured CO,$(br)334.8 kg carbon and$(br)30 kg silica ash.$(br2)Collect all 5 streams."
     },
     {
       "type": "patchouli:text",
-      "text": "Melt, then cast$(br2)Left 1008 kg copper$(br)Right 112 kg tin$(br)6400 FE yields four$(br)252 kg blanks and$(br)112 kg bronze heel.$(br2)The alloy is 10% tin.$(br)Save 252 kg of heel$(br)to cast a new blank."
+      "text": "Melt, then cast$(br2)Left 20.16 kg copper$(br)Right 2.24 kg tin$(br)6400 FE yields four$(br)5.04 kg blanks and$(br)2.24 kg bronze heel.$(br2)The alloy is 10% tin.$(br)Save 5.04 kg of heel$(br)to cast a new blank."
     },
     {
       "type": "patchouli:text",
@@ -50,6 +50,10 @@
     {
       "type": "patchouli:text",
       "text": "Keep all tails$(br2)Shift-click: move feed$(br)or actual products.$(br)Sneak empty: take all.$(br)Break a$(br)bench/retort:$(br)keep one saved body.$(br)Bad saves stay$(br)sealed.$(br2)Bronze keeps its$(br)alloy identity. Loose$(br)Cu/Sn is not bronze."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Thermal casting$(br2)Clear both inputs.$(br)Choose ingots,$(br)nuggets or blocks$(br)on the retort panel.$(br)Load metal as feed.$(br)400 ticks, 6400 FE.$(br2)Cast up to 64 items.$(br)Keep the full heel.$(br)Iron and gold have$(br)nuggets. Copper does$(br)not. Blocks are 1 m3."
     }
   ],
   "sortnum": 12,
