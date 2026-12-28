@@ -2,7 +2,6 @@ package org.astratech.gametest;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -28,6 +27,7 @@ import org.astratech.content.steel.SteelRetortBlockEntity;
 import org.astratech.material.ImpurityMaterials;
 import org.astratech.material.MaterialCatalog;
 import org.astratech.material.MaterialDefinitions;
+import org.astratech.material.MaterialIdentity;
 import org.astratech.material.MaterialLedger;
 import org.astratech.material.MaterialLot;
 
@@ -161,9 +161,27 @@ public final class WheelCampaignGameTests {
                     "Every accepted FE is heat, stored shaft work or retained electrical energy at " + tick);
         }
 
+        private MaterialLedger silicaFrom(MaterialIdentity source, long perCharge) {
+            var feed = inputs.amountsMicrograms().entrySet().stream()
+                    .filter(e -> e.getKey().identity().equals(source)).findFirst().orElseThrow();
+            var lot = feed.getKey();
+            h.assertTrue(feed.getValue() == 7 * lot.basisMicrograms(), "Require seven original lots of " + source.key());
+            var silica = lot.constituents().amountsMicrograms().entrySet().stream()
+                    .filter(e -> e.getKey().identity().equals(MaterialCatalog.QUARTZ)).findFirst().orElseThrow();
+            h.assertTrue(silica.getValue() == perCharge, "Unexpected silica mass in " + source.key());
+            return MaterialLedger.of(silica.getKey(), perCharge);
+        }
+
         private List<MaterialLedger> expected() {
-            var gangue = MaterialLedger.of(Map.of(MaterialLot.fixed(MaterialCatalog.IRON_OXIDE), 662_000_000_000L,
-                    MaterialLot.fixed(MaterialCatalog.QUARTZ), 1_538_000_000_000L));
+            // Ore gangue has a rounded elemental lot. Fuel ash is independently representable.
+            var silica = silicaFrom(SteelMaterials.IRON_ORE, 1_508_000_000_000L)
+                    .plus(silicaFrom(MaterialCatalog.CHARCOAL_MIX, 30_000_000_000L));
+            var pooled = MaterialLedger.of(MaterialLot.fixed(MaterialCatalog.QUARTZ), 1_538_000_000_000L);
+            h.assertTrue(silica.amountsMicrograms().size() == 2 && !silica.equals(pooled)
+                            && silica.elementalComposition().equals(pooled.elementalComposition()),
+                    "Pooling gangue and ash would lose source lots even when elemental accounting balances");
+            var gangue = MaterialLedger.of(MaterialLot.fixed(MaterialCatalog.IRON_OXIDE), 662_000_000_000L)
+                    .plus(silica);
             return List.of(MaterialLedger.of(SteelMaterials.steelLot(), 7_875_000_000_000L),
                     MaterialLedger.of(MaterialLot.fixed(SiliconContent.CARBON_MONOXIDE), 5_880_000_000_000L),
                     MaterialLedger.of(MaterialLot.mixture(SteelMaterials.IRON_TAILINGS, gangue), 15_400_000_000_000L),
