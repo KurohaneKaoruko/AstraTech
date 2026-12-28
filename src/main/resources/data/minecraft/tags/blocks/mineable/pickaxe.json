@@ -164,6 +164,9 @@
     "astratech:lorandite_ore",
     "astratech:thorianite_ore",
     "astratech:niter_ore",
-    "astratech:roquesite_ore"
+    "astratech:roquesite_ore",
+    "astratech:crystal_puller",
+    "astratech:contact_aligner",
+    "astratech:photo_relay"
   ]
 }

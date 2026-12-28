@@ -1,0 +1,27 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "redstone",
+  "pattern": [
+    " B ",
+    " U ",
+    "WPW"
+  ],
+  "key": {
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "B": {
+      "item": "astratech:silica_glass_blank"
+    },
+    "U": {
+      "item": "astratech:gold_wire"
+    },
+    "P": {
+      "item": "astratech:iron_plate"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:photo_relay"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ABA",
+    "WGW",
+    "FUF"
+  ],
+  "key": {
+    "F": {
+      "item": "astratech:forged_steel_frame"
+    },
+    "G": {
+      "item": "astratech:glass_cooler"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "B": {
+      "item": "astratech:silica_glass_blank"
+    },
+    "A": {
+      "item": "astratech:baked_carbon_anode"
+    },
+    "U": {
+      "item": "astratech:gold_wire"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:contact_aligner"
+  }
+}

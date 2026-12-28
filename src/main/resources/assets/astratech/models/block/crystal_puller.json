@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#precision_table",
+    "precision_panel": "astratech:block/precision_panel",
+    "precision_table": "astratech:block/precision_table",
+    "puller_flanges": "astratech:block/puller_flanges",
+    "puller_chuck": "astratech:block/puller_chuck",
+    "puller_sight": "astratech:block/puller_sight"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        211,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  },
+  "elements": [
+    {"name": "instrument base", "from": [0, 0, 0], "to": [16, 4, 16], "faces": {"north": {"texture": "#precision_panel", "uv": [0, 0, 16, 4], "cullface": "north"}, "east": {"texture": "#precision_panel", "uv": [0, 4, 16, 8], "cullface": "east"}, "south": {"texture": "#precision_panel", "uv": [0, 8, 16, 12], "cullface": "south"}, "west": {"texture": "#precision_panel", "uv": [0, 4, 16, 8], "cullface": "west"}, "up": {"texture": "#precision_table", "uv": [0, 0, 16, 16]}, "down": {"texture": "#precision_table", "uv": [0, 0, 16, 16], "cullface": "down"}}},
+    {"name": "pedestal chuck", "from": [3, 4, 3], "to": [13, 6, 13], "faces": {"north": {"texture": "#puller_flanges", "uv": [0, 2, 10, 4]}, "east": {"texture": "#puller_flanges", "uv": [0, 2, 10, 4]}, "south": {"texture": "#puller_flanges", "uv": [0, 2, 10, 4]}, "west": {"texture": "#puller_flanges", "uv": [0, 2, 10, 4]}, "up": {"texture": "#puller_chuck", "uv": [0, 0, 10, 10]}}},
+    {"name": "spindle collar", "from": [3, 13, 3], "to": [13, 15, 13], "faces": {"north": {"texture": "#puller_flanges", "uv": [0, 0, 10, 2]}, "east": {"texture": "#puller_flanges", "uv": [0, 0, 10, 2]}, "south": {"texture": "#puller_flanges", "uv": [0, 0, 10, 2]}, "west": {"texture": "#puller_flanges", "uv": [0, 0, 10, 2]}, "up": {"texture": "#puller_chuck", "uv": [0, 0, 10, 10]}, "down": {"texture": "#puller_chuck", "uv": [0, 0, 10, 10]}}},
+    {"name": "axial feedthrough", "from": [5, 15, 5], "to": [11, 16, 11], "faces": {"north": {"texture": "#puller_flanges", "uv": [0, 4, 6, 5]}, "east": {"texture": "#puller_flanges", "uv": [0, 4, 6, 5]}, "south": {"texture": "#puller_flanges", "uv": [0, 4, 6, 5]}, "west": {"texture": "#puller_flanges", "uv": [0, 4, 6, 5]}, "up": {"texture": "#puller_chuck", "uv": [0, 10, 6, 16], "cullface": "up"}}},
+    {"name": "quartz sight tube", "from": [5, 6, 4], "to": [11, 13, 12], "faces": {"north": {"texture": "#puller_sight", "uv": [0, 0, 6, 7]}, "east": {"texture": "#puller_sight", "uv": [6, 0, 14, 7]}, "south": {"texture": "#puller_sight", "uv": [6, 0, 12, 7]}, "west": {"texture": "#puller_sight", "uv": [6, 0, 14, 7]}}},
+    {"name": "left port cheek", "from": [11, 6, 5], "to": [12, 13, 11], "faces": {"north": {"texture": "#puller_sight", "uv": [12, 0, 13, 7]}, "east": {"texture": "#puller_sight", "uv": [0, 7, 6, 14]}, "south": {"texture": "#puller_sight", "uv": [14, 0, 15, 7]}}},
+    {"name": "right port cheek", "from": [4, 6, 5], "to": [5, 13, 11], "faces": {"north": {"texture": "#puller_sight", "uv": [12, 0, 13, 7]}, "south": {"texture": "#puller_sight", "uv": [14, 0, 15, 7]}, "west": {"texture": "#puller_sight", "uv": [0, 7, 6, 14]}}},
+    {"name": "front induction loop", "from": [4, 7, 3], "to": [12, 8, 4], "faces": {"north": {"texture": "#puller_sight", "uv": [7, 7, 15, 8]}, "east": {"texture": "#puller_sight", "uv": [7, 7, 8, 8]}, "west": {"texture": "#puller_sight", "uv": [7, 7, 8, 8]}, "up": {"texture": "#puller_sight", "uv": [7, 9, 15, 10]}, "down": {"texture": "#puller_sight", "uv": [7, 8, 15, 9]}}},
+    {"name": "back induction loop", "from": [4, 7, 12], "to": [12, 8, 13], "faces": {"east": {"texture": "#puller_sight", "uv": [7, 7, 8, 8]}, "south": {"texture": "#puller_sight", "uv": [7, 7, 15, 8]}, "west": {"texture": "#puller_sight", "uv": [7, 7, 8, 8]}, "up": {"texture": "#puller_sight", "uv": [7, 9, 15, 10]}, "down": {"texture": "#puller_sight", "uv": [7, 8, 15, 9]}}},
+    {"name": "intake coil guard", "from": [12, 7, 4], "to": [13, 8, 12], "faces": {"north": {"texture": "#puller_sight", "uv": [7, 7, 8, 8]}, "east": {"texture": "#puller_sight", "uv": [7, 7, 15, 8]}, "south": {"texture": "#puller_sight", "uv": [7, 7, 8, 8]}, "up": {"texture": "#puller_flanges", "uv": [7, 6, 8, 14]}, "down": {"texture": "#puller_flanges", "uv": [8, 6, 9, 14]}}},
+    {"name": "intake coil link 4", "from": [11, 7, 4], "to": [12, 8, 5], "faces": {"up": {"texture": "#puller_sight", "uv": [10, 7, 11, 8]}, "down": {"texture": "#puller_sight", "uv": [10, 7, 11, 8]}}},
+    {"name": "intake coil link 11", "from": [11, 7, 11], "to": [12, 8, 12], "faces": {"up": {"texture": "#puller_sight", "uv": [10, 7, 11, 8]}, "down": {"texture": "#puller_sight", "uv": [10, 7, 11, 8]}}},
+    {"name": "return coil guard", "from": [3, 7, 4], "to": [4, 8, 12], "faces": {"north": {"texture": "#puller_sight", "uv": [7, 7, 8, 8]}, "south": {"texture": "#puller_sight", "uv": [7, 7, 8, 8]}, "west": {"texture": "#puller_sight", "uv": [7, 7, 15, 8]}, "up": {"texture": "#puller_flanges", "uv": [7, 6, 8, 14]}, "down": {"texture": "#puller_flanges", "uv": [8, 6, 9, 14]}}},
+    {"name": "return coil link 4", "from": [4, 7, 4], "to": [5, 8, 5], "faces": {"up": {"texture": "#puller_sight", "uv": [10, 7, 11, 8]}, "down": {"texture": "#puller_sight", "uv": [10, 7, 11, 8]}}},
+    {"name": "return coil link 11", "from": [4, 7, 11], "to": [5, 8, 12], "faces": {"up": {"texture": "#puller_sight", "uv": [10, 7, 11, 8]}, "down": {"texture": "#puller_sight", "uv": [10, 7, 11, 8]}}},
+    {"name": "J pipe socket", "from": [13, 4, 7], "to": [15, 6, 10], "faces": {"north": {"texture": "#puller_flanges", "uv": [10, 4, 12, 6]}, "east": {"texture": "#puller_flanges", "uv": [10, 4, 13, 6]}, "south": {"texture": "#puller_flanges", "uv": [10, 4, 12, 6]}, "up": {"texture": "#puller_flanges", "uv": [12, 4, 14, 7]}}},
+    {"name": "water riser", "from": [13, 6, 7], "to": [15, 11, 9], "faces": {"north": {"texture": "#puller_flanges", "uv": [7, 7, 9, 12]}, "east": {"texture": "#puller_flanges", "uv": [7, 7, 9, 12]}, "south": {"texture": "#puller_flanges", "uv": [8, 7, 10, 12]}, "west": {"texture": "#puller_flanges", "uv": [7, 7, 9, 12]}}},
+    {"name": "water elbow", "from": [12, 11, 7], "to": [15, 13, 9], "faces": {"north": {"texture": "#puller_flanges", "uv": [10, 0, 13, 2]}, "east": {"texture": "#puller_flanges", "uv": [12, 0, 14, 2]}, "south": {"texture": "#puller_flanges", "uv": [10, 0, 13, 2]}, "up": {"texture": "#puller_chuck", "uv": [10, 8, 13, 10]}, "down": {"texture": "#puller_flanges", "uv": [10, 0, 13, 2]}}},
+    {"name": "guide foot", "from": [1, 4, 7], "to": [3, 6, 10], "faces": {"north": {"texture": "#puller_flanges", "uv": [12, 6, 14, 8]}, "south": {"texture": "#puller_flanges", "uv": [12, 6, 14, 8]}, "west": {"texture": "#puller_flanges", "uv": [12, 6, 15, 8]}, "up": {"texture": "#puller_flanges", "uv": [12, 4, 14, 7]}}},
+    {"name": "lead screw", "from": [1, 6, 7], "to": [3, 13, 9], "faces": {"north": {"texture": "#puller_sight", "uv": [13, 0, 15, 7]}, "east": {"texture": "#puller_sight", "uv": [12, 0, 14, 7]}, "south": {"texture": "#puller_sight", "uv": [12, 0, 14, 7]}, "west": {"texture": "#puller_sight", "uv": [12, 0, 14, 7]}}},
+    {"name": "drive head", "from": [1, 13, 6], "to": [3, 15, 10], "faces": {"north": {"texture": "#puller_flanges", "uv": [12, 8, 14, 10]}, "south": {"texture": "#puller_flanges", "uv": [12, 8, 14, 10]}, "west": {"texture": "#puller_flanges", "uv": [12, 8, 16, 10]}, "up": {"texture": "#puller_flanges", "uv": [12, 6, 14, 10]}, "down": {"texture": "#puller_flanges", "uv": [12, 8, 14, 12]}}},
+    {"name": "rear junction", "from": [5, 4, 13], "to": [11, 13, 15], "faces": {"north": {"texture": "#puller_flanges", "uv": [0, 6, 6, 15]}, "east": {"texture": "#puller_flanges", "uv": [12, 6, 14, 15]}, "south": {"texture": "#puller_flanges", "uv": [0, 6, 6, 15]}, "west": {"texture": "#puller_flanges", "uv": [12, 6, 14, 15]}, "up": {"texture": "#precision_panel", "uv": [3, 12, 9, 14]}}}
+  ]
+}

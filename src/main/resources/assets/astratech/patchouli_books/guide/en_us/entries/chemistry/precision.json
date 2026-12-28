@@ -1,0 +1,27 @@
+{
+  "name": "Precision workshop",
+  "icon": "astratech:contact_aligner",
+  "category": "astratech:chemistry",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Precision workshop$(br2)Use a refractory composite base for growing crystals and a steel base for the aligner. Fit a filter behind each, direct or via 1–3 horizontal manifolds. Keep both tops clear."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Float-zone growth$(br2)Put a fired diaphragm between two iron rods. Load 28 g silicon, 18 g pure water and the carrier. Take the wafer to the aligner. Separate the slurry for silicon and water."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Rule a mask$(br2)Load a silica glass blank, one copper ingot and 72 g pure water in slots 1, 2 and 5. Allow 4,800 FE. Keep the mask, spare copper and rinse water for exposure."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Expose the wafer$(br2)In the top row put a loaded carrier, mask and rutile. Below, use copper sulfate and water from drying chalcanthite, then the spare copper. Supply 9,600 FE."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Light control$(br2)Reuse the carrier and mask. Put the 80 g bath in slot 4 and leave slot 5 empty. Fit the array to a relay. Face it toward light and wire the back to redstone."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "RCR"
+  ],
+  "key": {
+    "R": {
+      "item": "astratech:iron_rod"
+    },
+    "C": {
+      "item": "astratech:fired_ceramic_diaphragm"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:empty_carrier"
+  }
+}

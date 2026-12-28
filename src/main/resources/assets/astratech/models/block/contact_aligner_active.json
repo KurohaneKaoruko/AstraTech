@@ -1,0 +1,9 @@
+{
+  "parent": "astratech:block/contact_aligner",
+  "textures": {
+    "precision_panel": "astratech:block/precision_panel_active",
+    "aligner_optics": "astratech:block/aligner_optics_active",
+    "aligner_filter": "astratech:block/aligner_filter_active",
+    "aligner_stage": "astratech:block/aligner_stage_active"
+  }
+}

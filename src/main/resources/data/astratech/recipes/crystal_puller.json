@@ -1,0 +1,33 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "redstone",
+  "pattern": [
+    "FGF",
+    "WBW",
+    "IDI"
+  ],
+  "key": {
+    "F": {
+      "item": "astratech:forged_steel_frame"
+    },
+    "G": {
+      "item": "astratech:glass_cooler"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "B": {
+      "item": "astratech:silica_glass_blank"
+    },
+    "I": {
+      "item": "astratech:iron_wire"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "astratech:crystal_puller"
+  }
+}

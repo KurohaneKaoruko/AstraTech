@@ -1,0 +1,7 @@
+{
+  "parent": "astratech:block/photo_relay_idle",
+  "textures": {
+    "top": "astratech:block/relay_direction_signal",
+    "side": "astratech:block/relay_terminals_signal"
+  }
+}

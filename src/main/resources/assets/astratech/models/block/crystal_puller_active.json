@@ -1,0 +1,7 @@
+{
+  "parent": "astratech:block/crystal_puller",
+  "textures": {
+    "precision_panel": "astratech:block/precision_panel_active",
+    "puller_sight": "astratech:block/puller_sight_active"
+  }
+}
