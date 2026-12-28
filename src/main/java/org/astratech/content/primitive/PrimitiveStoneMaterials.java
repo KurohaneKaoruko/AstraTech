@@ -3,6 +3,7 @@ package org.astratech.content.primitive;
 import java.util.Map;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import org.astratech.content.tinbronze.TinBronzeMaterials;
 import org.astratech.material.MaterialComposition;
 import org.astratech.material.MaterialProfiles;
 
@@ -30,6 +31,8 @@ public final class PrimitiveStoneMaterials {
         var handle = fibre.times(3).plus(MaterialProfiles.require(new ItemStack(Items.STICK)));
         MaterialProfiles.registerItem("astratech:stone_mining_hammer", knappingCore.plus(handle));
         MaterialProfiles.registerItem("astratech:copper_mining_hammer", MaterialProfiles.require(new ItemStack(Items.COPPER_INGOT)).plus(handle));
+        MaterialProfiles.registerItem("astratech:bronze_mining_pick",
+                TinBronzeMaterials.bronze(TinBronzeMaterials.BRONZE_ROD_MICROGRAMS).elementalComposition().plus(handle));
         MaterialProfiles.registerItem("astratech:hafted_stone_axe", edge.plus(fibre.times(3))
                 .plus(MaterialProfiles.require(new ItemStack(Items.STICK))));
     }

@@ -18,6 +18,9 @@ import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.astratech.content.electrochemistry.engineering.RecoveredCopperCastingProcess;
+import org.astratech.content.tinbeneficiation.TinBeneficiationMaterials;
+import org.astratech.content.tinbeneficiation.TinBeneficiationProcess;
+import org.astratech.content.tinbronze.TinBronzeContent;
 import org.astratech.material.ImpurityMaterials;
 import org.astratech.material.MaterialProfiles;
 
@@ -26,21 +29,38 @@ public final class PotteryHearthEntity extends BlockEntity {
     static final int DRY_TICKS = 200, FIRE_TICKS = 360, CHAR_TICKS = 480;
     private static final int BODY = 0, GRIT = 1, DRIP = 2, CHARGE = 3, GAS = 4, CONDENSATE = 5, FINES = 6;
     // Append only. Existing worlds retain the original seven slots and thirteen stage ids.
-    private static final int INGOT = 7, SLOTS = 8;
+    private static final int INGOT = 7, OXIDE = 8, SLOTS = 9;
     private static final int SMELT_TICKS = 240, COOL_TICKS = 100;
     private enum Stage {
         EMPTY, MUD, WET_POT, DRY_POT, WET_TUBE, DRY_TUBE, LOADED, FIRE_POT, FIRE_TUBE, CHAR, POT, TUBE, COOLED,
-        ORE, BROKEN, SORTED, CRUCIBLE, MOULD, SMELT, LIQUID, COOL, CAST;
-        boolean copper() { return ordinal() >= ORE.ordinal(); }
+        ORE, BROKEN, SORTED, CRUCIBLE, MOULD, SMELT, LIQUID, COOL, CAST,
+        TIN_ORE, TIN_GRIT, TIN_SORTED, TIN_POT, TIN_MOULD, TIN_FIRE, TIN_LIQUID, TIN_COOL, TIN_CAST,
+        ALLOY_CU, ALLOY_POT, ALLOY_MOULD, ALLOY_FIRE, ALLOY_HOT, ALLOY_MIX, ALLOY_LIQUID, ALLOY_COOL, ALLOY_CAST,
+        BLANK, ROD;
+        boolean metal() { return ordinal() >= ORE.ordinal(); }
         boolean drying() { return this == WET_POT || this == WET_TUBE; }
         boolean heating() { return this == FIRE_POT || this == FIRE_TUBE || this == CHAR; }
-        boolean ready() { return this == POT || this == TUBE || this == COOLED || this == CAST; }
-        int duration() { return this == ORE ? 3 : this == SMELT ? SMELT_TICKS : this == COOL ? COOL_TICKS : drying() ? DRY_TICKS : this == CHAR ? CHAR_TICKS : FIRE_TICKS; }
+        boolean ready() { return this == POT || this == TUBE || this == COOLED || this == CAST || this == TIN_CAST || this == ALLOY_CAST || this == ROD; }
+        boolean melting() { return this == SMELT || this == TIN_FIRE || this == ALLOY_FIRE || this == ALLOY_MIX; }
+        boolean cooling() { return this == COOL || this == TIN_COOL || this == ALLOY_COOL; }
+        int duration() {
+            return switch (this) {
+                case ORE, TIN_ORE, BLANK -> 3;
+                case TIN_GRIT -> TinBeneficiationProcess.STROKES;
+                case ALLOY_MIX -> 60;
+                case TIN_FIRE -> 300;
+                case SMELT, ALLOY_FIRE -> SMELT_TICKS;
+                case COOL, TIN_COOL, ALLOY_COOL -> COOL_TICKS;
+                case CHAR -> CHAR_TICKS;
+                default -> drying() ? DRY_TICKS : FIRE_TICKS;
+            };
+        }
     }
     private Stage stage = Stage.EMPTY;
     private NonNullList<ItemStack> slots = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
     private int progress, draft;
     private String oreIdentity = "";
+    private long lastSieve = Long.MIN_VALUE;
     private long lastTick = Long.MIN_VALUE, lastUse = Long.MIN_VALUE;
 
     PotteryHearthEntity(BlockPos pos, BlockState state) { super(PrimitiveStartContent.HEARTH_ENTITY.get(), pos, state); }
@@ -73,8 +93,8 @@ public final class PotteryHearthEntity extends BlockEntity {
         }
         if (!enabled) return false;
         lastUse = level.getGameTime();
-        if (stage.copper()) {
-            workCopper(player, held);
+        if (stage.metal()) {
+            workMetal(player, held);
         } else if (stage == Stage.EMPTY && slots.stream().allMatch(ItemStack::isEmpty)) {
             if (HearthMaterials.dry(held).isPresent() || HearthMaterials.dryBody(held)) {
                 slots.set(BODY, held.split(1));
@@ -82,6 +102,21 @@ public final class PotteryHearthEntity extends BlockEntity {
             } else if (held.is(PrimitiveStartContent.CLAY_RETORT.get()) && MaterialProfiles.isUnmodifiedFeed(held)) {
                 slots.set(BODY, held.split(1));
                 change(Stage.LOADED);
+            } else if (HearthBronze.copper(held)) {
+                slots.set(CHARGE, held.split(1));
+                change(Stage.ALLOY_CU);
+            } else if (HearthBronze.blank(held)) {
+                slots.set(CHARGE, held.split(1));
+                change(Stage.BLANK);
+            } else if (HearthBronze.ore(held)) {
+                slots.set(CHARGE, held.split(1));
+                change(Stage.TIN_ORE);
+            } else if (held.getCount() == 1 && TinBeneficiationProcess.accepts(held)) {
+                slots.set(CHARGE, held.split(1));
+                change(Stage.TIN_GRIT);
+            } else if (HearthBronze.concentrate(held)) {
+                slots.set(CHARGE, held.split(1));
+                change(Stage.TIN_SORTED);
             } else if (HearthCopper.sort(held) != null) {
                 slots.set(CHARGE, held.split(1));
                 change(Stage.BROKEN);
@@ -134,8 +169,40 @@ public final class PotteryHearthEntity extends BlockEntity {
         return true;
     }
 
-    private void workCopper(Player player, ItemStack held) {
+    private void workMetal(Player player, ItemStack held) {
         switch (stage) {
+            case TIN_ORE, BLANK -> {
+                var input = slots.get(CHARGE);
+                boolean ore = stage == Stage.TIN_ORE;
+                if (input.getCount() != 1 || !(ore ? HearthBronze.ore(input) : HearthBronze.blank(input))
+                        || !(held.is(PrimitiveStartContent.COPPER_HAMMER.get()) || held.is(PrimitiveStartContent.BRONZE_PICK.get()))
+                        || held.getCount() != 1 || held.getDamageValue() >= held.getMaxDamage()) return;
+                held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(net.minecraft.world.InteractionHand.MAIN_HAND));
+                player.causeFoodExhaustion(.15F);
+                sound(ore ? SoundEvents.STONE_BREAK : SoundEvents.ANVIL_USE);
+                if (ore) {
+                    slots.set(CHARGE, TinBeneficiationMaterials.crushedPacket());
+                    change(Stage.TIN_GRIT);
+                } else if (++progress >= stage.duration()) {
+                    slots.set(CHARGE, new ItemStack(TinBronzeContent.BRONZE_ROD.get()));
+                    change(Stage.ROD);
+                } else setChanged();
+            }
+            case TIN_GRIT -> {
+                var input = slots.get(CHARGE);
+                long now = level.getGameTime();
+                if (!held.isEmpty() || !free(DRIP) || input.getCount() != 1 || !TinBeneficiationProcess.accepts(input)
+                        || lastSieve != Long.MIN_VALUE && now - lastSieve < 4) return;
+                lastSieve = now;
+                player.causeFoodExhaustion(.04F);
+                sound(SoundEvents.GRAVEL_BREAK);
+                if (++progress >= stage.duration()) {
+                    var sorted = TinBeneficiationProcess.products();
+                    slots.set(CHARGE, sorted.get(0));
+                    slots.set(DRIP, sorted.get(1));
+                    change(Stage.TIN_SORTED);
+                } else setChanged();
+            }
             case ORE -> {
                 if (!(held.getItem() instanceof MiningHammerItem hammer) || held.getCount() != 1
                         || held.getDamageValue() >= held.getMaxDamage()) return;
@@ -163,21 +230,25 @@ public final class PotteryHearthEntity extends BlockEntity {
                 sound(SoundEvents.GRAVEL_BREAK);
                 change(Stage.SORTED);
             }
-            case SORTED -> {
+            case SORTED, TIN_SORTED, ALLOY_CU -> {
                 if (!held.is(PrimitiveStartContent.CLAY_RETORT.get()) || !MaterialProfiles.isUnmodifiedFeed(held)
                         || !free(BODY) || held.getCount() != 1) return;
                 slots.set(BODY, held.split(1));
-                change(Stage.CRUCIBLE);
+                change(stage == Stage.SORTED ? Stage.CRUCIBLE : stage == Stage.TIN_SORTED ? Stage.TIN_POT : Stage.ALLOY_POT);
             }
-            case CRUCIBLE -> {
+            case CRUCIBLE, TIN_POT, ALLOY_POT -> {
                 if (!free(GRIT) || held.getCount() != 1 || !HearthMaterials.sand(held)) return;
                 slots.set(GRIT, held.split(1));
                 sound(SoundEvents.SAND_PLACE);
-                change(Stage.MOULD);
+                change(stage == Stage.CRUCIBLE ? Stage.MOULD : stage == Stage.TIN_POT ? Stage.TIN_MOULD : Stage.ALLOY_MOULD);
             }
-            case MOULD -> {
-                if (!fire() || !vent() || !mould() || !free(GAS, CONDENSATE, FINES, INGOT)
-                        || !HearthCopper.concentrate(slots.get(CHARGE)) || !HearthCopper.fuel(held)) return;
+            case MOULD, TIN_MOULD, ALLOY_MOULD -> {
+                var feed = slots.get(CHARGE);
+                if (!fire() || !vent() || !mould() || !free(GAS, CONDENSATE, FINES, INGOT, OXIDE)
+                        || feed.getCount() != 1 || !HearthCopper.fuel(held)) return;
+                if (stage == Stage.MOULD && !HearthCopper.concentrate(feed)
+                        || stage == Stage.TIN_MOULD && !HearthBronze.concentrate(feed)
+                        || stage == Stage.ALLOY_MOULD && (!HearthBronze.copper(feed) || !free(DRIP))) return;
                 // Burn the heating fraction once. The separate carbon reserve remains recoverable until reduction.
                 var gas = ImpurityMaterials.create(HearthCopper.FLUE);
                 var reductant = ImpurityMaterials.create(HearthCopper.REDUCTANT);
@@ -186,10 +257,17 @@ public final class PotteryHearthEntity extends BlockEntity {
                 slots.set(GAS, gas);
                 slots.set(CONDENSATE, reductant);
                 slots.set(FINES, ash);
-                change(Stage.SMELT);
+                change(stage == Stage.MOULD ? Stage.SMELT : stage == Stage.TIN_MOULD ? Stage.TIN_FIRE : Stage.ALLOY_FIRE);
                 sound(SoundEvents.FIRECHARGE_USE);
             }
-            case SMELT -> {
+            case ALLOY_HOT -> {
+                if (!fire() || !vent() || !mould() || !free(DRIP, INGOT, OXIDE) || !bronzePaid()
+                        || !HearthBronze.tin(held) || HearthBronze.alloy(slots.get(CHARGE), held.copyWithCount(1)).totalMicrograms() == 0) return;
+                slots.set(DRIP, held.split(1));
+                change(Stage.ALLOY_MIX);
+                sound(SoundEvents.LAVA_POP);
+            }
+            case SMELT, TIN_FIRE, ALLOY_FIRE, ALLOY_MIX -> {
                 if (draft == 0 && fire() && vent() && held.is(PrimitiveStartContent.CLAY_TUYERE.get())
                         && MaterialProfiles.isUnmodifiedFeed(held) && held.getCount() == 1) {
                     draft = 60;
@@ -197,6 +275,12 @@ public final class PotteryHearthEntity extends BlockEntity {
                     sound(SoundEvents.FIRE_AMBIENT);
                     setChanged();
                 }
+            }
+            case TIN_LIQUID, ALLOY_LIQUID -> {
+                if (!held.is(Items.STICK) || !MaterialProfiles.isUnmodifiedFeed(held) || !mould() || !free(INGOT)
+                        || casting(stage == Stage.ALLOY_LIQUID) == null) return;
+                change(stage == Stage.TIN_LIQUID ? Stage.TIN_COOL : Stage.ALLOY_COOL);
+                sound(SoundEvents.BUCKET_EMPTY_LAVA);
             }
             case LIQUID -> {
                 if (!held.is(Items.STICK) || !MaterialProfiles.isUnmodifiedFeed(held) || !mould() || !free(INGOT) || !settled()) return;
@@ -217,12 +301,22 @@ public final class PotteryHearthEntity extends BlockEntity {
         return HearthCopper.settled(slots.get(CHARGE), slots.get(CONDENSATE), slots.get(GAS), slots.get(FINES));
     }
 
-    private void tickCopper() {
-        if (stage != Stage.SMELT && stage != Stage.COOL || !live() || !PrimitiveStartConfig.enabled()
+    private boolean bronzePaid() {
+        return HearthBronze.paid(slots.get(CONDENSATE), slots.get(GAS), slots.get(FINES));
+    }
+
+    private HearthBronze.Casting casting(boolean bronze) {
+        if (bronze && !free(DRIP)) return null;
+        return HearthBronze.cast(bronze, slots.get(CHARGE), slots.get(CONDENSATE), slots.get(GAS), slots.get(FINES), slots.get(OXIDE));
+    }
+
+    private void tickMetal() {
+        if (!stage.melting() && !stage.cooling() || !live() || !PrimitiveStartConfig.enabled()
                 || lastTick == level.getGameTime() || !mould() || !free(INGOT)) return;
-        if (stage == Stage.SMELT && (draft == 0 || !vent() || !fire())) return;
+        if (stage.melting() && (draft == 0 || !vent() || !fire() || !free(OXIDE))) return;
+        if ((stage == Stage.ALLOY_FIRE || stage == Stage.ALLOY_MIX || stage == Stage.TIN_FIRE) && !bronzePaid()) return;
         lastTick = level.getGameTime();
-        if (stage == Stage.SMELT) {
+        if (stage.melting()) {
             draft--;
             if (progress % 6 == 0) ((ServerLevel) level).sendParticles(ParticleTypes.FLAME, worldPosition.getX() + .5,
                     worldPosition.getY() + .85, worldPosition.getZ() + .5, 3, .11, .04, .11, .014);
@@ -230,7 +324,38 @@ public final class PotteryHearthEntity extends BlockEntity {
         progress = Math.min(progress + 1, stage.duration());
         setChanged();
         if (progress < stage.duration()) return;
-        if (stage == Stage.SMELT) {
+        if (stage == Stage.TIN_FIRE) {
+            var heat = HearthBronze.reduce(slots.get(CHARGE), slots.get(CONDENSATE), slots.get(GAS), slots.get(FINES));
+            if (heat == null) return;
+            var metal = ImpurityMaterials.create(heat.liquid());
+            var gas = ImpurityMaterials.create(heat.gas());
+            var carbon = ImpurityMaterials.create(heat.carbon());
+            var oxide = ImpurityMaterials.create(heat.oxide());
+            slots.set(CHARGE, metal);
+            slots.set(GAS, gas);
+            slots.set(CONDENSATE, carbon);
+            slots.set(OXIDE, oxide);
+            change(Stage.TIN_LIQUID);
+            sound(SoundEvents.LAVA_POP);
+        } else if (stage == Stage.ALLOY_FIRE) {
+            if (!free(DRIP) || !HearthBronze.copper(slots.get(CHARGE)) || slots.get(CHARGE).getCount() != 1) return;
+            change(Stage.ALLOY_HOT);
+            sound(SoundEvents.LAVA_POP);
+        } else if (stage == Stage.ALLOY_MIX) {
+            var bronze = HearthBronze.alloy(slots.get(CHARGE), slots.get(DRIP));
+            if (bronze.totalMicrograms() == 0) return;
+            slots.set(CHARGE, ImpurityMaterials.create(bronze));
+            slots.set(DRIP, ItemStack.EMPTY);
+            change(Stage.ALLOY_LIQUID);
+            sound(SoundEvents.LAVA_POP);
+        } else if (stage == Stage.TIN_COOL || stage == Stage.ALLOY_COOL) {
+            var cut = casting(stage == Stage.ALLOY_COOL);
+            if (cut == null) return;
+            slots.set(CHARGE, cut.heel());
+            slots.set(INGOT, cut.product());
+            change(stage == Stage.TIN_COOL ? Stage.TIN_CAST : Stage.ALLOY_CAST);
+            sound(SoundEvents.METAL_PLACE);
+        } else if (stage == Stage.SMELT) {
             var melt = HearthCopper.melt(slots.get(CHARGE), slots.get(CONDENSATE), slots.get(GAS), slots.get(FINES));
             if (melt == null) return;
             var copper = ImpurityMaterials.create(melt.metal());
@@ -257,12 +382,19 @@ public final class PotteryHearthEntity extends BlockEntity {
             case EMPTY -> "load";
             case ORE -> "crush";
             case BROKEN -> "sort";
-            case SORTED -> "pot";
-            case CRUCIBLE -> "mould";
-            case MOULD, SMELT -> !vent() ? "vent" : !fire() ? "light" : stage == Stage.MOULD ? "charcoal"
+            case TIN_ORE -> "tin_crush";
+            case TIN_GRIT -> "sieve";
+            case BLANK -> "work_rod";
+            case ALLOY_HOT -> !vent() ? "vent" : !fire() ? "light" : "add_tin";
+            case TIN_LIQUID, ALLOY_LIQUID -> "pour_metal";
+            case SORTED, TIN_SORTED, ALLOY_CU -> "pot";
+            case CRUCIBLE, TIN_POT -> "mould";
+            case ALLOY_POT -> "rod_mould";
+            case MOULD, SMELT, TIN_MOULD, TIN_FIRE, ALLOY_MOULD, ALLOY_FIRE, ALLOY_MIX ->
+                    !vent() ? "vent" : !fire() ? "light" : !stage.melting() ? "charcoal"
                     : draft == 0 ? "blow" : "smelt";
             case LIQUID -> "pour";
-            case COOL -> "cool";
+            case COOL, TIN_COOL, ALLOY_COOL -> "cool";
             case MUD -> "shape";
             case WET_POT, WET_TUBE -> vent() ? "drying" : "vent";
             case LOADED, DRY_POT, DRY_TUBE -> stage == Stage.LOADED && slots.get(GRIT).isEmpty() ? "sand"
@@ -287,7 +419,7 @@ public final class PotteryHearthEntity extends BlockEntity {
     }
 
     void tick() {
-        if (stage.copper()) { tickCopper(); return; }
+        if (stage.metal()) { tickMetal(); return; }
         if ((!stage.drying() && !stage.heating()) || !PrimitiveStartConfig.enabled() || !live()
                 || lastTick == level.getGameTime() || !vent() || stage.heating() && !fire()) return;
         lastTick = level.getGameTime();
@@ -371,6 +503,7 @@ public final class PotteryHearthEntity extends BlockEntity {
         tag.putInt("Progress", progress);
         tag.putInt("Draft", draft);
         tag.putLong("LastTick", lastTick);
+        if (stage == Stage.TIN_GRIT) tag.putLong("LastSieve", lastSieve);
         tag.putLong("LastUse", lastUse);
     }
 
@@ -382,7 +515,8 @@ public final class PotteryHearthEntity extends BlockEntity {
         catch (IllegalArgumentException ignored) { stage = Stage.EMPTY; }
         progress = Math.max(0, Math.min(tag.getInt("Progress"), stage.duration()));
         oreIdentity = tag.getString("OreIdentity");
-        draft = stage.heating() || stage == Stage.SMELT ? Math.max(0, Math.min(tag.getInt("Draft"), 60)) : 0;
+        draft = stage.heating() || stage.melting() ? Math.max(0, Math.min(tag.getInt("Draft"), 60)) : 0;
+        lastSieve = tag.contains("LastSieve") ? tag.getLong("LastSieve") : Long.MIN_VALUE;
         lastTick = tag.contains("LastTick") ? tag.getLong("LastTick") : Long.MIN_VALUE;
         lastUse = tag.contains("LastUse") ? tag.getLong("LastUse") : Long.MIN_VALUE;
     }

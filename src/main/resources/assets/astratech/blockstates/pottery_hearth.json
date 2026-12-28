@@ -65,6 +65,66 @@
     },
     "stage=21": {
       "model": "astratech:block/pottery_hearth_cast"
+    },
+    "stage=22": {
+      "model": "astratech:block/pottery_hearth_sn_ore"
+    },
+    "stage=23": {
+      "model": "astratech:block/pottery_hearth_sn_grit"
+    },
+    "stage=24": {
+      "model": "astratech:block/pottery_hearth_sn_sorted"
+    },
+    "stage=25": {
+      "model": "astratech:block/pottery_hearth_sn_pot"
+    },
+    "stage=26": {
+      "model": "astratech:block/pottery_hearth_sn_mould"
+    },
+    "stage=27": {
+      "model": "astratech:block/pottery_hearth_sn_fire"
+    },
+    "stage=28": {
+      "model": "astratech:block/pottery_hearth_sn_liquid"
+    },
+    "stage=29": {
+      "model": "astratech:block/pottery_hearth_sn_cool"
+    },
+    "stage=30": {
+      "model": "astratech:block/pottery_hearth_sn_cast"
+    },
+    "stage=31": {
+      "model": "astratech:block/pottery_hearth_sn_copper"
+    },
+    "stage=32": {
+      "model": "astratech:block/pottery_hearth_sn_cup"
+    },
+    "stage=33": {
+      "model": "astratech:block/pottery_hearth_sn_channels"
+    },
+    "stage=34": {
+      "model": "astratech:block/pottery_hearth_sn_heat"
+    },
+    "stage=35": {
+      "model": "astratech:block/pottery_hearth_sn_hot"
+    },
+    "stage=36": {
+      "model": "astratech:block/pottery_hearth_sn_mix"
+    },
+    "stage=37": {
+      "model": "astratech:block/pottery_hearth_sn_alloy"
+    },
+    "stage=38": {
+      "model": "astratech:block/pottery_hearth_sn_runners"
+    },
+    "stage=39": {
+      "model": "astratech:block/pottery_hearth_sn_blanks"
+    },
+    "stage=40": {
+      "model": "astratech:block/pottery_hearth_sn_blank"
+    },
+    "stage=41": {
+      "model": "astratech:block/pottery_hearth_sn_rod"
     }
   }
 }

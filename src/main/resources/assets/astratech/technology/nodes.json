@@ -97,6 +97,20 @@
       "en": {"inputs": ["Heavy grains, charcoal and grit"], "outputs": ["Copper ingot, excess copper, carbon, ash and gas"], "equipment": ["Hearth, pot, tuyere and stick"], "notes": "After sorting, add a pot, grit and one charcoal. Keep the fire lit. Blow four times for 3s each. Carbon reduces cuprite. Native copper melts directly. Tip the pot with a stick. Wait 5s and collect by hand. Bind the ingot with cord and a stick to crush ore in one blow."}
     },
     {
+      "id": "first_tin_cast", "name": "锡石干选与还原", "name_en": "Sorting and Smelting Tin", "era": "early_foundations", "branch": "thermal", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
+      "requiresAll": ["first_copper_cast"], "requiresAny": [], "inputs": ["锡石矿、木炭、混合砂料"], "outputs": ["锡锭、余锡、未还原锡石、尾矿、炉气、灰分和余碳"], "equipment": ["铜矿锤、石片烧陶台、陶罐、陶风嘴、木棍"],
+      "recipes": [], "structures": ["pottery_hearth"], "compatibility": ["exact_material_contract"],
+      "notes": "在 Y -16 至 64 的花岗岩与石头交界处找锡石矿。放一块到空台，铜锤敲碎，空手每隔0.2秒筛一次，共16次。放陶罐、砂料、一块木炭，送风五次，每次3秒。用木棍浇铸，等5秒空手取出。留好罐和砂料。",
+      "en": {"inputs": ["Cassiterite ore, charcoal, grit"], "outputs": ["Tin ingot, tin heel, oxide, tailings, gas, ash and carbon"], "equipment": ["Copper hammer, hearth, pot, tuyere and stick"], "notes": "Mine a granite and stone contact at Y -16 to 64. Load one ore, strike with a copper hammer, then shake 16 times by hand at least 0.2s apart. Add a pot, grit and one charcoal. Blow five times for 3s each. Tip with a stick. Collect after 5s. Keep pot and grit."}
+    },
+    {
+      "id": "first_bronze_pick", "name": "合铸青铜与锤整", "name_en": "Casting and Working Bronze", "era": "early_foundations", "branch": "thermal", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
+      "requiresAll": ["first_tin_cast"], "requiresAny": [], "inputs": ["铜锭、锡锭各一枚，木炭、混合砂料、植物绳、木棍"], "outputs": ["四根青铜杆坯、余铜合金、炉气、灰分和余碳", "青铜杆、青铜尖镐"], "equipment": ["石片烧陶台、陶罐、陶风嘴、铜矿锤"],
+      "recipes": ["astratech:primitive_start/bronze_mining_pick"], "structures": ["pottery_hearth"], "compatibility": ["exact_material_contract"],
+      "notes": "依次放铜锭、陶罐、砂料、木炭。送风四次熔铜，加锡锭再送风一次，铜锡质量比为9比1。用木棍浇铸，等5秒收取。把杆坯放回空台，铜矿锤敲三下取杆。用绳和木棍绑成尖镐，可采金矿。",
+      "en": {"inputs": ["One ingot each of copper and tin, charcoal, grit, cord and stick"], "outputs": ["Four bronze blanks, alloy heel, gas, ash and carbon", "Bronze rod and mining pick"], "equipment": ["Hearth, pot, tuyere and copper hammer"], "notes": "Load copper, pot, grit and charcoal. Blow four times to melt copper. Add tin for a 9 to 1 mass ratio and blow once more. Pour with a stick. Collect after 5s. Load one blank on the empty hearth and strike three times. Bind the rod with cord and a stick to mine gold."}
+    },
+    {
       "id": "material_accounting", "name": "材料质量与成分", "name_en": "Mass and Composition", "era": "early_foundations", "branch": "foundations", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline",
       "requiresAll": [], "requiresAny": [],
       "inputs": ["有质量记录的物品"], "outputs": ["单件质量、整组质量和元素组成"], "equipment": ["物品提示、工艺秤"],

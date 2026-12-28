@@ -1,0 +1,11 @@
+{
+  "type": "astratech:primitive_shaped",
+  "category": "equipment",
+  "pattern": ["EC", " S"],
+  "key": {
+    "E": {"item": "astratech:bronze_rod"},
+    "C": {"item": "astratech:plant_cord"},
+    "S": {"item": "minecraft:stick"}
+  },
+  "result": {"item": "astratech:bronze_mining_pick"}
+}
