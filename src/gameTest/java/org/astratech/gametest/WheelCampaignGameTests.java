@@ -177,7 +177,11 @@ public final class WheelCampaignGameTests {
             var pending = new ArrayList<>(outputs);
             for (int i = 0; i < outputs.size(); i++) {
                 var item = furnace.items().getStackInSlot(i + 2);
-                h.assertTrue(!item.isEmpty() && read(item).equals(outputs.get(i)), "Check the exact output lot in slot " + (i + 2));
+                h.assertTrue(!item.isEmpty(), "Missing output in slot " + (i + 2));
+                var actual = read(item);
+                var expected = outputs.get(i);
+                h.assertTrue(actual.equals(expected), "Check the exact output lot in slot " + (i + 2)
+                        + ": expected " + expected + ", received " + actual);
             }
             try (var actors = new GameTestPlayers(h)) {
                 var actor = operator(actors);

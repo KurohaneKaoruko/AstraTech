@@ -329,6 +329,7 @@ public final class HearthRetortGameTests {
             var old = r.state();
             h.assertTrue(!old.contains("RetortMode") && !old.contains("RetortHeatMJ"), "Unchanged legacy NBT");
             var normal = paid(r, Mode.BURNING_WOOD, 1079);
+            var reference = normal.copy();
             var invalid = new ArrayList<CompoundTag>();
             for (int output : List.of(2, 6, 7, 8)) invalid.add(replace(normal, output, new ItemStack(Items.GRAVEL)));
             invalid.add(replace(normal, 0, tuyere()));
@@ -337,7 +338,8 @@ public final class HearthRetortGameTests {
             invalid.add(replace(normal, 3, wood(17)));
             invalid.add(replace(normal, 4, ItemStack.EMPTY));
             invalid.add(replace(normal, 5, ImpurityMaterials.create(Mode.BURNING_GAS.fire().water())));
-            var tagged = inventory(normal).get(4);
+            // ItemStack.of keeps the nested tag by reference. Only corrupt the negative fixture.
+            var tagged = inventory(normal).get(4).copy();
             tagged.getOrCreateTag().putInt("extra", 1);
             invalid.add(replace(normal, 4, tagged));
             var heat = normal.copy(); heat.putLong("RetortHeatMJ", 1); invalid.add(heat);
@@ -374,6 +376,8 @@ public final class HearthRetortGameTests {
             h.assertTrue(r.stock.size() == 6 && sum(r.stock).equals(sum(inventory(blockedTag)))
                     && r.stock.stream().noneMatch(s -> s.is(Items.CHARCOAL)) && r.hearth.drain().isEmpty(),
                     "Recover the foreign obstruction and all inputs, once");
+            h.assertTrue(normal.equals(reference),
+                    "Malformed cases must not modify the paid reference charge");
             r.hearth.load(normal);
             r.hearth.tick();
             if (PrimitiveStartConfig.enabled()) {
