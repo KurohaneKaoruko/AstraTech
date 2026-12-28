@@ -115,7 +115,7 @@ public final class OrbitalMenu extends AbstractContainerMenu {
     public int free() { return wide(FREE); }
     public int count(int axis) { return wide(EQUATOR + 2 * axis); }
     public int sets() { return Math.min(count(0), Math.min(count(1), count(2))); }
-    public int layers() { return sets() / 4; }
+    public int grids() { return sets() / 4; }
     public int pending(int axis) { return data.get(REMOTE + axis) - 1; }
     public int selected() { return data.get(PLANE); }
     public DysonSwarm.Stage stage() { return STAGES[data.get(STAGE)]; }

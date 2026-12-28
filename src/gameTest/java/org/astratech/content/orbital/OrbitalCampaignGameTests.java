@@ -935,7 +935,7 @@ public final class OrbitalCampaignGameTests {
             int n=guided.size();
             var view=ledger.swarm();
             check(view.pending()==0 && view.complete()==n && view.free()==N-n && view.equator()==(n+2)/3
-                    && view.inclined()==(n+1)/3 && view.polar()==n/3 && view.sets()==n/3 && view.layers()==n/N,
+                    && view.inclined()==(n+1)/3 && view.polar()==n/3 && view.sets()==n/3 && view.grids()==n/N,
                     "The same ground mirror serves three alternating planes");
             System.out.println("CAMPAIGN_GUIDE n="+n+" tick="+tick+" order="+target+" plane="+station.plane().id()
                     +" steps="+after+" guidance_FE="+guidance+" generated_FE="+generated+" stored_FE="+station.storedEnergy()
@@ -946,7 +946,7 @@ public final class OrbitalCampaignGameTests {
                 bind(false);
                 return;
             }
-            check(view.stage()==DysonSwarm.Stage.SPHERE && view.dayFE()==1344 && view.nightFE()==896
+            check(view.stage()==DysonSwarm.Stage.GRID && view.dayFE()==1344 && view.nightFE()==896
                     && !station.mount(stock.get("mirror13"),false) && same(ground,stock.get("mirror13")),"One complete layer, no thirteenth flight");
             lastLanding=tick;
             step=this::verifyPower;

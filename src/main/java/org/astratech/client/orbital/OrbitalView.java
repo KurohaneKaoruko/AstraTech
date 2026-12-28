@@ -12,8 +12,8 @@ public final class OrbitalView {
     private OrbitalView() {}
 
     public static void draw(GuiGraphics gfx, int x, int y, long ticks, float partial,
-                            int equator, int inclined, int polar, int unassigned, int selected, int layers) {
-        int[] pixels = SKY.render(ticks, partial, equator, inclined, polar, unassigned, selected, layers);
+                            int equator, int inclined, int polar, int unassigned, int selected) {
+        int[] pixels = SKY.render(ticks, partial, equator, inclined, polar, unassigned, selected);
         Matrix4f pose = gfx.pose().last().pose();
         VertexConsumer out = gfx.bufferSource().getBuffer(RenderType.gui());
         // Emit one contiguous GUI batch. No per-pixel calls to GuiGraphics.fill or GL state changes.

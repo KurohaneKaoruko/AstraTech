@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "终抵群星 · AstraTech。从石器、冶金和电气化出发，光刻芯片，制造计算机，驾驶飞船前往其他星球，最终以星门连接物流并建造戴森球。",
+  "scope": "终抵群星 · AstraTech。从石器、冶金和电气化出发，光刻芯片，制造计算机。驾驶飞船进入太空，建立多行星产线和星门航线。用星际物流集齐构件，送入恒星轨道，组装戴森球。",
   "dependencySemantics": "requiresAll全部满足，requiresAny中的每一组至少满足一项，各组之间为AND；OR只表示该能力真实可替代的材料、动力或控制路线，仍须满足其它真实前置。历史时代之间没有全局门；高科技仍须沿具体依赖逐步取得。",
   "eraOrder": [
     "early_foundations",
@@ -5232,6 +5232,44 @@
       "chapter": "computing"
     },
     {
+      "id": "modern_computing",
+      "name": "现代计算机",
+      "name_en": "Modern computers",
+      "era": "optional_research",
+      "branch": "control",
+      "stage": "optional_research",
+      "status": "planned",
+      "designState": "research_pending",
+      "requiresAll": [
+        "digital_controllers",
+        "packaging_final_test"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "逻辑芯片、存储器与接口电路"
+      ],
+      "outputs": [
+        "可编程计算机"
+      ],
+      "equipment": [
+        "电子装配与测试台"
+      ],
+      "notes": "装配处理器、内存和接口，运行程序验证计算与输入输出。",
+      "en": {
+        "inputs": [
+          "Logic chips, memory and interfaces"
+        ],
+        "outputs": [
+          "Programmable computer"
+        ],
+        "equipment": [
+          "Electronics assembly and test bench"
+        ],
+        "notes": "Connect the processor, memory and interfaces. Run a program to test computation and input/output."
+      },
+      "chapter": "computing"
+    },
+    {
       "id": "industrial_automation",
       "name": "多线工业自动化与协同生产",
       "name_en": "Multi-Line Industrial Automation and Coordinated Production",
@@ -6215,8 +6253,8 @@
       "chapter": "spaceflight"
     },
     {
-      "id": "dyson_relay",
-      "name": "三轨接力与戴森群",
+      "id": "orbital_relay",
+      "name": "三轨接力与卫星群",
       "name_en": "Three-Plane Relay",
       "era": "optional_research",
       "branch": "energy",
@@ -6236,7 +6274,7 @@
       "equipment": [
         "轨道整流天线和可复用的聚光镜组件"
       ],
-      "notes": "晴天每颗卫星的昼夜功率按轨道变化。赤道轨为 128 和 16 FE/t，适合白天集中开工。斜轨为 96 和 48 FE/t。极轨昼夜均为 72 FE/t，适合夜间不停机。三轨各并网一颗就能接力，每组昼夜各增 40 FE/t。首组白昼需两台天线才能收全。各轨两颗组成戴森群。优先补齐星数最少的轨道。同轨多台天线接续同一颗卫星，想同时调度多颗就给各站选不同轨道。",
+      "notes": "晴天每颗卫星的昼夜功率按轨道变化。赤道轨为 128 和 16 FE/t，适合白天集中开工。斜轨为 96 和 48 FE/t。极轨昼夜均为 72 FE/t，适合夜间不停机。三轨各并网一颗就能接力，每组昼夜各增 40 FE/t。首组白昼需两台天线才能收全。各轨两颗组成卫星群。优先补齐星数最少的轨道。同轨多台天线接续同一颗卫星，想同时调度多颗就给各站选不同轨道。",
       "recipes": [
         "astratech:rectenna",
         "astratech:launch_controller"
@@ -6259,33 +6297,33 @@
         "equipment": [
           "Orbital rectenna and reusable solar dish"
         ],
-        "notes": "Each equatorial satellite supplies 128 FE/t by day and 16 at night in clear weather. Inclined orbits give 96 and 48. Polar orbits give 72 around the clock. Choose the equator for daytime loads or polar orbits for night shifts. One satellite on each plane adds 40 FE/t day and night. Use two stations for the full daytime output of one set. Two on each plane form a Dyson swarm. Build up the least populated plane first. Stations on the same plane guide the same satellite. Use different planes to guide several at once."
+        "notes": "Each equatorial satellite supplies 128 FE/t by day and 16 at night in clear weather. Inclined orbits give 96 and 48. Polar orbits give 72 around the clock. Choose the equator for daytime loads or polar orbits for night shifts. One satellite on each plane adds 40 FE/t day and night. Use two stations for the full daytime output of one set. Two on each plane form a satellite fleet. Build up the least populated plane first. Stations on the same plane guide the same satellite. Use different planes to guide several at once."
       },
-      "chapter": "interstellar"
+      "chapter": "spaceflight"
     },
     {
-      "id": "dyson_sphere",
-      "name": "分布式戴森球",
-      "name_en": "Distributed Dyson Sphere",
+      "id": "orbital_grid",
+      "name": "轨道电网",
+      "name_en": "Orbital Power Grid",
       "era": "optional_research",
       "branch": "energy",
       "stage": "optional_research",
       "status": "implemented",
       "designState": "implemented_baseline",
       "requiresAll": [
-        "dyson_relay"
+        "orbital_relay"
       ],
       "requiresAny": [],
       "inputs": [
-        "每层四组三轨接力，共十二颗卫星"
+        "三轨各四颗集光卫星，共十二颗"
       ],
       "outputs": [
-        "每层晴昼 1,344 FE/t，晴夜 896 FE/t"
+        "每座电网晴昼 1,344 FE/t，晴夜 896 FE/t"
       ],
       "equipment": [
         "轨道整流天线、用电设备和比较器"
       ],
-      "notes": "把三条轨道都补到 4 颗，四组接力组成首层。每层在四组接力之外再增加晴夜功率 192 FE/t。每站接收和输出各限 256 FE/t，收全首层晴昼功率至少用 6 台，晴夜至少用 4 台。给各站接上足够的负载，比较器读满时该站会暂停接收。雨天总功率减半，雷暴时减至四分之一。继续扩建时，每条轨道再加 4 颗即可组成下一层。首层备 12 颗卫星和一面可反复调度的地面镜，共需 13 面聚光镜。",
+      "notes": "赤道轨、斜轨、极轨各并网四颗卫星，四组接力组成一座电网，晴夜额外供电 192 FE/t。每台天线最多接收和输出 256 FE/t，晴昼至少六台、晴夜至少四台才能收全。比较器读满时该站暂停接收。雨天功率减半，雷暴时降至四分之一。准备十三面聚光镜，十二面随卫星升空，留一面在地面反复调度。",
       "recipes": [
         "astratech:rectenna",
         "astratech:structure_steel"
@@ -6300,15 +6338,319 @@
       ],
       "en": {
         "inputs": [
-          "Four three-plane sets per layer, twelve satellites in all"
+          "Four collectors in each of three orbital planes, twelve total"
         ],
         "outputs": [
-          "1,344 FE/t by day and 896 at night per layer in clear weather"
+          "1,344 FE/t by day and 896 at night per grid in clear weather"
         ],
         "equipment": [
           "Orbital rectennas, powered machines and comparators"
         ],
-        "notes": "Bring each plane to 4 satellites for the first layer. Each layer supplies an extra 192 FE/t on clear nights above the four relay sets. Each station can receive and send up to 256 FE/t. Allow at least 6 stations by day and 4 at night to collect the full first layer in clear weather. Connect enough loads at each station. A full comparator signal means the buffer is full and reception pauses. Rain halves total power and storms cut it to a quarter. Add another 4 satellites to each plane for the next layer. For the first layer, build 13 dishes. Put 12 in satellites and keep one on the ground for repeated guidance."
+        "notes": "Link four satellites on each plane. Four relay sets form a grid and supply an extra 192 FE/t on clear nights. Each station can receive and send up to 256 FE/t. Use six stations by day and four at night. A full comparator signal pauses reception. Rain halves output and storms cut it to a quarter. Build thirteen dishes. Launch twelve and reuse the last one for guidance."
+      },
+      "chapter": "spaceflight"
+    },
+    {
+      "id": "crewed_spaceflight",
+      "name": "载人飞船与太空航行",
+      "name_en": "Crewed spaceflight",
+      "era": "optional_research",
+      "branch": "mechanics",
+      "stage": "optional_research",
+      "status": "planned",
+      "designState": "research_pending",
+      "requiresAll": [
+        "modern_computing",
+        "orbital_deployment"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "导航计算机、推进系统与生命保障设备"
+      ],
+      "outputs": [
+        "可载人航行的飞船"
+      ],
+      "equipment": [
+        "飞船装配坞"
+      ],
+      "notes": "驾驶飞船离开母星。太空是独立维度，航行期间必须留在飞船内。",
+      "en": {
+        "inputs": [
+          "Flight computer, propulsion and life support"
+        ],
+        "outputs": [
+          "Crewed spacecraft"
+        ],
+        "equipment": [
+          "Spacecraft dock"
+        ],
+        "notes": "Leave the home planet by ship. Stay aboard while travelling through the separate space dimension."
+      },
+      "chapter": "spaceflight"
+    },
+    {
+      "id": "planetary_access",
+      "name": "行星接近与着陆",
+      "name_en": "Planetary approach",
+      "era": "optional_research",
+      "branch": "logistics",
+      "stage": "optional_research",
+      "status": "planned",
+      "designState": "research_pending",
+      "requiresAll": [
+        "crewed_spaceflight"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "飞船、目标行星航迹与着陆燃料"
+      ],
+      "outputs": [
+        "往返不同星球的航路"
+      ],
+      "equipment": [
+        "导航计算机与着陆器"
+      ],
+      "notes": "驾驶飞船接近目标星球，进入其独立维度后着陆。保留返航燃料。",
+      "en": {
+        "inputs": [
+          "Ship, approach trajectory and landing fuel"
+        ],
+        "outputs": [
+          "Return routes between planets"
+        ],
+        "equipment": [
+          "Navigation computer and lander"
+        ],
+        "notes": "Approach a planet by ship to enter its own dimension. Keep enough fuel for the return flight."
+      },
+      "chapter": "spaceflight"
+    },
+    {
+      "id": "multiplanet_production",
+      "name": "多行星生产",
+      "name_en": "Multi-planet production",
+      "era": "optional_research",
+      "branch": "mechanics",
+      "stage": "optional_research",
+      "status": "planned",
+      "designState": "research_pending",
+      "requiresAll": [
+        "planetary_access",
+        "industrial_automation"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "不同行星的矿源、能源和生产设备"
+      ],
+      "outputs": [
+        "分产地制造的结构件与集光组件"
+      ],
+      "equipment": [
+        "行星工厂"
+      ],
+      "notes": "在多颗行星分工生产。分别制造承力结构、集光组件和输电部件，保留每批构件的产地。",
+      "en": {
+        "inputs": [
+          "Local ores, power and machinery on different planets"
+        ],
+        "outputs": [
+          "Structural parts and collectors from multiple worlds"
+        ],
+        "equipment": [
+          "Planetary factories"
+        ],
+        "notes": "Split fabrication across planets. Track the origin of structural parts, collectors and power links."
+      },
+      "chapter": "interstellar"
+    },
+    {
+      "id": "stargate_routes",
+      "name": "星门航线",
+      "name_en": "Stargate routes",
+      "era": "optional_research",
+      "branch": "logistics",
+      "stage": "optional_research",
+      "status": "planned",
+      "designState": "research_pending",
+      "requiresAll": [
+        "planetary_access",
+        "modern_computing"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "两端星门、同步信标与供电"
+      ],
+      "outputs": [
+        "可通行的星门航线"
+      ],
+      "equipment": [
+        "星门与导航站"
+      ],
+      "notes": "在航线两端建造星门，校准信标并为两端供电。",
+      "en": {
+        "inputs": [
+          "Paired gates, synchronized beacons and power"
+        ],
+        "outputs": [
+          "Active stargate route"
+        ],
+        "equipment": [
+          "Stargates and navigation stations"
+        ],
+        "notes": "Build a gate at each end, align the beacons and supply power to both terminals."
+      },
+      "chapter": "interstellar"
+    },
+    {
+      "id": "interstellar_logistics",
+      "name": "星际物流",
+      "name_en": "Interstellar logistics",
+      "era": "optional_research",
+      "branch": "logistics",
+      "stage": "optional_research",
+      "status": "planned",
+      "designState": "research_pending",
+      "requiresAll": [
+        "multiplanet_production",
+        "stargate_routes"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "来自多颗行星的构件和货运订单"
+      ],
+      "outputs": [
+        "运抵集结港的成套构件"
+      ],
+      "equipment": [
+        "星门货运站与货船"
+      ],
+      "notes": "沿星门航线把不同产地的构件运到集结港。按实收批次配套，仍在途的货物不能用于装配。",
+      "en": {
+        "inputs": [
+          "Components from multiple planets and freight orders"
+        ],
+        "outputs": [
+          "Matched cargo at the staging port"
+        ],
+        "equipment": [
+          "Gate freight terminals and freighters"
+        ],
+        "notes": "Ship parts from different worlds to the staging port through the gates. Match only delivered lots. Cargo in transit is unavailable for assembly."
+      },
+      "chapter": "interstellar"
+    },
+    {
+      "id": "stellar_orbit_delivery",
+      "name": "恒星轨道投送",
+      "name_en": "Stellar orbit delivery",
+      "era": "optional_research",
+      "branch": "logistics",
+      "stage": "optional_research",
+      "status": "planned",
+      "designState": "research_pending",
+      "requiresAll": [
+        "interstellar_logistics",
+        "orbital_deployment"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "集结港配齐的构件与运载燃料"
+      ],
+      "outputs": [
+        "在恒星轨道签收的构件"
+      ],
+      "equipment": [
+        "重型运载船与轨道接收站"
+      ],
+      "notes": "从集结港发射成套构件，运至恒星轨道的施工站。到站卸货后才可组装。",
+      "en": {
+        "inputs": [
+          "Matched cargo at the staging port and propellant"
+        ],
+        "outputs": [
+          "Parts received in stellar orbit"
+        ],
+        "equipment": [
+          "Heavy lift craft and orbital receiving station"
+        ],
+        "notes": "Launch the matched sets from the staging port. Unload them at the construction station in stellar orbit before assembly."
+      },
+      "chapter": "interstellar"
+    },
+    {
+      "id": "dyson_swarm",
+      "name": "戴森群",
+      "name_en": "Dyson swarm",
+      "era": "optional_research",
+      "branch": "energy",
+      "stage": "optional_research",
+      "status": "planned",
+      "designState": "research_pending",
+      "requiresAll": [
+        "stellar_orbit_delivery",
+        "orbital_grid"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "轨道施工站签收的集光与输电组件"
+      ],
+      "outputs": [
+        "环绕恒星运行的集能单元群"
+      ],
+      "equipment": [
+        "轨道装配坞"
+      ],
+      "notes": "在恒星周围分批部署独立集能单元，校准轨道与能量传输。",
+      "en": {
+        "inputs": [
+          "Collectors and power links received in stellar orbit"
+        ],
+        "outputs": [
+          "Independent collectors around a star"
+        ],
+        "equipment": [
+          "Orbital assembly dock"
+        ],
+        "notes": "Deploy independent collectors in stellar orbit and align their power links."
+      },
+      "chapter": "interstellar"
+    },
+    {
+      "id": "dyson_sphere",
+      "name": "戴森球",
+      "name_en": "Dyson sphere",
+      "era": "optional_research",
+      "branch": "energy",
+      "stage": "optional_research",
+      "status": "planned",
+      "designState": "research_pending",
+      "requiresAll": [
+        "interstellar_logistics",
+        "stellar_orbit_delivery",
+        "dyson_swarm"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "多颗行星生产并送抵恒星轨道的结构件、集光组件与输电部件"
+      ],
+      "outputs": [
+        "分段建成的戴森球"
+      ],
+      "equipment": [
+        "恒星轨道施工站与装配船"
+      ],
+      "notes": "沿星际货运航线补给，分批送入恒星轨道。装配船消耗已签收的构件，逐段架设骨架、安装集光组件并接通输电线路。",
+      "en": {
+        "inputs": [
+          "Structural parts, collectors and power links from multiple worlds delivered to stellar orbit"
+        ],
+        "outputs": [
+          "Dyson sphere built in sections"
+        ],
+        "equipment": [
+          "Stellar construction station and assembly ships"
+        ],
+        "notes": "Deliver parts by interstellar freight and lift them into stellar orbit. Assembly ships consume received components as they erect each frame, install collectors and connect the power links."
       },
       "chapter": "interstellar"
     },

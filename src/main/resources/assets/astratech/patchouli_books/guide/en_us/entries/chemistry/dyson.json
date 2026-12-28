@@ -1,5 +1,5 @@
 {
-  "name": "Building a Dyson Sphere",
+  "name": "Orbital Power Grids",
   "icon": "astratech:rectenna",
   "category": "astratech:chemistry",
   "pages": [
@@ -29,11 +29,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Three-plane relay$(br2)One on each plane adds 40 FE/t to the set, for 336 by day and 176 at night in clear weather. Two sets form a Dyson swarm. Fill the least populated plane first."
+      "text": "Three-plane relay$(br2)One on each plane adds 40 FE/t to the set, for 336 by day and 176 at night in clear weather. Two sets form a satellite fleet. Fill the least populated plane first."
     },
     {
       "type": "patchouli:text",
-      "text": "Dyson sphere$(br2)4 per plane, 12 in all. Each layer of 4 sets adds 192 FE/t at night.$(br2)Clear sky totals$(br)Day 1,344 FE/t$(br)Night 896 FE/t$(br)At least 6 stations by day, 4 at night."
+      "text": "Orbital grid$(br2)4 per plane, 12 in all. Each grid of 4 sets adds 192 FE/t at night.$(br2)Clear sky totals$(br)Day 1,344 FE/t$(br)Night 896 FE/t$(br)At least 6 stations by day, 4 at night."
     }
   ]
 }

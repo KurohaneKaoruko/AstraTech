@@ -108,7 +108,7 @@ public final class OrbitalScreen extends AbstractContainerScreen<OrbitalMenu> {
         int travelling = 0;
         for (int i = 0; i < 3; i++) if (menu.pending(i) >= 0) travelling++;
         OrbitalView.draw(g, x + 10, y + 20, time, partial, menu.count(0), menu.count(1), menu.count(2),
-                menu.free() + travelling, menu.selected(), menu.layers());
+                menu.free() + travelling, menu.selected());
         panel(g, x + 161, y + 18, 143, 120, SHADE, LIGHT, GLASS);
         for (int line : new int[]{49, 92}) g.fill(x + 166, y + line, x + 299, y + line + 1, 0xff384e60);
         meter(g, x + 166, y + 126, 132, menu.energy(), RectennaEntity.CAPACITY, 0xff80ceff);
@@ -151,7 +151,7 @@ public final class OrbitalScreen extends AbstractContainerScreen<OrbitalMenu> {
     @Override protected void renderLabels(GuiGraphics g, int mx, int my) {
         pair(g, 9, 302, 7, title, phase(), INK, 0xff355562);
         pair(g, 167, 298, 24, ui("fleet", shortNumber(menu.fleet())), ui("free", shortNumber(menu.free())), TEXT, GREEN);
-        pair(g, 167, 298, 37, ui("sets", shortNumber(menu.sets())), ui("layers", shortNumber(menu.layers())), TEXT, COPPER);
+        pair(g, 167, 298, 37, ui("sets", shortNumber(menu.sets())), ui("grids", shortNumber(menu.grids())), TEXT, COPPER);
         reading(g, 55, "day", menu.day(), COPPER);
         reading(g, 68, "night", menu.night(), 0xffb9befb);
         reading(g, 81, "net", menu.capacity(), GREEN);

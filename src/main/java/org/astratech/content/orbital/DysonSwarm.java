@@ -31,7 +31,7 @@ public final class DysonSwarm {
     }
 
     public enum Stage {
-        IDLE, TRACKING, ARC, RELAY, SWARM, SPHERE;
+        IDLE, TRACKING, ARC, RELAY, SWARM, GRID;
         public String id() { return name().toLowerCase(Locale.ROOT); }
     }
 
@@ -50,7 +50,8 @@ public final class DysonSwarm {
         public int complete() { return equator + inclined + polar; }
         public int free() { return deployed - complete() - pending(); }
         public int sets() { return Math.min(equator, Math.min(inclined, polar)); }
-        public int layers() { return sets() / 4; }
+        /** Four balanced relay sets form a power grid. They carry no stellar construction cargo. */
+        public int grids() { return sets() / 4; }
         public int count(Plane plane) {
             return switch (plane) { case EQUATOR -> equator; case INCLINED -> inclined; case POLAR -> polar; };
         }
@@ -61,7 +62,7 @@ public final class DysonSwarm {
         public int dayFE() { return new Coverage(equator, inclined, polar).budget(deployed, 64, true); }
         public int nightFE() { return new Coverage(equator, inclined, polar).budget(deployed, 16, false); }
         public Stage stage() {
-            if (layers() > 0) return Stage.SPHERE;
+            if (grids() > 0) return Stage.GRID;
             if (sets() >= 2) return Stage.SWARM;
             if (sets() >= 1) return Stage.RELAY;
             if (complete() > 0) return Stage.ARC;
@@ -97,7 +98,7 @@ public final class DysonSwarm {
                     + (long) polar * (day ? Plane.POLAR.day : Plane.POLAR.night);
             // Only complete, disjoint triples can relay energy through an occultation.
             int sets = Math.min(equator, Math.min(inclined, polar));
-            // A complete layer has four phased groups. Opposite arcs restore otherwise unused night downlinks.
+            // A complete grid has four phased groups. Opposite arcs restore otherwise unused night downlinks.
             long relay = 40L * sets + (day ? 0L : 192L * (sets / 4));
             return (int) Math.min(Integer.MAX_VALUE, (direct + relay) / (clear / rate));
         }

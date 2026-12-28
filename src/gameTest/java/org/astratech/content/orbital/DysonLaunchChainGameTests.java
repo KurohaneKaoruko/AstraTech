@@ -307,7 +307,7 @@ public final class DysonLaunchChainGameTests {
             if (elapsed == 841 || elapsed == 1001 || elapsed == 1401) reload();
             if (view.pending() != 0) return;
             h.assertTrue(view.equator() == set && view.inclined() == set && view.polar() == set && view.sets() == set
-                            && view.layers() == set / 4 && guidanceFE == set * 14_400, "A complete, independently funded group");
+                            && view.grids() == set / 4 && guidanceFE == set * 14_400, "A complete, independently funded group");
             reload();
             for (int i = 0; i < 3; ++i) {
                 var station = sites.get(i);
@@ -320,7 +320,7 @@ public final class DysonLaunchChainGameTests {
                 bind();
                 return;
             }
-            h.assertTrue(guided.equals(new HashSet<>(Arrays.asList(ids))) && view.stage() == DysonSwarm.Stage.SPHERE
+            h.assertTrue(guided.equals(new HashSet<>(Arrays.asList(ids))) && view.stage() == DysonSwarm.Stage.GRID
                             && view.dayFE() == 1_344 && view.nightFE() == 896 && guidanceFE == 57_600,
                     "All twelve real flights form one commissioned layer");
             for (int i = 0; i < 3; ++i) {
@@ -352,7 +352,7 @@ public final class DysonLaunchChainGameTests {
             boolean day = Math.floorMod(world.getDayTime(), 24_000L) < 12_000L;
             int divisor = world.isThundering() ? 4 : world.isRaining() ? 2 : 1;
             int expected = (day ? 1_344 : 896) / divisor;
-            h.assertTrue(ledger.capacity(world) == expected && ledger.count() == 12 && ledger.swarm().layers() == 1
+            h.assertTrue(ledger.capacity(world) == expected && ledger.count() == 12 && ledger.swarm().grids() == 1
                             && guidanceFE == 57_600, "The layer activates the tick after the last link, with current weather");
             if (elapsed == formationTick + 1 || elapsed == formationTick + 92) reload();
             int before = returnedFE;
@@ -461,7 +461,7 @@ public final class DysonLaunchChainGameTests {
             close();
             h.assertTrue(OrbitalLedger.get(world) == original && original.isDirty() == dirty && baseline.equals(original.save(new CompoundTag())),
                     "Restore the untouched pre-test world ledger and dirty flag");
-            System.out.println("DYSON_LAUNCH_CHAIN_PASS launches=12 launch_FE=307200 sets=4 layers=1 mirrors=3 guidance_FE=57600"
+            System.out.println("DYSON_LAUNCH_CHAIN_PASS launches=12 launch_FE=307200 sets=4 grids=1 mirrors=3 guidance_FE=57600"
                     + " trials=12 trial_FE=76800 water_ug=" + water.totalMicrograms() + " receipts=24 reloads=" + reloads
                     + " full_ticks=" + fullTicks + " min_FE=" + minBudget + " max_FE=" + maxBudget
                     + " generated_FE=" + downlinkFE + " elapsed=" + elapsed + " restored=true");

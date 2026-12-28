@@ -89,17 +89,17 @@ public final class DysonSwarmGameTests {
             var complete = swarm.snapshot(12);
             int pendingNight = (12 - 3 * (set - 1)) * 16 + (set - 1) * 176;
             int night = (12 - 3 * set) * 16 + set * 176 + (set == 4 ? 192 : 0);
-            h.assertTrue(complete.sets() == set && complete.pending() == 0 && complete.layers() == set / 4
+            h.assertTrue(complete.sets() == set && complete.pending() == 0 && complete.grids() == set / 4
                             && complete.dayFE() == (12 - 3 * set) * 64 + set * 336 && complete.nightFE() == night
                             && swarm.coverage(tick).budget(12, 16, false) == pendingNight
                             && swarm.coverage(tick + 1).budget(12, 4, false) == night / 4
                             && paid == set * 14_400, "Wrong marginal gains, relay stage, charge or next-tick activation");
         }
         var finalView = swarm.snapshot(12);
-        h.assertTrue(finalView.stage() == DysonSwarm.Stage.SPHERE && finalView.dayFE() == 1_344 && finalView.nightFE() == 896
+        h.assertTrue(finalView.stage() == DysonSwarm.Stage.GRID && finalView.dayFE() == 1_344 && finalView.nightFE() == 896
                         && swarm.assign(tick, flights, E, false) == null && !swarm.current(tick - 1),
-                "A completed sphere reused a previously launched collector");
-        System.out.println("DYSON_LAYER_PASS satellites=12 steps=2880 paid_FE=57600 day_FE=1344 night_FE=896 storm_night_FE=224");
+                "A completed grid reused a previously launched collector");
+        System.out.println("ORBITAL_GRID_PASS satellites=12 steps=2880 paid_FE=57600 day_FE=1344 night_FE=896 storm_night_FE=224");
         h.succeed();
     }
 

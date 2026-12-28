@@ -20,7 +20,7 @@ final class OrbitPixels {
     private double eyeX, eyeY;
 
     int[] render(long ticks, float partial, int equator, int inclined, int polar, int unassigned,
-                 int selected, int layers) {
+                 int selected) {
         counts[0] = equator;
         counts[1] = inclined;
         counts[2] = polar;
@@ -31,7 +31,6 @@ final class OrbitPixels {
         Arrays.fill(depth, -1000f);
         stars(ticks, partial);
         solarDisk(ticks, partial);
-        if (layers > 0) shell(turn, Math.min(layers, 4));
         for (int plane = 0; plane < 4; plane++) {
             if (plane == 3 && unassigned <= 0) continue;
             orbit(plane, plane == selected, angle(ticks, partial, PERIOD[plane]) + PHASE[plane]);
@@ -176,33 +175,5 @@ final class OrbitPixels {
         put(x, y, d, metal);
         put(x, y + 1, d, 0x995030);
         put(x, y + 2, d, 0x1b1722);
-    }
-
-    private void shell(double turn, int layers) {
-        int meridians = 3 + layers, bands = layers + 2;
-        for (int m = 0; m < meridians; m++) {
-            double longitude = turn + m * Math.PI / meridians;
-            double ca = Math.cos(longitude), sa = Math.sin(longitude);
-            for (int i = 0; i < 320; i++) {
-                double a = i * TAU / 320, v = 43 * Math.cos(a);
-                cagePixel(ca * v, 43 * Math.sin(a), sa * v, i % 40 == 0);
-            }
-        }
-        for (int band = 1; band <= bands; band++) {
-            double latitude = Math.PI * band / (bands + 1);
-            double radius = 43 * Math.sin(latitude), y = 43 * Math.cos(latitude);
-            for (int i = 0; i < 320; i++) {
-                double a = turn + i * TAU / 320;
-                cagePixel(radius * Math.cos(a), y, radius * Math.sin(a), i % 40 == 0);
-            }
-        }
-    }
-
-    private void cagePixel(double x, double y, double z, boolean joint) {
-        double sy = y * .96 - z * .28, sz = z * .96 + y * .28;
-        int px = screenX((x * 24 + sy * 7) / 25, sz), py = screenY((sy * 24 - x * 7) / 25, sz);
-        // Leave open gaps over the photosphere to show the star through the shell.
-        if (Math.abs(px - CX) < 17 && Math.abs(py - CY) < 17 && ((px + py) & 3) != 0) return;
-        put(px, py, sz, sz < 0 ? 0x283753 : joint ? 0x9fc6d4 : 0x496781);
     }
 }
