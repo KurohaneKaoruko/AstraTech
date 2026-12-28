@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#clay",
+    "clay": "astratech:block/clay_bloomery_clay",
+    "ore": "astratech:block/clay_bloomery_ore"
+  },
+  "elements": [
+    {"from": [11.6, 6.5, 1], "to": [15.6, 7.1, 4.2], "faces": {"north": {"texture": "#ore", "uv": [0, 8, 8, 16]}, "south": {"texture": "#ore", "uv": [0, 8, 8, 16]}, "west": {"texture": "#ore", "uv": [0, 8, 8, 16]}, "east": {"texture": "#ore", "uv": [0, 8, 8, 16]}, "up": {"texture": "#ore", "uv": [0, 8, 8, 16]}}},
+    {"from": [12, 7.1, 1.5], "to": [15, 7.8, 3.8], "faces": {"north": {"texture": "#ore", "uv": [0, 8, 8, 16]}, "south": {"texture": "#ore", "uv": [0, 8, 8, 16]}, "west": {"texture": "#ore", "uv": [0, 8, 8, 16]}, "east": {"texture": "#ore", "uv": [0, 8, 8, 16]}, "up": {"texture": "#ore", "uv": [0, 8, 8, 16]}}},
+    {"from": [13, 7.8, 2], "to": [14.5, 8.4, 3], "faces": {"north": {"texture": "#ore", "uv": [0, 8, 8, 16]}, "south": {"texture": "#ore", "uv": [0, 8, 8, 16]}, "west": {"texture": "#ore", "uv": [0, 8, 8, 16]}, "east": {"texture": "#ore", "uv": [0, 8, 8, 16]}, "up": {"texture": "#ore", "uv": [0, 8, 8, 16]}}}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#clay",
+    "clay": "astratech:block/clay_bloomery_clay",
+    "embers": "astratech:block/clay_bloomery_embers"
+  },
+  "elements": [
+    {"from": [3, 12, 6], "to": [9, 14.9, 12], "faces": {"up": {"texture": "#embers", "uv": [2, 1, 14, 12]}}},
+    {"from": [3.8, 14.9, 6.8], "to": [8.2, 15.5, 11.2], "faces": {"north": {"texture": "#clay", "uv": [3, 2, 13, 4]}, "south": {"texture": "#clay", "uv": [3, 2, 13, 4]}, "west": {"texture": "#clay", "uv": [3, 2, 13, 4]}, "east": {"texture": "#clay", "uv": [3, 2, 13, 4]}, "up": {"texture": "#clay", "uv": [4, 4, 12, 12]}}},
+    {"from": [5.2, 15.5, 8.2], "to": [6.8, 16, 9.8], "faces": {"north": {"texture": "#clay", "uv": [5, 2, 9, 5]}, "south": {"texture": "#clay", "uv": [5, 2, 9, 5]}, "west": {"texture": "#clay", "uv": [5, 2, 9, 5]}, "east": {"texture": "#clay", "uv": [5, 2, 9, 5]}, "up": {"texture": "#clay", "uv": [5, 2, 9, 5]}}},
+    {"from": [4.3, 2, 0.9], "to": [7.7, 2.35, 3], "faces": {"north": {"texture": "#embers", "uv": [2, 8, 13, 15]}, "west": {"texture": "#embers", "uv": [2, 8, 13, 15]}, "east": {"texture": "#embers", "uv": [2, 8, 13, 15]}, "up": {"texture": "#embers", "uv": [2, 8, 13, 15]}}}
+  ]
+}

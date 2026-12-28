@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#clay",
+    "charcoal": "astratech:block/clay_bloomery_charcoal",
+    "clay": "astratech:block/clay_bloomery_clay",
+    "embers": "astratech:block/clay_bloomery_embers"
+  },
+  "elements": [
+    {"from": [3, 12, 6], "to": [9, 15, 12], "faces": {"up": {"texture": "#embers", "uv": [1, 2, 15, 14]}}},
+    {"from": [3.3, 15, 6.5], "to": [5, 15.8, 8], "faces": {"north": {"texture": "#charcoal", "uv": [8, 0, 16, 8]}, "south": {"texture": "#charcoal", "uv": [8, 0, 16, 8]}, "west": {"texture": "#charcoal", "uv": [8, 0, 16, 8]}, "east": {"texture": "#charcoal", "uv": [8, 0, 16, 8]}, "up": {"texture": "#charcoal", "uv": [8, 0, 16, 8]}}},
+    {"from": [6.5, 15, 8], "to": [8.5, 16, 10.5], "faces": {"north": {"texture": "#charcoal", "uv": [0, 8, 8, 16]}, "south": {"texture": "#charcoal", "uv": [0, 8, 8, 16]}, "west": {"texture": "#charcoal", "uv": [0, 8, 8, 16]}, "east": {"texture": "#charcoal", "uv": [0, 8, 8, 16]}, "up": {"texture": "#charcoal", "uv": [0, 8, 8, 16]}}},
+    {"from": [4.2, 15, 9.2], "to": [5.7, 15.7, 11], "faces": {"north": {"texture": "#charcoal", "uv": [8, 8, 16, 16]}, "south": {"texture": "#charcoal", "uv": [8, 8, 16, 16]}, "west": {"texture": "#charcoal", "uv": [8, 8, 16, 16]}, "east": {"texture": "#charcoal", "uv": [8, 8, 16, 16]}, "up": {"texture": "#charcoal", "uv": [8, 8, 16, 16]}}}
+  ]
+}

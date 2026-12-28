@@ -1,0 +1,22 @@
+{
+  "type": "astratech:primitive_shaped",
+  "category": "equipment",
+  "pattern": [
+    "IC",
+    " S"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "astratech:plant_cord"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "astratech:iron_forging_hammer"
+  }
+}

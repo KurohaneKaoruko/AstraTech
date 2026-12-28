@@ -31,6 +31,8 @@ public final class PrimitiveStoneMaterials {
         var handle = fibre.times(3).plus(MaterialProfiles.require(new ItemStack(Items.STICK)));
         MaterialProfiles.registerItem("astratech:stone_mining_hammer", knappingCore.plus(handle));
         MaterialProfiles.registerItem("astratech:copper_mining_hammer", MaterialProfiles.require(new ItemStack(Items.COPPER_INGOT)).plus(handle));
+        MaterialProfiles.registerItem("astratech:iron_forging_hammer",
+                MaterialProfiles.require(new ItemStack(Items.IRON_INGOT)).plus(handle));
         MaterialProfiles.registerItem("astratech:bronze_mining_pick",
                 TinBronzeMaterials.bronze(TinBronzeMaterials.BRONZE_ROD_MICROGRAMS).elementalComposition().plus(handle));
         MaterialProfiles.registerItem("astratech:hafted_stone_axe", edge.plus(fibre.times(3))

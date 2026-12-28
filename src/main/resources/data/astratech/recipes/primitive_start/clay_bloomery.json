@@ -1,0 +1,23 @@
+{
+  "type": "astratech:primitive_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    " T ",
+    "FFF"
+  ],
+  "key": {
+    "P": {
+      "item": "astratech:clay_retort"
+    },
+    "T": {
+      "item": "astratech:clay_tuyere"
+    },
+    "F": {
+      "item": "astratech:stone_flakes"
+    }
+  },
+  "result": {
+    "item": "astratech:clay_bloomery"
+  }
+}

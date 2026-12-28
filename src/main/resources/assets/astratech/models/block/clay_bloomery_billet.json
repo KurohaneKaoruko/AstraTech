@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#clay",
+    "bloom": "astratech:block/clay_bloomery_bloom",
+    "clay": "astratech:block/clay_bloomery_clay",
+    "metal": "astratech:block/clay_bloomery_metal",
+    "slag": "astratech:block/clay_bloomery_slag"
+  },
+  "elements": [
+    {"from": [11.1, 6.5, 1], "to": [15.9, 7.9, 4], "faces": {"north": {"texture": "#bloom", "uv": [8, 0, 16, 8]}, "south": {"texture": "#bloom", "uv": [8, 0, 16, 8]}, "west": {"texture": "#bloom", "uv": [8, 0, 16, 8]}, "east": {"texture": "#bloom", "uv": [8, 0, 16, 8]}, "up": {"texture": "#metal", "uv": [0, 8, 8, 12]}}},
+    {"from": [4, 2, 0.4], "to": [8, 2.65, 3], "faces": {"north": {"texture": "#slag", "uv": [0, 2, 16, 12]}, "up": {"texture": "#slag", "uv": [0, 2, 16, 12]}}},
+    {"from": [4.7, 2.65, 1.4], "to": [7, 2.9, 3], "faces": {"north": {"texture": "#slag", "uv": [4, 1, 10, 8]}, "west": {"texture": "#slag", "uv": [4, 1, 10, 8]}, "east": {"texture": "#slag", "uv": [4, 1, 10, 8]}, "up": {"texture": "#slag", "uv": [4, 1, 10, 8]}}}
+  ]
+}

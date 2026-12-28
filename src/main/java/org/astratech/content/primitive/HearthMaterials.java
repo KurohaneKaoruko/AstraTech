@@ -54,6 +54,8 @@ final class HearthMaterials {
                 MaterialProfiles.require(new ItemStack(Items.CHARCOAL)).plus(WOOD_GAS.plus(CONDENSATE).elementalComposition()));
         MaterialProfiles.registerItem("astratech:pottery_hearth", PrimitiveStoneMaterials.flakes().times(2));
         MaterialProfiles.registerItem("astratech:clay_retort", FIRED.elementalComposition());
+        MaterialProfiles.registerItem("astratech:clay_bloomery",
+                FIRED.elementalComposition().times(3).plus(PrimitiveStoneMaterials.flakes().times(3)));
         MaterialProfiles.registerItem("astratech:clay_tuyere", FIRED.elementalComposition());
     }
 

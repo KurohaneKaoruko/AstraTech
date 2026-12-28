@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#clay",
+    "bloom": "astratech:block/clay_bloomery_bloom",
+    "clay": "astratech:block/clay_bloomery_clay",
+    "metal": "astratech:block/clay_bloomery_metal"
+  },
+  "elements": [
+    {"from": [11.2, 6.5, 0.4], "to": [15.8, 7.7, 4.6], "faces": {"north": {"texture": "#metal", "uv": [0, 8, 8, 16]}, "south": {"texture": "#metal", "uv": [0, 8, 8, 16]}, "west": {"texture": "#metal", "uv": [0, 8, 8, 16]}, "east": {"texture": "#metal", "uv": [0, 8, 8, 16]}, "up": {"texture": "#metal", "uv": [0, 8, 8, 11]}}},
+    {"from": [12.3, 7.7, 1.5], "to": [14.7, 7.85, 3.5], "faces": {"north": {"texture": "#bloom", "uv": [1, 2, 5, 6]}, "south": {"texture": "#bloom", "uv": [1, 2, 5, 6]}, "west": {"texture": "#bloom", "uv": [1, 2, 5, 6]}, "east": {"texture": "#bloom", "uv": [1, 2, 5, 6]}, "up": {"texture": "#bloom", "uv": [1, 2, 5, 6]}}}
+  ]
+}

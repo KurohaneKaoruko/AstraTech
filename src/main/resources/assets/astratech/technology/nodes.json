@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "AstraTech按历史发展脉络分层的分支能力DAG；103个稳定节点ID/15分支。era用于纵向分组与推荐，stage表示设施/能力档位；二者都不添加全局解锁门。能力可用性只由各节点有依据的requiresAll/requiresAny决定。节点不是已注册物品或配方。物料回收环不写成前置回边。",
+  "scope": "AstraTech按历史发展脉络分层的分支能力DAG；109个稳定节点ID/15分支。era用于纵向分组与推荐，stage表示设施/能力档位；二者都不添加全局解锁门。能力可用性只由各节点有依据的requiresAll/requiresAny决定。节点不是已注册物品或配方。物料回收环不写成前置回边。",
   "dependencySemantics": "requiresAll全部满足，requiresAny中的每一组至少满足一项，各组之间为AND；OR只表示该能力真实可替代的材料、动力或控制路线，仍须满足其它真实前置。历史时代之间没有全局门；高科技仍须沿具体依赖逐步取得。",
   "eraOrder": ["early_foundations", "metallurgy", "mechanical_power", "electricity_chemistry", "precision_high_purity", "semiconductor_ic", "digital_automation", "optional_research"],
   "eras": [
@@ -14,6 +14,10 @@
     {"id": "optional_research", "name": "可选远期研究", "name_en": "Optional Long-Term Research"}
   ],
   "structures": [
+    {
+      "id": "clay_bloomery", "name": "营火与陶土竖炉", "name_en": "Campfire and Clay Bloomery",
+      "layers": [["F"], ["0"], ["."]], "mapping": {"F": "minecraft:campfire[lit=true]", "0": "astratech:clay_bloomery", ".": "minecraft:air"}
+    },
     {
       "id": "pottery_hearth", "name": "营火与烧陶台", "name_en": "Campfire and Pottery Hearth",
       "layers": [["F"], ["0"], ["."]], "mapping": {"F": "minecraft:campfire[lit=true]", "0": "astratech:pottery_hearth", ".": "minecraft:air"}
@@ -109,6 +113,20 @@
       "recipes": ["astratech:primitive_start/bronze_mining_pick"], "structures": ["pottery_hearth"], "compatibility": ["exact_material_contract"],
       "notes": "依次放铜锭、陶罐、砂料、木炭。送风四次熔铜，加锡锭再送风一次，铜锡质量比为9比1。用木棍浇铸，等5秒收取。把杆坯放回空台，铜矿锤敲三下取杆。用绳和木棍绑成尖镐，可采金矿。",
       "en": {"inputs": ["One ingot each of copper and tin, charcoal, grit, cord and stick"], "outputs": ["Four bronze blanks, alloy heel, gas, ash and carbon", "Bronze rod and mining pick"], "equipment": ["Hearth, pot, tuyere and copper hammer"], "notes": "Load copper, pot, grit and charcoal. Blow four times to melt copper. Add tin for a 9 to 1 mass ratio and blow once more. Pour with a stick. Collect after 5s. Load one blank on the empty hearth and strike three times. Bind the rod with cord and a stick to mine gold."}
+    },
+    {
+      "id": "first_bloom_iron", "name": "陶土竖炉与块炼铁", "name_en": "Clay Bloomery and Bloom Iron", "era": "metallurgy", "branch": "metallurgy", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
+      "requiresAll": ["first_bronze_pick"], "requiresAny": [], "inputs": ["赤铁矿一块、木炭三块"], "outputs": ["铁锭、余海绵铁、炉渣、拣选尾矿、余碳、灰分和炉气"], "equipment": ["青铜尖镐、陶土竖炉、陶风嘴、石矿锤或铁锻锤"],
+      "recipes": ["astratech:primitive_start/clay_bloomery", "astratech:primitive_start/iron_forging_hammer"], "structures": ["clay_bloomery"], "compatibility": ["exact_material_contract"],
+      "notes": "在 Y -48 至 48 的花岗岩接触带采赤铁矿。营火上架竖炉，装矿后用青铜尖镐敲碎，空手拣选。一次加三块木炭，风嘴送风八次，每次3秒。趁热用石矿锤敲六下排渣，空手取铁。冷却后加一块木炭送风两次复热。拆炉后重装铁团时带回已排出的渣。",
+      "en": {"inputs": ["One hematite ore and three charcoal"], "outputs": ["Iron ingot, spare sponge iron, slag, rejects, carbon, ash and gas"], "equipment": ["Bronze pick, bloomery, tuyere, stone or iron hammer"], "notes": "Mine a granite contact at Y -48 to 48. Set the shaft above a campfire. Load ore, strike with a bronze pick and sort by hand. Add three charcoal. Blow eight times for 3s each. Strike the bloom six times with a stone hammer. Collect by hand. Reheat with one charcoal and two blasts. Return any expelled slag with a recovered bloom."}
+    },
+    {
+      "id": "first_forged_steel", "name": "陶罐渗碳与热锻", "name_en": "Pack Carburizing and Hot Forging", "era": "metallurgy", "branch": "metallurgy", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline", "primitiveOnly": true,
+      "requiresAll": ["first_bloom_iron"], "requiresAny": [], "inputs": ["铁锭、两块木炭"], "outputs": ["钢锭、余铁、余碳、炉气、灰分", "锻钢构件"], "equipment": ["陶土竖炉、陶罐、陶风嘴、铁锻锤"],
+      "recipes": ["astratech:structure_steel", "astratech:low_pressure_steam_engine"], "structures": ["clay_bloomery"], "compatibility": ["exact_material_contract"],
+      "notes": "用第一枚铁锭绑成铁锻锤。把另一枚铁锭放进竖炉，加陶罐和一块木炭，送风六次。空手取出含碳0.8%的钢锭和陶罐。放回钢锭，加一块木炭，送风两次。20秒内用铁锻锤敲六下，冷了重新加热。八件锻钢构件可围成钢结构块，蒸汽机也要用到构件。",
+      "en": {"inputs": ["Iron ingot and two charcoal"], "outputs": ["Steel ingot, iron offcut, carbon, gas and ash", "Forged steel frame"], "equipment": ["Bloomery, pot, tuyere and iron hammer"], "notes": "Bind the first ingot into a hammer. Load another ingot, a pot and one charcoal. Blow six times. Collect the 0.8% carbon steel and pot. Return the steel with one charcoal. Blow twice and strike six times with an iron hammer in 20s. Reheat if cold. Eight frames form a structural block. Steam engines also use frames."}
     },
     {
       "id": "material_accounting", "name": "材料质量与成分", "name_en": "Mass and Composition", "era": "early_foundations", "branch": "foundations", "stage": "bootstrap", "status": "implemented", "designState": "implemented_baseline",

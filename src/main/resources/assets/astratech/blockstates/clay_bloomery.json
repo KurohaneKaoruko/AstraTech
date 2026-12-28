@@ -1,0 +1,153 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "astratech:block/clay_bloomery"
+      }
+    },
+    {
+      "when": {
+        "stage": "0|1|2|3|4|9|10|11|13|15"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_cold"
+      }
+    },
+    {
+      "when": {
+        "stage": "5|12"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_blast"
+      }
+    },
+    {
+      "when": {
+        "stage": "6|7|8|14"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_coals"
+      }
+    },
+    {
+      "when": {
+        "stage": "1"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_ore"
+      }
+    },
+    {
+      "when": {
+        "stage": "2"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_broken"
+      }
+    },
+    {
+      "when": {
+        "stage": "3"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_concentrate"
+      }
+    },
+    {
+      "when": {
+        "stage": "4"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_charge"
+      }
+    },
+    {
+      "when": {
+        "stage": "5"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_reduction"
+      }
+    },
+    {
+      "when": {
+        "stage": "6"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_bloom"
+      }
+    },
+    {
+      "when": {
+        "stage": "7"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_consolidation"
+      }
+    },
+    {
+      "when": {
+        "stage": "8"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_billet"
+      }
+    },
+    {
+      "when": {
+        "stage": "9"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_iron"
+      }
+    },
+    {
+      "when": {
+        "stage": "10"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_cooled"
+      }
+    },
+    {
+      "when": {
+        "stage": "11"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_pot"
+      }
+    },
+    {
+      "when": {
+        "stage": "12"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_carburizing"
+      }
+    },
+    {
+      "when": {
+        "stage": "13"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_steel"
+      }
+    },
+    {
+      "when": {
+        "stage": "14"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_forging"
+      }
+    },
+    {
+      "when": {
+        "stage": "15"
+      },
+      "apply": {
+        "model": "astratech:block/clay_bloomery_frame"
+      }
+    }
+  ]
+}

@@ -43,6 +43,13 @@ public final class PrimitiveStartContent {
             () -> new MiningHammerItem(MiningHammerItem.Head.COPPER));
     public static final DeferredItem<MiningHammerItem> BRONZE_PICK = ITEMS.register("bronze_mining_pick",
             () -> new MiningHammerItem(MiningHammerItem.Head.BRONZE));
+    public static final DeferredBlock<BloomeryBlock> BLOOMERY = BLOCKS.register("clay_bloomery", BloomeryBlock::new);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BloomeryEntity>> BLOOMERY_ENTITY =
+            ENTITIES.register("clay_bloomery", () -> BlockEntityType.Builder.of(BloomeryEntity::new, BLOOMERY.get()).build(null));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> BLOOMERY_ITEM = ITEMS.register("clay_bloomery",
+            () -> new net.minecraft.world.item.BlockItem(BLOOMERY.get(), new Item.Properties()));
+    public static final DeferredItem<PrimitiveResourceItem> FORGE_HAMMER = ITEMS.register("iron_forging_hammer",
+            () -> new PrimitiveResourceItem(new Item.Properties().durability(384), "tooltip.astratech.iron_forging_hammer"));
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, "astratech");
     public static final DeferredItem<FireDrillItem> FIRE_DRILL = ITEMS.register("fire_drill",
@@ -118,6 +125,7 @@ public final class PrimitiveStartContent {
         if (!event.getTabKey().location().equals(ResourceLocation.fromNamespaceAndPath("astratech", "main"))) return;
         for (var item : new Item[]{KNAPPING_CORE.get(), STONE_CUTTING_EDGE.get(), STONE_FLAKES.get(),
                 PLANT_FIBRE.get(), PLANT_CORD.get(), HAFTED_STONE_AXE.get(), FIRE_DRILL.get(),
-                HEARTH_ITEM.get(), CLAY_RETORT.get(), CLAY_TUYERE.get(), STONE_HAMMER.get(), COPPER_HAMMER.get(), BRONZE_PICK.get()}) event.accept(item);
+                HEARTH_ITEM.get(), CLAY_RETORT.get(), CLAY_TUYERE.get(), STONE_HAMMER.get(), COPPER_HAMMER.get(), BRONZE_PICK.get(),
+                BLOOMERY_ITEM.get(), FORGE_HAMMER.get()}) event.accept(item);
     }
 }
