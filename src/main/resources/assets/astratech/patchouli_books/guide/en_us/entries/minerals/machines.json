@@ -68,7 +68,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Stand at the front.$(br)Fine chute on your$(br)right, coarse on$(br)your left. Put the$(br)screen on top and$(br)an iron block behind.$(br2)Feed crushed ore.$(br)Supply 16 FE/tick.$(br)Collect concentrate$(br)and tailings."
+      "text": "Face the front.$(br)Fine chute right,$(br)coarse chute left.$(br)Screen on top,$(br)iron block behind.$(br2)Feed crushed ore$(br)and 16 FE/t. Collect$(br)with an empty hand.$(br2)Re-sort cuprite$(br)tailings once, even$(br)from a hearth, for$(br)cuprite and calcite."
     },
     {
       "type": "patchouli:text",

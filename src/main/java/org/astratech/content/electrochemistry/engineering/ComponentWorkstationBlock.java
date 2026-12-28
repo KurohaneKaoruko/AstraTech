@@ -69,12 +69,12 @@ public final class ComponentWorkstationBlock extends BaseEntityBlock {
     }
     @Override public void appendHoverText(ItemStack stack, net.minecraft.world.level.BlockGetter context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
-        tooltip.add(Component.translatableWithFallback("tooltip.astratech.engineering.controls",
-                "Insert feed, sugar binder or canonical water packet by right-click; empty hand collects. Sneak-empty recovers inputs; when empty, cycles program."));
-        tooltip.add(Component.translatableWithFallback("tooltip.astratech.engineering.power",
-                "Each prescribed program step costs 16 FE; heating/forming is an ideal FE model."));
+        tooltip.add(Component.translatable("tooltip.astratech.engineering.controls"));
+        tooltip.add(Component.translatable("tooltip.astratech.engineering.reclaim"));
+        tooltip.add(Component.translatable("tooltip.astratech.engineering.power"));
         tooltip.add(Component.translatable("tooltip.astratech.engineering.glass"));
         tooltip.add(Component.translatable("tooltip.astratech.engineering.lining"));
+        tooltip.add(Component.translatable("tooltip.astratech.engineering.lining_fire"));
         tooltip.add(Component.translatable("tooltip.astratech.engineering.copper_cast"));
     }
 }

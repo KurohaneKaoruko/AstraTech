@@ -21,11 +21,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Solar dish$(br2)Top row, silica glass blank, 107.8682 g silver, 47.867 g titanium. Below, 720 g pure water, forged steel frame, empty slot. Supply 14,080 FE. Collect the dish and excess."
+      "text": "Solar dish$(br2)Top row, silica glass blank, 107.8682 g silver from a separator batch, 47.867 g titanium. Below, 720 g pure water, forged steel frame, empty slot. Use 14,080 FE. Take dish and excess."
     },
     {
       "type": "patchouli:text",
-      "text": "Build a collector$(br2)Top row, dish, photosensor array, low-pressure steam engine. Below, mechanical generator, gold wire, copper wire. Supply 25,600 FE. The array tracks the sun."
+      "text": "Build a collector$(br2)Top row, dish, sensor array, empty low-pressure steam engine. Below, generator, gold wire, copper wire. Both machines stay aboard.$(br)Supply 25,600 FE.$(br)Smelt raw gold, form rods, draw wire."
     },
     {
       "type": "patchouli:text",
@@ -45,7 +45,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Recycle water$(br2)Set the scale head to ceramic forming water. Load both water returns at the base. Sneak and use an empty hand on the base to reclaim all 972 g for the mineral furnace."
+      "text": "Recycle water$(br2)Return 864 g to the furnace for one launch. To test again, set the scale to ceramic forming water.$(br)Add 864 g and the$(br)108 g test return at the base. Sneak-use the base empty-handed.$(br)Take all 972 g."
     },
     {
       "type": "patchouli:text",

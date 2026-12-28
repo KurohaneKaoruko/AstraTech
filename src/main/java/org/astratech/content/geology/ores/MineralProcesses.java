@@ -123,7 +123,7 @@ public final class MineralProcesses {
 
     static boolean accepts(boolean sorter, int slot, ItemStack input, ItemStack primary, int selected) {
         var feed = read(input);
-        if (sorter) return slot == 0 && separation(feed) != null;
+        if (sorter) return slot == 0 && (separation(feed) != null || CupriteTailings.read(input, feed) != null);
         if (slot == 0) return options(input).stream().anyMatch(route -> pure(feed, route.feed)
                 && feed.totalMicrograms() >= route.inputs.get(route.feed));
         if (slot != 1 || feed.amountsMicrograms().isEmpty()) return false;
@@ -163,15 +163,22 @@ public final class MineralProcesses {
         return a;
     }
 
+    static long primaryRecovery(Deposit rock, long original, long quantum) {
+        return (original * rock.recovery() / 100 / quantum) * quantum;
+    }
+
     public static Plan sort(ItemStack stack) {
         MaterialLedger feed = read(stack);
         Deposit rock = separation(feed);
-        if (rock == null) return null;
+        if (rock == null) {
+            var scavenging = CupriteTailings.read(stack, feed);
+            if (scavenging == null) return null;
+            return plan("cuprite_scavenging", "scavenging", scavenging.ticks(), feed, scavenging.products());
+        }
         var children = single(feed).constituents();
         var target = MaterialDefinitions.defaultLot(phase(rock.material())).orElseThrow();
         long original = children.amountsMicrograms().get(target);
-        long quantum = target.basisMicrograms();
-        long recovered = (original * rock.recovery() / 100 / quantum) * quantum;
+        long recovered = primaryRecovery(rock, original, target.basisMicrograms());
         if (recovered == 0) return null;
         var remainder = new LinkedHashMap<>(children.amountsMicrograms());
         remainder.put(target, original - recovered);

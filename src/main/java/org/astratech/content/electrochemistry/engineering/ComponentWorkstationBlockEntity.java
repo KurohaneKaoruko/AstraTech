@@ -43,7 +43,7 @@ public final class ComponentWorkstationBlockEntity extends BlockEntity {
 
     private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
         @Override public boolean isItemValid(int slot, ItemStack stack) {
-            return slot < OUTPUT && EngineeringComponentProcess.accepts(slot, stack);
+            return slot < OUTPUT && EngineeringComponentProcess.accepts(mode, slot, stack);
         }
         @Override protected void onContentsChanged(int slot) { setChanged(); }
     };
@@ -192,7 +192,7 @@ public final class ComponentWorkstationBlockEntity extends BlockEntity {
             }
         }
         player.displayClientMessage(Component.translatableWithFallback("message.astratech.engineering.status",
-                "%s | ideal program %s C | %s | %s/%s ticks | %s/%s FE", Component.translatable("mode.astratech.engineering." + mode.name().toLowerCase(Locale.ROOT)), mode.programCelsius,
+                "%s | %s C | %s | %s/%s ticks | %s/%s FE", Component.translatable("mode.astratech.engineering." + mode.name().toLowerCase(Locale.ROOT)), mode.programCelsius,
                 Component.translatable("status.astratech.engineering." + (quarantine == null ? result.name().toLowerCase(Locale.ROOT) : "quarantined")), progress(), mode.ticks, energy, CAPACITY), true);
     }
 
@@ -283,7 +283,7 @@ public final class ComponentWorkstationBlockEntity extends BlockEntity {
                 ItemStack stack = ItemStack.CODEC.parse(net.minecraft.resources.RegistryOps.create(NbtOps.INSTANCE, registries), entry)
                         .result().orElseThrow();
                 if (stack.getCount() < 1 || stack.getCount() > stack.getMaxStackSize()
-                        || (slot < OUTPUT ? !EngineeringComponentProcess.accepts(slot, stack) : !EngineeringComponentProcess.isProduct(stack))) {
+                        || (slot < OUTPUT ? !EngineeringComponentProcess.accepts(mode, slot, stack) : !EngineeringComponentProcess.isProduct(stack))) {
                     throw new IllegalArgumentException("Noncanonical engineering inventory item");
                 }
                 decoded[slot] = stack;

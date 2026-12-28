@@ -101,6 +101,19 @@ public final class MineralImports {
         com.mojang.logging.LogUtils.getLogger().info("AstraTech common mineral tags: {} accepted items, {} ambiguous items", active.size(), conflicts.size());
     }
 
+    /** Recover the primary target only for native ore or a built-in assayed ore fraction. */
+    static long oreTargetForGangue(Deposit rock, long gangue) {
+        if (gangue == rock.gangueMass()) return rock.targetMass();
+        if (gangue <= 0 || gangue > rock.gangueMass()) return 0;
+        for (var rule : rules) {
+            if (!"ore".equals(rule.form) || !rock.key().equals(rule.mineral)) continue;
+            long host = Math.multiplyExact(rock.gangueMass(), rule.units);
+            long ore = Math.multiplyExact(rock.targetMass(), rule.units);
+            if (host % rule.parts == 0 && host / rule.parts == gangue && ore % rule.parts == 0) return ore / rule.parts;
+        }
+        return 0;
+    }
+
     private static boolean sameAssay(Assay a, Assay b) {
         return Objects.equals(a.mineral, b.mineral) && Objects.equals(a.element, b.element)
                 && Objects.equals(a.form, b.form) && a.parts == b.parts && a.units == b.units && a.micrograms == b.micrograms;

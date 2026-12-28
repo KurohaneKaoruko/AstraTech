@@ -1,5 +1,6 @@
 package org.astratech.material;
 
+import org.astratech.content.stockroom.PacketBundleItem;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -111,6 +112,9 @@ public final class MaterialProfiles {
         if (stack.isEmpty()) {
             return Optional.empty();
         }
+        if (stack.getItem() instanceof PacketBundleItem) {
+            return PacketBundleItem.contents(stack).map(contents -> contents.total().elementalComposition());
+        }
         if (stack.getItem() instanceof MaterialCanisterItem) {
             return MaterialCanisterItem.contents(stack).map(MaterialCanisterItem::grossComposition);
         }
@@ -149,7 +153,8 @@ public final class MaterialProfiles {
 
     /** Returns the canonical lot only for a standard item component or an explicit item allowlist entry. */
     public static Optional<MaterialLot> lot(ItemStack stack) {
-        if (stack.isEmpty() || MaterialStackData.has(stack, MaterialComponents.CONTAINED_MATERIAL)
+        if (stack.isEmpty() || stack.getItem() instanceof PacketBundleItem
+                || MaterialStackData.has(stack, MaterialComponents.CONTAINED_MATERIAL)
                 || MaterialStackData.has(stack, MaterialComponents.COMPOSITION)
                 || MaterialStackData.has(stack, MaterialComponents.IMPURITY_CONTENTS)) {
             return Optional.empty();
@@ -269,7 +274,7 @@ public final class MaterialProfiles {
 
     public static boolean isDynamicMaterialContainer(ItemStack stack) {
         return !stack.isEmpty() && (StandardMaterials.isStandardItem(stack.getItem())
-                || ImpurityMaterials.isImpurity(stack.getItem()));
+                || ImpurityMaterials.isImpurity(stack.getItem()) || stack.getItem() instanceof PacketBundleItem);
     }
 
     /** Declares an inert registered prototype that intentionally has no estimated material composition. */

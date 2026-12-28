@@ -1,5 +1,6 @@
 package org.astratech.material;
 
+import org.astratech.content.stockroom.PacketBundleItem;
 import java.util.List;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -32,6 +33,7 @@ public final class MaterialDisplay {
 
     public static void addBatches(CreativeModeTab.Output output) {
         processExamples().forEach(output::accept);
+        output.accept(PacketBundleItem.example());
         for (var id : List.of(MaterialCatalog.SILICON_DIOXIDE, MaterialCatalog.CALCIUM_CARBONATE,
                 MaterialCatalog.CALCIUM_OXIDE, MaterialCatalog.CALCIUM_HYDROXIDE, MaterialCatalog.GYPSUM,
                 MaterialCatalog.IRON_OXIDE, MaterialCatalog.COPPER_OXIDE, MaterialCatalog.ALUMINIUM_OXIDE,

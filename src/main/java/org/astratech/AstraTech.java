@@ -73,6 +73,7 @@ public final class AstraTech {
         WaterPowerContent.register(modBus);
         WindPowerContent.register(modBus);
         org.astratech.material.MaterialForms.register(modBus);
+        org.astratech.content.stockroom.StockroomContent.register(modBus);
         org.astratech.content.geology.NaturalFeedstockProcessing.register(modBus);
         org.astratech.content.primitive.PrimitiveStartContent.register(modBus);
         org.astratech.content.precision.PrecisionContent.register(modBus);

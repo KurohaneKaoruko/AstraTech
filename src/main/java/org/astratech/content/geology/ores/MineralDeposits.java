@@ -190,6 +190,12 @@ public final class MineralDeposits {
             lines.add(Component.translatable("mineral.astratech.crush", method(rock.method)).withStyle(ChatFormatting.GOLD));
         } else if (stack.getItem() instanceof MaterialForms.BatchItem batch && batch.identity() != null) {
             MineralProcesses.hint(batch.identity(), lines);
+            if (batch.identity().equals(TAILINGS)) {
+                var recovery = CupriteTailings.read(stack, MineralProcesses.read(stack));
+                if (recovery != null) {
+                    lines.add(Component.translatable("mineral.astratech.scavenge", recovery.ticks()).withStyle(ChatFormatting.GOLD));
+                }
+            }
         }
     }
 }

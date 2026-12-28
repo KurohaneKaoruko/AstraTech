@@ -1,8 +1,10 @@
 package org.astratech.content.primitive;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -25,7 +27,8 @@ public final class PrimitiveGathering {
                 || !player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()) return;
         var level = event.getLevel();
         var pos = event.getPos();
-        ItemStack reward = reward(level.getBlockState(pos));
+        BlockState source = level.getBlockState(pos);
+        ItemStack reward = reward(source);
         if (reward.isEmpty() || !level.mayInteract(player, pos)
                 || !player.mayUseItemAt(pos, event.getFace(), ItemStack.EMPTY)) return;
         event.setUseBlock(Event.Result.DENY);
@@ -33,13 +36,66 @@ public final class PrimitiveGathering {
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
         if (level.isClientSide) return;
-        if (net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos,
-                level.getBlockState(pos), player))) return;
-        if (!level.removeBlock(pos, false)) return;
-        give(player, reward);
-        player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                "message.astratech.primitive.gathered", reward.getCount(), reward.getHoverName()), true);
+        if (!canStore(player, reward)) return;
+        if (net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, source, player))) return;
+        // A break listener can replace the source or occupy the last slot without cancelling.
+        if (!source.equals(level.getBlockState(pos)) || !PrimitiveStartConfig.appliesTo(player)
+                || !player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()
+                || !level.mayInteract(player, pos) || !player.mayUseItemAt(pos, event.getFace(), ItemStack.EMPTY)
+                || !canStore(player, reward) || !level.removeBlock(pos, false)) return;
+        var message = Component.translatable("message.astratech.primitive.gathered", reward.getCount(), reward.getHoverName());
+        store(player, reward);
+        player.displayClientMessage(message, true);
         player.causeFoodExhaustion(0.05F);
+    }
+
+    // Reserve the selected hand. Existing matching offhand stacks can accept a merge, but
+    // an empty offhand and the four armour slots are never general inventory space.
+    private static boolean canStore(Player player, ItemStack reward) {
+        var inventory = player.getInventory();
+        int left = reward.getCount();
+        for (int i = -1; i < inventory.items.size(); i++) {
+            if (i == inventory.selected) continue;
+            ItemStack current = inventory.getItem(i == -1 ? Inventory.SLOT_OFFHAND : i);
+            if (current.isEmpty()) {
+                if (i >= 0) left -= Math.min(inventory.getMaxStackSize(), reward.getMaxStackSize());
+            } else if (current.isStackable() && ItemStack.isSameItemSameTags(current, reward)) {
+                left -= Math.max(0, Math.min(inventory.getMaxStackSize(), current.getMaxStackSize()) - current.getCount());
+            }
+            if (left <= 0) return true;
+        }
+        player.displayClientMessage(Component.translatable("message.astratech.primitive.need_space"), true);
+        return false;
+    }
+
+    private static void store(Player player, ItemStack reward) {
+        var inventory = player.getInventory();
+        while (!reward.isEmpty()) {
+            // Vanilla merges compatible stacks, including the offhand, before opening a new slot.
+            int slot = inventory.getSlotWithRemainingSpace(reward);
+            if (slot < 0) {
+                for (int i = 0; i < inventory.items.size(); i++) {
+                    if (i != inventory.selected && inventory.getItem(i).isEmpty()) {
+                        slot = i;
+                        break;
+                    }
+                }
+            }
+            // Synchronous neighbour updates during removal can still change the inventory.
+            if (slot < 0 || slot == inventory.selected) {
+                inventory.placeItemBackInInventory(reward);
+                return;
+            }
+            var target = inventory.getItem(slot);
+            int limit = Math.min(inventory.getMaxStackSize(), (target.isEmpty() ? reward : target).getMaxStackSize());
+            var portion = reward.split(limit - target.getCount());
+            inventory.add(slot, portion);
+            if (!portion.isEmpty()) {
+                reward.grow(portion.getCount());
+                inventory.placeItemBackInInventory(reward);
+                return;
+            }
+        }
     }
 
     public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {

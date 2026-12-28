@@ -25,12 +25,14 @@ import org.astratech.registry.ModContent;
 /** Component forming, firing and flow checks with complete feed and process-water accounting. */
 public final class EngineeringComponentProcess {
     public static final int FE_PER_TICK = 16;
+    public static final int LINING_BATCH = 8;
     public enum Mode {
         CARBON_PRESS(80, 20), CARBON_BAKE(200, 900), CATHODE_FORM(40, 20),
         DIAPHRAGM_PRESS(80, 20), DIAPHRAGM_FIRE(200, 1200), DIAPHRAGM_FLOW(60, 20),
         GAS_PATH_PRESS(80, 20), GAS_PATH_FIRE(240, 1300), GAS_PATH_WATER(60, 20),
         VESSEL_PRESS(120, 20), VESSEL_FIRE(300, 1300), VESSEL_WATER(60, 20),
-        COOLER_FORM(200, 1200), COOLER_WATER(60, 20), QUARTZ_GLASS(320, 2000), LINING_BLEND(100, 20), COPPER_CAST(160, 1150);
+        COOLER_FORM(200, 1200), COOLER_WATER(60, 20), QUARTZ_GLASS(320, 2000), LINING_BLEND(100, 20), COPPER_CAST(160, 1150),
+        LINING_FIRE(240, 1200);
         public final int ticks;
         /** Prescribed ideal program setpoint, not measured by a fictitious thermocouple. */
         public final int programCelsius;
@@ -60,10 +62,16 @@ public final class EngineeringComponentProcess {
                     EngineeringComponentContent.GLASS_COOLER)) {
                 if (ordinary(stack, item.get().getDefaultInstance())) return true;
             }
-            if (ordinary(stack, new ItemStack(ModContent.LINING_MIX.get()))) return true;
+            if (ordinary(stack, new ItemStack(ModContent.LINING_MIX.get()))
+                    || ordinary(stack, new ItemStack(ModContent.FIRED_LINING.get()))) return true;
             if (ordinary(stack, new ItemStack(Items.COPPER_INGOT))) return true;
             return false;
         } catch (RuntimeException invalid) { return false; }
+    }
+
+    public static boolean accepts(Mode mode, int slot, ItemStack stack) {
+        if (mode != Mode.LINING_FIRE) return accepts(slot, stack);
+        return slot == 0 && stack != null && stack.is(ModContent.LINING_MIX.get()) && accepts(slot, stack);
     }
 
     public static boolean accepts(int slot, ItemStack stack) {
@@ -189,6 +197,16 @@ public final class EngineeringComponentProcess {
                 products.add(new ItemStack(ModContent.LINING_MIX.get()));
                 addPacket(products, charge.quartz().remainder());
                 addPacket(products, charge.alumina().remainder());
+                rule = MaterialProcessAudit.Rule.EXPLICIT_TRANSFORMATION;
+            }
+            case LINING_FIRE -> {
+                if (!feed.is(ModContent.LINING_MIX.get()) || feed.getCount() < LINING_BATCH
+                        || !binder.isEmpty() || !water.isEmpty()) return null;
+                // Pin only the eight reserved bricks. A hopper may add identical bricks to the queue
+                // while the transaction still checks the entire live stack before removing this batch.
+                feed = feed.copyWithCount(LINING_BATCH);
+                uses.add(new Use(0, LINING_BATCH, read(feed)));
+                products.add(new ItemStack(ModContent.FIRED_LINING.get(), LINING_BATCH));
                 rule = MaterialProcessAudit.Rule.EXPLICIT_TRANSFORMATION;
             }
             case COPPER_CAST -> {
