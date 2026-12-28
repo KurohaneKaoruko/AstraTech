@@ -56,6 +56,13 @@ public final class TechnologyTreeScreen extends Screen {
     private Panel lastDetailPanel;
     private Panel lastGraphCanvas;
     private boolean compactLayout;
+    private double graphZoom = 1.0;
+    private boolean draggingGraph;
+    private boolean focusGraph = true;
+    private int graphMaxX, graphMaxY;
+    private TechnologyGraphLayout.Result graphLayout;
+    private net.minecraft.client.gui.components.EditBox searchBox;
+    private String searchQuery = "";
 
     public TechnologyTreeScreen() {
         this(null);
@@ -69,10 +76,36 @@ public final class TechnologyTreeScreen extends Screen {
         selectedNodeId = data.nodes().isEmpty() ? null : data.nodes().get(0).id();
     }
 
+    @Override protected void init() {
+        super.init();
+        int x = width / 3;
+        int boxWidth = Math.max(40, Math.min(180, width - 124 - x));
+        searchBox = new net.minecraft.client.gui.components.EditBox(font, x, 7, boxWidth, 18, text("search"));
+        searchBox.setHint(text("search"));
+        searchBox.setMaxLength(80);
+        searchBox.setValue(searchQuery);
+        searchBox.setResponder(query -> {
+            searchQuery = query.strip().toLowerCase(java.util.Locale.ROOT);
+            if (!searchQuery.isEmpty()) {
+                branchIndex = 0;
+                eraFilterIndex = -1;
+                data.nodes().stream().filter(this::matchesSearch).findFirst().ifPresent(node -> selectedNodeId = node.id());
+            }
+            focusGraph = true;
+        });
+        addWidget(searchBox);
+    }
+
+    private boolean matchesSearch(TechnologyNode node) {
+        return searchQuery.isEmpty() || (node.name() + " " + node.nameEn() + " " + node.id())
+                .toLowerCase(java.util.Locale.ROOT).contains(searchQuery);
+    }
+
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         graphics.fill(0, 0, width, height, 0xFF111416);
         renderHeader(graphics);
+        if (searchBox != null) searchBox.render(graphics, mouseX, mouseY, partialTick);
 
         Layout layout = layout();
         lastBranchPanel = layout.branches();
@@ -101,7 +134,7 @@ public final class TechnologyTreeScreen extends Screen {
         int bottom = height < 260 ? 32 : 49;
         graphics.fill(0, 0, width, bottom, 0xFF171B1D);
         graphics.fill(0, bottom - 1, width, bottom, 0xFF5A4938);
-        graphics.drawString(font, clip(title.getString(), Math.max(0, width - 180)), 14, 9, TEXT, false);
+        graphics.drawString(font, clip(title.getString(), Math.max(0, width / 3 - 24)), 14, 9, TEXT, false);
 
         if (height >= 260 && orderedEras.size() == 4) {
             int slot = (width - 24) / 4;
@@ -246,63 +279,68 @@ public final class TechnologyTreeScreen extends Screen {
             graphics.drawString(font, clip(branchText, eraLabelWidth), panel.x() + 34, panel.y() + 10, TEXT, false);
         }
 
-        GraphContents contents = graphContents();
-        int cardWidth = Math.max(108, Math.min(160, panel.width() - 30));
-        int cellWidth = cardWidth + 20;
-        int columns = contents.eras().size();
-        int maxRows = contents.nodesByEra().values().stream().mapToInt(List::size).max().orElse(0);
-        int contentWidth = Math.max(canvasWidth, 16 + columns * cellWidth);
-        int contentHeight = Math.max(canvasHeight, 30 + maxRows * NODE_ROW_HEIGHT);
-        graphScrollX = clamp(graphScrollX, 0, Math.max(0, contentWidth - canvasWidth));
-        graphScrollY = clamp(graphScrollY, 0, Math.max(0, contentHeight - canvasHeight));
-
+        List<TechnologyNode> visible = visibleNodes();
+        graphLayout = TechnologyGraphLayout.arrange(visible);
+        int cardWidth = (int) Math.round(154 * graphZoom);
+        int cardHeight = (int) Math.round(NODE_CARD_HEIGHT * graphZoom);
+        int cellWidth = (int) Math.round(194 * graphZoom);
+        int cellHeight = (int) Math.round(78 * graphZoom);
+        int contentWidth = 24 + graphLayout.columns() * cellWidth;
+        int contentHeight = 24 + graphLayout.rows() * cellHeight;
+        graphMaxX = Math.max(0, contentWidth - canvasWidth);
+        graphMaxY = Math.max(0, contentHeight - canvasHeight);
+        if (focusGraph && selectedNodeId != null) {
+            var selected = graphLayout.cells().get(selectedNodeId);
+            if (selected != null) {
+                graphScrollX = selected.column() * cellWidth - (canvasWidth - cardWidth) / 2;
+                graphScrollY = selected.row() * cellHeight - (canvasHeight - cardHeight) / 2;
+            }
+            focusGraph = false;
+        }
+        graphScrollX = clamp(graphScrollX, 0, graphMaxX);
+        graphScrollY = clamp(graphScrollY, 0, graphMaxY);
         nodeHitboxes.clear();
         Map<String, NodeRect> rects = new LinkedHashMap<>();
-        for (int col = 0; col < contents.eras().size(); col++) {
-            String era = contents.eras().get(col);
-            int x = canvas.x() + 8 + col * cellWidth - graphScrollX;
-            List<TechnologyNode> eraNodes = contents.nodesByEra().getOrDefault(era, List.of());
-            for (int row = 0; row < eraNodes.size(); row++) {
-                TechnologyNode node = eraNodes.get(row);
-                int y = canvas.y() + 26 + row * NODE_ROW_HEIGHT - graphScrollY;
-                NodeRect rect = new NodeRect(node, x, y, cardWidth, NODE_CARD_HEIGHT);
-                rects.put(node.id(), rect);
-                nodeHitboxes.add(rect);
-            }
+        for (var node : visible) {
+            var cell = graphLayout.cells().get(node.id());
+            var rect = new NodeRect(node, canvas.x() + 12 + cell.column() * cellWidth - graphScrollX,
+                    canvas.y() + 24 + cell.row() * cellHeight - graphScrollY, cardWidth, cardHeight);
+            rects.put(node.id(), rect);
+            nodeHitboxes.add(rect);
         }
-
         graphics.enableScissor(canvas.x(), canvas.y(), canvas.x() + canvas.width(), canvas.y() + canvas.height());
-        for (int col = 0; col < contents.eras().size(); col++) {
-            String era = contents.eras().get(col);
-            int x = canvas.x() + 8 + col * cellWidth - graphScrollX;
-            graphics.drawString(font, clip(eraLabel(era).getString(), cardWidth), x, canvas.y() + 6, COPPER, false);
-        }
-        graphics.enableScissor(canvas.x(), canvas.y() + 22, canvas.x() + canvas.width(), canvas.y() + canvas.height());
+        int grid = Math.max(8, (int) Math.round(16 * graphZoom));
+        for (int x = canvas.x() - graphScrollX % grid; x < canvas.x() + canvas.width(); x += grid)
+            for (int y = canvas.y() - graphScrollY % grid; y < canvas.y() + canvas.height(); y += grid)
+                graphics.fill(x, y, x + 1, y + 1, 0xFF293133);
         renderEdges(graphics, rects);
         for (NodeRect rect : nodeHitboxes) {
-            renderNodeCard(graphics, rect);
+            if (rect.x() + rect.width() >= canvas.x() && rect.x() < canvas.x() + canvas.width()
+                    && rect.y() + rect.height() >= canvas.y() && rect.y() < canvas.y() + canvas.height())
+                renderNodeCard(graphics, rect);
         }
         graphics.disableScissor();
-        graphics.disableScissor();
+        graphics.fill(canvas.x(), canvas.y(), canvas.x() + canvas.width(), canvas.y() + 17, 0xE61B2022);
+        graphics.drawString(font, text("graph_controls", (int) Math.round(graphZoom * 100)),
+                canvas.x() + 5, canvas.y() + 4, MUTED, false);
         renderScrollbar(graphics, panel.x() + panel.width() - 5, canvas.y(), canvas.height(),
                 contentHeight, graphScrollY, 0xFF806C58);
         renderHorizontalScrollbar(graphics, canvas, contentWidth, graphScrollX);
     }
 
-    private GraphContents graphContents() {
+    private List<TechnologyNode> visibleNodes() {
+        java.util.Set<String> visible = new java.util.LinkedHashSet<>();
         String branch = selectedBranch();
-        List<String> eras = eraFilterIndex < 0
-                ? orderedEras : List.of(orderedEras.get(eraFilterIndex));
-        Map<String, List<TechnologyNode>> grouped = new LinkedHashMap<>();
-        for (String era : eras) {
-            grouped.put(era, new ArrayList<>());
+        for (var node : data.nodes()) if (matchesSearch(node) && (branch == null || branch.equals(node.branch()))
+                && (eraFilterIndex < 0 || orderedEras.get(eraFilterIndex).equals(eraOf(node)))) visible.add(node.id());
+        List<String> pending = new ArrayList<>(visible);
+        for (int index = 0; index < pending.size(); index++) {
+            var node = data.nodesById().get(pending.get(index));
+            if (node == null) continue;
+            for (String parent : TechnologyGraphLayout.parents(node))
+                if (data.nodesById().containsKey(parent) && visible.add(parent)) pending.add(parent);
         }
-        for (TechnologyNode node : data.nodes()) {
-            if ((branch == null || branch.equals(node.branch())) && grouped.containsKey(eraOf(node))) {
-                grouped.get(eraOf(node)).add(node);
-            }
-        }
-        return new GraphContents(eras, grouped);
+        return data.nodes().stream().filter(node -> visible.contains(node.id())).toList();
     }
 
     private void renderEdges(GuiGraphics graphics, Map<String, NodeRect> rects) {
@@ -334,10 +372,11 @@ public final class TechnologyTreeScreen extends Screen {
             startX = from.x();
             endX = to.x() + to.width();
         }
-        int middleX = (startX + endX) / 2;
+        int middleX = endX - Math.max(8, (int) Math.round(16 * graphZoom));
         fillLine(graphics, startX, startY, middleX, startY, color);
         fillLine(graphics, middleX, startY, middleX, endY, color);
         fillLine(graphics, middleX, endY, endX, endY, color);
+        graphics.fill(endX - 3, endY - 2, endX, endY + 3, color);
     }
 
     private void fillLine(GuiGraphics graphics, int x1, int y1, int x2, int y2, int color) {
@@ -348,7 +387,11 @@ public final class TechnologyTreeScreen extends Screen {
         graphics.fill(left, top, right, bottom, color);
     }
 
-    private void renderNodeCard(GuiGraphics graphics, NodeRect rect) {
+    private void renderNodeCard(GuiGraphics graphics, NodeRect screenRect) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(screenRect.x(), screenRect.y(), 0);
+        graphics.pose().scale((float) graphZoom, (float) graphZoom, 1);
+        NodeRect rect = new NodeRect(screenRect.node(), 0, 0, 154, NODE_CARD_HEIGHT);
         TechnologyNode node = rect.node();
         boolean selected = node.id().equals(selectedNodeId);
         int border = selected ? COPPER : 0xFF535A59;
@@ -367,6 +410,7 @@ public final class TechnologyTreeScreen extends Screen {
         }
         graphics.drawString(font, clip(statusLabel(node.status()).getString(), rect.width() - 14), rect.x() + 9,
                 rect.y() + rect.height() - 13, statusColor(node.status()), false);
+        graphics.pose().popPose();
     }
 
     private void renderDetails(GuiGraphics graphics, Panel panel, int mouseX, int mouseY) {
@@ -797,6 +841,7 @@ public final class TechnologyTreeScreen extends Screen {
         graphScrollX = 0;
         graphScrollY = 0;
         selectFirstVisibleNode();
+        focusGraph = true;
     }
 
     private void cycleBranch(int direction) {
@@ -804,6 +849,7 @@ public final class TechnologyTreeScreen extends Screen {
         graphScrollX = 0;
         graphScrollY = 0;
         selectFirstVisibleNode();
+        focusGraph = true;
     }
 
     private void selectFirstVisibleNode() {
@@ -869,6 +915,12 @@ public final class TechnologyTreeScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if ((button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE || button == GLFW.GLFW_MOUSE_BUTTON_RIGHT)
+                && lastGraphCanvas != null && contains(lastGraphCanvas.x(), lastGraphCanvas.y(),
+                lastGraphCanvas.width(), lastGraphCanvas.height(), mouseX, mouseY)) {
+            draggingGraph = true;
+            return true;
+        }
         if (button != GLFW.GLFW_MOUSE_BUTTON_1) {
             return super.mouseClicked(mouseX, mouseY, button);
         }
@@ -890,6 +942,7 @@ public final class TechnologyTreeScreen extends Screen {
                 eraFilterIndex = eraFilterIndex == i ? -1 : i;
                 branchIndex = branchScroll = graphScrollX = graphScrollY = 0;
                 selectFirstVisibleNode();
+        focusGraph = true;
                 return true;
             }
         }
@@ -905,6 +958,7 @@ public final class TechnologyTreeScreen extends Screen {
                 graphScrollX = 0;
                 graphScrollY = 0;
                 selectFirstVisibleNode();
+        focusGraph = true;
                 return true;
             }
         }
@@ -944,8 +998,22 @@ public final class TechnologyTreeScreen extends Screen {
                     return true;
                 }
             }
+            draggingGraph = true;
+            return true;
         }
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
+        if (!draggingGraph) return super.mouseDragged(x, y, button, dx, dy);
+        graphScrollX = clamp(graphScrollX - (int) Math.round(dx), 0, graphMaxX);
+        graphScrollY = clamp(graphScrollY - (int) Math.round(dy), 0, graphMaxY);
+        return true;
+    }
+
+    @Override public boolean mouseReleased(double x, double y, int button) {
+        if (draggingGraph) { draggingGraph = false; return true; }
+        return super.mouseReleased(x, y, button);
     }
 
     @Override
@@ -959,7 +1027,13 @@ public final class TechnologyTreeScreen extends Screen {
         }
         if (lastGraphCanvas != null && contains(lastGraphCanvas.x(), lastGraphCanvas.y(),
                 lastGraphCanvas.width(), lastGraphCanvas.height(), mouseX, mouseY)) {
-            if (hasShiftDown()) {
+            if (hasControlDown()) {
+                double previous = graphZoom;
+                graphZoom = Math.max(0.5, Math.min(1.5, graphZoom + (scrollY > 0 ? 0.1 : -0.1)));
+                double ratio = graphZoom / previous;
+                graphScrollX = (int) Math.round((graphScrollX + mouseX - lastGraphCanvas.x()) * ratio - (mouseX - lastGraphCanvas.x()));
+                graphScrollY = (int) Math.round((graphScrollY + mouseY - lastGraphCanvas.y()) * ratio - (mouseY - lastGraphCanvas.y()));
+            } else if (hasShiftDown()) {
                 graphScrollX = Math.max(0, graphScrollX - (int) Math.round(scrollY * 42));
             } else {
                 graphScrollY = Math.max(0, graphScrollY - (int) Math.round(scrollY * 42));
@@ -979,7 +1053,8 @@ public final class TechnologyTreeScreen extends Screen {
         if (node == null) {
             return;
         }
-        branchIndex = data.branches().indexOf(node.branch()) + 1;
+        branchIndex = 0;
+        focusGraph = true;
         eraFilterIndex = orderedEras.indexOf(eraOf(node));
         selectedNodeId = node.id();
         graphScrollX = 0;
@@ -992,7 +1067,7 @@ public final class TechnologyTreeScreen extends Screen {
         }
         int viewport = lastGraphCanvas == null ? 200 : lastGraphCanvas.height();
         int margin = Math.max(0, (viewport - 26 - NODE_CARD_HEIGHT) / 2);
-        graphScrollY = Math.max(0, rowIndexInEra(node) * NODE_ROW_HEIGHT - margin);
+        focusGraph = true;
     }
 
     private int rowIndexInEra(TechnologyNode target) {
@@ -1015,6 +1090,12 @@ public final class TechnologyTreeScreen extends Screen {
             onClose();
             return true;
         }
+        if (searchBox != null && searchBox.isFocused() && keyCode != GLFW.GLFW_KEY_ESCAPE) {
+            if (keyCode == GLFW.GLFW_KEY_ENTER) { searchBox.setFocused(false); focusGraph = true; return true; }
+            if (searchBox.keyPressed(keyCode, scanCode, modifiers)) return true;
+            return super.keyPressed(keyCode, scanCode, modifiers);
+        }
+        if (keyCode == GLFW.GLFW_KEY_HOME) { focusGraph = true; return true; }
         if (keyCode == GLFW.GLFW_KEY_LEFT) {
             cycleEra(-1);
             return true;
