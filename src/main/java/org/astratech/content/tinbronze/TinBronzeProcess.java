@@ -36,6 +36,7 @@ public final class TinBronzeProcess {
 
     public static boolean accepts(int slot, ItemStack stack) {
         if (stack.isEmpty() || isReferenceTin(stack)) return false;
+        if (slot == 0 && MetalCastingProcess.metal(stack) != null) return true;
         try {
             MaterialLedger unit = read(stack);
             return slot == 0 ? pure(unit, MaterialCatalog.CASSITERITE) || pure(unit, TinBronzeMaterials.COPPER)
@@ -47,6 +48,13 @@ public final class TinBronzeProcess {
     }
 
     public static Plan prepare(ItemStack feedStack, ItemStack reagentStack) {
+        return prepare(feedStack, reagentStack, 0);
+    }
+
+    public static Plan prepare(ItemStack feedStack, ItemStack reagentStack, int castingForm) {
+        if (reagentStack.isEmpty() && MetalCastingProcess.metal(feedStack) != null) {
+            return MetalCastingProcess.prepare(feedStack, reagentStack, castingForm);
+        }
         if (!accepts(0, feedStack)) return null;
         MaterialLedger feed = read(feedStack);
         if (TinBronzeMaterials.isBronze(feed)) {
@@ -90,10 +98,11 @@ public final class TinBronzeProcess {
                 carbon.totalMicrograms() / 24_000_000L));
         if (moles == 0) return null;
         long tinMass = Math.multiplyExact(moles, 118_710_000L);
-        int ingots = (int) (tinMass / TinBronzeMaterials.TIN_INGOT_MICROGRAMS);
+        int ingots = (int) Math.min(TinBronzeContent.TIN_INGOT.get().getMaxStackSize(),
+                tinMass / TinBronzeMaterials.TIN_INGOT_MICROGRAMS);
         List<ItemStack> products = new ArrayList<>();
         if (ingots > 0) products.add(new ItemStack(TinBronzeContent.TIN_INGOT.get(), ingots));
-        long tinTail = tinMass % TinBronzeMaterials.TIN_INGOT_MICROGRAMS;
+        long tinTail = tinMass - ingots * TinBronzeMaterials.TIN_INGOT_MICROGRAMS;
         if (tinTail > 0) products.add(ImpurityMaterials.create(ledger(TinBronzeMaterials.TIN, tinTail)));
         products.add(ImpurityMaterials.create(ledger(SiliconContent.CARBON_MONOXIDE, Math.multiplyExact(moles, 56_000_000L))));
         addTail(products, feed.partition(Math.multiplyExact(moles, 150_710_000L)).remainder());
@@ -184,7 +193,7 @@ public final class TinBronzeProcess {
     }
 
     private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(AstraTech.MOD_ID, path); }
-    public enum Mode { REDUCTION, ALLOYING_CASTING, CASTING }
+    public enum Mode { REDUCTION, ALLOYING_CASTING, CASTING, METAL_CASTING }
     public record Plan(MaterialProcessDefinition definition, List<MaterialProcessDefinition> stages,
                        List<MaterialProcessRuntime.SlotInput> inputs, List<ItemStack> products,
                        CompoundTag snapshot, long moles, Mode mode) {

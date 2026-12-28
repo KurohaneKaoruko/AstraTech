@@ -13,24 +13,22 @@ public final class MaterialPhysicalProperties {
     public static final long MICROGRAMS_PER_KILOGRAM = 1_000_000_000L;
     public static final ReferenceCondition STANDARD_REFERENCE = new ReferenceCondition(293_150, 101_325);
 
-    /*
-     * Game calibrations are deliberately separate from measured reference densities in the research notes.
-     * Keep metal recipe/mass balancing here so item profiles, physical tooltips and process recipes share
-     * one source of truth. Density rows are keyed by both temperature and pressure; missing states are unknown.
-     */
-    public static final long COPPER_GAME_DENSITY_KG_PER_CUBIC_METER = 9_072L;
-    public static final long IRON_GAME_DENSITY_KG_PER_CUBIC_METER = 7_857L;
-    public static final long GOLD_GAME_DENSITY_KG_PER_CUBIC_METER = 19_440L;
+    // Nominal solid-density game calibrations, keyed to the 20 °C / 101.325 kPa reference.
+    // These constants do not provide a temperature-dependent equation of state.
+    public static final long COPPER_GAME_DENSITY_KG_PER_CUBIC_METER = 8_960L;
+    public static final long IRON_GAME_DENSITY_KG_PER_CUBIC_METER = 7_874L;
+    public static final long GOLD_GAME_DENSITY_KG_PER_CUBIC_METER = 19_320L;
 
-    public static final long COPPER_BLOCK_MICROGRAMS = massForCubicMeter(COPPER_GAME_DENSITY_KG_PER_CUBIC_METER);
-    public static final long IRON_BLOCK_MICROGRAMS = massForCubicMeter(IRON_GAME_DENSITY_KG_PER_CUBIC_METER);
-    public static final long GOLD_BLOCK_MICROGRAMS = massForCubicMeter(GOLD_GAME_DENSITY_KG_PER_CUBIC_METER);
-    public static final long COPPER_INGOT_MICROGRAMS = COPPER_BLOCK_MICROGRAMS / 9;
-    public static final long IRON_INGOT_MICROGRAMS = IRON_BLOCK_MICROGRAMS / 9;
-    public static final long GOLD_INGOT_MICROGRAMS = GOLD_BLOCK_MICROGRAMS / 9;
-    public static final long COPPER_NUGGET_EQUIVALENT_MICROGRAMS = COPPER_BLOCK_MICROGRAMS / 81;
-    public static final long IRON_NUGGET_MICROGRAMS = IRON_BLOCK_MICROGRAMS / 81;
-    public static final long GOLD_NUGGET_MICROGRAMS = GOLD_BLOCK_MICROGRAMS / 81;
+    // 250 × 100 × 90 mm ingot, 25 × 25 × 20 mm shot. 1 kg/m³ = 1 µg/mm³.
+    public static final long COPPER_BLOCK_MICROGRAMS = Form.BLOCK.mass(COPPER_GAME_DENSITY_KG_PER_CUBIC_METER);
+    public static final long IRON_BLOCK_MICROGRAMS = Form.BLOCK.mass(IRON_GAME_DENSITY_KG_PER_CUBIC_METER);
+    public static final long GOLD_BLOCK_MICROGRAMS = Form.BLOCK.mass(GOLD_GAME_DENSITY_KG_PER_CUBIC_METER);
+    public static final long COPPER_INGOT_MICROGRAMS = Form.INGOT.mass(COPPER_GAME_DENSITY_KG_PER_CUBIC_METER);
+    public static final long IRON_INGOT_MICROGRAMS = Form.INGOT.mass(IRON_GAME_DENSITY_KG_PER_CUBIC_METER);
+    public static final long GOLD_INGOT_MICROGRAMS = Form.INGOT.mass(GOLD_GAME_DENSITY_KG_PER_CUBIC_METER);
+    public static final long COPPER_NUGGET_EQUIVALENT_MICROGRAMS = Form.NUGGET.mass(COPPER_GAME_DENSITY_KG_PER_CUBIC_METER);
+    public static final long IRON_NUGGET_MICROGRAMS = Form.NUGGET.mass(IRON_GAME_DENSITY_KG_PER_CUBIC_METER);
+    public static final long GOLD_NUGGET_MICROGRAMS = Form.NUGGET.mass(GOLD_GAME_DENSITY_KG_PER_CUBIC_METER);
 
     private static final MathContext VOLUME_DISPLAY_PRECISION = new MathContext(6, RoundingMode.HALF_UP);
     private static final Map<ReferenceCondition, Map<String, Long>> DENSITIES_KG_PER_CUBIC_METER = Map.of(
@@ -60,12 +58,7 @@ public final class MaterialPhysicalProperties {
         if (density == null) {
             return Optional.empty();
         }
-        long blockMass = massForCubicMeter(density);
-        long denominator = item.form() == Form.BLOCK ? 1 : item.form() == Form.INGOT ? 9 : 81;
-        long unitMass = blockMass / denominator;
-        if (blockMass % denominator != 0) {
-            throw new IllegalStateException("Metal calibration cannot be divided into vanilla forms: " + item.materialId());
-        }
+        long unitMass = item.form().mass(density);
         return Optional.of(new MetalItem(item.materialId(), item.form(), unitMass, density, STANDARD_REFERENCE));
     }
 
@@ -81,15 +74,17 @@ public final class MaterialPhysicalProperties {
         BigDecimal exact = BigDecimal.valueOf(massMicrograms).divide(
                 BigDecimal.valueOf(densityKgPerCubicMeter).multiply(BigDecimal.valueOf(MICROGRAMS_PER_KILOGRAM)),
                 MathContext.DECIMAL128);
+        String unit = "tooltip.astratech.physical.cubic_meters";
+        if (exact.compareTo(BigDecimal.ONE) < 0) {
+            boolean small = exact.compareTo(BigDecimal.valueOf(1, 3)) < 0;
+            exact = exact.movePointRight(small ? 6 : 3);
+            unit = small ? "tooltip.astratech.physical.cubic_centimetres" : "tooltip.astratech.physical.litres";
+        }
         BigDecimal displayed = exact.round(VOLUME_DISPLAY_PRECISION).stripTrailingZeros();
-        Component quantity = Component.translatable("tooltip.astratech.physical.cubic_meters",
+        Component quantity = Component.translatable(unit,
                 displayed.toPlainString());
         return exact.compareTo(displayed) == 0 ? quantity
                 : Component.translatable("tooltip.astratech.mass.approximate", quantity);
-    }
-
-    private static long massForCubicMeter(long densityKgPerCubicMeter) {
-        return Math.multiplyExact(densityKgPerCubicMeter, MICROGRAMS_PER_KILOGRAM);
     }
 
     private static ResourceLocation id(String value) {
@@ -97,9 +92,13 @@ public final class MaterialPhysicalProperties {
     }
 
     public enum Form {
-        BLOCK,
-        INGOT,
-        NUGGET
+        BLOCK(1_000_000_000L),
+        INGOT(2_250_000L),
+        NUGGET(12_500L);
+
+        private final long cubicMillimetres;
+        Form(long cubicMillimetres) { this.cubicMillimetres = cubicMillimetres; }
+        public long mass(long density) { return Math.multiplyExact(cubicMillimetres, density); }
     }
 
     public record ReferenceCondition(int temperatureMilliKelvin, int pressurePascal) {

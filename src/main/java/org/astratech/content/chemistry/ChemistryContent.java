@@ -63,7 +63,7 @@ public final class ChemistryContent {
         MaterialProfiles.registerItem("astratech:calcite_lime_kiln", stoneBlock);
         MaterialProfiles.registerItem("astratech:lime_kiln_gas_hood", stoneBlock);
         MaterialProfiles.registerItem("astratech:chemical_vessel", new MaterialComposition(Map.of(
-                "iron", 2_182_500_000_000L, "copper", 504_000_000_000L)));
+                "iron", MaterialProfiles.IRON_INGOT_MICROGRAMS / 2 * 5, "copper", MaterialProfiles.COPPER_INGOT_MICROGRAMS / 2)));
         var mortarLot = MaterialDefinitions.defaultLot(MaterialCatalog.CARBONATED_LIME_MORTAR).orElseThrow();
         MaterialProfiles.registerItem("astratech:carbonated_lime_mortar",
                 MaterialDefinitions.composition(mortarLot, 2_800_000_000_000L));

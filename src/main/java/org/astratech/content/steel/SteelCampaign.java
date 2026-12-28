@@ -26,7 +26,7 @@ import org.astratech.material.MaterialLot;
 final class SteelCampaign {
     static final ResourceLocation ID = SteelMaterials.id("hematite_steel_campaign");
     static final int CHARGES = 7;
-    static final int RECASTS = 2;
+    static final int RECASTS = 4;
     static final int HEATS = 2 * CHARGES + RECASTS;
     static final int RATE = 4;
     static final int FE_PER_TICK = SteelProcess.FE_PER_TICK * RATE;
@@ -53,7 +53,7 @@ final class SteelCampaign {
     }
 
     static boolean validOutput(int slot, ItemStack stack) {
-        if (slot == FIRST) return SteelForgingProcess.accepts(stack)
+        if (slot == FIRST || slot >= 8 && slot < SteelRetortBlockEntity.SLOTS) return SteelForgingProcess.accepts(stack)
                 && identical(stack, new ItemStack(SteelContent.STEEL_INGOT.get(), stack.getCount()));
         MaterialLedger actual = ImpurityMaterials.requireContents(stack);
         if (actual.amountsMicrograms().size() != 1 || !identical(stack, ImpurityMaterials.create(actual))) return false;
@@ -98,7 +98,7 @@ final class SteelCampaign {
         var reduced = reduction.products();
         var carburizing = require(reduced.get(0), reduced.get(3), SteelProcess.Mode.CARBURIZING, 4);
         var alloy = carburizing.products();
-        if (!SteelForgingProcess.accepts(alloy.get(0)) || alloy.get(0).getCount() != 1
+        if (!SteelForgingProcess.accepts(alloy.get(0)) || alloy.get(0).getCount() < 1
                 || !reduction.definition().input().times(CHARGES).equals(input)) {
             throw new IllegalArgumentException("Unexpected campaign basis");
         }
@@ -109,7 +109,7 @@ final class SteelCampaign {
         snapshot.put("Carburizing", carburizing.snapshot());
         MaterialLedger portion = SteelProcess.looseSteel(alloy.get(1));
         ItemStack charge = ItemStack.EMPTY;
-        int ingots = CHARGES, castCount = 0;
+        int ingots = Math.multiplyExact(CHARGES, alloy.get(0).getCount()), castCount = 0;
         for (int index = 0; index < CHARGES; index++) {
             charge = SteelProcess.combineSteel(charge, portion);
             if (charge.isEmpty()) throw new IllegalArgumentException("Alloy inlet cannot combine loose steel");
@@ -125,16 +125,25 @@ final class SteelCampaign {
             }
         }
         if (castCount != RECASTS || SteelProcess.DURATION != STAGE_TICKS * RATE
-                || !read(alloy.get(0)).times(ingots).plus(SteelProcess.looseSteel(charge))
+                || !read(alloy.get(0).copyWithCount(1)).times(ingots).plus(SteelProcess.looseSteel(charge))
                         .equals(read(alloy.get(0)).plus(portion).times(CHARGES))) {
             throw new IllegalArgumentException("Campaign recasting or heating imbalance");
         }
-        // Output slots are fixed to keep the ingots separate from all five unstackable exact packets.
-        List<ItemStack> output = List.of(alloy.get(0).copyWithCount(ingots),
+        // Original packet positions stay stable. Extra ingot stacks use the extension ports.
+        List<ItemStack> packets = List.of(
                 ImpurityMaterials.create(read(reduced.get(1)).times(CHARGES)),
                 ImpurityMaterials.create(read(reduced.get(2)).times(CHARGES)), charge,
                 ImpurityMaterials.create(read(alloy.get(2)).times(CHARGES)),
                 ImpurityMaterials.create(read(alloy.get(3)).times(CHARGES)));
+        List<ItemStack> output = new ArrayList<>();
+        int remainingIngots = ingots;
+        for (int slot = 0; slot < 7; slot++) {
+            int count = Math.min(remainingIngots, alloy.get(0).getMaxStackSize());
+            output.add(alloy.get(0).copyWithCount(count));
+            remainingIngots -= count;
+        }
+        if (remainingIngots != 0) throw new IllegalArgumentException("Campaign ingot buffer too small");
+        output.addAll(packets);
         var definition = new MaterialProcessDefinition(ID, input, output.stream().map(SteelCampaign::read).toList(),
                 MaterialProcessAudit.Rule.EXPLICIT_TRANSFORMATION, DURATION);
         return new SteelCampaign(definition.fingerprint(), snapshot, planOutput(inventory, output));
@@ -147,9 +156,12 @@ final class SteelCampaign {
         for (int slot = 0; slot < FIRST; slot++) {
             inputs.add(new ProcessingTransaction.Consumption(slot, inventory.getStackInSlot(slot), CHARGES));
         }
-        products.add(new ProcessingTransaction.Production(FIRST, output.get(0)));
-        for (int i = 1; i < output.size(); i++) {
-            int slot = FIRST + i;
+        for (int index = 0; index < 7; index++) {
+            if (!output.get(index).isEmpty()) products.add(new ProcessingTransaction.Production(
+                    index == 0 ? FIRST : 7 + index, output.get(index)));
+        }
+        for (int i = 7; i < output.size(); i++) {
+            int slot = FIRST + 1 + i - 7;
             ItemStack current = inventory.getStackInSlot(slot), added = output.get(i);
             if (!current.isEmpty()) {
                 try {
@@ -174,6 +186,9 @@ final class SteelCampaign {
         return stored.getInt("Duration") == DURATION && stored.getString("Recipe").equals(ID.toString())
                 && definition.equals(stored.getCompound("Definition")) && snapshot.equals(stored.getCompound("InputSnapshot"));
     }
+
+    CompoundTag definition() { return definition.copy(); }
+    CompoundTag snapshot() { return snapshot.copy(); }
 
     MaterialProcessRuntime.Result tick(ServerLevel level, BlockPos pos, ProcessingBatch batch, int energy) {
         if (transaction == null || !transaction.ready()) return MaterialProcessRuntime.Result.OUTPUT_BLOCKED;

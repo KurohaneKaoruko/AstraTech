@@ -30,6 +30,19 @@ public final class MetallurgicalRetortScreen extends AbstractContainerScreen<Met
         inventoryLabelY = 119;
     }
 
+    @Override protected void init() {
+        super.init();
+        addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.translatable(
+                "gui.astratech.tin_bronze.casting_form", formName()), button -> {
+            if (minecraft != null && minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(
+                    menu.containerId, (menu.castingForm() + 1) % 3);
+        }).bounds(leftPos + 12, topPos + 112, 200, 14).build());
+    }
+
+    private Component formName() {
+        return Component.translatable("gui.astratech.tin_bronze.form." + menu.castingForm());
+    }
+
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         int x = leftPos;
         int y = topPos;
@@ -66,7 +79,7 @@ public final class MetallurgicalRetortScreen extends AbstractContainerScreen<Met
                 89, statusColor(), false);
         drawCentered(graphics, Component.translatable("gui.astratech.tin_bronze.energy",
                 menu.energyStored(), menu.energyCapacity()), imageWidth / 2, 102, POWER);
-        graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, MUTED, false);
+
     }
 
     private Component status() {
@@ -97,6 +110,9 @@ public final class MetallurgicalRetortScreen extends AbstractContainerScreen<Met
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
+        children().stream().filter(child -> child instanceof net.minecraft.client.gui.components.Button)
+                .map(child -> (net.minecraft.client.gui.components.Button) child).forEach(button -> button.setMessage(
+                        Component.translatable("gui.astratech.tin_bronze.casting_form", formName())));
         renderTooltip(graphics, mouseX, mouseY);
         if (isHovering(201, 5, 15, 15, mouseX, mouseY)) {
             renderWrappedTooltip(graphics, List.of(

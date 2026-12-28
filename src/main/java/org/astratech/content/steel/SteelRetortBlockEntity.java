@@ -31,7 +31,7 @@ import org.astratech.material.MaterialLedger;
 /** Heat-work retort; all feed, CO, gangue, ash and residual metal commit atomically. */
 public final class SteelRetortBlockEntity extends BlockEntity {
     public static final int OUTPUT_START = 2;
-    public static final int SLOTS = 8;
+    public static final int SLOTS = 14;
     public static final int CAPACITY = 32_000;
     public static final int MAX_RECEIVE = 512;
 
@@ -416,6 +416,8 @@ public final class SteelRetortBlockEntity extends BlockEntity {
                 throw new IllegalArgumentException("Invalid future steel tick");
             }
             CompoundTag stored = state.getCompound("Inventory").copy();
+            // Extend old eight-slot inventories without moving existing packets.
+            if (stored.contains("Size", Tag.TAG_INT) && stored.getInt("Size") == 8) stored.putInt("Size", SLOTS);
             if (!stored.contains("Size", Tag.TAG_INT) || stored.getInt("Size") != SLOTS
                     || !stored.contains("Items", Tag.TAG_LIST)) throw new IllegalArgumentException("Invalid steel inventory");
             ListTag entries = stored.getList("Items", Tag.TAG_COMPOUND);
@@ -457,6 +459,8 @@ public final class SteelRetortBlockEntity extends BlockEntity {
                     && snapshot.getString("Feed").equals("1 astratech:iron_sample{}")) {
                 snapshot.putString("Feed", "1 minecraft:iron_ingot{}");
             }
+            savedBatch = LegacySteelBatches.migrate(savedBatch, inventory, campaign);
+            snapshot = savedBatch.getCompound("InputSnapshot");
             batch.load(savedBatch, registries);
             if (!batch.save(registries).equals(savedBatch)) {
                 throw new IllegalArgumentException("Invalid saved steel batch");

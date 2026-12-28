@@ -36,7 +36,7 @@ public final class WaterPowerContent {
         // 6 exact oak planks + 2 iron ingots + native_shaft (2 iron + 3 copper rods).
         // Preserve the oak proxy's integer H/O amounts, without formula re-rounding.
         MaterialProfiles.registerItem(AstraTech.MOD_ID + ":water_wheel", new MaterialComposition(Map.of(
-                "iron", 3_492_000_000_000L, "copper", 756_000_000_000L, "carbon", 468_750_000_000L,
+                "iron", MaterialProfiles.IRON_INGOT_MICROGRAMS * 4, "copper", MaterialProfiles.COPPER_INGOT_MICROGRAMS / 4 * 3, "carbon", 468_750_000_000L,
                 "hydrogen", 68_750_000_004L, "oxygen", 512_499_999_996L)));
         BLOCKS.register(bus);
         ITEMS.register(bus);

@@ -9,8 +9,8 @@
   },
   "reductant_count": 1,
   "result": {
-    "count": 4,
-    "item": "minecraft:copper_ingot"
+    "element": "copper",
+    "micrograms": 4032000000000
   },
   "byproduct": {
     "item": "astratech:copper_slag"

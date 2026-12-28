@@ -13,8 +13,9 @@ import org.astratech.material.MaterialProfiles;
 
 /** Reviewed CuSn10 alloy identity, separate from an unalloyed Cu/Sn charge and from reference samples. */
 public final class TinBronzeMaterials {
-    public static final long TIN_INGOT_MICROGRAMS = 112_000_000_000L;
-    public static final long BRONZE_ROD_MICROGRAMS = 252_000_000_000L;
+    // A metered tin charge for CuSn10: 9 parts Cu to 1 part Sn by mass.
+    public static final long TIN_INGOT_MICROGRAMS = MaterialProfiles.COPPER_INGOT_MICROGRAMS / 9;
+    public static final long BRONZE_ROD_MICROGRAMS = MaterialProfiles.COPPER_INGOT_MICROGRAMS / 4;
     public static final MaterialIdentity TIN = MaterialDefinitions.pureElement("tin");
     public static final MaterialIdentity COPPER = MaterialDefinitions.pureElement("copper");
     public static final MaterialIdentity BRONZE = new MaterialIdentity(
@@ -35,7 +36,7 @@ public final class TinBronzeMaterials {
         MaterialProfiles.registerIdentity(AstraTech.MOD_ID + ":bronze_rod", bronzeLot(),
                 BRONZE_ROD_MICROGRAMS);
         MaterialProfiles.registerItem(AstraTech.MOD_ID + ":metallurgical_retort", new MaterialComposition(Map.of(
-                "iron", 3_492_000_000_000L, "copper", 126_000_000_000L, "aluminium", 216_000_000_000L,
+                "iron", MaterialProfiles.IRON_INGOT_MICROGRAMS * 4, "copper", MaterialProfiles.COPPER_INGOT_MICROGRAMS / 8, "aluminium", 216_000_000_000L,
                 "silicon", 980_000_000_000L, "oxygen", 1_312_000_000_000L)));
         registered = true;
     }

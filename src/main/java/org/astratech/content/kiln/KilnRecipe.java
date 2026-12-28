@@ -140,9 +140,19 @@ public record KilnRecipe(ResourceLocation id, Ingredient ingredient, int inputCo
                     GsonHelper.getAsInt(json, "input_count"),
                     Ingredient.fromJson(GsonHelper.getAsJsonObject(json, "reductant")),
                     GsonHelper.getAsInt(json, "reductant_count"),
-                    net.minecraft.world.item.crafting.ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "result")),
+                    resultFromJson(GsonHelper.getAsJsonObject(json, "result")),
                     net.minecraft.world.item.crafting.ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "byproduct")),
                     emissions, GsonHelper.getAsInt(json, "duration"));
+        }
+
+        private static ItemStack resultFromJson(JsonObject json) {
+            if (json.has("element") && json.has("micrograms")) {
+                String element = GsonHelper.getAsString(json, "element");
+                long mass = GsonHelper.getAsLong(json, "micrograms");
+                return org.astratech.material.ImpurityMaterials.create(org.astratech.material.MaterialLedger.of(
+                        org.astratech.material.MaterialLot.fixed(org.astratech.material.MaterialDefinitions.pureElement(element)), mass));
+            }
+            return net.minecraft.world.item.crafting.ShapedRecipe.itemStackFromJson(json);
         }
 
         @Override

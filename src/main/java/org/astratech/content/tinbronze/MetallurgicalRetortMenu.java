@@ -34,7 +34,8 @@ public final class MetallurgicalRetortMenu extends AbstractContainerMenu {
     private static final int STRUCTURE_X_LOW = 10;
     private static final int STRUCTURE_Y_LOW = 12;
     private static final int STRUCTURE_Z_LOW = 14;
-    private static final int DATA_COUNT = 16;
+    private static final int CASTING_FORM = 16;
+    private static final int DATA_COUNT = 17;
 
     private final Level level;
     private final BlockPos controllerPos;
@@ -80,6 +81,15 @@ public final class MetallurgicalRetortMenu extends AbstractContainerMenu {
         setInt(STRUCTURE_Y_LOW, controllerPos.getY());
         setInt(STRUCTURE_Z_LOW, controllerPos.getZ());
         refreshData();
+    }
+
+    public int castingForm() { return data.get(CASTING_FORM); }
+
+    @Override public boolean clickMenuButton(Player player, int id) {
+        if (!stillValid(player) || furnace == null || !furnace.selectCastingForm(id)) return false;
+        refreshData();
+        broadcastChanges();
+        return true;
     }
 
     private void addMachineSlot(IItemHandlerModifiable inventory, int index, int x, int y) {
@@ -172,6 +182,7 @@ public final class MetallurgicalRetortMenu extends AbstractContainerMenu {
         setInt(PROGRESS_LOW, furnace.progress());
         setInt(ENERGY_LOW, furnace.energyStorage().getEnergyStored());
         setInt(CAPACITY_LOW, furnace.energyStorage().getMaxEnergyStored());
+        data.set(CASTING_FORM, furnace.castingForm());
         data.set(STATUS, furnace.result().ordinal());
         data.set(QUARANTINED, furnace.quarantined() ? 1 : 0);
         ProcessingStructure.Inspection inspection = furnace.inspection();

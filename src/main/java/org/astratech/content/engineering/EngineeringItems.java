@@ -21,9 +21,9 @@ public final class EngineeringItems {
     private static final ResourceKey<CreativeModeTab> MAIN_TAB = ResourceKey.create(
             Registries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath(AstraTech.MOD_ID, "main"));
 
-    public static final DeferredItem<Item> COPPER_PLATE = metalPart("copper_plate", "copper", 504_000_000_000L);
-    public static final DeferredItem<Item> COPPER_ROD = metalPart("copper_rod", "copper", 252_000_000_000L);
-    public static final DeferredItem<Item> COPPER_WIRE = metalPart("copper_wire", "copper", 126_000_000_000L);
+    public static final DeferredItem<Item> COPPER_PLATE = metalPart("copper_plate", "copper", MaterialProfiles.COPPER_INGOT_MICROGRAMS / 2);
+    public static final DeferredItem<Item> COPPER_ROD = metalPart("copper_rod", "copper", MaterialProfiles.COPPER_INGOT_MICROGRAMS / 4);
+    public static final DeferredItem<Item> COPPER_WIRE = metalPart("copper_wire", "copper", MaterialProfiles.COPPER_INGOT_MICROGRAMS / 8);
     public static final DeferredItem<Item> IRON_PLATE = metalPart(
             "iron_plate", "iron", MaterialProfiles.IRON_INGOT_MICROGRAMS / 2);
     public static final DeferredItem<Item> IRON_ROD = metalPart(

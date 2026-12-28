@@ -59,7 +59,7 @@ public final class TinBeneficiationContent {
         CassiteritePlacer.registerProfiles();
         // 2 iron plates + 2 copper rods + 1 iron ingot; this is structural composition, not a refining lot.
         MaterialProfiles.registerItem(TinBeneficiationMaterials.id("gravity_separation_bench").toString(),
-                new MaterialComposition(Map.of("iron", 1_746_000_000_000L, "copper", 504_000_000_000L)));
+                new MaterialComposition(Map.of("iron", MaterialProfiles.IRON_INGOT_MICROGRAMS * 2, "copper", MaterialProfiles.COPPER_INGOT_MICROGRAMS / 2)));
         ITEMS.registerSimpleBlockItem(BENCH);
         BLOCKS.register(bus);
         ITEMS.register(bus);

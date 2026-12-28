@@ -19,8 +19,10 @@ public final class SteelMaterials {
     public static final long HEMATITE_ORE_MICROGRAMS = 3_770_000_000_000L;
     public static final long HEMATITE_PER_ORE_MICROGRAMS = 2_262_000_000_000L;
     public static final long QUARTZ_GANGUE_PER_ORE_MICROGRAMS = 1_508_000_000_000L;
-    /** Seven 125 kg alloy units: 868 kg Fe + 7 kg C (0.8 wt% C). */
-    public static final long STEEL_INGOT_MICROGRAMS = 875_000_000_000L;
+    /** One hot-worked billet: 17.608 kg Fe + 142 g C (0.8 wt% C). */
+    public static final long STEEL_INGOT_MICROGRAMS = 17_750_000_000L;
+    public static final long CARBON_PER_INGOT = STEEL_INGOT_MICROGRAMS / 125;
+    public static final long IRON_PER_INGOT = STEEL_INGOT_MICROGRAMS - CARBON_PER_INGOT;
 
     public static final MaterialIdentity IRON_ORE = mixture("hematite_ore", "run_of_mine");
     public static final MaterialIdentity SPONGE_IRON = mixture("sponge_iron", "reduced");
@@ -56,7 +58,7 @@ public final class SteelMaterials {
         MaterialProfiles.registerIdentity("astratech:steel_ingot",
                 MaterialDefinitions.defaultLot(PLAIN_CARBON_STEEL).orElseThrow(), STEEL_INGOT_MICROGRAMS);
         MaterialProfiles.registerItem("astratech:steel_retort", new org.astratech.material.MaterialComposition(Map.of(
-                "iron", 5_238_000_000_000L, "aluminium", 432_000_000_000L,
+                "iron", MaterialProfiles.IRON_INGOT_MICROGRAMS * 6, "aluminium", 432_000_000_000L,
                 "silicon", 2_716_000_000_000L, "oxygen", 3_488_000_000_000L)));
         registered = true;
     }

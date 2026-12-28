@@ -29,7 +29,7 @@ public final class EngineeringComponentMaterials {
     public static final MaterialComposition COOLER = new MaterialComposition(Map.of(
             "silicon", 756 * KG, "oxygen", 864 * KG));
     public static final MaterialComposition WORKSTATION = new MaterialComposition(Map.of(
-            "iron", 1_746 * KG, "copper", 252 * KG, "aluminium", 648 * KG,
+            "iron", MaterialProfiles.IRON_INGOT_MICROGRAMS * 2, "copper", MaterialProfiles.COPPER_INGOT_MICROGRAMS / 4, "aluminium", 648 * KG,
             "silicon", 2_940 * KG, "oxygen", 3_936 * KG));
 
     private EngineeringComponentMaterials() { }

@@ -36,6 +36,7 @@ public final class MetallurgicalRetortBlockEntity extends BlockEntity implements
     private final ProcessingBatch batch = new ProcessingBatch();
     private MaterialProcessRuntime.Result result = MaterialProcessRuntime.Result.IDLE;
     private int energy;
+    private int castingForm;
     private boolean released;
     private boolean committing;
     private Tag quarantine;
@@ -54,7 +55,15 @@ public final class MetallurgicalRetortBlockEntity extends BlockEntity implements
             return available() && inventory.isItemValid(slot, stack);
         }
         @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return available() && slot < OUTPUT_START ? inventory.insertItem(slot, stack, simulate) : stack;
+            if (!available() || slot < 0 || slot >= OUTPUT_START) return stack;
+            if (slot == 0 && inventory.getStackInSlot(1).isEmpty() && batch.activeRecipe() == null
+                    && MetalCastingProcess.metal(stack) != null) {
+                ItemStack combined = MetalCastingProcess.combine(inventory.getStackInSlot(0), stack);
+                if (combined.isEmpty()) return stack;
+                if (!simulate) inventory.setStackInSlot(0, combined);
+                return ItemStack.EMPTY;
+            }
+            return inventory.insertItem(slot, stack, simulate);
         }
         @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
             return available() && slot >= OUTPUT_START ? inventory.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
@@ -116,6 +125,13 @@ public final class MetallurgicalRetortBlockEntity extends BlockEntity implements
     }
     public IEnergyStorage energyStorage() { return power; }
     public int progress() { return batch.progress(); }
+    public int castingForm() { return castingForm; }
+    public boolean selectCastingForm(int form) {
+        if (!available() || form < 0 || form > 2 || batch.activeRecipe() != null) return false;
+        castingForm = form;
+        setChanged();
+        return true;
+    }
     public MaterialProcessRuntime.Result result() { return result; }
     public boolean quarantined() { return quarantine != null; }
 
@@ -132,12 +148,11 @@ public final class MetallurgicalRetortBlockEntity extends BlockEntity implements
         if (!available() || lastProcessTick == level.getGameTime()) return;
         lastProcessTick = level.getGameTime(); // Multiple capability callers cannot multiply the heat budget.
         if (!inspection().formed()) {
-            batch.cancel();
             update(MaterialProcessRuntime.Result.NEEDS_STRUCTURE);
             return;
         }
         try {
-            var plan = TinBronzeProcess.prepare(inventory.getStackInSlot(0), inventory.getStackInSlot(1));
+            var plan = TinBronzeProcess.prepare(inventory.getStackInSlot(0), inventory.getStackInSlot(1), castingForm);
             if (plan == null) {
                 batch.cancel();
                 update(MaterialProcessRuntime.Result.IDLE);
@@ -210,7 +225,8 @@ public final class MetallurgicalRetortBlockEntity extends BlockEntity implements
         if (quarantine != null) tag.put("RetortState", quarantine.copy());
         else {
             CompoundTag state = new CompoundTag();
-            state.putInt("Version", 1);
+            state.putInt("Version", 2);
+            state.putInt("CastingForm", castingForm);
             state.putInt("Energy", energy);
             state.put("Inventory", inventory.serializeNBT());
             state.put("Batch", batch.save(registries));
@@ -221,6 +237,7 @@ public final class MetallurgicalRetortBlockEntity extends BlockEntity implements
     protected void loadAdditional(CompoundTag tag, RegistryAccess registries) {
         super.loadAdditional(tag, registries);
         released = false;
+        castingForm = 0;
         quarantine = null;
         energy = 0;
         batch.cancel();
@@ -230,12 +247,15 @@ public final class MetallurgicalRetortBlockEntity extends BlockEntity implements
         Tag raw = tag.get("RetortState");
         if (raw == null) return;
         try {
-            if (!(raw instanceof CompoundTag state) || !state.getAllKeys().equals(Set.of("Version", "Energy", "Inventory", "Batch"))
-                    || !state.contains("Version", Tag.TAG_INT) || state.getInt("Version") != 1
+            if (!(raw instanceof CompoundTag state) || !(state.getInt("Version") == 1 && state.getAllKeys().equals(Set.of("Version", "Energy", "Inventory", "Batch"))
+                    || state.getInt("Version") == 2 && state.getAllKeys().equals(Set.of("Version", "Energy", "Inventory", "Batch", "CastingForm"))
+                    && state.contains("CastingForm", Tag.TAG_INT) && state.getInt("CastingForm") >= 0 && state.getInt("CastingForm") <= 2)
+                    || !state.contains("Version", Tag.TAG_INT)
                     || !state.contains("Energy", Tag.TAG_INT) || state.getInt("Energy") < 0 || state.getInt("Energy") > CAPACITY
                     || !state.contains("Inventory", Tag.TAG_COMPOUND) || !state.contains("Batch", Tag.TAG_COMPOUND)) {
                 throw new IllegalArgumentException("Invalid furnace state");
             }
+            castingForm = state.getInt("CastingForm");
             CompoundTag stored = state.getCompound("Inventory");
             if (!stored.contains("Size", Tag.TAG_INT) || stored.getInt("Size") != SLOTS || !stored.contains("Items", Tag.TAG_LIST)) {
                 throw new IllegalArgumentException("Invalid furnace inventory");

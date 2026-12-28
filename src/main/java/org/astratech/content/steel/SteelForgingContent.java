@@ -52,9 +52,9 @@ public final class SteelForgingContent {
                 @Override public void appendHoverText(ItemStack stack, net.minecraft.world.level.Level context,
                                                       List<Component> tooltip, TooltipFlag flag) {
                     tooltip.add(Component.translatableWithFallback("tooltip.astratech.forged_steel_frame.mass",
-                            "875 kg: 868 kg Fe + 7 kg C; the original 0.8 wt% carbon-steel lot."));
+                            "17.75 kg of carbon steel · 0.8% C"));
                     tooltip.add(Component.translatableWithFallback("tooltip.astratech.forged_steel_frame.use",
-                            "Eight components assemble one 7000 kg steel structure block."));
+                            "Eight frames assemble into a steel structure block."));
                 }
             });
 

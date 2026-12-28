@@ -64,9 +64,9 @@ public final class FormingContent {
     public static void register(IEventBus bus) {
         // Item IDs are available now; resolving deferred item holders here would be too early.
         MaterialProfiles.registerItem("astratech:manual_forming_press", new MaterialComposition(Map.of(
-                "copper", 2_016_000_000_000L, "aluminium", 648_000_000_000L,
+                "copper", MaterialProfiles.COPPER_INGOT_MICROGRAMS * 2, "aluminium", 648_000_000_000L,
                 "silicon", 2_940_000_000_000L, "oxygen", 3_936_000_000_000L,
-                "iron", 3_492_000_000_000L)));
+                "iron", MaterialProfiles.IRON_INGOT_MICROGRAMS * 4)));
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);

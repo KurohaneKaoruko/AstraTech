@@ -39,15 +39,15 @@ public final class MaterialProfiles {
     private static final Set<ResourceLocation> FUNCTIONAL_EQUIPMENT = ConcurrentHashMap.newKeySet();
 
     static {
-        defineMetal("copper", COPPER_BLOCK_MICROGRAMS);
-        defineMetal("iron", IRON_BLOCK_MICROGRAMS);
-        defineMetal("gold", GOLD_BLOCK_MICROGRAMS);
+        defineMetal("copper", COPPER_BLOCK_MICROGRAMS, COPPER_INGOT_MICROGRAMS);
+        defineMetal("iron", IRON_BLOCK_MICROGRAMS, IRON_INGOT_MICROGRAMS);
+        defineMetal("gold", GOLD_BLOCK_MICROGRAMS, GOLD_INGOT_MICROGRAMS);
         define("minecraft:iron_nugget", pure("iron", IRON_NUGGET_MICROGRAMS));
         define("minecraft:gold_nugget", pure("gold", GOLD_NUGGET_MICROGRAMS));
 
         // Explicit legacy estimates; raw copper and charcoal receive reviewed process identities below.
         define("minecraft:raw_copper", new MaterialComposition(Map.of(
-                "copper", COPPER_INGOT_MICROGRAMS, "silicon", 42_000_000_000L,
+                "copper", MaterialManifest.RAW_COPPER_OXIDE_MICROGRAMS - COPPER_OXIDE_OXYGEN_MICROGRAMS, "silicon", 42_000_000_000L,
                 "oxygen", Math.addExact(COPPER_OXIDE_OXYGEN_MICROGRAMS, RAW_COPPER_QUARTZ_OXYGEN_MICROGRAMS))));
         define("minecraft:charcoal", new MaterialComposition(Map.of(
                 "carbon", 378_000_000_000L, "silicon", 14_000_000_000L, "oxygen", 16_000_000_000L)));
@@ -344,9 +344,9 @@ public final class MaterialProfiles {
         return new MaterialComposition(Map.of(elementId, mass));
     }
 
-    private static void defineMetal(String elementId, long blockMicrograms) {
+    private static void defineMetal(String elementId, long blockMicrograms, long ingotMicrograms) {
         define("minecraft:" + elementId + "_block", pure(elementId, blockMicrograms));
-        define("minecraft:" + elementId + "_ingot", pure(elementId, blockMicrograms / 9));
+        define("minecraft:" + elementId + "_ingot", pure(elementId, ingotMicrograms));
     }
 
     private static void registerPureIdentity(String itemId, String elementId) {

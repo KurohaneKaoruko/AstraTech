@@ -45,7 +45,7 @@ public final class SiliconContent {
         // Initialize core formula identities before any source packet is decoded.
         MaterialDefinitions.bootstrap();
         MaterialProfiles.registerItem(AstraTech.MOD_ID + ":silicon_reduction_furnace", new MaterialComposition(Map.of(
-                "iron", 3_492_000_000_000L, "copper", 126_000_000_000L, "aluminium", 216_000_000_000L,
+                "iron", MaterialProfiles.IRON_INGOT_MICROGRAMS * 4, "copper", MaterialProfiles.COPPER_INGOT_MICROGRAMS / 8, "aluminium", 216_000_000_000L,
                 "silicon", 980_000_000_000L, "oxygen", 1_312_000_000_000L)));
         ITEMS.registerSimpleBlockItem(FURNACE);
         BLOCKS.register(bus);

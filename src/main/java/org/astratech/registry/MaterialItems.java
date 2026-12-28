@@ -18,6 +18,7 @@ import org.astratech.AstraTech;
 import org.astratech.material.MaterialCanisterItem;
 import org.astratech.material.MaterialComposition;
 import org.astratech.material.MaterialProfiles;
+import org.astratech.content.steel.SteelMaterials;
 
 /** Item side of the first-round shared structure registry. */
 public final class MaterialItems {
@@ -34,8 +35,8 @@ public final class MaterialItems {
             "silicon", 4_928_000_000_000L,
             "oxygen", 5_632_000_000_000L));
     private static final MaterialComposition STEEL_STRUCTURE_PROFILE = new MaterialComposition(Map.of(
-            "iron", 6_944_000_000_000L,
-            "carbon", 56_000_000_000L));
+            "iron", SteelMaterials.IRON_PER_INGOT * 8,
+            "carbon", SteelMaterials.CARBON_PER_INGOT * 8));
     private static final MaterialComposition HIGH_STRENGTH_STRUCTURE_PROFILE = new MaterialComposition(Map.of(
             "aluminium", 1_728_000_000_000L,
             "silicon", 7_840_000_000_000L,

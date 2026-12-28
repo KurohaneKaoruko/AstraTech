@@ -90,7 +90,9 @@ public final class NativePowerContent {
         MaterialProfiles.registerItem("astratech:native_shaft", iron.times(2).plus(rod.times(3)));
         // A structural assembly, deliberately not an alloy/refining identity: 2 iron ingots + 3 CuSn10 rods.
         MaterialProfiles.registerItem(AstraTech.MOD_ID + ":bronze_native_shaft", new MaterialComposition(Map.of(
-                "iron", 1_746_000_000_000L, "copper", 680_400_000_000L, "tin", 75_600_000_000L)));
+                "iron", MaterialProfiles.IRON_INGOT_MICROGRAMS * 2,
+                "copper", org.astratech.content.tinbronze.TinBronzeMaterials.BRONZE_ROD_MICROGRAMS / 10 * 27,
+                "tin", org.astratech.content.tinbronze.TinBronzeMaterials.BRONZE_ROD_MICROGRAMS / 10 * 3)));
         MaterialProfiles.registerItem("astratech:electric_motor", iron.times(2).plus(plate.times(2))
                 .plus(rod.times(2)).plus(wire).plus(bricks.times(2)));
         MaterialProfiles.registerItem("astratech:mechanical_generator", iron.times(2).plus(plate.times(2))
