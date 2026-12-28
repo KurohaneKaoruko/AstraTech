@@ -62,6 +62,15 @@ public final class CompoundSteamGameTests {
     static final BlockPos HOPPER = ENGINE.below(), CHEST = HOPPER.east(), STOP = ENGINE.west().north(), VENT = ENGINE.south(2).above();
     static final long HEAT = 66_124_800L, WORK = 140_000L;
 
+    static void stop(GameTestHelper h, boolean enabled) {
+        h.setBlock(STOP, enabled ? Blocks.LEVER.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.LeverBlock.FACE, net.minecraft.world.level.block.state.properties.AttachFace.WALL)
+                .setValue(net.minecraft.world.level.block.LeverBlock.FACING, Direction.NORTH)
+                .setValue(net.minecraft.world.level.block.LeverBlock.POWERED, true) : Blocks.AIR.defaultBlockState());
+        h.assertTrue(h.getLevel().hasNeighborSignal(h.absolutePos(ENGINE)) == enabled,
+                "A real lever powers the boiler casing without replacing any required cell");
+    }
+
     static ItemStack packet(String phase, long mass) {
         var identity = MineralDeposits.phase(phase);
         return ImpurityMaterials.create(MaterialLedger.of(MaterialDefinitions.lot(identity, mass), mass));
@@ -346,14 +355,14 @@ public final class CompoundSteamGameTests {
                             "HP interruption does not turn its residual energy into work");
                     h.setBlock(VENT, Blocks.AIR);
                 }).thenWaitUntil(() -> h.assertTrue(r.engine.storedWork() == 4, "Second charge at LP"))
-                .thenExecute(() -> h.setBlock(STOP, Blocks.REDSTONE_BLOCK))
+                .thenExecute(() -> stop(h, true))
                 .thenExecuteAfter(3, () -> {
                     r.reload();
                     var tag = saved(r.engine).getCompound("Compound");
                     h.assertTrue(tag.getLong("LostHigh") == 4 && tag.getLong("LostLow") == 12
                             && r.engine.chemicalHeatMilliJoules() == 2 * HEAT && r.bank.storedEnergy() == 192
                             && read(r.at(WATER)).equals(r.feed), "Both trips preserve exact lost stroke counts and one return");
-                    h.setBlock(STOP, Blocks.AIR);
+                    stop(h, false);
                 }).thenWaitUntil(() -> h.assertTrue(r.bank.storedEnergy() == 384 && r.engine.compoundPressureKPa() == 0, "Last batch"))
                 .thenExecute(() -> {
                     r.reload();
@@ -462,7 +471,7 @@ public final class CompoundSteamGameTests {
                     // still reach the same bank. Trip the steam supply, leaving that FE route intact.
                     h.assertTrue(r.bank.storedEnergy() + r.generator.storedEnergy() + 12 * r.generator.storedWork() == 192,
                             "All twelve accepted compound strokes and the first single charge are accounted for");
-                    h.setBlock(STOP, Blocks.REDSTONE_BLOCK);
+                    stop(h, true);
                 }).thenExecuteAfter(3, () -> {
                     h.assertTrue(r.engine.storedWork() == 0 && r.engine.internalWaterLedger().equals(MaterialLedger.EMPTY), "Tripped after partial work");
                     try (var players = new GameTestPlayers(h)) {
@@ -476,7 +485,7 @@ public final class CompoundSteamGameTests {
                             "Original manual valve and historical work are preserved separately");
                     h.assertTrue(r.generator.storedWork() == 0 && r.generator.storedEnergy() == 0 && r.bank.storedEnergy() == 192,
                             "A trip rejects unused steam and pays every previously accepted stroke exactly once");
-                    h.setBlock(STOP, Blocks.AIR);
+                    stop(h, false);
                 }).thenWaitUntil(() -> h.assertTrue(!r.at(CONDENSATE).isEmpty(), "Third charge through the unmodified manual valve"))
                 .thenExecute(() -> {
                     r.reload();
@@ -544,7 +553,7 @@ public final class CompoundSteamGameTests {
                 .thenExecute(() -> {
                     h.assertTrue(r.generator.storedWork() == 3 && r.generator.storedEnergy() == 7 && r.engine.storedWork() == 12,
                             "Exactly one paid four-stroke pulse, including seven unclaimed FE");
-                    h.setBlock(STOP, Blocks.REDSTONE_BLOCK);
+                    stop(h, true);
                     var old = r.generator;
                     var stale = old.energyStorage(Direction.EAST);
                     var body = (NativePowerBlockEntity)BlockEntity.loadStatic(old.getBlockPos(), old.getBlockState(), old.saveWithFullMetadata());

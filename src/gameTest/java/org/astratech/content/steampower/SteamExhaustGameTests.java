@@ -46,7 +46,7 @@ import static org.astratech.content.steampower.SteamEngineBlockEntity.*;
 public final class SteamExhaustGameTests {
     private static final BlockPos ENGINE = new BlockPos(2, 1, 2), CAP = ENGINE.above(2), WALL = ENGINE.above().south();
     private static final BlockPos GENERATOR = ENGINE.east(), BUFFER = ENGINE.east(2), STOP = ENGINE.north();
-    private static final BlockPos HOPPER = ENGINE.below(), CHEST = HOPPER.south(), LOCK = HOPPER.west();
+    private static final BlockPos HOPPER = ENGINE.below(), CHEST = HOPPER.south(), LOCK = HOPPER.north();
     private static final long HEAT = 66_124_800L, SHAFT = 560_000L, FUEL_MASS = 2_176_000L;
 
     private static MaterialLedger water(long mass) {

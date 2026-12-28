@@ -79,12 +79,12 @@ public final class SteamClosedLoopGameTests {
         try (var group = new GameTestPlayers(h)) {
             var player = group.create();
             var pos = h.absolutePos(ENGINE);
-            player.setPos(pos.getX() - 2, pos.getY() + .1, pos.getZ() + .5);
+            player.setPos(pos.getX() + .5, pos.getY() + .1, pos.getZ() + 2);
             player.setShiftKeyDown(sneak);
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.LEVER));
-            var hit = new BlockHitResult(Vec3.atCenterOf(pos).add(-.5, 0, 0), Direction.WEST, pos, false);
+            var hit = new BlockHitResult(Vec3.atCenterOf(pos).add(0, 0, .5), Direction.SOUTH, pos, false);
             h.assertTrue(player.gameMode.useItemOn(player, h.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit).consumesAction()
-                    && ItemStack.matches(player.getMainHandItem(), new ItemStack(Items.LEVER)) && h.getLevel().isEmptyBlock(pos.west()),
+                    && ItemStack.matches(player.getMainHandItem(), new ItemStack(Items.LEVER)) && h.getLevel().isEmptyBlock(pos.south()) && h.getLevel().getBlockState(pos.west()).is(org.astratech.registry.MaterialBlocks.STEEL_STRUCTURE_BLOCK.get()),
                     "The server block-use path must select the valve without placing or consuming the lever");
         }
     }
@@ -187,8 +187,8 @@ public final class SteamClosedLoopGameTests {
                 try (var group = new GameTestPlayers(h)) {
                     var player = group.create();
                     var pos = current.getBlockPos();
-                    player.setPos(pos.getX() - 2, pos.getY() + .1, pos.getZ() + .5);
-                    var hit = new BlockHitResult(Vec3.atCenterOf(pos).add(-.5, 0, 0), Direction.WEST, pos, false);
+                    player.setPos(pos.getX() + .5, pos.getY() + .1, pos.getZ() + 2);
+                    var hit = new BlockHitResult(Vec3.atCenterOf(pos).add(0, 0, .5), Direction.SOUTH, pos, false);
                     h.assertTrue(player.getMainHandItem().isEmpty() && player.gameMode.useItemOn(player, h.getLevel(), player.getMainHandItem(),
                             InteractionHand.MAIN_HAND, hit).consumesAction(), "Collect the blocked batch by hand");
                     var items = player.getInventory().items;
