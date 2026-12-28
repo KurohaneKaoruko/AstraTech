@@ -111,7 +111,8 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
     }
     private boolean wet() { return !internalWater.amountsMicrograms().isEmpty(); }
     public CompoundSteamStructure.Condition compoundCondition() {
-        return installed() ? CompoundSteamStructure.inspect(level, worldPosition, facing())
+        return installed() ? !structure().formed() ? CompoundSteamStructure.Condition.BASE
+                : CompoundSteamStructure.inspect(level, worldPosition, facing())
                 : CompoundSteamStructure.Condition.UNLOADED;
     }
     @Override public boolean generatorOnly() { return compoundEnabled(); }
@@ -190,7 +191,10 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
                 || chargeBornTick > level.getGameTime() || lastValveTick > level.getGameTime());
     }
     private boolean available() { return installed() && !busy && quarantine == null && !futureClock(); }
-    @Override public boolean operational() { return available(); }
+    public org.astratech.content.processing.ProcessingStructure.Inspection structure() {
+        return SteamEngineStructure.inspect(level, worldPosition, facing());
+    }
+    @Override public boolean operational() { return available() && structure().formed(); }
     private boolean expired() {
         return chargeBornTick != Long.MIN_VALUE && level.getGameTime() - chargeBornTick >= SteamEngineProcess.MAX_HOT_TICKS;
     }
@@ -327,7 +331,7 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
                     loadedState = null;
                     dirty = true;
                 }
-            } else if (!level.hasNeighborSignal(worldPosition)) {
+            } else if (!level.hasNeighborSignal(worldPosition) && structure().formed()) {
                 SteamExhaustBatch.Chamber chamber = SteamExhaustBatch.inspect(level, worldPosition);
                 if (!chargeOutputsFit(chamber)) return;
                 SteamEngineProcess.Plan candidate;
@@ -595,6 +599,7 @@ public final class SteamEngineBlockEntity extends BlockEntity implements Mechani
 
     private String status() {
         if (quarantine != null || futureClock()) return "quarantined";
+        if (!structure().formed()) return "needs_structure";
         if (compoundEnabled()) {
             var condition = compoundCondition();
             if (condition != CompoundSteamStructure.Condition.READY) return compoundFault(condition);

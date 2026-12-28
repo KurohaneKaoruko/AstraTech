@@ -1,7 +1,6 @@
 package org.astratech.content.steampower;
 
 import java.util.List;
-import java.util.Map;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -64,10 +63,9 @@ public final class LowPressureSteamEngineContent {
 
     // Two forged steel frames, two iron plates, two copper plates, two kiln bricks and one native shaft.
     // Structural assembly only: it grants no alloy, purity or refining identity to the machine.
-    public static final MaterialComposition ENGINE_BOM = new MaterialComposition(Map.of(
-            "iron", 4_355_000_000_000L, "carbon", 14_000_000_000L,
-            "copper", 1_764_000_000_000L, "aluminium", 432_000_000_000L,
-            "silicon", 1_960_000_000_000L, "oxygen", 2_624_000_000_000L));
+    public static final MaterialComposition ENGINE_BOM = org.astratech.material.AssemblyProfiles.parts(
+            "forged_steel_frame", "iron_plate", "forged_steel_frame", "copper_plate", "iron_plate",
+            "copper_plate", "kiln_bricks", "native_shaft", "kiln_bricks");
     private static boolean registered;
 
     private LowPressureSteamEngineContent() { }
