@@ -5,19 +5,19 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Water power notes$(br2)Make these notes:$(br)2 paper + 1 clay ball.$(br2)Water wheel:$(br)PPP$(br)ISI$(br)PPP$(br)P: oak plank$(br)I: iron ingot$(br)S: copper shaft"
+      "text": "Your first wheel$(br2)Use 3 oak planks$(br)in each outer row.$(br)Put a drive shaft$(br)between iron ingots$(br)in the middle row.$(br2)For the shaft, flank$(br)a column of 3 copper$(br)rods with iron ingots$(br)in the middle row."
     },
     {
       "type": "patchouli:text",
-      "text": "Face the axle$(br2)Place facing you.$(br)The axle points out.$(br2)Attach shafts, then$(br)a generator, then$(br)a press or crusher.$(br2)All face the same way.$(br)At most 16 shafts."
+      "text": "Direct drive$(br2)Press a copper ingot$(br)10 times for 4 rods.$(br)Use 3 for the shaft.$(br2)The axle faces you.$(br)Place the press$(br)against it, facing$(br)the same way.$(br)Extend with up to$(br)16 shafts in line."
     },
     {
       "type": "patchouli:text",
-      "text": "High channel$(br2)Look along the axle.$(br)Upstream is its left.$(br)From the wheel hub:$(br)up 2, upstream 2:$(br)place a water source.$(br2)Let it flow one cell$(br)towards the hub, then$(br)fall down that side."
+      "text": "Feed the wheel$(br2)Look along the axle$(br)toward the press.$(br)From the hub, go$(br)2 left and 2 up.$(br)Place a water source.$(br2)Let it flow 1 block$(br)toward the hub, then$(br)fall 3 blocks."
     },
     {
       "type": "patchouli:text",
-      "text": "Side view$(br2)JH  y=+2$(br)#~ y=+1$(br)#~P y= 0$(br)O~  y=-1$(br)##  y=-2$(br2)J: source; H: inlet$(br)P: hub; ~: falling$(br)O: outflow; #: floor$(br)Water moves J to H."
+      "text": "Looking along axle$(br2)JH  y=+2$(br)#~  y=+1$(br)#~P y= 0$(br)O~  y=-1$(br)##  y=-2$(br2)J source, H inlet$(br)P hub, ~ falling$(br)O outlet, # solid$(br)Water flows J to H."
     },
     {
       "type": "patchouli:text",
@@ -33,7 +33,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Continuous work$(br2)1 work per 4 ticks.$(br)Generator: 12$(br)FE/work.$(br)Average: up to 3 FE/t.$(br2)Choose a press$(br)recipe$(br)and load its material.$(br)The wheel supplies$(br)slow, steady power.$(br)Empty hand: status."
+      "text": "Make power$(br2)Choose a recipe.$(br)Load a stack. The$(br)press works one$(br)part at a time.$(br2)Empty the press. Fit$(br)a generator facing$(br)the load for 12 FE$(br)per stroke, at most$(br)once every 4 ticks."
     },
     {
       "type": "patchouli:text",
@@ -41,12 +41,55 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Water boundary$(br2)The stream stays in$(br)the world. The wheel$(br)never fills tanks or$(br)creates water cans.$(br2)Break it: one wheel.$(br)No saved energy.$(br)Wind and steam need$(br)separate machines."
+      "text": "Purify, then fire$(br2)Load a spring can.$(br)Sneak and use an$(br)empty hand to take$(br)all products. Save$(br)the pure water.$(br)Fit the workstation.$(br)Use an empty hand$(br)to collect. Remove$(br)inputs, then sneak$(br)and use to cycle."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "astratech:water_wheel",
       "title": "Water wheel"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Two diaphragms",
+      "text": "Press a raw lining brick with water. It holds 18 kg. Reuse the leftover water for a second piece.$(br2)Fire each piece to get its 18 kg back."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Save one piece",
+      "text": "Test one fired diaphragm with at least 1 kg of water from firing. Get it all back.$(br2)Keep one untested. Put an iron rod on each side for an empty carrier."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Fit the filter",
+      "text": "Press 4 raw bricks with leftover water. Fire the vessel. Test it with the 72 kg returned.$(br2)Fit the tested disc between iron plates with the tested pot below. Vent above."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Reuse the water",
+      "text": "Start with 306 kg from mud. Keep 198 kg and the 18, 18 and 72 kg returns.$(br2)The wheel averages up to 3 FE/t. The station waits for 16 FE per step. Leave inputs in place."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Direct drive",
+      "recipe": "astratech:manual_forming_press",
+      "recipe2": "astratech:native_shaft"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Power and water",
+      "recipe": "astratech:mechanical_generator",
+      "recipe2": "astratech:water_purification_controller_assembly"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Ceramics",
+      "recipe": "astratech:component_workstation",
+      "recipe2": "astratech:filter_housing"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Empty carrier",
+      "recipe": "astratech:empty_carrier"
     }
   ],
   "sortnum": 16,

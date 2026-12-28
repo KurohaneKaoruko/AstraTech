@@ -125,6 +125,15 @@
     },
     "stage=41": {
       "model": "astratech:block/pottery_hearth_sn_rod"
+    },
+    "stage=42": {
+      "model": "astratech:block/pottery_hearth_pot"
+    },
+    "stage=43": {
+      "model": "astratech:block/pottery_hearth_pot"
+    },
+    "stage=44": {
+      "model": "astratech:block/pottery_hearth_pot"
     }
   }
 }

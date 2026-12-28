@@ -5,19 +5,19 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "水力小册$(br2)本册：2纸＋1黏土球。$(br2)水轮：$(br)PPP$(br)ISI$(br)PPP$(br)P：橡木板$(br)I：铁锭$(br)S：原生铜传动轴"
+      "text": "第一台水轮$(br2)上、下排各放 3 块$(br)橡木板，中排放$(br)铁锭、传动轴、铁锭。$(br2)传动轴用 3 根铜杆$(br)竖排，中间那根两侧$(br)各放 1 枚铁锭。"
     },
     {
       "type": "patchouli:text",
-      "text": "确定轴向$(br2)放置时轴头朝向你。$(br)轴头是机械输出端。$(br2)依次接传动轴、发电机、$(br)成形机或颚式破碎机。$(br)轴与发电机朝向相同。$(br)最多连接16根轴。"
+      "text": "直驱成形机$(br2)铜锭手压 10 次，$(br)得到 4 根铜杆。$(br)取 3 根做传动轴。$(br2)放水轮时轴头朝你。$(br)把成形机紧贴轴头，$(br)两台朝向一致。$(br)需要延长时可直连$(br)至多 16 根传动轴。"
     },
     {
       "type": "patchouli:text",
-      "text": "高位引水$(br2)顺着输出轴看，$(br)上游在轴向左手侧。$(br)以轮心为原点：$(br)向上2格、上游2格，$(br)放置水源并铺槽底。$(br2)让水向轮心流1格，$(br)再沿轮侧向下跌落。"
+      "text": "引水到轮侧$(br2)顺着输出方向看，$(br)左边是上游。$(br)从轮心向左 2 格，$(br)再向上 2 格放水源。$(br2)让水朝轮心流 1 格，$(br)沿轮侧落下 3 格。"
     },
     {
       "type": "patchouli:text",
-      "text": "从轴端看轮盘$(br2)JH  高度+2$(br)#~ 高度+1$(br)#~P 高度 0$(br)O~  高度-1$(br)##  高度-2$(br2)J水源，H横流入水$(br)P轮心，~下落水$(br)O退水，#槽底$(br)水由J流向H。"
+      "text": "顺输出方向看$(br2)JH  高度 +2$(br)#~  高度 +1$(br)#~P 高度  0$(br)O~  高度 -1$(br)##  高度 -2$(br2)J 水源，H 入水$(br)P 轮心，~ 落水$(br)O 退水，# 实心块$(br)水从 J 流向 H。"
     },
     {
       "type": "patchouli:text",
@@ -33,7 +33,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "持续作业$(br2)每4刻最多1份机械功。$(br)发电机每份转成12 FE，$(br)平均最多3 FE/刻。$(br2)先给机器选择配方$(br)并装入加工材料。$(br)水轮可持续缓慢供能。$(br)空手右击水轮看状态。"
+      "text": "换接发电机$(br2)成形机选好配方，$(br)放入多份同种材料，$(br)水轮会逐件加工。$(br2)取空后换上发电机，$(br)背面紧贴水轮轴头，$(br)正面接用电设备。$(br)每 4 刻最多 1 份功，$(br)每份转为 12 FE。"
     },
     {
       "type": "patchouli:text",
@@ -41,12 +41,55 @@
     },
     {
       "type": "patchouli:text",
-      "text": "水力边界$(br2)水流保留在世界中。$(br)水轮不装水、不产水，$(br)也不会生成水罐。$(br2)拆下只回收一台水轮。$(br)没有可携带的储能。$(br)风力和蒸汽动力$(br)需要各自的设备。"
+      "text": "先净水，再制陶$(br2)接水净化机，投入$(br)一罐矿泉水。潜行$(br)空手右击收齐产物。$(br)蒸馏水留给单晶炉。$(br2)换上工程零件加工台。$(br)空手右击收取产物，$(br)清空进料后潜行$(br)空手右击切换工序。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "astratech:water_wheel",
       "title": "水轮"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "分两次压隔膜",
+      "text": "每次放 1 份炉衬砖坯和一包水，压坯带走 18 kg。第二片接着用第一片的余水。$(br2)两片都压好后切换到隔膜烧成，逐片烧制，取回每片的 18 kg 水。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "留下第二片",
+      "text": "取一片烧成隔膜和烧成时收回的水做通水检查。检查至少需要 1 kg 水，用完全数返还。$(br2)另一片保持烧成状态，左右各放 1 根铁杆，做成空夹具。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "组装过滤器外壳",
+      "text": "用 4 份炉衬砖坯和压隔膜后的余水压制容器。烧成后取回 72 kg 水，接着用它做通水检查。$(br2)把通过检查的隔膜放在两块铁板中间，正下方放通过检查的容器。滤壳上方留空。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "把水留在工坊",
+      "text": "从泥巴分出的 306 kg 水足够压制两片隔膜和一个容器。检查完成后，保留 198 kg 余水、两包 18 kg 水和一包 72 kg 水。$(br2)水轮带动发电机，平均每刻最多供 3 FE。加工台每推进 1 刻要 16 FE，等电时保留原料。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "直驱",
+      "recipe": "astratech:manual_forming_press",
+      "recipe2": "astratech:native_shaft"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "供电与净水",
+      "recipe": "astratech:mechanical_generator",
+      "recipe2": "astratech:water_purification_controller_assembly"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "制陶与过滤",
+      "recipe": "astratech:component_workstation",
+      "recipe2": "astratech:filter_housing"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "空夹具",
+      "recipe": "astratech:empty_carrier"
     }
   ],
   "sortnum": 16,

@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.astratech.content.electrochemistry.engineering.RecoveredCopperCastingProcess;
+import org.astratech.content.tinbeneficiation.CassiteritePlacer;
 import org.astratech.content.tinbeneficiation.TinBeneficiationMaterials;
 import org.astratech.content.tinbeneficiation.TinBeneficiationProcess;
 import org.astratech.content.tinbronze.TinBronzeContent;
@@ -36,17 +37,18 @@ public final class PotteryHearthEntity extends BlockEntity {
         ORE, BROKEN, SORTED, CRUCIBLE, MOULD, SMELT, LIQUID, COOL, CAST,
         TIN_ORE, TIN_GRIT, TIN_SORTED, TIN_POT, TIN_MOULD, TIN_FIRE, TIN_LIQUID, TIN_COOL, TIN_CAST,
         ALLOY_CU, ALLOY_POT, ALLOY_MOULD, ALLOY_FIRE, ALLOY_HOT, ALLOY_MIX, ALLOY_LIQUID, ALLOY_COOL, ALLOY_CAST,
-        BLANK, ROD;
+        BLANK, ROD, PLACER_DRY, PLACER_WET, PLACER_DONE;
         boolean metal() { return ordinal() >= ORE.ordinal(); }
         boolean drying() { return this == WET_POT || this == WET_TUBE; }
         boolean heating() { return this == FIRE_POT || this == FIRE_TUBE || this == CHAR; }
-        boolean ready() { return this == POT || this == TUBE || this == COOLED || this == CAST || this == TIN_CAST || this == ALLOY_CAST || this == ROD; }
+        boolean ready() { return this == POT || this == TUBE || this == COOLED || this == CAST || this == TIN_CAST || this == ALLOY_CAST || this == ROD || this == PLACER_DONE; }
         boolean melting() { return this == SMELT || this == TIN_FIRE || this == ALLOY_FIRE || this == ALLOY_MIX; }
         boolean cooling() { return this == COOL || this == TIN_COOL || this == ALLOY_COOL; }
         int duration() {
             return switch (this) {
                 case ORE, TIN_ORE, BLANK -> 3;
                 case TIN_GRIT -> TinBeneficiationProcess.STROKES;
+                case PLACER_WET -> CassiteritePlacer.STROKES;
                 case ALLOY_MIX -> 60;
                 case TIN_FIRE -> 300;
                 case SMELT, ALLOY_FIRE -> SMELT_TICKS;
@@ -141,6 +143,10 @@ public final class PotteryHearthEntity extends BlockEntity {
                 player.causeFoodExhaustion(0.15F);
                 sound(SoundEvents.MUD_PLACE);
             }
+        } else if (stage == Stage.LOADED && placerPot() && free(CHARGE, DRIP) && CassiteritePlacer.feed(held)) {
+            slots.set(CHARGE, held.split(CassiteritePlacer.BLOCKS));
+            change(Stage.PLACER_DRY);
+            sound(SoundEvents.GRAVEL_PLACE);
         } else if (stage == Stage.LOADED && slots.get(GRIT).isEmpty() && HearthMaterials.sand(held)) {
             slots.set(GRIT, held.split(1));
             setChanged();
@@ -169,8 +175,36 @@ public final class PotteryHearthEntity extends BlockEntity {
         return true;
     }
 
+    private boolean placerPot() {
+        var pot = slots.get(BODY);
+        return pot.getCount() == 1 && pot.is(PrimitiveStartContent.CLAY_RETORT.get())
+                && MaterialProfiles.isUnmodifiedFeed(pot) && free(GRIT, GAS, CONDENSATE, FINES, INGOT, OXIDE);
+    }
+
     private void workMetal(Player player, ItemStack held) {
         switch (stage) {
+            case PLACER_DRY -> {
+                if (!placerPot() || !free(DRIP) || CassiteritePlacer.prepare(slots.get(CHARGE), held) == null) return;
+                slots.set(DRIP, held.split(1));
+                change(Stage.PLACER_WET);
+                sound(SoundEvents.BUCKET_EMPTY);
+            }
+            case PLACER_WET -> {
+                long now = level.getGameTime();
+                if (!held.isEmpty() || !placerPot()
+                        || lastSieve != Long.MIN_VALUE && now - lastSieve < CassiteritePlacer.INTERVAL) return;
+                var wash = CassiteritePlacer.prepare(slots.get(CHARGE), slots.get(DRIP));
+                if (wash == null) return;
+                lastSieve = now;
+                player.causeFoodExhaustion(.06F);
+                sound(SoundEvents.PLAYER_SPLASH);
+                if (++progress >= stage.duration()) {
+                    // Leave the pot and its settled water untouched, including their original stack tags.
+                    slots.set(CHARGE, wash.grit());
+                    slots.set(FINES, wash.quartz());
+                    change(Stage.PLACER_DONE);
+                } else setChanged();
+            }
             case TIN_ORE, BLANK -> {
                 var input = slots.get(CHARGE);
                 boolean ore = stage == Stage.TIN_ORE;
@@ -384,6 +418,9 @@ public final class PotteryHearthEntity extends BlockEntity {
             case BROKEN -> "sort";
             case TIN_ORE -> "tin_crush";
             case TIN_GRIT -> "sieve";
+            case PLACER_DRY -> "placer_water";
+            case PLACER_WET -> "placer_wash";
+            case PLACER_DONE -> "placer_take";
             case BLANK -> "work_rod";
             case ALLOY_HOT -> !vent() ? "vent" : !fire() ? "light" : "add_tin";
             case TIN_LIQUID, ALLOY_LIQUID -> "pour_metal";
@@ -397,7 +434,7 @@ public final class PotteryHearthEntity extends BlockEntity {
             case COOL, TIN_COOL, ALLOY_COOL -> "cool";
             case MUD -> "shape";
             case WET_POT, WET_TUBE -> vent() ? "drying" : "vent";
-            case LOADED, DRY_POT, DRY_TUBE -> stage == Stage.LOADED && slots.get(GRIT).isEmpty() ? "sand"
+            case LOADED, DRY_POT, DRY_TUBE -> stage == Stage.LOADED && slots.get(GRIT).isEmpty() ? "placer_load"
                     : !vent() ? "vent" : !fire() ? "light" : stage == Stage.LOADED ? "charge" : "fuel";
             case FIRE_POT, FIRE_TUBE, CHAR -> !vent() ? "vent" : !fire() ? "light" : draft > 0 ? "draft" : "heat";
             default -> "collect";
@@ -503,7 +540,7 @@ public final class PotteryHearthEntity extends BlockEntity {
         tag.putInt("Progress", progress);
         tag.putInt("Draft", draft);
         tag.putLong("LastTick", lastTick);
-        if (stage == Stage.TIN_GRIT) tag.putLong("LastSieve", lastSieve);
+        if (stage == Stage.TIN_GRIT || stage == Stage.PLACER_WET) tag.putLong("LastSieve", lastSieve);
         tag.putLong("LastUse", lastUse);
     }
 

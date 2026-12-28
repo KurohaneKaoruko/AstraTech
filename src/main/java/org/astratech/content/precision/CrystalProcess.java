@@ -33,6 +33,9 @@ public final class CrystalProcess {
             new PrecisionPlan.Step("directional_growth", 200, 32),
             new PrecisionPlan.Step("wire_saw", 100, 32),
             new PrecisionPlan.Step("lapping", 80, 32));
+    private static final int MAKEUP_GRAMS = 24;
+    private static final List<PrecisionPlan.Step> RECLAIM = java.util.stream.Stream.concat(
+            java.util.stream.Stream.of(new PrecisionPlan.Step("slurry_filter", 60, 16)), STEPS.stream()).toList();
 
     private CrystalProcess() { }
 
@@ -42,7 +45,7 @@ public final class CrystalProcess {
         try {
             return switch (slot) {
                 case 0 -> siliconUnit(stack).totalMicrograms() > 0;
-                case 1 -> coolant(stack).totalMicrograms() >= WATER;
+                case 1 -> rinse(stack).water().totalMicrograms() >= WATER;
                 case 2 -> plainCarrier(stack);
                 default -> false;
             };
@@ -57,11 +60,13 @@ public final class CrystalProcess {
                 || !inputs.subList(3, inputs.size()).stream().allMatch(ItemStack::isEmpty) || !plainCarrier(inputs.get(2))) return null;
         ItemStack feed = inputs.get(0), rinse = inputs.get(1);
         if (!validCount(feed) || !validCount(rinse)) return null;
-        int count = StandardMaterials.isGramItem(feed.getItem()) ? CHARGE_GRAMS : 1;
-        if (feed.getCount() < count) return null;
         try {
+            Rinse source = rinse(rinse);
+            if (!source.fines().equals(MaterialLedger.EMPTY)) return reclaim(feed, source);
+            int count = StandardMaterials.isGramItem(feed.getItem()) ? CHARGE_GRAMS : 1;
+            if (feed.getCount() < count) return null;
             Cuts cuts = cut(siliconUnit(feed).times(count));
-            MaterialLedger sourceWater = coolant(rinse);
+            MaterialLedger sourceWater = source.water();
             if (sourceWater.totalMicrograms() < WATER) return null;
             MaterialLedger.Partition split = sourceWater.partition(WATER);
             MaterialLedger slurry = cuts.kerf().plus(cuts.lap()).plus(split.portion());
@@ -136,6 +141,56 @@ public final class CrystalProcess {
             throw new IllegalArgumentException("Expected plain elemental silicon");
         }
         return lot;
+    }
+
+    private record Rinse(MaterialLedger water, MaterialLedger fines) { }
+
+    // A return charge is one complete saw-and-lap cut. Retain every water lot, including its H/O rounding.
+    private static Rinse rinse(ItemStack stack) {
+        ItemStack unit = stack.copyWithCount(1);
+        MaterialLedger raw = ImpurityMaterials.requireContents(unit);
+        if (raw.amountsMicrograms().keySet().stream().noneMatch(lot -> lot.identity().equals(SILICON))) {
+            return new Rinse(coolant(unit), MaterialLedger.EMPTY);
+        }
+        requireSame(unit, ImpurityMaterials.create(raw));
+        MaterialLedger water = MaterialLedger.EMPTY;
+        MaterialLedger fines = MaterialLedger.EMPTY;
+        for (var entry : raw.amountsMicrograms().entrySet()) {
+            MaterialLedger portion = MaterialLedger.of(entry.getKey(), entry.getValue());
+            if (entry.getKey().identity().equals(SILICON)) fines = fines.plus(portion);
+            else water = water.plus(portion);
+        }
+        requireSilicon(fines, (CHARGE_GRAMS - MAKEUP_GRAMS) * G);
+        if (water.totalMicrograms() != WATER || !water.equals(coolant(ImpurityMaterials.create(water)))) {
+            throw new IllegalArgumentException("Expected one cold rinse with silicon fines");
+        }
+        MaterialProcessAudit.requireConserved(raw, List.of(fines, water), MaterialProcessAudit.Rule.IDENTITY_PRESERVING);
+        return new Rinse(water, fines);
+    }
+
+    // Recovered silicon passes through the same full four cuts as fresh feed. No purity upgrade is inferred.
+    private static PrecisionPlan reclaim(ItemStack feed, Rinse rinse) {
+        boolean grams = StandardMaterials.isGramItem(feed.getItem());
+        int count = grams ? MAKEUP_GRAMS : 1;
+        if (feed.getCount() < count) return null;
+        MaterialLedger intake = siliconUnit(feed).times(count);
+        var makeup = intake.partition(MAKEUP_GRAMS * G);
+        Cuts cuts = cut(makeup.portion().plus(rinse.fines()));
+        MaterialLedger slurry = cuts.kerf().plus(cuts.lap()).plus(rinse.water());
+        // The fourth outlet reuses the existing rinse route. Keep packet-fed lines free for the next full packet.
+        ItemStack first = grams ? gramCut(cuts.tail()) : ImpurityMaterials.create(cuts.tail().plus(cuts.head()));
+        ItemStack second = grams ? gramCut(cuts.head()) : ImpurityMaterials.create(makeup.remainder());
+        ItemStack returned = ImpurityMaterials.create(slurry);
+        MaterialProcessAudit.requireConserved(intake.plus(rinse.fines()).plus(rinse.water()), List.of(cuts.substrate(),
+                MaterialStackPacking.readCanonicalStack(first), MaterialStackPacking.readCanonicalStack(second),
+                ImpurityMaterials.requireContents(returned)), MaterialProcessAudit.Rule.IDENTITY_PRESERVING);
+        return new PrecisionPlan("crystal", RECLAIM, List.of(count, 1, 1, 0, 0, 0),
+                List.of(mount(cuts), first, second, returned));
+    }
+
+    private static ItemStack gramCut(MaterialLedger cut) {
+        MaterialLot actual = requireSilicon(cut, 2 * G);
+        return StandardMaterials.gram(actual).copyWithCount(2);
     }
 
     private static MaterialLedger coolant(ItemStack stack) {

@@ -82,6 +82,10 @@ public final class StandardizationBlock extends BaseEntityBlock {
         super.appendHoverText(stack, context, tooltip, flag);
         tooltip.add(Component.translatable("tooltip.astratech.line.barrels"));
         tooltip.add(Component.translatable("tooltip.astratech.line.hopper"));
+        tooltip.add(Component.translatable("tooltip.astratech.parcel.mode"));
+        tooltip.add(Component.translatable("tooltip.astratech.parcel.drive"));
+        tooltip.add(Component.translatable("tooltip.astratech.parcel.collect"));
+        tooltip.add(Component.translatable("tooltip.astratech.parcel.unload"));
     }
 
     @Override
@@ -100,6 +104,10 @@ public final class StandardizationBlock extends BaseEntityBlock {
                                              Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof StandardizationBlockEntity machine) {
+            if (hand == InteractionHand.MAIN_HAND && stack.is(net.minecraft.world.item.Items.STRING)) {
+                machine.cycleMode(player);
+                return ItemInteractionResult.sidedSuccess(false);
+            }
             if (machine.insertFromPlayer(player, stack)) {
                 return ItemInteractionResult.sidedSuccess(false);
             }

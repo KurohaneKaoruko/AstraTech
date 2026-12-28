@@ -104,7 +104,7 @@ public final class WorkshopLine {
         ItemStack last = inventory.getStackInSlot(firstOutput - 1);
         boolean packing = machine instanceof StandardizationBlockEntity && last.getItem() instanceof MaterialCanisterItem
                 && !last.hasTag() && last.getCount() == 1;
-        if (!last.isEmpty() && !packing) return false;
+        if (!last.isEmpty() && !packing && !(machine instanceof StandardizationBlockEntity scale && scale.hasBindingBuffer())) return false;
         for (int slot = 0; slot < input.getContainerSize(); slot++) {
             ItemStack stack = input.getItem(slot);
             if (stack.isEmpty() || stack.getCount() > stack.getMaxStackSize()) continue;

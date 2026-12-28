@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#astratech:cassiterite_rivers",
+  "features": "astratech:cassiterite_river_placer",
+  "step": "underground_decoration"
+}

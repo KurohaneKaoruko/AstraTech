@@ -5820,6 +5820,32 @@
         "strontium": 87620000,
         "chlorine": 71000000
       }
+    },
+    {
+      "method": "sulfide_sulfate_roast",
+      "ticks": 480,
+      "feed": "calcium_sulfide",
+      "inputs": {
+        "calcium_sulfide": 72000000,
+        "calcium_sulfate": 408000000
+      },
+      "outputs": {
+        "calcium_oxide": 224000000,
+        "sulfur_dioxide": 256000000
+      }
+    },
+    {
+      "method": "steam_hydrolysis",
+      "ticks": 440,
+      "feed": "aluminium_chloride",
+      "inputs": {
+        "aluminium_chloride": 267000000,
+        "water": 54000000
+      },
+      "outputs": {
+        "aluminium_oxide": 102000000,
+        "hydrogen_chloride": 219000000
+      }
     }
   ]
 }

@@ -14,6 +14,14 @@
     {
       "type": "patchouli:text",
       "text": "Unreadable balance$(br2)Packing stops; feed$(br)stays untouched.$(br2)Saving keeps the$(br)data.$(br)Break: one machine$(br)keeps the data.$(br)Place: still locked.$(br2)Keep it for recovery."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Bundle packets$(br2)Empty all slots.$(br)Use string to pick$(br)bundle mode. Drive$(br)the rear shaft. Add$(br)matching packets.$(br)Each costs 1 work,$(br)up to 1 per 4 ticks.$(br)Seals at 64 or 2s$(br)after feed stops.$(br)One packet leaves$(br)unchanged."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Unpack bundles$(br2)Empty all slots.$(br)Use string to pick$(br)unpack mode. Load$(br)a bundle. Drive the$(br)rear shaft, 1 work$(br)per packet. Collect$(br)with a hopper.$(br)Full output pauses.$(br)Use an empty hand$(br)for counts. Sneak$(br)with both hands$(br)empty to take all."
     }
   ],
   "sortnum": 6,

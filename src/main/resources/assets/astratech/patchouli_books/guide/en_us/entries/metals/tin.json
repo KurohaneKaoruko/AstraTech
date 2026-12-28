@@ -9,6 +9,14 @@
     },
     {
       "type": "patchouli:text",
+      "text": "Making mud$(br2)Mine 8 cobble with$(br)a stone hammer.$(br)Craft a furnace.$(br)Smelt 3 sand with$(br)2 planks. Make a V$(br)with 3 glass.$(br)Fill a bottle, wet$(br)the top of dirt$(br)and dig the mud.$(br)Dry a pot. Save the$(br)306 kg of water.$(br)Fire it with 1 log."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Panning river tin$(br2)Mine 4 cassiterite$(br)gravel with a stone$(br)hammer in a river.$(br)Load the hearth$(br)with a pot, gravel$(br)and 306 kg water.$(br)Shake by hand 8$(br)times, 4 ticks apart.$(br)Take all. Keep the$(br)quartz for silicon.$(br)Reload crushed ore.$(br)Sieve it 16 times."
+    },
+    {
+      "type": "patchouli:text",
       "text": "Dry gravity bench$(br2)P P$(br)RIR$(br2)P = iron plate$(br)R = copper rod$(br)I = iron ingot$(br2)Place the single$(br)bench.$(br)Insert crushed ore.$(br)Raw ore is rejected."
     },
     {

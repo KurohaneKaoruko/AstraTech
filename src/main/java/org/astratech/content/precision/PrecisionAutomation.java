@@ -87,7 +87,8 @@ enum PrecisionAutomation {
     /** Return candidates still pass the full inlet validation, including the next charge's minimum mass. */
     boolean returnsTo(int outlet, int inlet) {
         return switch (this) {
-            case CRYSTAL -> outlet == 3 && inlet == 1;
+            // Only the filtered run emits two gram stacks here. Old sealed offcuts fail the silicon inlet check.
+            case CRYSTAL -> outlet == 3 && inlet == 1 || (outlet == 1 || outlet == 2) && inlet == 0;
             case MASK -> outlet > 0 && inlet == 4;
             case ARRAY -> switch (outlet) {
                 case 0, 1 -> false;

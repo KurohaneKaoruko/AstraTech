@@ -26,7 +26,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class PotteryHearthBlock extends BaseEntityBlock {
-    static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 41);
+    static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 44);
     private static final VoxelShape BASE = box(0, 0, 0, 16, 4, 16);
     private static final VoxelShape LOADED = box(0, 0, 0, 16, 13, 16);
 

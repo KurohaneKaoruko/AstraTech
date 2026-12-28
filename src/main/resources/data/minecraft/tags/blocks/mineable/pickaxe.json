@@ -170,6 +170,7 @@
     "astratech:photo_relay",
     "astratech:orbital_workbench",
     "astratech:launch_controller",
-    "astratech:rectenna"
+    "astratech:rectenna",
+    "astratech:cassiterite_gravel"
   ]
 }

@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Pollucite$(br)Granite and diorite$(br)Y -14 ~ 76$(br2)Crush and sort.$(br)Leach with HCl.$(br)Collect Cs, Rb, Na$(br)and Al chlorides,$(br)quartz and water.$(br2)Use Ca on CsCl$(br)or RbCl for metal."
+      "text": "Pollucite in granite$(br)Y -14 to 76$(br)Crush, sort and$(br)leach with HCl.$(br)Save quartz, water$(br)and Cs, Rb, Na, Al$(br)chlorides. Use Ca$(br)on CsCl or RbCl.$(br)Feed 267 g AlCl3,$(br)then 54 g water.$(br)Furnace steam gives$(br)alumina and HCl.$(br)Electrolyse with C.$(br)Reuse HCl for ore."
     }
   ],
   "sortnum": 30,

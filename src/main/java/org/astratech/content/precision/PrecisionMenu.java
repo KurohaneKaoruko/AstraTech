@@ -24,7 +24,7 @@ public final class PrecisionMenu extends AbstractContainerMenu {
     public static final int FIRST_PRODUCT = PrecisionMachineEntity.OUTPUT, END = PrecisionMachineEntity.SLOTS;
     private static final List<String> STEPS = Stream.of(Stream.of("idle", "float_zone", "directional_growth", "wire_saw", "lapping",
                     "glass_lap", "mask_rule", "mask_clean", "titania_film", "mask_align", "uv_expose", "copper_develop", "carrier_release"),
-            Stream.of(OrbitalFabrication.stageIds()), Stream.of(LaunchProcess.stageIds())).flatMap(s -> s).toList();
+            Stream.of(OrbitalFabrication.stageIds()), Stream.of(LaunchProcess.stageIds()), Stream.of("slurry_filter")).flatMap(s -> s).toList();
     private static final List<String> PROGRAMS = List.of("idle", "crystal", "contact_mask", "photo_array",
             "collector_dish", "collector_satellite", "ground_test", "launch");
     private static final String AUTO = "precision.astratech.automation.";

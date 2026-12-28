@@ -9,7 +9,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Float-zone growth$(br2)Put a fired diaphragm between two iron rods. Load 28 g silicon, 18 g pure water and the carrier. Take the wafer to the aligner. Separate the slurry for silicon and water."
+      "text": "Wafer cutting$(br2)Fit a fired diaphragm$(br)between iron rods.$(br)Use 28 g silicon,$(br)18 g cold pure water$(br)and the carrier.$(br)Take it to the aligner.$(br)Reuse the carrier,$(br)24 g in gram units$(br)and 22 g slurry.$(br)Auto returns slurry$(br)and offcuts. Then$(br)add 20 g per wafer."
     },
     {
       "type": "patchouli:text",
