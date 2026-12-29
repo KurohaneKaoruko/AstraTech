@@ -1,0 +1,19 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    " G "
+  ],
+  "key": {
+    "C": {
+      "item": "astratech:fired_lining"
+    },
+    "G": {
+      "item": "minecraft:gravel"
+    }
+  },
+  "result": {
+    "item": "astratech:ceramic_kiln"
+  }
+}

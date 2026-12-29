@@ -107,6 +107,7 @@ public final class ProcessScaleEntity extends BlockEntity implements MechanicalW
             return;
         }
         ScaleSetting next = sample.isEmpty() ? program.step(player.isShiftKeyDown()) : MineralDose.fromSample(sample);
+        if (!sample.isEmpty() && next == null) next = MeteringProgram.ceramicSample(sample);
         if (next == null) {
             player.displayClientMessage(Component.translatable("message.astratech.scale.no_sample"), true);
             return;

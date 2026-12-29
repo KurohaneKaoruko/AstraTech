@@ -111,7 +111,9 @@ public record SealedFurnaceChamber(Supplier<? extends Block> machine, Port port,
     }
 
     private Inspection checkLining(BlockState state, BlockPos pos) {
-        if (!state.is(lining.get())) return missing(pos, lining.get().getDescriptionId());
+        if (!state.is(lining.get()) && !(lining.get() == org.astratech.registry.ModContent.KILN_BRICKS.get()
+                && state.is(org.astratech.content.ceramics.CeramicsContent.MULLITE_BRICKS.get())))
+            return missing(pos, lining.get().getDescriptionId());
         if (rating.isPresent() && !rating.get().supports(state)) {
             return new Inspection(Failure.MISSING_COMPONENT, pos, rating.get().diagnostic(state));
         }

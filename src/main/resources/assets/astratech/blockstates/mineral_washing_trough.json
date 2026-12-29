@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astratech:block/mineral_washing_trough",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "astratech:block/mineral_washing_trough",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astratech:block/mineral_washing_trough",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astratech:block/mineral_washing_trough",
+      "y": 270
+    }
+  }
+}

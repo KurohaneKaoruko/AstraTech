@@ -171,6 +171,9 @@
     "astratech:orbital_workbench",
     "astratech:launch_controller",
     "astratech:rectenna",
-    "astratech:cassiterite_gravel"
+    "astratech:cassiterite_gravel",
+    "astratech:mullite_bricks",
+    "astratech:ceramic_kiln",
+    "astratech:mineral_washing_trough"
   ]
 }

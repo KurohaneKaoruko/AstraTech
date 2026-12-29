@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astratech:block/ceramic_kiln",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "astratech:block/ceramic_kiln",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astratech:block/ceramic_kiln",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astratech:block/ceramic_kiln",
+      "y": 270
+    }
+  }
+}

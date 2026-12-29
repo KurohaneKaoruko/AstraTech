@@ -1,4 +1,7 @@
 {
   "replace": false,
-  "values": ["astratech:kiln_bricks"]
+  "values": [
+    "astratech:kiln_bricks",
+    "astratech:mullite_bricks"
+  ]
 }

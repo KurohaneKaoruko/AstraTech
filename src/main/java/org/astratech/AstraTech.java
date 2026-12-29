@@ -72,10 +72,12 @@ public final class AstraTech {
         org.astratech.content.steampower.LowPressureSteamEngineContent.register(modBus);
         WaterPowerContent.register(modBus);
         WindPowerContent.register(modBus);
+        org.astratech.content.ceramics.CeramicProcess.register();
         org.astratech.material.MaterialForms.register(modBus);
         org.astratech.content.stockroom.StockroomContent.register(modBus);
         org.astratech.content.geology.NaturalFeedstockProcessing.register(modBus);
         org.astratech.content.primitive.PrimitiveStartContent.register(modBus);
+        org.astratech.content.ceramics.CeramicsContent.register(modBus);
         org.astratech.content.precision.PrecisionContent.register(modBus);
         org.astratech.content.orbital.OrbitalContent.register(modBus);
         modBus.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST,

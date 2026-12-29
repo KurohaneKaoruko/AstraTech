@@ -50,7 +50,12 @@ public enum MeteringProgram implements ScaleSetting {
     LINING_ALUMINA(MaterialCatalog.ALUMINIUM_OXIDE, MineralLiningProcess.ALUMINA_MICROGRAMS),
     CASTING_COPPER(RecoveredCopperCastingProcess.COPPER, RecoveredCopperCastingProcess.CHARGE_MICROGRAMS),
     CHARCOAL_32(MaterialCatalog.CHARCOAL_MIX, 32 * SteamEngineProcess.FUEL_PER_CHARGE),
-    CHARCOAL_40(MaterialCatalog.CHARCOAL_MIX, 40 * SteamEngineProcess.FUEL_PER_CHARGE);
+    CHARCOAL_40(MaterialCatalog.CHARCOAL_MIX, 40 * SteamEngineProcess.FUEL_PER_CHARGE),
+    WASH_WATER(MaterialCatalog.WATER, 1_000_000_000_000L),
+    CERAMIC_KAOLINITE(org.astratech.content.geology.ores.MineralDeposits.phase("kaolinite"), 774_000_000_000L),
+    CERAMIC_METAKAOLIN(org.astratech.content.geology.ores.MineralDeposits.phase("metakaolin"), 666_000_000_000L),
+    CERAMIC_MULLITE(org.astratech.content.geology.ores.MineralDeposits.phase("mullite"), 426_000_000_000L),
+    CERAMIC_SILICA(MaterialCatalog.SILICON_DIOXIDE, 201_000_000_000L);
 
     private final MaterialIdentity identity;
     private final long first, second;
@@ -68,6 +73,15 @@ public enum MeteringProgram implements ScaleSetting {
     }
 
     private boolean boilerFuel() { return identity.equals(MaterialCatalog.CHARCOAL_MIX); }
+    private boolean ceramicProgram() { return ordinal() >= WASH_WATER.ordinal(); }
+    static MeteringProgram ceramicSample(ItemStack sample) {
+        if (sample.isEmpty() || sample.getCount() != 1) return null;
+        for (var program : values()) if (program.ceramicProgram()) {
+            try { program.source(sample); return program; }
+            catch (IllegalArgumentException | ArithmeticException invalid) { /* Keep the sample unchanged. */ }
+        }
+        return null;
+    }
     @Override public Component label() {
         String masses = mass(first) + (second == 0 ? "" : " + " + mass(second));
         return Component.translatable("message.astratech.scale." + name().toLowerCase(Locale.ROOT), masses);
@@ -108,6 +122,8 @@ public enum MeteringProgram implements ScaleSetting {
             throw new IllegalArgumentException("Expected one plain material batch or a calibrated solid");
         }
         MaterialLedger ledger = MaterialStackPacking.readCanonicalStack(stack);
+        if (ceramicProgram() && !ItemStack.matches(stack, ImpurityMaterials.create(ledger)))
+            throw new IllegalArgumentException("Expected a canonical ceramic batch");
         if (ledger.amountsMicrograms().isEmpty() || ledger.amountsMicrograms().keySet().stream()
                 .anyMatch(lot -> !lot.identity().equals(identity)) || boilerFuel() && !SteamEngineProcess.acceptsFuel(stack)) {
             throw new IllegalArgumentException("Unexpected metering feed");
