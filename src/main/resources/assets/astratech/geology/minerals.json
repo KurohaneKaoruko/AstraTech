@@ -2109,6 +2109,21 @@
         "sulfur": 96000000,
         "oxygen": 192000000
       }
+    },
+    "orthoclase": {
+      "formula": "KAlSi3O8",
+      "atoms": {
+        "potassium": 1,
+        "aluminium": 1,
+        "silicon": 3,
+        "oxygen": 8
+      },
+      "masses": {
+        "potassium": 39000000,
+        "aluminium": 27000000,
+        "silicon": 84000000,
+        "oxygen": 128000000
+      }
     }
   },
   "deposits": [

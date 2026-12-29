@@ -1,0 +1,138 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "wood": "minecraft:block/oak_planks",
+    "mineral": "minecraft:block/polished_granite",
+    "particle": "minecraft:block/granite"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        8,
+        8,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#mineral"
+        },
+        "up": {
+          "texture": "#mineral"
+        },
+        "north": {
+          "texture": "#mineral"
+        },
+        "south": {
+          "texture": "#mineral"
+        },
+        "east": {
+          "texture": "#mineral"
+        },
+        "west": {
+          "texture": "#mineral"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        2,
+        7
+      ],
+      "to": [
+        13,
+        6,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#mineral"
+        },
+        "up": {
+          "texture": "#mineral"
+        },
+        "north": {
+          "texture": "#mineral"
+        },
+        "south": {
+          "texture": "#mineral"
+        },
+        "east": {
+          "texture": "#mineral"
+        },
+        "west": {
+          "texture": "#mineral"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        2,
+        2
+      ],
+      "to": [
+        12,
+        10,
+        6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#mineral"
+        },
+        "up": {
+          "texture": "#mineral"
+        },
+        "north": {
+          "texture": "#mineral"
+        },
+        "south": {
+          "texture": "#mineral"
+        },
+        "east": {
+          "texture": "#mineral"
+        },
+        "west": {
+          "texture": "#mineral"
+        }
+      }
+    }
+  ]
+}

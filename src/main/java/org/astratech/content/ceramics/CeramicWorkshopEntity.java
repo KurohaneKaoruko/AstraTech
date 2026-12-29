@@ -235,7 +235,7 @@ public final class CeramicWorkshopEntity extends BlockEntity implements Mechanic
     private static boolean output(ItemStack stack, int slot) {
         if (slot == FLUE) return CeramicProcess.packet(stack).equals(CeramicProcess.flue());
         if (slot == ASH) return CeramicProcess.packet(stack).equals(CeramicProcess.ash());
-        return stack.is(CeramicsContent.FIREBRICK.get()) && MaterialProfiles.isUnmodifiedFeed(stack)
+        return (stack.is(CeramicsContent.FIREBRICK.get()) || stack.is(CeramicsContent.PORCELAIN_INSULATOR.get())) && MaterialProfiles.isUnmodifiedFeed(stack)
                 || !CeramicProcess.packet(stack).equals(MaterialLedger.EMPTY);
     }
     protected void loadAdditional(CompoundTag tag, RegistryAccess registries) {

@@ -55,7 +55,11 @@ public enum MeteringProgram implements ScaleSetting {
     CERAMIC_KAOLINITE(org.astratech.content.geology.ores.MineralDeposits.phase("kaolinite"), 774_000_000_000L),
     CERAMIC_METAKAOLIN(org.astratech.content.geology.ores.MineralDeposits.phase("metakaolin"), 666_000_000_000L),
     CERAMIC_MULLITE(org.astratech.content.geology.ores.MineralDeposits.phase("mullite"), 426_000_000_000L),
-    CERAMIC_SILICA(MaterialCatalog.SILICON_DIOXIDE, 201_000_000_000L);
+    CERAMIC_SILICA(MaterialCatalog.SILICON_DIOXIDE, 201_000_000_000L),
+    PORCELAIN_KAOLIN(org.astratech.content.geology.ores.MineralDeposits.phase("kaolinite"), 774_000_000L),
+    PORCELAIN_QUARTZ(MaterialCatalog.SILICON_DIOXIDE, 360_000_000L),
+    PORCELAIN_FELDSPAR(org.astratech.content.geology.ores.MineralDeposits.phase("orthoclase"), 278_000_000L),
+    PORCELAIN_WATER(MaterialCatalog.WATER, 90_000_000L);
 
     private final MaterialIdentity identity;
     private final long first, second;
@@ -74,13 +78,16 @@ public enum MeteringProgram implements ScaleSetting {
 
     private boolean boilerFuel() { return identity.equals(MaterialCatalog.CHARCOAL_MIX); }
     private boolean ceramicProgram() { return ordinal() >= WASH_WATER.ordinal(); }
-    static MeteringProgram ceramicSample(ItemStack sample) {
+    static MeteringProgram ceramicSample(ItemStack sample, ScaleSetting current, boolean reverse) {
         if (sample.isEmpty() || sample.getCount() != 1) return null;
+        var matches = new ArrayList<MeteringProgram>();
         for (var program : values()) if (program.ceramicProgram()) {
-            try { program.source(sample); return program; }
+            try { program.source(sample); matches.add(program); }
             catch (IllegalArgumentException | ArithmeticException invalid) { /* Keep the sample unchanged. */ }
         }
-        return null;
+        if (matches.isEmpty()) return null;
+        int selected = matches.indexOf(current);
+        return matches.get(selected < 0 ? 0 : Math.floorMod(selected + (reverse ? -1 : 1), matches.size()));
     }
     @Override public Component label() {
         String masses = mass(first) + (second == 0 ? "" : " + " + mass(second));

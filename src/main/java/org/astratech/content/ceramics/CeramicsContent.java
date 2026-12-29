@@ -25,6 +25,7 @@ public final class CeramicsContent {
     public static final DeferredBlock<Block> MULLITE_BRICKS = BLOCKS.register("mullite_bricks",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(3.0F, 6).sound(SoundType.STONE)));
     public static final DeferredItem<Item> FIREBRICK = ITEMS.register("mullite_firebrick", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> PORCELAIN_INSULATOR = ITEMS.register("porcelain_insulator", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CeramicWorkshopEntity>> ENTITY = ENTITIES.register(
             "ceramic_workshop", () -> BlockEntityType.Builder.of(CeramicWorkshopEntity::new, WASHER.get(), KILN.get()).build(null));
     private CeramicsContent() { }
@@ -43,6 +44,6 @@ public final class CeramicsContent {
     private static void creative(BuildCreativeModeTabContentsEvent event) {
         if (!event.getTabKey().location().equals(id("main"))) return;
         for (var block : new Block[] {WASHER.get(), KILN.get(), MULLITE_BRICKS.get()}) event.accept(block);
-        event.accept(FIREBRICK.get());
+        event.accept(FIREBRICK.get()); event.accept(PORCELAIN_INSULATOR.get());
     }
 }

@@ -51,6 +51,8 @@ public final class NaturalFeedstockProcessing {
         add("gravel", gravel);
         add("coarse_dirt", half(dirt.plus(gravel)));
         add("mud", mud);
+        add("granite", kilograms("silicon_dioxide", 900).plus(kilograms("orthoclase", 1_390))
+                .plus(kilograms("kaolinite", 258)).plus(kilograms("iron_oxide", 84)));
         bus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(NaturalFeedstockProcessing::recipes));
     }
 

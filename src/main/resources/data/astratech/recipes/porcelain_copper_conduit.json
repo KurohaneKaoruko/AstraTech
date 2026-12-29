@@ -1,0 +1,18 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "IW"
+  ],
+  "key": {
+    "I": {
+      "item": "astratech:porcelain_insulator"
+    },
+    "W": {
+      "item": "astratech:copper_wire"
+    }
+  },
+  "result": {
+    "item": "astratech:porcelain_copper_conduit"
+  }
+}

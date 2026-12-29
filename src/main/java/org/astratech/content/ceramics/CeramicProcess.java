@@ -29,12 +29,15 @@ public final class CeramicProcess {
             "magnesite", "dolomite", "brucite", "rhodochrosite", "spherocobaltite", "chalcanthite");
     private static final Set<String> HIGH_HEAT = Set.of("metakaolin", "kyanite", "andalusite", "sillimanite");
     public enum Mode {
-        WASH(false), MIX(false), CALCINE(true), DRY_BODY(true), FIRE_BRICKS(true);
+        WASH(false), MIX(false), CALCINE(true), DRY_BODY(true), FIRE_BRICKS(true),
+        PORCELAIN_BLEND(false), PORCELAIN_FORM(false), PORCELAIN_DRY(true), PORCELAIN_FIRE(true);
         public final boolean heated;
         Mode(boolean heated) { this.heated = heated; }
         public Mode next() { return switch (this) {
-            case WASH -> MIX; case MIX -> WASH;
-            case CALCINE -> DRY_BODY; case DRY_BODY -> FIRE_BRICKS; case FIRE_BRICKS -> CALCINE;
+            case WASH -> MIX; case MIX -> PORCELAIN_BLEND;
+            case PORCELAIN_BLEND -> PORCELAIN_FORM; case PORCELAIN_FORM -> WASH;
+            case CALCINE -> DRY_BODY; case DRY_BODY -> FIRE_BRICKS; case FIRE_BRICKS -> PORCELAIN_DRY;
+            case PORCELAIN_DRY -> PORCELAIN_FIRE; case PORCELAIN_FIRE -> CALCINE;
         }; }
     }
     public record Plan(Mode mode, int ticks, int celsius, List<Integer> counts, List<ItemStack> products,
@@ -49,7 +52,7 @@ public final class CeramicProcess {
         public String stage(int progress) {
             if (mode == Mode.WASH) return progress < 80 ? "blunge" : progress < 180 ? "classify"
                     : progress < 280 ? "settle" : "dewater";
-            if (mode == Mode.MIX) return progress < 80 ? "dose" : "press";
+            if (!mode.heated) return progress < 80 ? "dose" : "press";
             return progress < 80 ? "warm" : progress < ticks - 120 ? "fire" : "cool";
         }
     }
@@ -99,6 +102,7 @@ public final class CeramicProcess {
             case CALCINE -> slot == 0 && thermalFeed(stack);
             case DRY_BODY -> slot == 0 && body(value, GREEN) != null;
             case FIRE_BRICKS -> slot == 0 && body(value, DRY) != null;
+            default -> PorcelainProcess.accepts(mode, slot, stack);
         };
     }
     private static boolean pure(MaterialLedger value, String phase, long minimum) {
@@ -115,7 +119,7 @@ public final class CeramicProcess {
         if (!root.identity().equals(TAILINGS) || value.totalMicrograms() != root.basisMicrograms()) return null;
         var actual = root.constituents();
         if (actual.amountsMicrograms().keySet().stream().anyMatch(lot -> !Set.of("kaolinite", "silicon_dioxide",
-                "calcium_carbonate", "iron_oxide", "water").contains(lot.identity().materialId().getPath()))) return null;
+                "calcium_carbonate", "iron_oxide", "orthoclase", "water").contains(lot.identity().materialId().getPath()))) return null;
         return actual;
     }
     private static boolean thermalFeed(ItemStack stack) {
@@ -132,6 +136,7 @@ public final class CeramicProcess {
             case CALCINE -> calcine(inputs);
             case DRY_BODY -> dry(inputs);
             case FIRE_BRICKS -> fire(inputs);
+            default -> PorcelainProcess.prepare(mode, inputs);
         }; } catch (IllegalArgumentException | ArithmeticException incompatible) { return null; }
     }
     private static Plan wash(List<ItemStack> inputs) {
@@ -145,7 +150,7 @@ public final class CeramicProcess {
             String phase = term.getKey().identity().materialId().getPath();
             // Recovery is a gameplay assay contract. Every unrecovered grain remains in the rejects.
             int percent = switch (phase) { case "kaolinite" -> 85; case "silicon_dioxide" -> 95;
-                case "calcium_carbonate" -> 90; case "water" -> 100; default -> 0; };
+                case "calcium_carbonate", "orthoclase" -> 90; case "water" -> 100; default -> 0; };
             var original = MaterialLedger.of(term.getKey(), term.getValue());
             long recovered = term.getValue() / 100 * percent;
             var split = original.partition(recovered);
@@ -237,7 +242,7 @@ public final class CeramicProcess {
         return plan(Mode.FIRE_BRICKS, 800, 1_400, inputs, List.of(1, 0, 0),
                 List.of(new ItemStack(CeramicsContent.FIREBRICK.get())));
     }
-    private static Plan plan(Mode mode, int ticks, int celsius, List<ItemStack> inputs, List<Integer> counts, List<ItemStack> products) {
+    static Plan plan(Mode mode, int ticks, int celsius, List<ItemStack> inputs, List<Integer> counts, List<ItemStack> products) {
         var input = MaterialLedger.EMPTY; var snapshot = new CompoundTag();
         for (int slot = 0; slot < 3; slot++) {
             if (counts.get(slot) > 0) {
@@ -246,7 +251,8 @@ public final class CeramicProcess {
             }
         }
         var ledgers = products.stream().map(stack -> stack.is(CeramicsContent.FIREBRICK.get())
-                ? brickReference() : packet(stack)).toList();
+                ? brickReference().times(stack.getCount()) : stack.is(CeramicsContent.PORCELAIN_INSULATOR.get())
+                ? PorcelainProcess.firedReference().times(stack.getCount()) : packet(stack)).toList();
         if (ledgers.stream().anyMatch(MaterialLedger.EMPTY::equals)) throw new IllegalArgumentException("Unknown ceramic product");
         var definition = new MaterialProcessDefinition(CeramicsContent.id("ceramics/" + mode.name().toLowerCase(java.util.Locale.ROOT)),
                 input, ledgers, MaterialProcessAudit.Rule.EXPLICIT_TRANSFORMATION, ticks - 1);
