@@ -1130,6 +1130,54 @@
       "chapter": "workshop"
     },
     {
+      "id": "hand_iron_nuggets",
+      "name": "铁粒热锻与小件坯料",
+      "name_en": "Hot-Forged Iron Nuggets",
+      "era": "metallurgy",
+      "branch": "metallurgy",
+      "stage": "bootstrap",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "primitiveOnly": true,
+      "requiresAll": [
+        "first_bloom_iron"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "铁锭、海绵铁或渗碳留下的纯铁，每炉木炭一块"
+      ],
+      "outputs": [
+        "每炉至多 64 枚原版铁粒、冷余铁、余碳、灰分与炉气"
+      ],
+      "equipment": [
+        "陶土竖炉、陶风嘴、铁锻锤、木棍"
+      ],
+      "structures": [
+        "clay_bloomery"
+      ],
+      "recipes": [
+        "astratech:forming/material_canister",
+        "astratech:round1_fine_chute_assembly"
+      ],
+      "compatibility": [
+        "exact_material_contract"
+      ],
+      "notes": "把铁锭放进空竖炉，用木棍选铁粒。海绵铁同样可用木棍切换；渗碳余铁直接装入。加一块木炭，保持下方营火点燃、顶口留空避雨。陶风嘴送风两次，每次 3 秒。趁热用铁锻锤敲六下，空手收料。冷了加炭复热，已敲的次数保留。每炉最多 64 粒，余铁不加热。每粒 98.425 g，一枚 17.7165 kg 铁锭分三炉得 64、64、52 粒。小于一粒的尾料留存合并。铁粒可在成形机压 10 次做物料罐，也用于溜槽和筛网。背包满时整批留在炉内。",
+      "en": {
+        "inputs": [
+          "Iron ingot, sponge iron or unalloyed carburizing heel, one charcoal per heat"
+        ],
+        "outputs": [
+          "Up to 64 vanilla iron nuggets, cold iron, carbon, ash and flue gas"
+        ],
+        "equipment": [
+          "Clay bloomery, tuyere, iron forging hammer and stick"
+        ],
+        "notes": "Load an ingot on an empty bloomery. Use a stick to select nuggets. A stick also switches sponge iron. Load unalloyed carburizing heels directly. Add one charcoal. Keep the campfire lit and the top clear and dry. Blow twice for 3s each, then strike six times with an iron forging hammer. Collect by hand. If it cools, pay another heat. Completed blows remain. Heat up to 64 nuggets at once. The heel stays cold. Each nugget is 98.425 g. A 17.7165 kg ingot gives 64, 64 and 52 over three heats. Merge sub-nugget heels later. Press a nugget for 10 strokes to make a canister, or use it in chutes and screens. A full inventory leaves the entire batch in place."
+      },
+      "chapter": "workshop"
+    },
+    {
       "id": "first_forged_steel",
       "name": "陶罐渗碳与热锻",
       "name_en": "Pack Carburizing and Hot Forging",
@@ -1328,7 +1376,7 @@
         "vanilla_boundary",
         "exact_material_contract"
       ],
-      "notes": "用熔炉冶炼粗铁，留 4 个铁锭做成形机。多余的铁锭每个可拆成 9 个铁粒。粗铜送入木炭还原炉。",
+      "notes": "关闭原始开局规则时，可用熔炉冶炼粗铁。铁锭与铁粒不能在合成栏互换。开局规则开启时，用陶土竖炉热锻铁粒；有电后可在电热冶金炉选择铁粒浇铸，全部余铁保留。",
       "en": {
         "inputs": [
           "Raw iron and fuel"
@@ -1339,7 +1387,7 @@
         "equipment": [
           "Furnace and crafting table"
         ],
-        "notes": "Smelt raw iron and save 4 ingots for the press. Each spare ingot makes 9 nuggets. Process raw copper in the charcoal reduction kiln."
+        "notes": "With the primitive opening disabled, smelt raw iron in a furnace. Ingots and nuggets have no crafting-grid conversion. With the opening enabled, hot-forge nuggets in the clay bloomery. With electricity, select nugget casting in the metallurgical retort. Keep all remaining iron."
       },
       "chapter": "workshop"
     },

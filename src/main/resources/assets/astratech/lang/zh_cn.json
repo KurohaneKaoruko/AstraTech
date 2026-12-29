@@ -8,7 +8,7 @@
   "message.astratech.bloomery.load": "放入赤铁矿、铁锭、钢锭、冷铁团或海绵铁",
   "message.astratech.bloomery.break": "用青铜尖镐或铁锻锤敲碎矿石",
   "message.astratech.bloomery.sort": "空手拣出富矿，分离脉石",
-  "message.astratech.bloomery.pot": "放入陶罐，准备装炭渗碳",
+  "message.astratech.bloomery.pot": "加陶罐渗碳，或用木棍选择铁粒热锻。",
   "message.astratech.bloomery.slag": "放回这块铁团锻出的炉渣",
   "message.astratech.bloomery.vent": "炉口上方留空，并遮雨",
   "message.astratech.bloomery.light": "点燃炉底的营火",
@@ -3403,5 +3403,8 @@
   "book.astratech.field_notes.tin.thermal_casting": "金属热浇铸\n\n清空冶金炉两格进料。\n在面板选择锭、粒或块，\n主料放金属料或旧金属件。\n每炉 400 步、6400 FE。\n\n一炉最多铸 64 件，\n全部余金属留成料包。\n铁和金可铸粒，\n铜没有粒形态。\n金属块体积为 1 m³。",
   "message.astratech.bloomery.consolidate": "锻锭 %s/6 · 用石矿锤或铁锻锤敲打，余 %s 秒",
   "message.astratech.hearth.remelt_heat": "余料重熔 %s%%",
-  "message.astratech.hearth.remelt_room": "背包空间不足，整理后再空手收取"
+  "message.astratech.hearth.remelt_room": "背包空间不足，整理后再空手收取",
+  "message.astratech.bloomery.small_iron": "加一块木炭，陶风嘴送风两轮后热锻铁粒。",
+  "message.astratech.bloomery.small_iron_hammer": "用铁锻锤锻打铁粒 %s/6，余热 %s 秒。",
+  "message.astratech.bloomery.room": "背包空间不足，先腾出位置再收取。"
 }

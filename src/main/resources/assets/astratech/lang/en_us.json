@@ -8,7 +8,7 @@
   "message.astratech.bloomery.load": "Load hematite, iron, steel, a cold bloom or sponge iron",
   "message.astratech.bloomery.break": "Break ore with a bronze pick or iron hammer",
   "message.astratech.bloomery.sort": "Sort by hand to remove gangue",
-  "message.astratech.bloomery.pot": "Add a clay pot to pack the iron in carbon",
+  "message.astratech.bloomery.pot": "Add a pot to carburize, or use a stick to select small iron billets.",
   "message.astratech.bloomery.slag": "Return the slag from this bloom",
   "message.astratech.bloomery.vent": "Keep the top clear and dry",
   "message.astratech.bloomery.light": "Light the campfire below",
@@ -3403,5 +3403,8 @@
   "book.astratech.field_notes.tin.thermal_casting": "Thermal casting\n\nClear both inputs.\nChoose ingots,\nnuggets or blocks\non the retort panel.\nLoad metal as feed.\n400 ticks, 6400 FE.\n\nCast up to 64 items.\nKeep the full heel.\nIron and gold have\nnuggets. Copper does\nnot. Blocks are 1 m3.",
   "message.astratech.bloomery.consolidate": "Consolidating %s/6 · Strike with a stone or iron hammer, %s s left",
   "message.astratech.hearth.remelt_heat": "Remelting %s%%",
-  "message.astratech.hearth.remelt_room": "Make room in your inventory, then collect with an empty hand"
+  "message.astratech.hearth.remelt_room": "Make room in your inventory, then collect with an empty hand",
+  "message.astratech.bloomery.small_iron": "Add one charcoal, then blow twice to forge iron nuggets.",
+  "message.astratech.bloomery.small_iron_hammer": "Forge small iron billets with the iron hammer %s/6. Hot for %ss.",
+  "message.astratech.bloomery.room": "Make room in your inventory before collecting."
 }
