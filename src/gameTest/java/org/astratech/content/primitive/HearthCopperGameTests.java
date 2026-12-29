@@ -59,7 +59,8 @@ public final class HearthCopperGameTests {
             h.assertTrue(HearthCopper.settled(liquid, rest, smoke, ash) && !HearthCopper.settled(liquid, rest, ItemStack.EMPTY, ash)
                     && !HearthCopper.settled(liquid, rest, smoke, carbon), "Cannot cast after losing paid combustion products");
             var cast = RecoveredCopperCastingProcess.prepare(ImpurityMaterials.create(melt.metal()));
-            h.assertTrue(cast != null && cast.remainder().totalMicrograms() == (oxide ? 28_800_000_000L : 5_760_000_000L), "Exact surplus copper");
+            h.assertTrue(cast != null && cast.remainder().totalMicrograms() == melt.metal().totalMicrograms()
+                    - MaterialProfiles.COPPER_INGOT_MICROGRAMS, "Exact surplus copper from the unchanged ore lot");
             h.assertTrue(MaterialProfiles.refiningLedger(ore).orElseThrow().plus(HearthCopper.AIR).elementalComposition()
                     .plus(MaterialProfiles.require(charcoal)).equals(sorted.rejects().plus(melt.gas()).plus(melt.carbon())
                     .plus(HearthCopper.ASH).plus(cast.remainder()).elementalComposition().plus(MaterialProfiles.require(new ItemStack(Items.COPPER_INGOT)))),

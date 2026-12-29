@@ -56,14 +56,17 @@ public final class HearthBronzeGameTests {
         var oxide = ImpurityMaterials.create(heat.oxide());
         var cut = HearthBronze.cast(false, liquid, excess, flue, ash, oxide);
         h.assertTrue(cut != null && cut.product().is(TinBronzeContent.TIN_INGOT.get())
-                && HearthCopper.read(cut.heel()).totalMicrograms() == 66_065_000_000L, "Preserve actual tin heel");
+                && HearthCopper.read(cut.heel()).totalMicrograms() == heat.liquid().totalMicrograms()
+                - TinBronzeMaterials.TIN_INGOT_MICROGRAMS, "Preserve actual tin heel");
         h.assertTrue(HearthBronze.cast(false, liquid, excess, flue, ash, ItemStack.EMPTY) == null
                 && HearthBronze.reduce(input, carbon, gas, ItemStack.EMPTY) == null, "No unpaid casting");
         var cu = new ItemStack(Items.COPPER_INGOT);
         var bronze = HearthBronze.alloy(cu, cut.product());
         var bars = HearthBronze.cast(true, ImpurityMaterials.create(bronze), carbon, gas, ash, ItemStack.EMPTY);
         h.assertTrue(bars != null && bars.product().is(TinBronzeContent.BRONZE_ROD_BLANK.get()) && bars.product().getCount() == 4
-                && HearthCopper.read(bars.heel()).equals(TinBronzeMaterials.bronze(112_000_000_000L)), "Four blanks plus an alloy heel");
+                && HearthCopper.read(bars.heel()).equals(TinBronzeMaterials.bronze(
+                        MaterialProfiles.COPPER_INGOT_MICROGRAMS + TinBronzeMaterials.TIN_INGOT_MICROGRAMS
+                        - 4 * TinBronzeMaterials.BRONZE_ROD_MICROGRAMS)), "Four blanks plus an alloy heel");
         var source = TinBeneficiationMaterials.source().materialLedger(1).plus(HearthCopper.AIR.times(2)).elementalComposition()
                 .plus(MaterialProfiles.require(cu)).plus(MaterialProfiles.require(new ItemStack(Items.CHARCOAL)).times(2));
         var out = TinBeneficiationMaterials.tailingsLedger().plus(heat.oxide()).plus(heat.carbon()).plus(heat.gas())
