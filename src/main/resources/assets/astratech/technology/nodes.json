@@ -691,6 +691,32 @@
         "c": "astratech:coarse_chute",
         "S": "astratech:sizing_screen"
       }
+    },
+    {
+      "id": "mechanized_clay_workshop",
+      "name": "轴驱鼓风与锻锤工坊",
+      "name_en": "Shaft-Driven Bloomery Workshop",
+      "layers": [
+        [
+          " AFA "
+        ],
+        [
+          "lH0Br"
+        ],
+        [
+          " ... "
+        ]
+      ],
+      "mapping": {
+        "0": "astratech:clay_bloomery",
+        "A": "minecraft:cobblestone",
+        "F": "minecraft:campfire[lit=true]",
+        "H": "astratech:helve_hammer[facing=east]",
+        "B": "astratech:shaft_bellows[facing=west]",
+        "l": "astratech:bronze_native_shaft[facing=east]",
+        "r": "astratech:bronze_native_shaft[facing=west]",
+        ".": "minecraft:air"
+      }
     }
   ],
   "runtimeExport": "科技树和教程共用本文件。配方 ID 应与实际配方一致，结构图应与机器检查一致。",
@@ -7064,6 +7090,151 @@
         "notes": "Record observations of short-lived elements."
       },
       "chapter": "computing"
+    },
+    {
+      "id": "shaft_bellows",
+      "name": "机械鼓风与陶炉联动",
+      "name_en": "Shaft-Driven Bellows",
+      "era": "metallurgy",
+      "branch": "mechanics",
+      "stage": "workshop",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "primitiveOnly": true,
+      "requiresAll": [
+        "first_bloom_iron",
+        "first_bronze_pick"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "青铜杆、铁锭、木板、植物绳、轴功",
+        "陶炉中已支付的燃料与实际营火"
+      ],
+      "outputs": [
+        "每次 3 秒持续送风"
+      ],
+      "equipment": [
+        "轴驱风箱、传动轴、烧陶台或陶土竖炉"
+      ],
+      "notes": "风箱的出风口对准相邻陶炉，背面接入朝向风箱的传动轴。底部垫实、顶部留空。每轮送风消耗 1 轴功，已有风量未用完时不收新轴功。可为烧陶、木炭干馏、铜锡还原、余料重熔、渗碳、海绵铁复热、铁粒和钢材热锻送风。炉子仍需燃料、点燃的营火、通风和避雨。",
+      "compatibility": [
+        "exact_material_contract"
+      ],
+      "en": {
+        "inputs": [
+          "Bronze rod, iron, planks, plant cord and shaft work",
+          "A paid furnace charge and a lit campfire"
+        ],
+        "outputs": [
+          "A 3-second blast for each accepted pulse"
+        ],
+        "equipment": [
+          "Shaft-driven bellows, shafts and hearth or bloomery"
+        ],
+        "notes": "Aim the nozzle at an adjacent furnace and connect the rear shaft toward the bellows. Support the base and clear the top. Each blast uses 1 shaft work. An active blast accepts no extra work. It serves pottery, charcoal retorts, copper and tin reduction, remelting, carburizing, sponge-iron reheating, nuggets and steel forging. The furnace still needs fuel, a lit campfire, ventilation and shelter."
+      },
+      "chapter": "workshop",
+      "recipes": [
+        "astratech:primitive_start/shaft_bellows"
+      ],
+      "structures": [
+        "mechanized_clay_workshop"
+      ]
+    },
+    {
+      "id": "helve_hammer",
+      "name": "机械锻锤与工具夹持",
+      "name_en": "Helve Hammer and Replaceable Tools",
+      "era": "metallurgy",
+      "branch": "mechanics",
+      "stage": "workshop",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "primitiveOnly": true,
+      "requiresAll": [
+        "shaft_bellows"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "原木、铁锭、青铜杆、植物绳",
+        "合适的矿锤或铁锻锤、轴功、待加工炉料"
+      ],
+      "outputs": [
+        "破碎铜锡矿石、锤整青铜杆、块炼铁排渣、海绵铁锻合、热锻铁粒和钢构件"
+      ],
+      "equipment": [
+        "机械锻锤、传动轴、烧陶台或陶土竖炉"
+      ],
+      "notes": "把机械锻锤的锤头对准相邻炉子，背接传动轴，下方垫实、顶部留空。右击装入矿锤或铁锻锤，潜行空手取回。每次敲击消耗 1 轴功和一次实际工具磨损，至少间隔 5 刻。工具必须适合该工序，铁粒与钢材需要铁锻锤。冷料、缺料或已完成的炉子不接受轴功，工具耗尽后暂停。装卸、浇铸和收料仍由玩家操作。",
+      "compatibility": [
+        "exact_material_contract"
+      ],
+      "en": {
+        "inputs": [
+          "Logs, iron, bronze rods and plant cord",
+          "A suitable mining or forging hammer, shaft work and a workable charge"
+        ],
+        "outputs": [
+          "Crushed copper or tin ore, bronze rods, worked blooms, consolidated iron, nuggets and forged steel frames"
+        ],
+        "equipment": [
+          "Helve hammer, shafts and hearth or bloomery"
+        ],
+        "notes": "Aim the head at the adjacent furnace. Connect the rear shaft, support the base and clear the top. Right-click to install a mining or forging hammer. Sneak empty-handed to remove it. Each blow uses 1 shaft work and one tool wear event, at least 5 ticks apart. Use the correct tool for the operation. Nuggets and steel require an iron forging hammer. Cold, missing or completed charges accept no work. A broken tool stops the hammer. Loading, pouring and collection remain manual."
+      },
+      "chapter": "workshop",
+      "recipes": [
+        "astratech:primitive_start/helve_hammer"
+      ],
+      "structures": [
+        "mechanized_clay_workshop"
+      ]
+    },
+    {
+      "id": "concentrate_hearth_copper",
+      "name": "精矿分炉还原与余铜回用",
+      "name_en": "Concentrate Reduction and Copper Recovery",
+      "era": "metallurgy",
+      "branch": "mechanics",
+      "stage": "workshop",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "primitiveOnly": true,
+      "requiresAll": [
+        "shaft_gravity_separation",
+        "first_copper_cast"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "赤铜矿初选或尾砂扫选精矿、陶罐、混合砂料、木炭"
+      ],
+      "outputs": [
+        "原版铜锭、余铜、未处理精矿、余碳、灰分和炉气"
+      ],
+      "equipment": [
+        "烧陶台、陶风嘴或轴驱风箱"
+      ],
+      "notes": "将精矿包放上空烧陶台，再放陶罐、砂料和一块木炭。每炉只处理至多 144 kg 赤铜矿精矿，余下精矿冷存。送风四轮，用木棍浇铸，冷却 5 秒收取。第一枚铜锭外的余铜留存，可按余料重熔路线继续浇铸。初选、扫选和合并后的精矿均可使用，低于一锭所需量时先合并同种精矿。原生铜精矿可直接沿余铜重熔路线浇铸。",
+      "compatibility": [
+        "exact_material_contract"
+      ],
+      "en": {
+        "inputs": [
+          "Primary or scavenged cuprite concentrate, pot, grit and charcoal"
+        ],
+        "outputs": [
+          "Vanilla copper ingot, copper heel, cold concentrate, carbon, ash and gas"
+        ],
+        "equipment": [
+          "Pottery hearth, tuyere or shaft-driven bellows"
+        ],
+        "notes": "Load the concentrate packet on an empty hearth, followed by a pot, grit and one charcoal. Heat up to 144 kg of cuprite per charge and keep the remaining concentrate cold. Supply four blasts, pour with a stick, cool for 5s and collect. Remelt the retained copper to cast further ingots. Primary, scavenged and merged concentrates are accepted. Merge portions that are too small for an ingot. Native-copper concentrate uses the existing copper remelting route."
+      },
+      "chapter": "workshop",
+      "recipes": [],
+      "structures": [
+        "pottery_hearth"
+      ]
     }
   ],
   "chapters": [

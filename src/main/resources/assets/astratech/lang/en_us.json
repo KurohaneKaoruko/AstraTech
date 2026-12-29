@@ -3411,5 +3411,18 @@
   "mineral.astratech.shaft_work": "Gravity %s/%s work · %s FE stored · shaft input at front",
   "tooltip.astratech.mineral_separator.layout": "Screen above, fine chute left, coarse right, counterweight behind.",
   "tooltip.astratech.mineral_separator.drive": "Gravity and scavenging can use a crusher frame and front shaft. 1 work/step.",
-  "tooltip.astratech.mineral_separator.electric": "Magnetic and other methods need iron behind and 16 FE/step."
+  "tooltip.astratech.mineral_separator.electric": "Magnetic and other methods need iron behind and 16 FE/step.",
+  "block.astratech.shaft_bellows": "Shaft-Driven Bellows",
+  "block.astratech.helve_hammer": "Helve Hammer",
+  "tooltip.astratech.shaft_bellows": "Drive the adjacent hearth or bloomery bellows with a shaft.",
+  "tooltip.astratech.helve_hammer": "Install a mining or forging hammer to work the adjacent furnace charge.",
+  "tooltip.astratech.workshop_actuator.structure": "Face the working end toward the furnace. Connect a shaft at the rear, support the base and clear the top.",
+  "tooltip.astratech.shaft_bellows.details": "Each 3-second blast uses 1 shaft work. Fuel and a lit campfire are still required.",
+  "tooltip.astratech.helve_hammer.details": "Each blow uses 1 shaft work and wears the tool. Sneak empty-handed to remove it.",
+  "message.astratech.workshop_actuator.room": "Make room in your inventory for the tool.",
+  "message.astratech.workshop_actuator.recover": "Saved data needs recovery. Dismantle the device to retain it.",
+  "message.astratech.workshop_actuator.disabled": "The primitive opening is disabled in this world.",
+  "message.astratech.workshop_actuator.structure": "Aim at a hearth or bloomery, support the base, clear the top and connect a rear shaft.",
+  "message.astratech.workshop_actuator.tool": "Right-click to install a suitable mining hammer or iron forging hammer.",
+  "message.astratech.workshop_actuator.ready": "Waiting for shaft power and a workable charge."
 }

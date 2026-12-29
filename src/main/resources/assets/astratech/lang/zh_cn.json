@@ -3411,5 +3411,18 @@
   "mineral.astratech.shaft_work": "重选 %s/%s 轴功 · 存 %s FE · 正面可接轴",
   "tooltip.astratech.mineral_separator.layout": "顶放筛网，左细右粗，背放配重。",
   "tooltip.astratech.mineral_separator.drive": "重选和扫选可用石质机架配重，轴接正面，每步 1 轴功。",
-  "tooltip.astratech.mineral_separator.electric": "磁选等工艺用铁块配重，每步 16 FE。"
+  "tooltip.astratech.mineral_separator.electric": "磁选等工艺用铁块配重，每步 16 FE。",
+  "block.astratech.shaft_bellows": "轴驱风箱",
+  "block.astratech.helve_hammer": "机械锻锤",
+  "tooltip.astratech.shaft_bellows": "用传动轴为相邻陶炉送风。",
+  "tooltip.astratech.helve_hammer": "装入矿锤或锻锤，用传动轴加工相邻炉料。",
+  "tooltip.astratech.workshop_actuator.structure": "出力端朝向陶炉，背接轴，下方垫实，顶部留空。",
+  "tooltip.astratech.shaft_bellows.details": "每轮 3 秒送风用 1 轴功，仍需实际燃料和营火。",
+  "tooltip.astratech.helve_hammer.details": "每次敲击用 1 轴功并磨损工具。潜行空手取回工具。",
+  "message.astratech.workshop_actuator.room": "留出一格背包再取回工具。",
+  "message.astratech.workshop_actuator.recover": "保存数据异常，拆下设备可保留原数据。",
+  "message.astratech.workshop_actuator.disabled": "当前世界已关闭原始开局。",
+  "message.astratech.workshop_actuator.structure": "出力端对准陶炉，背接轴，底部垫实、顶部留空。",
+  "message.astratech.workshop_actuator.tool": "右击装入合适的矿锤或铁锻锤。",
+  "message.astratech.workshop_actuator.ready": "等待传动轴和可加工炉料。"
 }
