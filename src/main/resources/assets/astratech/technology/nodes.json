@@ -669,6 +669,28 @@
         "H": "astratech:lime_kiln_gas_hood",
         ".": "minecraft:air"
       }
+    },
+    {
+      "id": "shaft_gravity_separator",
+      "name": "石质配重与轴驱重选台",
+      "name_en": "Shaft-Driven Gravity Separator",
+      "layers": [
+        [
+          " D ",
+          "f0c"
+        ],
+        [
+          "   ",
+          " S "
+        ]
+      ],
+      "mapping": {
+        "0": "astratech:residue_sorting_bench[facing=north]",
+        "D": "astratech:crusher_frame",
+        "f": "astratech:fine_chute",
+        "c": "astratech:coarse_chute",
+        "S": "astratech:sizing_screen"
+      }
     }
   ],
   "runtimeExport": "科技树和教程共用本文件。配方 ID 应与实际配方一致，结构图应与机器检查一致。",
@@ -871,7 +893,7 @@
       "compatibility": [
         "exact_material_contract"
       ],
-      "notes": "用整块石核绑石矿锤。副手留空，持矿锤或青铜尖镐潜行右击岩面。检查周围 5×5 格的露头，查看随身同种矿石和每批用量。没有露头时，石矿锤指引找铜，铜矿锤找锡，青铜尖镐找铁。在主世界 Y 32 至 94 的石头、花岗岩、陶瓦、砂岩或红砂岩中找赤铜矿，或在 Y -28 至 55 的石头、深板岩或安山岩中找自然铜矿。做铜矿锤和首把青铜尖镐要备两炉。每炉往空台放 6 块赤铜矿或 11 块自然铜矿，不混装。用石矿锤敲三下，空手簸选。留重矿粒熔炼，或潜行空手取回。留好赤铜矿尾砂。有电后送矿物分选台扫选一次，回收精矿和方解石。",
+      "notes": "用整块石核绑石矿锤。副手留空，持矿锤或青铜尖镐潜行右击岩面。检查周围 5×5 格的露头，查看随身同种矿石和每批用量。没有露头时，石矿锤指引找铜，铜矿锤找锡，青铜尖镐找铁。在主世界 Y 32 至 94 的石头、花岗岩、陶瓦、砂岩或红砂岩中找赤铜矿，或在 Y -28 至 55 的石头、深板岩或安山岩中找自然铜矿。做铜矿锤和首把青铜尖镐要备两炉。每炉往空台放 6 块赤铜矿或 11 块自然铜矿，不混装。用石矿锤敲三下，空手簸选。留重矿粒熔炼，或潜行空手取回。留好赤铜矿尾砂。做出铁粒、成形机和轴后，用破碎机架配重搭重选台，正面接手摇或水轮动力，每炉尾砂用 480 轴功扫选一次，回收精矿和方解石。",
       "en": {
         "inputs": [
           "Core, cord, stick",
@@ -883,7 +905,7 @@
         "equipment": [
           "Mining hammer and pottery hearth"
         ],
-        "notes": "Bind a whole core to make a stone hammer. With your off hand empty, sneak and right-click rock with a hammer or bronze pick. Check a 5×5 face for exposed ore, stock and batch size. On bare rock, use a stone hammer for copper leads, a copper hammer for tin or a bronze pick for iron. In the Overworld, look for cuprite in stone, granite, terracotta, sandstone or red sandstone at Y 32 to 94, or native copper in stone, deepslate or andesite at Y -28 to 55. Gather two batches for the copper hammer and first bronze pick. Load 6 cuprite or 11 native copper ore per batch on an empty hearth. Keep ore types separate. Strike three times with the stone hammer and sort by hand. Leave the grains to melt or sneak empty-handed to retrieve them. Save the cuprite tailings. Run them once through a powered mineral separator for concentrate and calcite."
+        "notes": "Bind a whole core to make a stone hammer. With your off hand empty, sneak and right-click rock with a hammer or bronze pick. Check a 5×5 face for exposed ore, stock and batch size. On bare rock, use a stone hammer for copper leads, a copper hammer for tin or a bronze pick for iron. In the Overworld, look for cuprite in stone, granite, terracotta, sandstone or red sandstone at Y 32 to 94, or native copper in stone, deepslate or andesite at Y -28 to 55. Gather two batches for the copper hammer and first bronze pick. Load 6 cuprite or 11 native copper ore per batch on an empty hearth. Keep ore types separate. Strike three times with the stone hammer and sort by hand. Leave the grains to melt or sneak empty-handed to retrieve them. Save the cuprite tailings. After making iron nuggets, a press and shafts, build the separator with a crusher-frame counterweight. Drive its front with a hand drive or water wheel. Spend 480 shaft work per six-ore tailings packet to recover concentrate and calcite once."
       },
       "chapter": "workshop"
     },
@@ -1788,6 +1810,60 @@
       "chapter": "workshop"
     },
     {
+      "id": "shaft_gravity_separation",
+      "name": "轴驱重选与尾砂扫选",
+      "name_en": "Shaft-Driven Gravity and Scavenging",
+      "era": "mechanical_power",
+      "branch": "mechanics",
+      "stage": "workshop",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": [
+        "crushing_screening",
+        "rotary_transmission"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "已破碎的重选矿料、赤铜矿初选尾砂、机械功"
+      ],
+      "outputs": [
+        "重矿精矿、保留的尾矿；赤铜矿扫选另回收方解石"
+      ],
+      "equipment": [
+        "矿物分选台、破碎机架配重、筛网、细料与粗料溜槽、手摇动力或水轮"
+      ],
+      "recipes": [
+        "astratech:residue_sorting_bench",
+        "astratech:round1_crusher_frame_from_cobblestone",
+        "astratech:round1_fine_chute_assembly",
+        "astratech:round1_coarse_chute_assembly",
+        "astratech:round1_sizing_screen_assembly"
+      ],
+      "structures": [
+        "shaft_gravity_separator",
+        "residue_sorting_bench"
+      ],
+      "compatibility": [
+        "standalone",
+        "exact_material_contract",
+        "energy_contract"
+      ],
+      "notes": "面对分选台，左放细料溜槽，右放粗料溜槽，顶放筛网，背放破碎机架作配重。正面接同向传动轴，轴头朝向台面，再接手摇动力或水轮。每步耗 1 轴功，也可耗 16 FE。普通重选需 80 步，六块赤铜矿留下的一包尾砂需 480 步，最后一步整批出料。扫选得精矿、方解石和最终尾矿；方解石可送石灰窑。磁选等工艺须用原铁块配重和电力。空手收成品，潜行空手取回全部。",
+      "en": {
+        "inputs": [
+          "Crushed gravity feed, primary cuprite tailings and shaft work"
+        ],
+        "outputs": [
+          "Heavy concentrate and retained tailings; scavenging also recovers calcite"
+        ],
+        "equipment": [
+          "Mineral separator, crusher-frame counterweight, screen, fine and coarse chutes, hand drive or water wheel"
+        ],
+        "notes": "Facing the separator, fit the fine chute left, coarse chute right, screen above and a crusher frame behind. Connect a front shaft pointing into the machine, then a hand drive or water wheel. Each step costs 1 shaft work or 16 FE. A gravity pass takes 80 steps. A six-ore hearth tailings packet takes 480, including the final atomic discharge. Scavenging yields concentrate, calcite and terminal tailings. Fire the calcite in a lime kiln. Magnetic and other methods require the original iron counterweight and electricity. Collect outputs by hand, or sneak-empty to recover all."
+      },
+      "chapter": "workshop"
+    },
+    {
       "id": "gravity_magnetic_separation",
       "name": "干式重选与磁选",
       "name_en": "Gravity and Magnetic Separation",
@@ -1816,7 +1892,7 @@
         "standalone",
         "exact_material_contract"
       ],
-      "notes": "目前可干选锡石。空手右键 16 次，间隔至少 4 刻，回收 90% 的锡石。无需洗矿水。",
+      "notes": "目前可干选锡石。空手右键 16 次，间隔至少 4 刻，回收 90% 的锡石。无需洗矿水。 重选可接正面传动轴，配重可用破碎机架；磁选等工艺仍需铁块配重和电力。",
       "en": {
         "inputs": [
           "Crushed cassiterite ore"
@@ -1827,7 +1903,7 @@
         "equipment": [
           "Dry gravity bench"
         ],
-        "notes": "Dry separation is available for cassiterite. Right-click empty-handed 16 times at least 4 ticks apart to recover 90% of the cassiterite without wash water."
+        "notes": "Dry separation is available for cassiterite. Right-click empty-handed 16 times at least 4 ticks apart to recover 90% of the cassiterite without wash water. Gravity routes accept front-shaft work and a crusher-frame counterweight. Magnetic and other methods still require an iron counterweight and FE."
       },
       "chapter": "workshop"
     },
