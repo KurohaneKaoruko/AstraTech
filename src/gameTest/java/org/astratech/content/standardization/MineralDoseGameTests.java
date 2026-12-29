@@ -166,8 +166,10 @@ public final class MineralDoseGameTests {
                 "SOLVENT", "QUARTZ", "CARBON", "MOTHER", "GLASS_QUARTZ", "LINING_QUARTZ", "LINING_ALUMINA", "CASTING_COPPER", "CHARCOAL_32", "CHARCOAL_40",
                 "WASH_WATER", "CERAMIC_KAOLINITE", "CERAMIC_METAKAOLIN", "CERAMIC_MULLITE", "CERAMIC_SILICA",
                 "PORCELAIN_KAOLIN", "PORCELAIN_QUARTZ", "PORCELAIN_FELDSPAR", "PORCELAIN_WATER",
-                "ALUMINIUM_CRYOLITE", "ALUMINIUM_FLUORIDE", "ALUMINIUM_ALUMINA", "ALUMINIUM_CASTING");
-        h.assertTrue(original.getInt("Version")==1 && MeteringProgram.values().length == stops.size(), "Preserve the saved version and all old positions, then append the four aluminium stops");
+                "ALUMINIUM_CRYOLITE", "ALUMINIUM_FLUORIDE", "ALUMINIUM_ALUMINA", "ALUMINIUM_CASTING",
+                "BATTERY_GRID", "BATTERY_QUARTZ", "BATTERY_OXIDE", "BATTERY_PASTE_ACID", "BATTERY_PASTE_WATER",
+                "BATTERY_FILL_ACID", "BATTERY_FILL_WATER");
+        h.assertTrue(original.getInt("Version")==1 && MeteringProgram.values().length == stops.size(), "Preserve the saved version and all old positions, then append the seven battery stops after aluminium");
         try (var players = new GameTestPlayers(h)) {
             var player = players.create();
             for (int step : new int[]{1, -1}) {

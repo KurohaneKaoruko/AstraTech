@@ -52,7 +52,9 @@ public final class AluminiumBathGameTests {
                 "LINING_ALUMINA", "CASTING_COPPER", "CHARCOAL_32", "CHARCOAL_40", "WASH_WATER", "CERAMIC_KAOLINITE",
                 "CERAMIC_METAKAOLIN", "CERAMIC_MULLITE", "CERAMIC_SILICA", "PORCELAIN_KAOLIN", "PORCELAIN_QUARTZ",
                 "PORCELAIN_FELDSPAR", "PORCELAIN_WATER", "ALUMINIUM_CRYOLITE", "ALUMINIUM_FLUORIDE",
-                "ALUMINIUM_ALUMINA", "ALUMINIUM_CASTING");
+                "ALUMINIUM_ALUMINA", "ALUMINIUM_CASTING", "BATTERY_GRID", "BATTERY_QUARTZ", "BATTERY_OXIDE",
+                "BATTERY_PASTE_ACID", "BATTERY_PASTE_WATER", "BATTERY_FILL_ACID", "BATTERY_FILL_WATER");
+        h.assertTrue(MeteringProgram.values().length == sequence.size(), "The complete dial retains every established stop and appends all seven battery stops");
         try (var players = new GameTestPlayers(h)) {
             var player = players.create();
             player.setPos(scale.getBlockPos().getCenter());
@@ -60,12 +62,13 @@ public final class AluminiumBathGameTests {
                 h.assertTrue(program(scale).equals(expected), "Original mechanical detent remains at its established position before appended stops: " + expected);
                 scale.select(player);
             }
-            h.assertTrue(program(scale).equals("ABSORBER"), "Forward cycle wraps once after all four appended aluminium stops");
+            h.assertTrue(program(scale).equals("ABSORBER"), "Forward cycle wraps once after the final appended battery stop");
             player.setShiftKeyDown(true);
             for (int index = sequence.size() - 1; index >= 0; index--) {
                 scale.select(player);
                 h.assertTrue(program(scale).equals(sequence.get(index)), "Sneaking traverses exactly the same established sequence in reverse");
             }
+            h.assertTrue(program(scale).equals("ABSORBER"), "The complete reverse cycle returns to the original stop after wrapping through all battery stops");
         }
         h.succeed();
     }
