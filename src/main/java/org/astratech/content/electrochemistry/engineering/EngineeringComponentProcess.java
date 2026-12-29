@@ -32,7 +32,7 @@ public final class EngineeringComponentProcess {
         GAS_PATH_PRESS(80, 20), GAS_PATH_FIRE(240, 1300), GAS_PATH_WATER(60, 20),
         VESSEL_PRESS(120, 20), VESSEL_FIRE(300, 1300), VESSEL_WATER(60, 20),
         COOLER_FORM(200, 1200), COOLER_WATER(60, 20), QUARTZ_GLASS(320, 2000), LINING_BLEND(100, 20), COPPER_CAST(160, 1150),
-        LINING_FIRE(240, 1200);
+        LINING_FIRE(240, 1200), ALUMINIUM_CAST(200, 750), ALUMINIUM_DRAW(160, 20);
         public final int ticks;
         /** Prescribed ideal program setpoint, not measured by a fictitious thermocouple. */
         public final int programCelsius;
@@ -45,11 +45,14 @@ public final class EngineeringComponentProcess {
         if (stack == null || stack.isEmpty() || stack.getCount() < 1 || stack.getCount() > stack.getMaxStackSize()) return false;
         try {
             if (wetCeramic(stack)) return retainedWater(stack.copyWithCount(1)) != null;
+            if (stack.is(org.astratech.content.aluminium.AluminiumContent.WIRE_ROD.get())
+                    || stack.is(org.astratech.content.aluminium.AluminiumContent.WIRE.get())) return !stack.hasTag();
             MaterialLedger ledger = read(stack.copyWithCount(1));
             if (ImpurityMaterials.contents(stack).isPresent()) {
                 return !ledger.amountsMicrograms().isEmpty() && (pureWater(ledger) || QuartzGlassProcess.quartz(ledger)
                         || MineralLiningProcess.alumina(ledger)
                         || RecoveredCopperCastingProcess.copper(ledger)
+                        || ledger.amountsMicrograms().keySet().stream().allMatch(lot -> lot.identity().equals(MaterialDefinitions.pureElement("aluminium")))
                         || ledger.equals(EngineeringComponentMaterials.charcoal(ledger.totalMicrograms())));
             }
             for (var item : List.of(EngineeringComponentContent.GREEN_CARBON, EngineeringComponentContent.BAKED_CARBON_ANODE,
@@ -70,6 +73,8 @@ public final class EngineeringComponentProcess {
     }
 
     public static boolean accepts(Mode mode, int slot, ItemStack stack) {
+        if (mode == Mode.ALUMINIUM_CAST) return slot == 0 && org.astratech.content.aluminium.AluminiumWireProcess.cast(stack) != null;
+        if (mode == Mode.ALUMINIUM_DRAW) return slot == 0 && org.astratech.content.aluminium.AluminiumWireProcess.draw(stack) != null;
         if (mode != Mode.LINING_FIRE) return accepts(slot, stack);
         return slot == 0 && stack != null && stack.is(ModContent.LINING_MIX.get()) && accepts(slot, stack);
     }
@@ -102,12 +107,20 @@ public final class EngineeringComponentProcess {
     }
 
     public static Plan prepare(Mode mode, ItemStack feed, ItemStack binder, ItemStack water, RegistryAccess registries) {
-        if (mode == null || !accepts(0, feed) || !binder.isEmpty() && !accepts(1, binder)
-                || !water.isEmpty() && !accepts(2, water)) return null;
+        if (mode == null || !accepts(mode, 0, feed) || !binder.isEmpty() && !accepts(mode, 1, binder)
+                || !water.isEmpty() && !accepts(mode, 2, water)) return null;
         List<Use> uses = new ArrayList<>();
         List<ItemStack> products = new ArrayList<>();
         MaterialProcessAudit.Rule rule = MaterialProcessAudit.Rule.IDENTITY_PRESERVING;
         switch (mode) {
+            case ALUMINIUM_CAST, ALUMINIUM_DRAW -> {
+                if (!binder.isEmpty() || !water.isEmpty()) return null;
+                var charge = mode == Mode.ALUMINIUM_CAST ? org.astratech.content.aluminium.AluminiumWireProcess.cast(feed)
+                        : org.astratech.content.aluminium.AluminiumWireProcess.draw(feed);
+                if (charge == null) return null;
+                uses.add(new Use(0, 1, charge.source()));
+                products.addAll(charge.products());
+            }
             case CARBON_PRESS -> {
                 MaterialLedger source = read(feed.copyWithCount(1));
                 long taken = 2_040_000_000L;

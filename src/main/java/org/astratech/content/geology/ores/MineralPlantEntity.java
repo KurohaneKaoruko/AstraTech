@@ -172,7 +172,8 @@ public final class MineralPlantEntity extends BlockEntity implements MechanicalW
         if (sorter) return true;
         ItemStack other = inventory.menuInventory().getStackInSlot(1 - slot);
         if (other.isEmpty()) return true;
-        return (slot == 0 ? MineralProcesses.react(stack, other, selected) : MineralProcesses.react(other, stack, selected)) != null;
+        var next = slot == 0 ? MineralProcesses.react(stack, other, selected) : MineralProcesses.react(other, stack, selected);
+        return next != null && (!dedicatedAluminium(next) || batch.activeRecipe() != null);
     }
 
     private MineralProcesses.Plan plan() {
@@ -183,8 +184,16 @@ public final class MineralPlantEntity extends BlockEntity implements MechanicalW
 
     private MineralProcesses.Plan currentPlan() {
         var slots = inventory.menuInventory();
-        return sorter ? MineralProcesses.sort(slots.getStackInSlot(0))
+        var next = sorter ? MineralProcesses.sort(slots.getStackInSlot(0))
                 : MineralProcesses.react(slots.getStackInSlot(0), slots.getStackInSlot(1), selected);
+        // An already reserved legacy heat may finish with its exact original fingerprint and paid progress.
+        // Once it commits, no new aluminium heat can start here.
+        if (dedicatedAluminium(next) && !next.definition().id().equals(batch.activeRecipe())) return null;
+        return next;
+    }
+    private static boolean dedicatedAluminium(MineralProcesses.Plan plan) {
+        return plan != null && plan.method().equals("electrolysis")
+                && plan.definition().id().equals(MineralDeposits.id("mineral/aluminium_oxide"));
     }
 
     private static boolean shaftRecipe(MineralProcesses.Plan plan) {
@@ -288,6 +297,8 @@ public final class MineralPlantEntity extends BlockEntity implements MechanicalW
         if (!inspection.formed()) return inspection.message();
         var plan = plan();
         if (plan == null) {
+            var selectedPlan = MineralProcesses.react(inventory.menuInventory().getStackInSlot(0), inventory.menuInventory().getStackInSlot(1), selected);
+            if (dedicatedAluminium(selectedPlan)) return Component.translatable("message.astratech.aluminium.use_cell");
             var reaction = MineralProcesses.reaction(MineralProcesses.read(inventory.menuInventory().getStackInSlot(0)), selected);
             if (reaction != null && !reaction.reagent().isEmpty()) return Component.translatable("mineral.astratech.needs",
                     MaterialNames.material(MineralDeposits.phase(reaction.reagent())));

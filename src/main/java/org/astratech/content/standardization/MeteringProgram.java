@@ -59,7 +59,11 @@ public enum MeteringProgram implements ScaleSetting {
     PORCELAIN_KAOLIN(org.astratech.content.geology.ores.MineralDeposits.phase("kaolinite"), 774_000_000L),
     PORCELAIN_QUARTZ(MaterialCatalog.SILICON_DIOXIDE, 360_000_000L),
     PORCELAIN_FELDSPAR(org.astratech.content.geology.ores.MineralDeposits.phase("orthoclase"), 278_000_000L),
-    PORCELAIN_WATER(MaterialCatalog.WATER, 90_000_000L);
+    PORCELAIN_WATER(MaterialCatalog.WATER, 90_000_000L),
+    ALUMINIUM_CRYOLITE(org.astratech.content.aluminium.AluminiumProcess.CRYOLITE, org.astratech.content.aluminium.AluminiumProcess.CRYOLITE_MASS),
+    ALUMINIUM_FLUORIDE(org.astratech.content.aluminium.AluminiumProcess.ALUMINIUM_FLUORIDE, org.astratech.content.aluminium.AluminiumProcess.FLUORIDE_MASS),
+    ALUMINIUM_ALUMINA(MaterialCatalog.ALUMINIUM_OXIDE, org.astratech.content.aluminium.AluminiumProcess.ALUMINA_MASS),
+    ALUMINIUM_CASTING(org.astratech.content.aluminium.AluminiumProcess.ALUMINIUM, org.astratech.content.aluminium.AluminiumProcess.WIRE_ROD_MASS);
 
     private final MaterialIdentity identity;
     private final long first, second;
@@ -191,6 +195,11 @@ public enum MeteringProgram implements ScaleSetting {
 
     private boolean fits(MaterialLedger portion) {
         return switch (this) {
+            // These are weighed bath salts. Their actual sampled elemental rounding stays in the lot.
+            // Stoichiometric reaction stops still require their calibrated elemental vector below.
+            case ALUMINIUM_CRYOLITE, ALUMINIUM_FLUORIDE -> portion.totalMicrograms() == first
+                    && !portion.amountsMicrograms().isEmpty()
+                    && portion.amountsMicrograms().keySet().stream().allMatch(lot -> lot.identity().equals(identity));
             case ABSORBER, SOLVENT, FLOW_TEST -> true;
             case CHARCOAL, CHARCOAL_32, CHARCOAL_40 -> SteamEngineProcess.acceptsFuel(ImpurityMaterials.create(portion));
             case STEAM -> SteamEngineProcess.validateCharge(portion, SteamEngineProcess.WORK_PER_CHARGE);
@@ -201,6 +210,7 @@ public enum MeteringProgram implements ScaleSetting {
     // Split in whole formula increments so rounding from several small lots cannot accumulate in the dose.
     // A proportional split is still useful when separate sub-quantum tails complement one another.
     private MaterialLedger.Partition measure(MaterialLedger feed) {
+        if (this == ALUMINIUM_CRYOLITE || this == ALUMINIUM_FLUORIDE) return feed.partition(first);
         if (feed.amountsMicrograms().size() > 1 && this != ABSORBER && this != SOLVENT && this != FLOW_TEST) {
             long quantum = MaterialDefinitions.formulaQuantumMicrograms(identity).orElseThrow();
             long needed = first;

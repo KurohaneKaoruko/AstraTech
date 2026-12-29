@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "astratech:cryolite_ore",
+    "astratech:aluminium_electrolysis_controller",
+    "astratech:carbon_cathode_lining",
+    "astratech:aluminium_cell_hood",
+    "astratech:porcelain_aluminium_conduit"
+  ]
+}

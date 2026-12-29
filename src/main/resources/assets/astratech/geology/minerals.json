@@ -2124,6 +2124,30 @@
         "silicon": 84000000,
         "oxygen": 128000000
       }
+    },
+    "cryolite": {
+      "formula": "Na3AlF6",
+      "atoms": {
+        "sodium": 3,
+        "aluminium": 1,
+        "fluorine": 6
+      },
+      "masses": {
+        "sodium": 69000000,
+        "aluminium": 27000000,
+        "fluorine": 113990418
+      }
+    },
+    "aluminium_fluoride": {
+      "formula": "AlF3",
+      "atoms": {
+        "aluminium": 1,
+        "fluorine": 3
+      },
+      "masses": {
+        "aluminium": 27000000,
+        "fluorine": 56995209
+      }
     }
   },
   "deposits": [
@@ -3659,6 +3683,19 @@
       "formula": "KNO3",
       "colors": "b8a88b:f3e7d1",
       "habit": "plates"
+    },
+    {
+      "key": "cryolite",
+      "material": "cryolite",
+      "environment": "granite",
+      "method": "gravity",
+      "targetMass": 419980836000,
+      "gangue": "silicon_dioxide",
+      "gangueMass": 2250000000000,
+      "recovery": 85,
+      "minY": -16,
+      "maxY": 64,
+      "formula": "Na3AlF6"
     }
   ],
   "reactions": [
@@ -5860,6 +5897,19 @@
       "outputs": {
         "aluminium_oxide": 102000000,
         "hydrogen_chloride": 219000000
+      }
+    },
+    {
+      "method": "fluorinate",
+      "ticks": 400,
+      "feed": "aluminium_oxide",
+      "inputs": {
+        "aluminium_oxide": 102000000,
+        "hydrogen_fluoride": 119990418
+      },
+      "outputs": {
+        "aluminium_fluoride": 167990418,
+        "water": 54000000
       }
     }
   ]

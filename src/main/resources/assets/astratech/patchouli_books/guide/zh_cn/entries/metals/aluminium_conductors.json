@@ -1,0 +1,15 @@
+{
+  "name": "铝杆、拉线与瓷座铝导线",
+  "icon": "astratech:porcelain_aluminium_conduit",
+  "category": "astratech:metals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "清空工程零件加工台进料，潜行空手切换到铝杆铸造。每108 g铝在750 °C程序中加工200刻，得到一根铝杆并收回余铝。清空进料后切到铝线拉制，每杆160刻制成四根27 g铝线。一件瓷质绝缘子和一根铝线装配一段瓷座铝导线。用木棍点击输出面，接入发电机与用电设备。每段容量512 FE，收送各128 FE/t，每送出32 FE散热1 FE。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:porcelain_aluminium_conduit"
+    }
+  ]
+}

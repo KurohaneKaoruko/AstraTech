@@ -1,0 +1,19 @@
+{
+  "name": "Cryolite and Fluoride Bath Preparation",
+  "icon": "astratech:batch_cryolite_electrolyte",
+  "category": "astratech:metals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Find cryolite ore in granite terrain. Crush and gravity-sort it, keeping both concentrate and tails. Process fluorite concentrate with sulfuric acid for hydrogen fluoride and retain the calcium sulfate."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Load alumina into the closed mineral furnace. Click with a stick to select Fluorination, then add hydrogen fluoride. Each 102 g alumina and 119.990418 g hydrogen fluoride produces 167.990418 g aluminium fluoride and 54 g water. Collect all excess feed."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Meter 84 kg cryolite and 16.8 kg aluminium fluoride. Clear the washing trough and select Bath blending with a stick. Load both salts, leaving the third feed slot empty. Supply 240 shaft steps at the front, then collect 100.8 kg bath and every surplus packet."
+    }
+  ]
+}

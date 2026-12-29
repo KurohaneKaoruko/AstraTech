@@ -64,6 +64,10 @@ public final class MineralProcesses {
     }
 
     static void hint(MaterialIdentity identity, List<Component> lines) {
+        if (identity.equals(MaterialCatalog.ALUMINIUM_OXIDE)) {
+            lines.add(Component.translatable("message.astratech.aluminium.alumina_hint").withStyle(ChatFormatting.GOLD));
+            return;
+        }
         var deposit = broken(identity);
         if (deposit != null) {
             lines.add(Component.translatable("mineral.astratech.sort", method(deposit.method()), deposit.recovery())

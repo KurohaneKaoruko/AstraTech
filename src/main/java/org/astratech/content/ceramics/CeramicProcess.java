@@ -30,12 +30,12 @@ public final class CeramicProcess {
     private static final Set<String> HIGH_HEAT = Set.of("metakaolin", "kyanite", "andalusite", "sillimanite");
     public enum Mode {
         WASH(false), MIX(false), CALCINE(true), DRY_BODY(true), FIRE_BRICKS(true),
-        PORCELAIN_BLEND(false), PORCELAIN_FORM(false), PORCELAIN_DRY(true), PORCELAIN_FIRE(true);
+        PORCELAIN_BLEND(false), PORCELAIN_FORM(false), PORCELAIN_DRY(true), PORCELAIN_FIRE(true), ALUMINIUM_BATH_BLEND(false);
         public final boolean heated;
         Mode(boolean heated) { this.heated = heated; }
         public Mode next() { return switch (this) {
             case WASH -> MIX; case MIX -> PORCELAIN_BLEND;
-            case PORCELAIN_BLEND -> PORCELAIN_FORM; case PORCELAIN_FORM -> WASH;
+            case PORCELAIN_BLEND -> PORCELAIN_FORM; case PORCELAIN_FORM -> ALUMINIUM_BATH_BLEND; case ALUMINIUM_BATH_BLEND -> WASH;
             case CALCINE -> DRY_BODY; case DRY_BODY -> FIRE_BRICKS; case FIRE_BRICKS -> PORCELAIN_DRY;
             case PORCELAIN_DRY -> PORCELAIN_FIRE; case PORCELAIN_FIRE -> CALCINE;
         }; }
@@ -102,6 +102,7 @@ public final class CeramicProcess {
             case CALCINE -> slot == 0 && thermalFeed(stack);
             case DRY_BODY -> slot == 0 && body(value, GREEN) != null;
             case FIRE_BRICKS -> slot == 0 && body(value, DRY) != null;
+            case ALUMINIUM_BATH_BLEND -> org.astratech.content.aluminium.AluminiumProcess.acceptsBathBlend(slot, stack);
             default -> PorcelainProcess.accepts(mode, slot, stack);
         };
     }
@@ -136,6 +137,7 @@ public final class CeramicProcess {
             case CALCINE -> calcine(inputs);
             case DRY_BODY -> dry(inputs);
             case FIRE_BRICKS -> fire(inputs);
+            case ALUMINIUM_BATH_BLEND -> aluminiumBath(inputs);
             default -> PorcelainProcess.prepare(mode, inputs);
         }; } catch (IllegalArgumentException | ArithmeticException incompatible) { return null; }
     }
@@ -162,6 +164,11 @@ public final class CeramicProcess {
         // Closed settling and dewatering return the original wash-water lot and carrier unchanged.
         products.add(inputs.get(1).copy());
         return plan(Mode.WASH, 320, 20, inputs, List.of(1, 1, 0), products);
+    }
+    private static Plan aluminiumBath(List<ItemStack> inputs) {
+        if (!inputs.get(2).isEmpty()) return null;
+        var blend = org.astratech.content.aluminium.AluminiumProcess.createBath(inputs.get(0), inputs.get(1));
+        return blend == null ? null : plan(Mode.ALUMINIUM_BATH_BLEND, 240, 20, inputs, List.of(1, 1, 0), blend.products());
     }
     private static Plan mix(List<ItemStack> inputs) {
         var mullite = packet(inputs.get(0)); var quartz = packet(inputs.get(1)); var liquid = packet(inputs.get(2));

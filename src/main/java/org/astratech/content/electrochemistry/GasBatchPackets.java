@@ -27,6 +27,7 @@ public final class GasBatchPackets {
     public static final ResourceLocation CALCITE_ACID_DIGESTION = id("calcite_hydrochloric_acid_digestion");
     public static final ResourceLocation SILICON_CHLORINATION = id("silicon_chlorosilane_chlorination");
     public static final ResourceLocation SILICON_DEPOSITION = id("silicon_trichlorosilane_deposition");
+    public static final ResourceLocation MOLTEN_ALUMINIUM_ELECTROLYSIS = id("molten_aluminium_electrolysis");
 
     private GasBatchPackets() { }
 
@@ -166,6 +167,7 @@ public final class GasBatchPackets {
     private static boolean approvedProducer(Species species, ResourceLocation producer) {
         return producer.equals(ELECTROLYSIS) && (species == Species.HYDROGEN || species == Species.CHLORINE)
                 || producer.equals(CALCITE_ACID_DIGESTION) && species == Species.CARBON_DIOXIDE
+                || producer.equals(MOLTEN_ALUMINIUM_ELECTROLYSIS) && species == Species.CARBON_DIOXIDE
                 || producer.equals(SILICON_CHLORINATION) && species == Species.HYDROGEN
                 || producer.equals(SILICON_DEPOSITION) && species == Species.HYDROGEN_CHLORIDE;
     }

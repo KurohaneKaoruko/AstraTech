@@ -1,0 +1,27 @@
+{
+  "name": "Carbon-Anode Aluminium Smelting",
+  "icon": "astratech:aluminium_electrolysis_controller",
+  "category": "astratech:metals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Press and bake carbon anodes at the component workstation. Each carbon cathode lining takes four anodes and one iron plate. Fit three in the cell floor. Assemble the controller from iron plate, copper wire and porcelain insulators. Fit 21 mullite brick blocks, one copper conduit on each side of the controller facing inward, and a top hood with open vent. Load alumina, bath and one anode in order. The 960 °C program takes 2400 ticks at 96 FE/t. "
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Collect aluminium, carbon dioxide, silica, the original bath and all excess feed. Use aluminium for manganese, chromium, niobium or vanadium aluminothermy. Return the resulting alumina to the cell.. "
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:aluminium_electrolysis_controller"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:carbon_cathode_lining"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:aluminium_cell_hood"
+    }
+  ]
+}

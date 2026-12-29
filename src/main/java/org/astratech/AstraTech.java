@@ -74,6 +74,7 @@ public final class AstraTech {
         WindPowerContent.register(modBus);
         org.astratech.content.ceramics.CeramicProcess.register();
         org.astratech.content.ceramics.PorcelainProcess.register();
+        org.astratech.content.aluminium.AluminiumContent.register(modBus);
         org.astratech.material.MaterialForms.register(modBus);
         org.astratech.content.stockroom.StockroomContent.register(modBus);
         org.astratech.content.geology.NaturalFeedstockProcessing.register(modBus);

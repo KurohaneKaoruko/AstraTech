@@ -1,0 +1,19 @@
+{
+  "name": "冰晶石与含氟熔盐浴",
+  "icon": "astratech:batch_cryolite_electrolyte",
+  "category": "astratech:metals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "在花岗岩带寻找冰晶石矿，颚破后重选，收取精矿并保留尾料。萤石精矿与硫酸制备氟化氢，另行回收硫酸钙。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "先将氧化铝装入封闭矿物电炉，用木棍右击切到氟化程序，再加入氟化氢。每102 g氧化铝与119.990418 g氟化氢生成167.990418 g氟化铝和54 g水，余料另行收取。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "用工艺秤定量84 kg冰晶石和16.8 kg氟化铝。清空洗矿槽，用木棍选到熔盐浴配制，依次投料，第三格留空。正面接入轴功，支付240步后空手收取100.8 kg浴盐及全部余料。"
+    }
+  ]
+}

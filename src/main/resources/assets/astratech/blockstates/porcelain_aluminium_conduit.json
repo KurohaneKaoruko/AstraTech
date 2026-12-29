@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astratech:block/porcelain_aluminium_conduit",
+      "x": 0,
+      "y": 0
+    },
+    "facing=east": {
+      "model": "astratech:block/porcelain_aluminium_conduit",
+      "x": 0,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astratech:block/porcelain_aluminium_conduit",
+      "x": 0,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astratech:block/porcelain_aluminium_conduit",
+      "x": 0,
+      "y": 270
+    },
+    "facing=up": {
+      "model": "astratech:block/porcelain_aluminium_conduit",
+      "x": 270,
+      "y": 0
+    },
+    "facing=down": {
+      "model": "astratech:block/porcelain_aluminium_conduit",
+      "x": 90,
+      "y": 0
+    }
+  }
+}

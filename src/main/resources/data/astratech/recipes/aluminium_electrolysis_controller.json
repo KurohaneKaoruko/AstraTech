@@ -1,0 +1,23 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "WPW",
+    "IPI",
+    "WIW"
+  ],
+  "key": {
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "I": {
+      "item": "astratech:porcelain_insulator"
+    }
+  },
+  "result": {
+    "item": "astratech:aluminium_electrolysis_controller"
+  }
+}

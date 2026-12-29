@@ -1,0 +1,20 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "AA",
+    "AP",
+    "A "
+  ],
+  "key": {
+    "A": {
+      "item": "astratech:baked_carbon_anode"
+    },
+    "P": {
+      "item": "astratech:iron_plate"
+    }
+  },
+  "result": {
+    "item": "astratech:carbon_cathode_lining"
+  }
+}

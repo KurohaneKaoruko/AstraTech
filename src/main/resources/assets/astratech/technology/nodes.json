@@ -776,6 +776,42 @@
         ".": "minecraft:air",
         "H": "astratech:lime_kiln_gas_hood"
       }
+    },
+    {
+      "id": "aluminium_electrolysis_cell",
+      "name": "铝电解槽、碳衬阴极与集气罩",
+      "name_en": "Aluminium Cell, Carbon Cathodes and Gas Hood",
+      "layers": [
+        [
+          "BBBBB",
+          "BCCCB",
+          "BBBBB"
+        ],
+        [
+          "BBBBB",
+          "B...B",
+          "BL0RB"
+        ],
+        [
+          "     ",
+          "  H  ",
+          "     "
+        ],
+        [
+          "     ",
+          "  .  ",
+          "     "
+        ]
+      ],
+      "mapping": {
+        "B": "astratech:mullite_bricks",
+        "C": "astratech:carbon_cathode_lining",
+        "0": "astratech:aluminium_electrolysis_controller[facing=north]",
+        "H": "astratech:aluminium_cell_hood",
+        ".": "minecraft:air",
+        "L": "astratech:porcelain_copper_conduit[facing=east]",
+        "R": "astratech:porcelain_copper_conduit[facing=west]"
+      }
     }
   ],
   "runtimeExport": "科技树和教程共用本文件。配方 ID 应与实际配方一致，结构图应与机器检查一致。",
@@ -2115,7 +2151,7 @@
         "standalone",
         "exact_material_contract"
       ],
-      "notes": "原版方解石可进石灰窑，每100 g得56 g生石灰和44 g二氧化碳。铝土矿在花岗岩风化层Y48至125，破碎、分选得三水铝石，矿物电炉煅烧为氧化铝和水；保留全部尾矿。氧化铝和分离石英可送工程零件加工台配炉衬。矿物炉从底层正面进料。控制器后上方留空，同层可连 1–9 格，允许转弯。用炉衬砖块封严顶底、侧壁和边角，任一炉膛格正上方装一个石灰窑集气罩。每刻 32 FE，修好缺口后续烧。赤铜矿初选尾砂可再扫选一次。烧陶台每炉尾砂用 7680 FE。精矿加余碳送矿物电炉，方解石送石灰窑。把回收的铜和铸锭余铜放入工艺秤，凑够 1008 kg 后分料，送工程零件加工台铸锭。",
+      "notes": "原版方解石可进石灰窑，每100 g得56 g生石灰和44 g二氧化碳。铝土矿在花岗岩风化层Y48至125，破碎、分选得三水铝石，矿物电炉煅烧为氧化铝和水；保留全部尾矿。氧化铝和分离石英可送工程零件加工台配炉衬。矿物炉从底层正面进料。控制器后上方留空，同层可连 1–9 格，允许转弯。用炉衬砖块封严顶底、侧壁和边角，任一炉膛格正上方装一个石灰窑集气罩。每刻 32 FE，修好缺口后续烧。赤铜矿初选尾砂可再扫选一次。烧陶台每炉尾砂用 7680 FE。精矿加余碳送矿物电炉，方解石送石灰窑。把回收的铜和铸锭余铜放入工艺秤，凑够 20.16 kg 后分料，送工程零件加工台铸锭。 氧化铝也可在燃料陶瓷窑制备，再送专用铝槽电解。",
       "en": {
         "inputs": [
           "Quartz ore, bauxite, vanilla calcite or separated natural feedstock"
@@ -2126,7 +2162,7 @@
         "equipment": [
           "Jaw crusher, mineral sorter, mineral furnace, lime kiln and gas hood"
         ],
-        "notes": "Feed vanilla calcite to the lime kiln: 100 g yields 56 g quicklime and 44 g CO2. Find bauxite in weathered granite at Y48 to 125. Crush, sort for gibbsite, then calcine in the mineral furnace for alumina and water; keep all tailings. Alumina and separated quartz feed the component station's lining blend. Feed from the front of the base. Join 1–9 air blocks on one level starting one block behind and above the furnace. Bends are fine. Seal every face and corner with kiln lining bricks. Fit one lime kiln gas hood over any chamber cell. Supply 32 FE/t. Repair gaps to resume. Rerun primary cuprite tailings once. A hearth batch costs 7680 FE. Reduce the concentrate in the electric mineral furnace with leftover carbon. Fire the calcite in the lime kiln. Combine recovered copper with casting returns on the process scale. Meter 20.16 kg and cast an ingot at the component workstation."
+        "notes": "Feed vanilla calcite to the lime kiln: 100 g yields 56 g quicklime and 44 g CO2. Find bauxite in weathered granite at Y48 to 125. Crush, sort for gibbsite, then calcine in the mineral furnace for alumina and water; keep all tailings. Alumina and separated quartz feed the component station's lining blend. Feed from the front of the base. Join 1–9 air blocks on one level starting one block behind and above the furnace. Bends are fine. Seal every face and corner with kiln lining bricks. Fit one lime kiln gas hood over any chamber cell. Supply 32 FE/t. Repair gaps to resume. Rerun primary cuprite tailings once. A hearth batch costs 7680 FE. Reduce the concentrate in the electric mineral furnace with leftover carbon. Fire the calcite in the lime kiln. Combine recovered copper with casting returns on the process scale. Meter 20.16 kg and cast an ingot at the component workstation. Alumina can also be prepared in the fuel-fired ceramic kiln and smelted in the dedicated aluminium cell."
       },
       "chapter": "workshop"
     },
@@ -2209,7 +2245,7 @@
         "standalone",
         "exact_material_contract"
       ],
-      "notes": "在山地变质带 Y -28 至 80 找石榴石，在花岗岩带 Y -14 至 76 找铯榴石。先颚破，再重选，留好尾砂。矿物电炉先装精矿。六种石榴石配硫酸，各得两种硫酸盐。铯榴石配氯化氢，收取铯、钠、铷、铝四种氯化物。两条路线都回收二氧化硅和水。矿物电炉每刻需 32 FE。留一部分硫酸钙，另一部分加碳还原。先装 72 g 硫化钙，再加 408 g 硫酸钙，联烧 480 刻得 224 g 氧化钙和 256 g 二氧化硫。氧化钙配锆石烧结，尾气加氧再加水制硫酸。先装 267 g 氯化铝，再加 54 g 浸出回收水，炉内蒸汽水解 440 刻得 102 g 氧化铝和 219 g 氯化氢。氧化铝加碳电解，氯化氢回用浸矿。",
+      "notes": "在山地变质带 Y -28 至 80 找石榴石，在花岗岩带 Y -14 至 76 找铯榴石。先颚破，再重选，留好尾砂。矿物电炉先装精矿。六种石榴石配硫酸，各得两种硫酸盐。铯榴石配氯化氢，收取铯、钠、铷、铝四种氯化物。两条路线都回收二氧化硅和水。矿物电炉每刻需 32 FE。留一部分硫酸钙，另一部分加碳还原。先装 72 g 硫化钙，再加 408 g 硫酸钙，联烧 480 刻得 224 g 氧化钙和 256 g 二氧化硫。氧化钙配锆石烧结，尾气加氧再加水制硫酸。先装 267 g 氯化铝，再加 54 g 浸出回收水，炉内蒸汽水解 440 刻得 102 g 氧化铝和 219 g 氯化氢。氧化铝送专用铝熔盐电解槽，配浴盐和焙烧碳阳极，氯化氢回用浸矿。",
       "en": {
         "inputs": [
           "Garnet or pollucite ore, sulfuric acid or hydrogen chloride"
@@ -2220,7 +2256,7 @@
         "equipment": [
           "Jaw crusher, mineral sorting bench and mineral furnace"
         ],
-        "notes": "Find garnets in metamorphic mountain veins from Y -28 to 80 and pollucite in granitic veins from Y -14 to 76. Crush, gravity-sort and keep the tailings. Load concentrate first in the mineral furnace. Use sulfuric acid with any of the six garnets to obtain two sulfates. Use hydrogen chloride with pollucite to recover caesium, sodium, rubidium and aluminium chlorides. Both routes also return silica and water. Supply 32 FE/t. Save some calcium sulfate and reduce the rest with carbon. Load 72 g of calcium sulfide, then 408 g of calcium sulfate. Roast for 480 ticks for 224 g of quicklime and 256 g of sulfur dioxide. Sinter zircon with the lime. Oxidize the gas and add water to make sulfuric acid. Load 267 g of aluminium chloride, then 54 g of recovered water. Steam formed in the furnace yields 102 g of alumina and 219 g of hydrogen chloride in 440 ticks. Electrolyse alumina with carbon and reuse the gas for leaching."
+        "notes": "Find garnets in metamorphic mountain veins from Y -28 to 80 and pollucite in granitic veins from Y -14 to 76. Crush, gravity-sort and keep the tailings. Load concentrate first in the mineral furnace. Use sulfuric acid with any of the six garnets to obtain two sulfates. Use hydrogen chloride with pollucite to recover caesium, sodium, rubidium and aluminium chlorides. Both routes also return silica and water. Supply 32 FE/t. Save some calcium sulfate and reduce the rest with carbon. Load 72 g of calcium sulfide, then 408 g of calcium sulfate. Roast for 480 ticks for 224 g of quicklime and 256 g of sulfur dioxide. Sinter zircon with the lime. Oxidize the gas and add water to make sulfuric acid. Load 267 g of aluminium chloride, then 54 g of recovered water. Steam formed in the furnace yields 102 g of alumina and 219 g of hydrogen chloride in 440 ticks. Smelt alumina in the dedicated aluminium cell with fluoride bath and baked carbon anodes. Reuse hydrogen chloride for leaching."
       },
       "chapter": "workshop"
     },
@@ -2453,39 +2489,45 @@
       "era": "electricity_chemistry",
       "branch": "metallurgy",
       "stage": "industrial",
-      "status": "planned",
-      "designState": "macro_designed",
+      "status": "in_progress",
+      "designState": "partial_implementation",
       "requiresAll": [
         "industrial_mineral_groups",
-        "electrochemistry",
-        "controlled_heat"
+        "electrical_distribution"
       ],
-      "requiresAny": [],
+      "requiresAny": [
+        [
+          "aluminium_smelting",
+          "collector_materials"
+        ]
+      ],
       "inputs": [
-        "轻金属矿物"
+        "铝矿煅烧所得氧化铝，或菱镁矿煅烧所得氧化镁",
+        "对应还原剂、工艺浴与实际能源"
       ],
       "outputs": [
-        "铝、镁及副产物"
+        "金属铝、金属镁与保留副产物"
       ],
       "equipment": [
-        "高温电解设备"
+        "专用铝熔盐电解槽、矿物电炉"
       ],
       "compatibility": [
         "standalone",
         "exact_material_contract"
       ],
-      "notes": "先制备适合电解的原料。",
+      "notes": "铝路线先制氧化铝、含氟浴盐和碳阳极，再用专用多方块槽电解。镁路线先煅烧菱镁矿，再按集热镜材料节点用硅还原氧化镁。继续保留反应气体、硅质副产物和剩余原料。",
       "en": {
         "inputs": [
-          "Light metal minerals"
+          "Alumina from aluminium minerals or magnesia from calcined magnesite",
+          "The specified reductant, process bath and actual energy"
         ],
         "outputs": [
-          "Aluminium, magnesium and byproducts"
+          "Aluminium, magnesium and retained byproducts"
         ],
         "equipment": [
-          "High-temperature cell"
+          "Dedicated aluminium cell and mineral furnace"
         ],
-        "notes": "Prepare suitable feedstocks before electrolysis."
+        "notes": "For aluminium, prepare alumina, fluoride bath and carbon anodes before using the dedicated multiblock cell. For magnesium, calcine magnesite and follow Collector materials to reduce the oxide with silicon. Retain reaction gas, silica byproducts and all excess feed."
       },
       "chapter": "workshop"
     },
@@ -7555,6 +7597,167 @@
       "recipes": [
         "astratech:porcelain_copper_conduit",
         "astratech:porcelain_junction"
+      ],
+      "structures": []
+    },
+    {
+      "id": "fluoride_bath_preparation",
+      "name": "冰晶石与含氟熔盐浴",
+      "name_en": "Cryolite and Fluoride Bath Preparation",
+      "era": "electricity_chemistry",
+      "branch": "metallurgy",
+      "stage": "industrial",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": [
+        "gravity_magnetic_separation",
+        "industrial_mineral_groups",
+        "basic_metrology",
+        "gas_capture",
+        "fuel_mineral_calcination"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "天然冰晶石矿、萤石精矿、硫酸、氧化铝",
+        "84 kg冰晶石、16.8 kg氟化铝"
+      ],
+      "outputs": [
+        "100.8 kg铝电解浴盐",
+        "反应水、硫酸钙和全部余料"
+      ],
+      "equipment": [
+        "颚式破碎机、矿物分选台、封闭矿物电炉、水力洗矿槽、工艺秤"
+      ],
+      "compatibility": [
+        "standalone",
+        "exact_material_contract",
+        "energy_contract"
+      ],
+      "notes": "寻找伟晶岩冰晶石矿，颚破后重选。萤石加硫酸制氟化氢，保留硫酸钙。将102 g氧化铝和119.990418 g氟化氢送入封闭矿物电炉，得167.990418 g氟化铝和54 g水。清空洗矿槽后选熔盐浴配制，加入84 kg冰晶石和16.8 kg氟化铝，施加240次轴功，收取100.8 kg浴盐及余料。",
+      "en": {
+        "inputs": [
+          "Natural cryolite ore, fluorite concentrate, sulfuric acid and alumina",
+          "84 kg cryolite and 16.8 kg aluminium fluoride"
+        ],
+        "outputs": [
+          "100.8 kg aluminium electrolysis bath",
+          "Reaction water, calcium sulfate and all excess feed"
+        ],
+        "equipment": [
+          "Jaw crusher, mineral sorter, closed mineral furnace, washing trough and process scale"
+        ],
+        "notes": "Find cryolite in pegmatite, crush and gravity-sort it. React fluorite with sulfuric acid for hydrogen fluoride and retain calcium sulfate. Feed 102 g alumina and 119.990418 g hydrogen fluoride to the closed mineral furnace for 167.990418 g aluminium fluoride and 54 g water. Clear the trough and select Bath blending. Add 84 kg cryolite and 16.8 kg aluminium fluoride. Supply 240 shaft steps and collect 100.8 kg bath plus all excess feed."
+      },
+      "chapter": "workshop",
+      "structures": [
+        "mineral_washing_trough"
+      ],
+      "recipes": []
+    },
+    {
+      "id": "aluminium_smelting",
+      "name": "碳阳极熔盐电解铝",
+      "name_en": "Carbon-Anode Aluminium Smelting",
+      "era": "electricity_chemistry",
+      "branch": "metallurgy",
+      "stage": "industrial",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": [
+        "fluoride_bath_preparation",
+        "porcelain_power_lines",
+        "glass_ceramics"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "11.526 kg氧化铝、100.8 kg实际浴盐批次",
+        "一支焙烧碳阳极、230400 FE"
+      ],
+      "outputs": [
+        "6.102 kg铝、7.458 kg二氧化碳、150 g二氧化硅",
+        "原浴盐批次与全部进料余量"
+      ],
+      "equipment": [
+        "5×3×3铝电解槽、碳衬阴极块、集气罩"
+      ],
+      "compatibility": [
+        "standalone",
+        "exact_material_contract",
+        "energy_contract"
+      ],
+      "notes": "在工程零件加工台压制、焙烧碳阳极。每个碳衬阴极块用四支阳极和一块铁板，槽底需三个。控制器用铁板、铜线和瓷质绝缘子装配，周围用21块莫来石砖，控制器左右各放一段朝向控制器的瓷管铜导线，上方安装集气罩并留空排气口。依次装入氧化铝、浴盐和一支阳极。960 °C程序需2400刻，每刻96 FE。保留二氧化碳、二氧化硅、原浴盐和全部余料。铝可送锰、铬、铌、钒的铝热还原，所得氧化铝可再次电解。",
+      "en": {
+        "inputs": [
+          "11.526 kg alumina and the actual 100.8 kg bath lot",
+          "One baked carbon anode and 230,400 FE"
+        ],
+        "outputs": [
+          "6.102 kg aluminium, 7.458 kg carbon dioxide and 150 g silica",
+          "The original bath lot and all excess feed"
+        ],
+        "equipment": [
+          "5×3×3 aluminium cell, carbon cathode lining and gas hood"
+        ],
+        "notes": "Press and bake carbon anodes at the component workstation. Each carbon cathode lining takes four anodes and one iron plate. Fit three in the cell floor. Assemble the controller from iron plate, copper wire and porcelain insulators. Fit 21 mullite brick blocks, one copper conduit on each side of the controller facing inward, and a top hood with open vent. Load alumina, bath and one anode in order. The 960 °C program takes 2400 ticks at 96 FE/t. Collect aluminium, carbon dioxide, silica, the original bath and all excess feed. Use aluminium for manganese, chromium, niobium or vanadium aluminothermy. Return the resulting alumina to the cell."
+      },
+      "chapter": "workshop",
+      "recipes": [
+        "astratech:aluminium_electrolysis_controller",
+        "astratech:carbon_cathode_lining",
+        "astratech:aluminium_cell_hood"
+      ],
+      "structures": [
+        "aluminium_electrolysis_cell"
+      ]
+    },
+    {
+      "id": "aluminium_conductors",
+      "name": "铝杆、拉线与瓷座铝导线",
+      "name_en": "Aluminium Rods, Drawing and Porcelain Conductors",
+      "era": "electricity_chemistry",
+      "branch": "metallurgy",
+      "stage": "industrial",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": [
+        "aluminium_smelting",
+        "porcelain_insulation"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "每杆108 g铝、瓷质绝缘子",
+        "铸杆3200 FE、拉线2560 FE"
+      ],
+      "outputs": [
+        "108 g铝杆或四根27 g铝线",
+        "瓷座铝导线与加工余铝"
+      ],
+      "equipment": [
+        "工程零件加工台、瓷座铝导线"
+      ],
+      "compatibility": [
+        "standalone",
+        "exact_material_contract",
+        "energy_contract"
+      ],
+      "notes": "清空工程零件加工台进料，潜行空手切换到铝杆铸造。每108 g铝在750 °C程序中加工200刻，得到一根铝杆并收回余铝。清空进料后切到铝线拉制，每杆160刻制成四根27 g铝线。一件瓷质绝缘子和一根铝线装配一段瓷座铝导线。用木棍点击输出面，接入发电机与用电设备。每段容量512 FE，收送各128 FE/t，每送出32 FE散热1 FE。",
+      "en": {
+        "inputs": [
+          "108 g aluminium per rod and porcelain insulators",
+          "3200 FE for casting and 2560 FE for drawing"
+        ],
+        "outputs": [
+          "One 108 g rod or four 27 g wires",
+          "Porcelain aluminium conduits and all excess aluminium"
+        ],
+        "equipment": [
+          "Component workstation and porcelain aluminium conduits"
+        ],
+        "notes": "Clear workstation inputs and sneak-use with an empty hand to select Aluminium rod casting. Each 108 g of aluminium takes 200 ticks under the 750 °C program, returning one rod and all excess metal. Clear inputs and select Aluminium drawing. Each rod takes 160 ticks for four wires of 27 g each. Assemble one insulator and one wire into a conduit. Click its output face with a stick and connect a generator and consumer. Each section stores 512 FE, receives and delivers up to 128 FE/t, and dissipates 1 FE per 32 FE delivered."
+      },
+      "chapter": "workshop",
+      "recipes": [
+        "astratech:porcelain_aluminium_conduit"
       ],
       "structures": []
     }

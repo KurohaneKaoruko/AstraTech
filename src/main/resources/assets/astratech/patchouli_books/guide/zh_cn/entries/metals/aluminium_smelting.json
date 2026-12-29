@@ -1,0 +1,27 @@
+{
+  "name": "碳阳极熔盐电解铝",
+  "icon": "astratech:aluminium_electrolysis_controller",
+  "category": "astratech:metals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "在工程零件加工台压制、焙烧碳阳极。每个碳衬阴极块用四支阳极和一块铁板，槽底需三个。控制器用铁板、铜线和瓷质绝缘子装配，周围用21块莫来石砖，控制器左右各放一段朝向控制器的瓷管铜导线，上方安装集气罩并留空排气口。依次装入氧化铝、浴盐和一支阳极。960 °C程序需2400刻，每刻96 FE。保留二氧化碳、二氧化硅、原浴盐和全部余料。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "铝可送锰、铬、铌、钒的铝热还原，所得氧化铝可再次电解。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:aluminium_electrolysis_controller"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:carbon_cathode_lining"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:aluminium_cell_hood"
+    }
+  ]
+}

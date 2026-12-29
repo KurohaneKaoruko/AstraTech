@@ -1,0 +1,19 @@
+{
+  "name": "Aluminium Rods, Drawing and Porcelain Conductors",
+  "icon": "astratech:porcelain_aluminium_conduit",
+  "category": "astratech:metals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Clear workstation inputs and sneak-use with an empty hand to select Aluminium rod casting. Each 108 g of aluminium takes 200 ticks under the 750 °C program, returning one rod and all excess metal. Clear inputs and select Aluminium drawing. Each rod takes 160 ticks for four wires of 27 g each. Assemble one insulator and one wire into a conduit. Click its output face with a stick and connect a generator and consumer. "
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Each section stores 512 FE, receives and delivers up to 128 FE/t, and dissipates 1 FE per 32 FE delivered.. "
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:porcelain_aluminium_conduit"
+    }
+  ]
+}
