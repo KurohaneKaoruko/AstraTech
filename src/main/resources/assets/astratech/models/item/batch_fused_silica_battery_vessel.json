@@ -13,7 +13,8 @@
     "cured": "minecraft:block/white_terracotta",
     "sulfate": "minecraft:block/calcite",
     "water": "minecraft:block/light_blue_stained_glass",
-    "fiber": "minecraft:block/white_wool"
+    "fiber": "minecraft:block/white_wool",
+    "particle": "#glass"
   },
   "elements": [
     {
