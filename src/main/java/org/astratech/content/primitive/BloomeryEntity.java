@@ -46,6 +46,7 @@ public final class BloomeryEntity extends BlockEntity {
     private Stage stage = Stage.EMPTY;
     private int progress, draft, blows;
     private long lastTick = Long.MIN_VALUE, lastUse = Long.MIN_VALUE, lastStrike = Long.MIN_VALUE, hotUntil;
+    private boolean mechanicalMutation, displayPending;
 
     BloomeryEntity(BlockPos pos, BlockState state) { super(PrimitiveStartContent.BLOOMERY_ENTITY.get(), pos, state); }
     private boolean live() {
@@ -241,7 +242,24 @@ public final class BloomeryEntity extends BlockEntity {
         };
     }
 
+    /** A paid shaft pulse primes the same finite blast used by a hand-operated tuyere. */
+    boolean mechanicalDraft(boolean simulate) {
+        if (!live() || !PrimitiveStartConfig.enabled() || stage.duration() == 0 || draft != 0 || !canHeat()) return false;
+        if (!simulate) { draft = BLAST; displayPending = true; setChanged(); }
+        return true;
+    }
+
+    boolean mechanicalStrike(ItemStack tool, boolean simulate) {
+        if (!live() || !PrimitiveStartConfig.enabled()) return false;
+        long now = level.getGameTime();
+        if (!stage.hot() || hotUntil <= now || hotUntil - now > HOT_TICKS) return false;
+        mechanicalMutation = !simulate;
+        try { return applyStrike(tool, now, simulate); }
+        finally { mechanicalMutation = false; }
+    }
+
     void tick() {
+        if (displayPending && live()) { displayPending = false; display(); }
         if (!stage.hot() && stage.duration() == 0 || !live() || !PrimitiveStartConfig.enabled()) return;
         long now = level.getGameTime();
         if (stage.hot()) { cool(now); return; }
@@ -304,21 +322,30 @@ public final class BloomeryEntity extends BlockEntity {
         sound(sound);
     }
     private void strike(Player player, ItemStack held, long now) {
-        if (!tool(held) || !free(PRODUCT, POT) || lastStrike != Long.MIN_VALUE && now - lastStrike < STRIKE_INTERVAL) return;
+        if (!applyStrike(held, now, false)) return;
+        wear(player, held, SoundEvents.ANVIL_USE);
+        ((ServerLevel) level).sendParticles(ParticleTypes.LAVA, worldPosition.getX() + .84,
+                worldPosition.getY() + .55, worldPosition.getZ() + .16, 2, .05, .02, .05, .025);
+    }
+
+    private boolean applyStrike(ItemStack held, long now, boolean simulate) {
+        if (!tool(held) || !free(PRODUCT, POT) || lastStrike != Long.MIN_VALUE && now - lastStrike < STRIKE_INTERVAL) return false;
         boolean hammer = held.is(PrimitiveStartContent.FORGE_HAMMER.get());
         if (stage == Stage.HOT_SMALL_IRON) {
-            if (!hammer || !free(SLAG) || !paid()) return;
+            if (!hammer || !free(SLAG) || !paid()) return false;
             var product = BloomeryIron.product(slots.get(STOCK), slots.get(TAILS));
-            if (product == null) return;
+            if (product == null) return false;
+            if (simulate) return true;
             if (++blows == BloomeryProcess.BLOWS) {
                 slots.set(STOCK, ItemStack.EMPTY);
                 slots.set(PRODUCT, product);
                 change(Stage.DONE);
             }
         } else if (stage == Stage.HOT_SPONGE) {
-            if ((!hammer && !held.is(PrimitiveStartContent.STONE_HAMMER.get())) || !free(SLAG, TAILS) || !paid()) return;
+            if ((!hammer && !held.is(PrimitiveStartContent.STONE_HAMMER.get())) || !free(SLAG, TAILS) || !paid()) return false;
             var plan = BloomeryProcess.consolidate(slots.get(STOCK));
-            if (plan == null) return;
+            if (plan == null) return false;
+            if (simulate) return true;
             if (++blows == BloomeryProcess.BLOWS) {
                 slots.set(STOCK, plan.remainder().equals(org.astratech.material.MaterialLedger.EMPTY)
                         ? ItemStack.EMPTY : ImpurityMaterials.create(plan.remainder()));
@@ -326,20 +353,22 @@ public final class BloomeryEntity extends BlockEntity {
                 change(Stage.DONE);
             }
         } else if (stage == Stage.HOT_STEEL) {
-            if (!hammer || !free(SLAG, TAILS)) return;
+            if (!hammer || !free(SLAG, TAILS)) return false;
             var plan = BloomerySteel.forge(slots.get(STOCK), slots.get(CARBON), slots.get(GAS), slots.get(ASH));
-            if (plan == null) return;
+            if (plan == null) return false;
+            if (simulate) return true;
             if (++blows == BloomeryProcess.BLOWS) {
                 slots.set(STOCK, ItemStack.EMPTY);
                 slots.set(PRODUCT, plan.product());
                 change(Stage.DONE);
             }
         } else {
-            if (!hammer && !held.is(PrimitiveStartContent.STONE_HAMMER.get())) return;
+            if (!hammer && !held.is(PrimitiveStartContent.STONE_HAMMER.get())) return false;
             var hit = stage == Stage.HOT ? BloomeryProcess.forge(slots.get(STOCK), slots.get(SLAG),
                     slots.get(CARBON), slots.get(GAS), slots.get(ASH), blows)
                     : paid() ? BloomeryProcess.hammer(slots.get(STOCK), slots.get(SLAG), blows) : null;
-            if (hit == null) return;
+            if (hit == null) return false;
+            if (simulate) return true;
             var metal = ImpurityMaterials.create(hit.bloom());
             var expelled = ImpurityMaterials.create(hit.slag());
             slots.set(STOCK, metal);
@@ -352,9 +381,7 @@ public final class BloomeryEntity extends BlockEntity {
         }
         lastStrike = now;
         setChanged();
-        wear(player, held, SoundEvents.ANVIL_USE);
-        ((ServerLevel) level).sendParticles(ParticleTypes.LAVA, worldPosition.getX() + .84,
-                worldPosition.getY() + .55, worldPosition.getZ() + .16, 2, .05, .02, .05, .025);
+        return true;
     }
 
     private void sound(SoundEvent sound) {
@@ -386,6 +413,7 @@ public final class BloomeryEntity extends BlockEntity {
         display();
     }
     private void display() {
+        if (mechanicalMutation) { displayPending = true; setChanged(); return; }
         int model = switch (stage) {
             case EMPTY, RECOVER -> 0;
             case ORE -> 1;
@@ -435,6 +463,8 @@ public final class BloomeryEntity extends BlockEntity {
     @Override public void load(CompoundTag tag) {
         tag = org.astratech.platform.forge.registry.LegacyPayloads.read(tag);
         super.load(tag);
+        displayPending = true;
+        mechanicalMutation = false;
         slots.clear();
         ContainerHelper.loadAllItems(tag, slots);
         try { stage = Stage.valueOf(tag.getString("Stage")); }

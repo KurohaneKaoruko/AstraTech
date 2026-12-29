@@ -1,0 +1,26 @@
+{
+  "type": "astratech:primitive_shaped",
+  "category": "misc",
+  "pattern": [
+    "LIL",
+    "RCR",
+    "LIL"
+  ],
+  "key": {
+    "L": {
+      "tag": "astratech:primitive_firewood"
+    },
+    "C": {
+      "item": "astratech:plant_cord"
+    },
+    "R": {
+      "item": "astratech:bronze_rod"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "astratech:helve_hammer"
+  }
+}

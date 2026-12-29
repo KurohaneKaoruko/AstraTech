@@ -50,6 +50,15 @@ public final class PrimitiveStartContent {
             () -> new net.minecraft.world.item.BlockItem(BLOOMERY.get(), new Item.Properties()));
     public static final DeferredItem<PrimitiveResourceItem> FORGE_HAMMER = ITEMS.register("iron_forging_hammer",
             () -> new PrimitiveResourceItem(new Item.Properties().durability(384), "tooltip.astratech.iron_forging_hammer"));
+    public static final DeferredBlock<WorkshopActuatorBlock> SHAFT_BELLOWS = BLOCKS.register("shaft_bellows", () -> new WorkshopActuatorBlock(false));
+    public static final DeferredBlock<WorkshopActuatorBlock> HELVE_HAMMER = BLOCKS.register("helve_hammer", () -> new WorkshopActuatorBlock(true));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WorkshopActuatorEntity>> ACTUATOR_ENTITY =
+            ENTITIES.register("workshop_actuator", () -> BlockEntityType.Builder.of(WorkshopActuatorEntity::new,
+                    SHAFT_BELLOWS.get(), HELVE_HAMMER.get()).build(null));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> SHAFT_BELLOWS_ITEM = ITEMS.register("shaft_bellows",
+            () -> new net.minecraft.world.item.BlockItem(SHAFT_BELLOWS.get(), new Item.Properties()));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> HELVE_HAMMER_ITEM = ITEMS.register("helve_hammer",
+            () -> new net.minecraft.world.item.BlockItem(HELVE_HAMMER.get(), new Item.Properties()));
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, "astratech");
     public static final DeferredItem<FireDrillItem> FIRE_DRILL = ITEMS.register("fire_drill",
@@ -85,6 +94,15 @@ public final class PrimitiveStartContent {
         MaterialProfiles.registerItem("minecraft:campfire", log.times(3).plus(stick.times(3)));
         PrimitiveStoneMaterials.register();
         HearthMaterials.register();
+        // Inherit actual assembly profiles. These machines have no refining identity.
+        var ingot = MaterialProfiles.require(new ItemStack(Items.IRON_INGOT));
+        var planks = MaterialProfiles.require(new ItemStack(Items.OAK_PLANKS));
+        var cord = new org.astratech.material.MaterialComposition(java.util.Map.of(
+                "carbon", 21_600_000L, "hydrogen", 3_000_000L, "oxygen", 24_000_000L));
+        var rod = org.astratech.content.tinbronze.TinBronzeMaterials.bronze(
+                org.astratech.content.tinbronze.TinBronzeMaterials.BRONZE_ROD_MICROGRAMS).elementalComposition();
+        MaterialProfiles.registerItem("astratech:shaft_bellows", planks.times(4).plus(ingot).plus(rod).plus(cord.times(2)));
+        MaterialProfiles.registerItem("astratech:helve_hammer", log.times(4).plus(ingot.times(2)).plus(rod.times(2)).plus(cord));
         BLOCKS.register(bus);
         ENTITIES.register(bus);
         ITEMS.register(bus);
@@ -132,6 +150,6 @@ public final class PrimitiveStartContent {
         for (var item : new Item[]{KNAPPING_CORE.get(), STONE_CUTTING_EDGE.get(), STONE_FLAKES.get(),
                 PLANT_FIBRE.get(), PLANT_CORD.get(), HAFTED_STONE_AXE.get(), FIRE_DRILL.get(),
                 HEARTH_ITEM.get(), CLAY_RETORT.get(), CLAY_TUYERE.get(), STONE_HAMMER.get(), COPPER_HAMMER.get(), BRONZE_PICK.get(),
-                BLOOMERY_ITEM.get(), FORGE_HAMMER.get()}) event.accept(item);
+                BLOOMERY_ITEM.get(), FORGE_HAMMER.get(), SHAFT_BELLOWS_ITEM.get(), HELVE_HAMMER_ITEM.get()}) event.accept(item);
     }
 }

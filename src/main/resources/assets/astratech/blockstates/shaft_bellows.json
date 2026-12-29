@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,motion=0": {
+      "model": "astratech:block/shaft_bellows",
+      "y": 0
+    },
+    "facing=north,motion=1": {
+      "model": "astratech:block/shaft_bellows_raised",
+      "y": 0
+    },
+    "facing=east,motion=0": {
+      "model": "astratech:block/shaft_bellows",
+      "y": 90
+    },
+    "facing=east,motion=1": {
+      "model": "astratech:block/shaft_bellows_raised",
+      "y": 90
+    },
+    "facing=south,motion=0": {
+      "model": "astratech:block/shaft_bellows",
+      "y": 180
+    },
+    "facing=south,motion=1": {
+      "model": "astratech:block/shaft_bellows_raised",
+      "y": 180
+    },
+    "facing=west,motion=0": {
+      "model": "astratech:block/shaft_bellows",
+      "y": 270
+    },
+    "facing=west,motion=1": {
+      "model": "astratech:block/shaft_bellows_raised",
+      "y": 270
+    }
+  }
+}

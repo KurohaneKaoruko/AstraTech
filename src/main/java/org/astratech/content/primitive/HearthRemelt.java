@@ -13,7 +13,7 @@ import org.astratech.material.MaterialProfiles;
 /** Only the next casting charge is heated. The remainder stays in its original cold lot. */
 final class HearthRemelt {
     static final int HEAT = 240, COOL = 100;
-    enum Metal { NONE, COPPER, TIN, BRONZE, RECOVER }
+    enum Metal { NONE, COPPER, TIN, BRONZE, RECOVER, CUPRITE }
     record Charge(Metal metal, ItemStack hot, ItemStack cold) { }
 
     private HearthRemelt() { }
