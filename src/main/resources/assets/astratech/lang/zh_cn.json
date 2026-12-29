@@ -2686,7 +2686,7 @@
   "mineral.astratech.blocked": "出料已满，空手右击收取",
   "mineral.astratech.needs": "请补充%s",
   "mineral.astratech.work": "%s · %s/%s 刻 · 存 %s FE，还需 %s FE",
-  "block.astratech.residue_sorting_bench.help": "筛网放顶，铁块接背面，两侧放溜槽。每刻供电 16 FE。",
+  "block.astratech.residue_sorting_bench.help": "重选可接轴，也可用电。按 K 查看重选台蓝图。",
   "block.astratech.malachite_calciner_controller.help": "装入精矿和所需试剂，每刻 32 FE。空手收料，潜行空手取回全部。",
   "book.astratech.minerals.p1": "矿物手册\n\n在新地层找矿。\n用石镐或更好的镐\n采下整块原矿。\n\n悬停查看品位、脉石\n和分选方式。先送入\n颚式破碎机，再按\n提示选择设备。",
   "book.astratech.minerals.p2": "矿物分选台\n\n板 线 板\n铁 杆 铁\n空 线 空\n\n板为铁板，线为铜线\n铁为铁锭，杆为铁杆。\n空格不放材料。",
@@ -3307,7 +3307,7 @@
   "mode.astratech.engineering.lining_fire": "炉衬批量烧成",
   "tooltip.astratech.engineering.lining_fire": "每批烧制 8 块炉衬砖坯，消耗 3840 FE。",
   "mineral.astratech.method.scavenging": "赤铜矿扫选",
-  "mineral.astratech.scavenge": "矿物分选台扫选 %s 刻，回收赤铜矿精矿和方解石",
+  "mineral.astratech.scavenge": "矿物分选台扫选 %s 轴功，可用电，回收赤铜矿精矿和方解石",
   "message.astratech.primitive.need_space": "先腾一个背包格，再空手采集。",
   "tooltip.astratech.engineering.reclaim": "潜行空手取回原料，进料槽空时切换程序。",
   "block.astratech.cassiterite_gravel": "含锡砂砾",
@@ -3406,5 +3406,10 @@
   "message.astratech.hearth.remelt_room": "背包空间不足，整理后再空手收取",
   "message.astratech.bloomery.small_iron": "加一块木炭，陶风嘴送风两轮后热锻铁粒。",
   "message.astratech.bloomery.small_iron_hammer": "用铁锻锤锻打铁粒 %s/6，余热 %s 秒。",
-  "message.astratech.bloomery.room": "背包空间不足，先腾出位置再收取。"
+  "message.astratech.bloomery.room": "背包空间不足，先腾出位置再收取。",
+  "mineral.astratech.counterweight": "铁块或破碎机架配重",
+  "mineral.astratech.shaft_work": "重选 %s/%s 轴功 · 存 %s FE · 正面可接轴",
+  "tooltip.astratech.mineral_separator.layout": "顶放筛网，左细右粗，背放配重。",
+  "tooltip.astratech.mineral_separator.drive": "重选和扫选可用石质机架配重，轴接正面，每步 1 轴功。",
+  "tooltip.astratech.mineral_separator.electric": "磁选等工艺用铁块配重，每步 16 FE。"
 }

@@ -62,5 +62,10 @@ public final class MineralPlantBlock extends BaseEntityBlock {
 
     @Override public void appendHoverText(ItemStack stack, net.minecraft.world.level.BlockGetter context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable(getDescriptionId() + ".help"));
+        if (stack.is(org.astratech.registry.MaterialBlocks.RESIDUE_SORTING_BENCH.get().asItem())) {
+            tooltip.add(Component.translatable("tooltip.astratech.mineral_separator.layout"));
+            tooltip.add(Component.translatable("tooltip.astratech.mineral_separator.drive"));
+            tooltip.add(Component.translatable("tooltip.astratech.mineral_separator.electric"));
+        }
     }
 }

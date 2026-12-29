@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -19,19 +20,21 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.items.IItemHandler;
 import org.astratech.content.mineralprocessing.MineralProcessingContent;
+import org.astratech.content.nativepower.MechanicalWorkReceiver;
 import org.astratech.content.processing.MaterialProcessRuntime;
 import org.astratech.content.processing.MaterialProcessRuntime.Result;
 import org.astratech.content.processing.ProcessingBatch;
 import org.astratech.content.processing.ProcessingInventory;
 import org.astratech.content.processing.ProcessingStructure;
 import org.astratech.content.processing.ProcessingStructure.Requirement;
+import org.astratech.content.processing.ProcessingTransaction;
 import org.astratech.content.processing.SealedFurnaceChamber;
 import org.astratech.material.MaterialNames;
 import org.astratech.registry.MaterialBlocks;
 import org.astratech.registry.ModContent;
 
 /** Two independent machines sharing the existing paid, atomic material transaction runner. */
-public final class MineralPlantEntity extends BlockEntity {
+public final class MineralPlantEntity extends BlockEntity implements MechanicalWorkReceiver {
     public static final int CAPACITY = 48000;
     private static final SealedFurnaceChamber FURNACE = new SealedFurnaceChamber(
             () -> MaterialBlocks.MALACHITE_CALCINER_CONTROLLER.get(), SealedFurnaceChamber.Port.BASE,
@@ -42,6 +45,7 @@ public final class MineralPlantEntity extends BlockEntity {
     private final boolean[] outputs;
     private final List<Requirement> sorterParts;
     private boolean released;
+    private boolean committing;
     private int energy;
     private int received;
     private long receivedAt = Long.MIN_VALUE;
@@ -116,9 +120,14 @@ public final class MineralPlantEntity extends BlockEntity {
 
     private void dirty() { cached = null; setChanged(); }
     private boolean available() {
-        return !released && !isRemoved() && level instanceof ServerLevel && level.hasChunkAt(worldPosition)
+        return !released && !committing && !isRemoved() && level instanceof ServerLevel && level.hasChunkAt(worldPosition)
                 && level.getBlockEntity(worldPosition) == this;
     }
+    @Override public boolean operational() { return sorter && available(); }
+    @Override public Level mechanicalLevel() { return level; }
+    @Override public BlockPos mechanicalPosition() { return worldPosition; }
+    // The rear counterweight occupies the ordinary back input. Drive the open front of this machine.
+    @Override public Direction facing() { return getBlockState().getValue(MineralPlantBlock.FACING).getOpposite(); }
     public IEnergyStorage power() { return power; }
     public IItemHandler items() { return items; }
     public int progress() { return batch.progress(); }
@@ -134,8 +143,15 @@ public final class MineralPlantEntity extends BlockEntity {
     public int cost() { return sorter ? 16 : 32; }
     public ProcessingStructure.Inspection inspect() {
         var front = getBlockState().getValue(MineralPlantBlock.FACING);
-        return sorter ? ProcessingStructure.inspect(level, worldPosition, front, sorterParts)
-                : FURNACE.inspect(level, worldPosition, front);
+        if (!sorter) return FURNACE.inspect(level, worldPosition, front);
+        var inspection = ProcessingStructure.inspect(level, worldPosition, front, sorterParts);
+        if (!inspection.formed()) return inspection;
+        var rear = worldPosition.relative(front.getOpposite());
+        var current = currentPlan();
+        if (!level.getBlockState(rear).is(Blocks.IRON_BLOCK) && current != null && !shaftRecipe(current)) {
+            return new ProcessingStructure.Inspection(ProcessingStructure.Failure.MISSING_COMPONENT, rear, Blocks.IRON_BLOCK.getName());
+        }
+        return inspection;
     }
 
     private static Requirement part(int x, int y, int z, Block block) {
@@ -145,7 +161,9 @@ public final class MineralPlantEntity extends BlockEntity {
         return List.of(part(-1, 0, 0, MineralProcessingContent.FINE_CHUTE.get()),
                 part(1, 0, 0, MineralProcessingContent.COARSE_CHUTE.get()),
                 part(0, 1, 0, MineralProcessingContent.SIZING_SCREEN.get()),
-                part(0, 0, 1, Blocks.IRON_BLOCK));
+                new Requirement(new ProcessingStructure.Offset(0, 0, 1),
+                        state -> state.is(Blocks.IRON_BLOCK) || state.is(MineralProcessingContent.CRUSHER_FRAME.get()),
+                        Component.translatable("mineral.astratech.counterweight")));
     }
 
     private boolean validInput(int slot, ItemStack stack) {
@@ -159,23 +177,57 @@ public final class MineralPlantEntity extends BlockEntity {
 
     private MineralProcesses.Plan plan() {
         if (cached != null) return cached;
-        var slots = inventory.menuInventory();
-        cached = sorter ? MineralProcesses.sort(slots.getStackInSlot(0))
-                : MineralProcesses.react(slots.getStackInSlot(0), slots.getStackInSlot(1), selected);
+        cached = currentPlan();
         return cached;
+    }
+
+    private MineralProcesses.Plan currentPlan() {
+        var slots = inventory.menuInventory();
+        return sorter ? MineralProcesses.sort(slots.getStackInSlot(0))
+                : MineralProcesses.react(slots.getStackInSlot(0), slots.getStackInSlot(1), selected);
+    }
+
+    private static boolean shaftRecipe(MineralProcesses.Plan plan) {
+        return plan != null && (plan.method().equals("gravity") || plan.method().equals("scavenging"));
+    }
+
+    /** One live shaft work unit replaces one electric step, including the final paid commit. */
+    @Override public int receiveWork(int maximum, Direction side, boolean simulate) {
+        if (maximum <= 0 || !operational() || side != facing().getOpposite()
+                || workedAt == level.getGameTime() || !inspect().formed()) return 0;
+        var plan = currentPlan();
+        if (!shaftRecipe(plan)) return 0;
+        var slots = inventory.menuInventory();
+        var feed = slots.getStackInSlot(0);
+        var snapshot = new CompoundTag();
+        snapshot.put("Input0", feed.copyWithCount(1).save(new CompoundTag()));
+        if (simulate) {
+            var saved = batch.save(level.registryAccess());
+            if (!saved.isEmpty() && (!batch.activeRecipe().equals(plan.definition().id())
+                    || batch.duration() != plan.definition().durationTicks()
+                    || !saved.getCompound("Definition").equals(plan.definition().fingerprint())
+                    || !saved.getCompound("InputSnapshot").equals(snapshot))) return 0;
+            return ProcessingTransaction.prepareProducts(slots,
+                    List.of(new ProcessingTransaction.Consumption(0, feed, 1)), plan.products(),
+                    slot -> slot >= inventory.outputStart() && slot < outputs.length).ready() ? 1 : 0;
+        }
+        workedAt = level.getGameTime();
+        return paid(work((ServerLevel) level, plan)) ? 1 : 0;
+    }
+
+    private static boolean paid(Result result) {
+        return result == Result.PROGRESSED || result == Result.COMPLETED;
     }
 
     public static void tick(Level world, BlockPos pos, BlockState state, MineralPlantEntity machine) {
         if (!(world instanceof ServerLevel server) || machine.energy < machine.cost() || !machine.available()
                 || machine.workedAt == world.getGameTime() || machine.inventory.menuInventory().getStackInSlot(0).isEmpty()) return;
         machine.workedAt = server.getGameTime();
-        machine.work(server);
+        if (machine.inspect().formed() && paid(machine.work(server, machine.plan()))) machine.energy -= machine.cost();
     }
 
-    private void work(ServerLevel server) {
-        if (!inspect().formed()) return;
-        var plan = plan();
-        if (plan == null) return;
+    private Result work(ServerLevel server, MineralProcesses.Plan plan) {
+        if (plan == null) return Result.IDLE;
         var slots = inventory.menuInventory();
         var reserved = new ArrayList<MaterialProcessRuntime.SlotInput>();
         CompoundTag snapshot = new CompoundTag();
@@ -185,10 +237,15 @@ public final class MineralPlantEntity extends BlockEntity {
             reserved.add(new MaterialProcessRuntime.SlotInput(slot, stack, 1));
             snapshot.put("Input" + slot, stack.copyWithCount(1).save(new CompoundTag()));
         }
-        last = MaterialProcessRuntime.tick(server, worldPosition, plan.definition(), batch, slots, reserved,
-                plan.products(), snapshot, true, true, outputs);
-        if (last == Result.PROGRESSED || last == Result.COMPLETED) energy -= cost();
-        if (last != Result.OUTPUT_BLOCKED) setChanged();
+        committing = true;
+        try {
+            last = MaterialProcessRuntime.tick(server, worldPosition, plan.definition(), batch, slots, reserved,
+                    plan.products(), snapshot, true, true, outputs);
+            return last;
+        } finally {
+            committing = false;
+            setChanged();
+        }
     }
 
     public void interact(Player player, ItemStack held) {
@@ -237,6 +294,8 @@ public final class MineralPlantEntity extends BlockEntity {
             return Component.translatable("mineral.astratech.ready", energy);
         }
         if (last == Result.OUTPUT_BLOCKED) return Component.translatable("mineral.astratech.blocked");
+        if (sorter && shaftRecipe(plan)) return Component.translatable("mineral.astratech.shaft_work",
+                progress(), plan.ticks(), energy);
         return Component.translatable("mineral.astratech.work", MineralDeposits.method(plan.method()),
                 progress(), plan.ticks(), energy, (plan.ticks() - progress()) * cost());
     }

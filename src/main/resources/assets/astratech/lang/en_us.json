@@ -2686,7 +2686,7 @@
   "mineral.astratech.blocked": "Outputs full. Use an empty hand to collect.",
   "mineral.astratech.needs": "Add %s",
   "mineral.astratech.work": "%s · %s/%s ticks · %s FE stored, %s FE left",
-  "block.astratech.residue_sorting_bench.help": "Screen above, iron behind, side chutes. Supply 16 FE/t.",
+  "block.astratech.residue_sorting_bench.help": "Gravity accepts shafts or FE. Press K for the blueprint.",
   "block.astratech.malachite_calciner_controller.help": "Add concentrate and reagent. Supply 32 FE/t. Collect empty-handed or sneak to unload all.",
   "book.astratech.minerals.p1": "Mineral Notes\n\nExplore new chunks.\nUse a stone pick\nor better. Hover for\ngrade, host and Y.\n\nStart with the jaw\ncrusher. Check the\nproduct for the next\nprocessing step.",
   "book.astratech.minerals.p2": "Separator recipe\n\nP W P\nI R I\n. W .\n\nP iron plate\nW copper wire\nI iron ingot\nR iron rod\n. empty",
@@ -3307,7 +3307,7 @@
   "mode.astratech.engineering.lining_fire": "Batch lining firing",
   "tooltip.astratech.engineering.lining_fire": "Fire 8 unfired lining bricks for 3840 FE.",
   "mineral.astratech.method.scavenging": "Cuprite scavenging",
-  "mineral.astratech.scavenge": "Separator · %s ticks for cuprite and calcite",
+  "mineral.astratech.scavenge": "Scavenge on a mineral separator for %s shaft work, or use FE, to recover cuprite and calcite",
   "message.astratech.primitive.need_space": "Free a slot to keep gathering empty-handed.",
   "tooltip.astratech.engineering.reclaim": "Sneak empty-handed to reclaim inputs or cycle when empty.",
   "block.astratech.cassiterite_gravel": "Cassiterite Gravel",
@@ -3406,5 +3406,10 @@
   "message.astratech.hearth.remelt_room": "Make room in your inventory, then collect with an empty hand",
   "message.astratech.bloomery.small_iron": "Add one charcoal, then blow twice to forge iron nuggets.",
   "message.astratech.bloomery.small_iron_hammer": "Forge small iron billets with the iron hammer %s/6. Hot for %ss.",
-  "message.astratech.bloomery.room": "Make room in your inventory before collecting."
+  "message.astratech.bloomery.room": "Make room in your inventory before collecting.",
+  "mineral.astratech.counterweight": "Iron block or crusher-frame counterweight",
+  "mineral.astratech.shaft_work": "Gravity %s/%s work · %s FE stored · shaft input at front",
+  "tooltip.astratech.mineral_separator.layout": "Screen above, fine chute left, coarse right, counterweight behind.",
+  "tooltip.astratech.mineral_separator.drive": "Gravity and scavenging can use a crusher frame and front shaft. 1 work/step.",
+  "tooltip.astratech.mineral_separator.electric": "Magnetic and other methods need iron behind and 16 FE/step."
 }
