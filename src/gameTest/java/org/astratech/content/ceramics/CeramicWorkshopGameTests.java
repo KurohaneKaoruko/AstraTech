@@ -146,7 +146,7 @@ public final class CeramicWorkshopGameTests {
                                 String direction = value.substring(value.indexOf("facing=") + 7, value.indexOf(']'));
                                 state = property(state, block.getStateDefinition().getProperty("facing"), direction);
                             }
-                            var position = SITE.offset(x, y, z);
+                            var position = SITE.offset(x, y, -z);
                             h.setBlock(position, state);
                             if (symbol.equals("0")) controller = position;
                         }

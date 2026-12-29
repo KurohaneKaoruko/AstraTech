@@ -717,6 +717,65 @@
         "r": "astratech:bronze_native_shaft[facing=west]",
         ".": "minecraft:air"
       }
+    },
+    {
+      "id": "mineral_washing_trough",
+      "name": "洗矿槽、沉降桶与前方传动",
+      "name_en": "Washing Trough, Settlers and Front Drive",
+      "layers": [
+        [
+          "   ",
+          "BBB",
+          "BBB"
+        ],
+        [
+          " G ",
+          "R0L",
+          "SSS"
+        ],
+        [
+          "   ",
+          " . ",
+          "   "
+        ]
+      ],
+      "mapping": {
+        "B": "minecraft:cobblestone",
+        "S": "minecraft:barrel",
+        "L": "astratech:fine_chute",
+        "0": "astratech:mineral_washing_trough[facing=south]",
+        "R": "astratech:coarse_chute",
+        "G": "astratech:native_shaft[facing=north]",
+        ".": "astratech:sizing_screen"
+      }
+    },
+    {
+      "id": "ceramic_kiln",
+      "name": "燃料式陶瓷窑与集气罩",
+      "name_en": "Fuel-Fired Ceramic Kiln and Gas Hood",
+      "layers": [
+        [
+          "BBB",
+          "BBB",
+          "BBB"
+        ],
+        [
+          "BBB",
+          "B.B",
+          "B0B"
+        ],
+        [
+          "BBB",
+          "BHB",
+          "BBB"
+        ]
+      ],
+      "mapping": {
+        "B": "astratech:kiln_bricks",
+        "0": "astratech:ceramic_kiln[facing=north]",
+        ".": "minecraft:air",
+        "H": "astratech:lime_kiln_gas_hood"
+      }
     }
   ],
   "runtimeExport": "科技树和教程共用本文件。配方 ID 应与实际配方一致，结构图应与机器检查一致。",
@@ -7234,6 +7293,164 @@
       "recipes": [],
       "structures": [
         "pottery_hearth"
+      ]
+    },
+    {
+      "id": "hydraulic_clay_washing",
+      "name": "水力分级与基础原料回用",
+      "name_en": "Hydraulic Classification and Soil Recovery",
+      "era": "mechanical_power",
+      "branch": "resources",
+      "stage": "workshop",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": [
+        "crushing_screening",
+        "pumps_tanks",
+        "rotary_transmission"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "泥土、砂砾、粗泥土或泥巴的实际破碎批次",
+        "至少 1000 kg 清水、轴功"
+      ],
+      "outputs": [
+        "高岭石、硅质砂、方解石和完整尾料",
+        "原批次洗涤水回用"
+      ],
+      "equipment": [
+        "水力洗矿槽、燃料式陶瓷窑"
+      ],
+      "notes": "水力洗矿槽完成搅浆、分级、沉降和脱水。高岭石回收 85%，硅质砂 95%，方解石 90%，余料全部保留。尾料能继续扫洗。输入必须来自已标定的破碎批次；直接投原方块无效。木棍切换洗矿和配料程序，空手收产物，潜行空手取回全部。",
+      "compatibility": [
+        "exact_material_contract"
+      ],
+      "en": {
+        "inputs": [
+          "Actual crushed dirt, gravel, coarse dirt or mud",
+          "At least 1000 kg of clean water and shaft work"
+        ],
+        "outputs": [
+          "Kaolinite, silica sand, calcite and complete rejects",
+          "The original wash-water batch for reuse"
+        ],
+        "equipment": [
+          "Washing trough and fuel-fired ceramic kiln"
+        ],
+        "notes": "Blunge, classify, settle and dewater the calibrated crushed batch. Recover 85% kaolinite, 95% silica and 90% calcite. All unrecovered material remains in rejects that can be washed again. Raw blocks cannot bypass the crusher. A stick changes washing/forming mode. Empty hand collects outputs, sneak-empty-hand recovers everything."
+      },
+      "chapter": "workshop",
+      "recipes": [
+        "astratech:mineral_washing_trough",
+        "astratech:ceramic_kiln"
+      ],
+      "structures": [
+        "mineral_washing_trough"
+      ]
+    },
+    {
+      "id": "fuel_mineral_calcination",
+      "name": "燃料煅烧与脱水脱碳",
+      "name_en": "Fuel-Fired Calcination, Dehydration and Decarbonation",
+      "era": "metallurgy",
+      "branch": "thermal",
+      "stage": "workshop",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": [
+        "clay_refractories"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "已标定的高岭石、碳酸盐、水合矿物精矿",
+        "每炉一木炭、封闭炉衬与集气罩"
+      ],
+      "outputs": [
+        "偏高岭土、石灰、金属氧化物或无水盐",
+        "脱水、脱碳气体，燃烧烟气与灰分"
+      ],
+      "equipment": [
+        "水力洗矿槽、燃料式陶瓷窑"
+      ],
+      "notes": "陶瓷窑接受对应矿物的精矿批次，每炉最多加热 1200 kg，多余原料以原 lot 冷存。高岭石、三水铝石、勃姆石、一水硬铝石、针铁矿、纤铁矿、菱锌矿、白铅矿、水锌矿、石膏、半水石膏、天然碱、泡碱、无水碱、硼砂、四水硼砂、菱镁矿、白云石、水镁石、菱锰矿、菱钴矿、胆矾及方解石复用已有反应。点火立即扣木炭；中断不退燃料，所有存料和烟气保留。",
+      "compatibility": [
+        "exact_material_contract"
+      ],
+      "en": {
+        "inputs": [
+          "Calibrated clay, carbonate or hydrated-mineral concentrates",
+          "One charcoal per heat, closed lining and gas hood"
+        ],
+        "outputs": [
+          "Metakaolin, lime, metal oxides or anhydrous salts",
+          "Reaction water/gases, combustion flue gas and ash"
+        ],
+        "equipment": [
+          "Washing trough and fuel-fired ceramic kiln"
+        ],
+        "notes": "The ceramic kiln heats at most 1200 kg per charge and retains the original cold lot. It uses existing reactions for kaolinite, aluminium hydroxides, iron oxyhydroxides, zinc/lead/cobalt/manganese/magnesium carbonates, gypsum, soda and borate minerals, chalcanthite and calcite. Ignition consumes charcoal immediately. Cancellation returns stored matter and exhaust, with no fuel refund."
+      },
+      "chapter": "workshop",
+      "recipes": [
+        "astratech:mineral_washing_trough",
+        "astratech:ceramic_kiln"
+      ],
+      "structures": [
+        "ceramic_kiln"
+      ]
+    },
+    {
+      "id": "mullite_refractories",
+      "name": "莫来石、配料压坯与耐火砖",
+      "name_en": "Mullite, Body Forming and Refractory Bricks",
+      "era": "metallurgy",
+      "branch": "metallurgy",
+      "stage": "workshop",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": [
+        "fuel_mineral_calcination",
+        "hydraulic_clay_washing",
+        "basic_metrology"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "工艺秤合批定量高岭石 774 kg、偏高岭土 666 kg，或莫来石 426 kg",
+        "426 kg 莫来石、201 kg 二氧化硅、18 kg 水"
+      ],
+      "outputs": [
+        "一块莫来石耐火砖，四砖合成砖块",
+        "干燥回水、反应副产物与全部燃烧副产物"
+      ],
+      "equipment": [
+        "水力洗矿槽、燃料式陶瓷窑"
+      ],
+      "notes": "偏高岭土或蓝晶石、红柱石、矽线石经陶瓷窑烧成莫来石。工艺秤装定量头，手持原料点头选择程序，可合并多包同种物料。洗矿槽切到配料程序，投入莫来石、二氧化硅和水，定量取料压成湿坯，余料保留。陶瓷窑先干燥收回 18 kg 水，再切到烧结程序烧成耐火砖，四砖合成砖块。砖块用于木炭还原炉、封闭冶金炉、煅烧室和陶瓷窑炉衬。",
+      "compatibility": [
+        "exact_material_contract"
+      ],
+      "en": {
+        "inputs": [
+          "Pool and dose kaolinite at 774 kg, metakaolin at 666 kg or mullite at 426 kg on the process scale",
+          "426 kg mullite, 201 kg silica and 18 kg water"
+        ],
+        "outputs": [
+          "One mullite firebrick, four bricks assemble a block",
+          "Drying water, reaction coproducts and all combustion products"
+        ],
+        "equipment": [
+          "Washing trough and fuel-fired ceramic kiln"
+        ],
+        "notes": "Fire metakaolin, kyanite, andalusite or sillimanite to mullite. Fit a portioning head to the process scale. Select with a held sample, then pool smaller batches. Select body forming at the washing trough, dose mullite/silica/water and retain all excess feed. Dry the wet body in the ceramic kiln, recovering 18 kg water, then select refractory firing. Assemble four firebricks into a block. Use the finished block as lining in reduction kilns, closed metallurgical furnaces, calciners, ceramic kilns."
+      },
+      "chapter": "workshop",
+      "recipes": [
+        "astratech:mineral_washing_trough",
+        "astratech:ceramic_kiln"
+      ],
+      "structures": [
+        "mineral_washing_trough",
+        "ceramic_kiln"
       ]
     }
   ],

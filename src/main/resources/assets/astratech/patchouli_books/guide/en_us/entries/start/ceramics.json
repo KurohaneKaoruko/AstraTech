@@ -1,0 +1,49 @@
+{
+  "name": "Washing and Refractory Ceramics",
+  "icon": "astratech:mullite_bricks",
+  "category": "astratech:start",
+  "sortnum": 12,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Closed-loop washing$(br2)Jaw-crush dirt, gravel, coarse dirt or mud. Load its batch and at least 1000 kg clean water into the trough. Drive the front shaft. 320 paid steps complete blunging, classification, settling and dewatering."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Trough layout$(br2)Place fine/coarse chutes on the left/right of the opening and a sizing screen above. Put three barrels across the rear row. Support the 3×2 base with stone or cobblestone. A stick switches washing/body forming."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Washing products$(br2)Recover 85% kaolinite, 95% silica and 90% calcite. Iron impurities and all unrecovered grains remain in rejects for another wash. The original wash-water batch returns unchanged for reuse."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fuel-fired ceramic kiln$(br2)Build a 3×3×3 lined shell. The controller occupies the front middle. Leave the center empty and cover it with a gas hood. Fill the other 24 cells with lining. Use a stick to change mode. Empty hand collects outputs. Sneak-empty-hand recovers all."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Mineral calcination$(br2)Each heat ignites one charcoal immediately. Heat at most 1200 kg and retain cold excess. Kaolinite yields metakaolin and water. Calcite yields lime and carbon dioxide. Other supported carbonate/hydrate concentrates use their existing reactions. Collect every gas and ash batch."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Mullite$(br2)Fire metakaolin, kyanite, andalusite or sillimanite concentrates. Extra silica follows the actual reaction. Keep output space free. Dismantling preserves the machine contents, paid heat and work state."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Refractory workflow$(br2)Select body forming at the trough. Load at least 426 kg mullite, 201 kg silica and 18 kg water. Use 240 shaft steps to press a wet body. Dry it in the kiln to recover the water, then select refractory firing. Assemble four firebricks into a block. Each heat uses one charcoal."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Lining applications$(br2)Mullite bricks substitute for ordinary lining in ceramic kilns, reduction kilns, closed metallurgical chambers. Washing, firing and forming remain available with the primitive-start rule disabled."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:mineral_washing_trough"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:ceramic_kiln"
+    }
+  ]
+}
