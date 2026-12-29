@@ -1,0 +1,22 @@
+{
+  "name": "Porcelain Conductors and Branch Distribution",
+  "icon": "astratech:porcelain_copper_conduit",
+  "category": "astratech:power",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "One insulator and one wire make a conduit. Three of each make a junction. The conduit copper terminal outputs and all other sides receive. The dark junction socket receives and the other five sides take turns outputting."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Click a face with a stick to set direction. Each body holds 512 FE and receives/delivers up to 128 FE/t. Each section heats by 1 FE per 32 FE delivered, preserving fractional loss across pulses and reloads. Connect a generator or buffer and a real machine. Dismantling preserves charge and the loss fraction."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:porcelain_copper_conduit",
+      "recipe2": "astratech:porcelain_junction"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 10
+}

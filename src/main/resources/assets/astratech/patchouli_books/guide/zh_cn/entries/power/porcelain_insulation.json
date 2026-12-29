@@ -1,0 +1,22 @@
+{
+  "name": "长石、电瓷与绝缘件",
+  "icon": "astratech:porcelain_insulator",
+  "category": "astratech:power",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "花岗岩经颚式破碎、水力洗矿回收正长石。工艺秤手持样品点定量头，再点切换电瓷小份程序。洗矿槽切到电瓷配粉，依次放高岭石、二氧化硅、正长石。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "空手取粉，清空输入后切湿法成形，放粉料和水。陶瓷窑先干燥回收 90 g 水，再烧成回收 108 g 水，每道热工各用一木炭并收集烟气、灰分。绝缘子与铜线装配导线或分线盒。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:porcelain_copper_conduit",
+      "recipe2": "astratech:porcelain_junction"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 9
+}

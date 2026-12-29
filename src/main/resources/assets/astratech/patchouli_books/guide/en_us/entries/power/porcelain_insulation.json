@@ -1,0 +1,22 @@
+{
+  "name": "Feldspar, Electrical Porcelain and Insulators",
+  "icon": "astratech:porcelain_insulator",
+  "category": "astratech:power",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Crush granite and wash it for orthoclase. Click the scale head with a sample, then click again for the small porcelain dose. Select powder blending at the trough and load kaolin, silica and orthoclase. Collect the powder, clear inputs and choose wet forming."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Add powder and water. Dry in the ceramic kiln to recover 90 g water, then fire to recover 108 g water. Each heat consumes one charcoal and retains its exhaust and ash. Assemble insulators with copper wire into conduits or junctions."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:porcelain_copper_conduit",
+      "recipe2": "astratech:porcelain_junction"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 9
+}

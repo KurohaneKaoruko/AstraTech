@@ -1,0 +1,22 @@
+{
+  "name": "瓷管导线与分支配电",
+  "icon": "astratech:porcelain_copper_conduit",
+  "category": "astratech:power",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "一件绝缘子和一根铜线装配导线，三件绝缘子、三根铜线装配分线盒。导线铜端输出，其他面输入。分线盒深色端输入，其他五面轮流输出。用木棍点一面设定方向。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "每件容纳 512 FE，每刻输入、送出各最多 128 FE。每段每送出 32 FE 散热 1 FE，零头跨小脉冲和重载累计。发电机或缓冲器输出接入线路，末端接实际机器。拆下可保留存电和损耗零头。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "astratech:porcelain_copper_conduit",
+      "recipe2": "astratech:porcelain_junction"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 10
+}
