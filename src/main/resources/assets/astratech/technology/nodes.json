@@ -920,7 +920,7 @@
       "compatibility": [
         "exact_material_contract"
       ],
-      "notes": "从铜矿锤到首把青铜尖镐共备 4 块木炭，熔铜两炉、炼锡和合铸青铜各用一块。分选后放陶罐、混合砂料和一块木炭。保持营火点燃，陶风嘴送风四次，每次 3 秒。赤铜矿由碳还原，自然铜直接熔化。用木棍撬罐浇铸，等 5 秒空手取出。每炉得一枚铜锭。首枚配植物绳和木棍制铜矿锤，第二炉用铜矿锤敲一下即可碎矿。留第二枚铜锭合铸青铜。",
+      "notes": "从铜矿锤到首把青铜尖镐共备 4 块木炭，初次熔铜、余铜重熔、炼锡和合铸青铜各用一块。分选后放陶罐、混合砂料和一块木炭。保持营火点燃，陶风嘴送风四次，每次 3 秒。赤铜矿由碳还原，自然铜直接熔化。用木棍撬罐浇铸，等 5 秒空手取出。首枚铜锭配植物绳和木棍制铜矿锤。把余铜放回空台，再加罐、砂料和木炭，按同样步骤重熔出第二枚，留作青铜。也可再处理一炉铜矿。",
       "en": {
         "inputs": [
           "Heavy grains, charcoal and grit"
@@ -931,7 +931,7 @@
         "equipment": [
           "Hearth, pot, tuyere and stick"
         ],
-        "notes": "Save 4 charcoal for the copper hammer and first bronze pick, one for each of two copper melts, one for tin and one for bronze. After sorting, add a pot, grit and one charcoal. Keep the fire lit. Blow four times for 3s each. Carbon reduces cuprite. Native copper melts directly. Tip with a stick. Wait 5s and collect one ingot. Bind the first ingot with cord and a stick to make a copper hammer. Crush the next batch in one blow. Save the second ingot for bronze."
+        "notes": "Save 4 charcoal for the first copper melt, remelting its heel, smelting tin and alloying bronze. After sorting, add a pot, grit and one charcoal. Keep the fire lit. Blow four times for 3s each. Carbon reduces cuprite. Native copper melts directly. Tip with a stick. Wait 5s and collect. Bind the first ingot with cord and a stick to make a copper hammer. Reload the copper heel, add the pot, grit and charcoal, and repeat to cast a second ingot for bronze. Another ore charge also works."
       },
       "chapter": "workshop"
     },
@@ -966,7 +966,7 @@
       "compatibility": [
         "exact_material_contract"
       ],
-      "notes": "用石矿锤在河床采 4 块含锡砂砾。烧陶台依次放陶罐、矿和阴干收的 306 kg 水。空手晃 8 次，收回罐、水、碎矿和石英。碎矿放回空台。也可去山地或石岸找锡石矿，草甸和樱花树林也算山地。在 Y -16 至 64 找紧贴石头的花岗岩，用铜矿锤采一块矿，在空台敲碎。两条路线都要空手筛 16 次。晃动和筛动至少间隔 0.2 秒。加陶罐、砂料和一块木炭，送风五次，每次 3 秒。用木棍浇铸，等 5 秒空手取出。留好罐和砂料。",
+      "notes": "用石矿锤在河床采 4 块含锡砂砾。烧陶台依次放陶罐、矿和阴干收的 306 kg 水。空手晃 8 次，收回罐、水、碎矿和石英。碎矿放回空台。也可去山地或石岸找锡石矿，草甸和樱花树林也算山地。在 Y -16 至 64 找紧贴石头的花岗岩，用铜矿锤采一块矿，在空台敲碎。两条路线都要空手筛 16 次。晃动和筛动至少间隔 0.2 秒。加陶罐、砂料和一块木炭，送风五次，每次 3 秒。用木棍浇铸，等 5 秒空手取出。留好罐和砂料。余锡可放回空台，加罐、砂料和一块木炭重熔，送风四次再浇铸，每炉再得一枚锡锭。",
       "en": {
         "inputs": [
           "Cassiterite ore or gravel, charcoal and grit"
@@ -977,7 +977,7 @@
         "equipment": [
           "Stone or copper mining hammer, hearth, pot, tuyere and stick"
         ],
-        "notes": "Mine 4 cassiterite gravel in a river with a stone hammer. Load a pot, gravel and 306 kg of water from drying mud. Shake by hand 8 times. Collect the pot, water, quartz and crushed ore. Reload the ore. Or seek cassiterite in mountains, meadows, cherry groves or on stony shores. At Y -16 to 64, check the granite side where it meets stone. Mine one block with a copper hammer and crush it on an empty hearth. For either route, sieve by hand 16 times. Space shakes and sieves at least 0.2s apart. Add a pot, grit and one charcoal. Blow 5 times for 3s each. Tip with a stick. Collect by hand after 5s. Keep the pot and grit."
+        "notes": "Mine 4 cassiterite gravel in a river with a stone hammer. Load a pot, gravel and 306 kg of water from drying mud. Shake by hand 8 times. Collect the pot, water, quartz and crushed ore. Reload the ore. Or seek cassiterite in mountains, meadows, cherry groves or on stony shores. At Y -16 to 64, check the granite side where it meets stone. Mine one block with a copper hammer and crush it on an empty hearth. For either route, sieve by hand 16 times. Space shakes and sieves at least 0.2s apart. Add a pot, grit and one charcoal. Blow 5 times for 3s each. Tip with a stick. Collect by hand after 5s. Keep the pot and grit. Reload the tin heel with a pot, grit and one charcoal. Blow four times, pour and cool to cast another tin ingot."
       },
       "chapter": "workshop"
     },
@@ -1015,7 +1015,7 @@
       "compatibility": [
         "exact_material_contract"
       ],
-      "notes": "把第二炉的铜锭放上空台，依次加陶罐、砂料和一块木炭。送风四次熔铜，加一枚锡锭再送风一次，铜锡质量比为 9 比 1。用木棍浇铸，等 5 秒收取。把一根杆坯放回空台，用铜矿锤敲三下取杆。用植物绳和木棍绑成青铜尖镐，可采赤铁矿和金矿。",
+      "notes": "把第二炉的铜锭放上空台，依次加陶罐、砂料和一块木炭。送风四次熔铜，加一枚锡锭再送风一次，铜锡质量比为 9 比 1。用木棍浇铸，等 5 秒收取。把一根杆坯放回空台，用铜矿锤敲三下取杆。用植物绳和木棍绑成青铜尖镐，可采赤铁矿和金矿。青铜余料不足一根杆坯时，先把同种余料合并。够量后放回空台，加罐、砂料和木炭，送风四次、浇铸冷却，再锤整杆坯。",
       "en": {
         "inputs": [
           "One ingot each of copper and tin, charcoal, grit, cord and stick"
@@ -1027,7 +1027,55 @@
         "equipment": [
           "Hearth, pot, tuyere and copper hammer"
         ],
-        "notes": "Load the second copper ingot, pot, grit and one charcoal on the empty hearth. Blow four times to melt copper. Add one tin ingot for a 9 to 1 mass ratio and blow once more. Pour with a stick. Collect after 5s. Load one blank and strike three times with the copper hammer. Bind the rod with cord and a stick to make a bronze pick for hematite and gold."
+        "notes": "Load the second copper ingot, pot, grit and one charcoal on the empty hearth. Blow four times to melt copper. Add one tin ingot for a 9 to 1 mass ratio and blow once more. Pour with a stick. Collect after 5s. Load one blank and strike three times with the copper hammer. Bind the rod with cord and a stick to make a bronze pick for hematite and gold. Merge matching bronze heels when one is too small for a blank. Reload enough alloy with a pot, grit and charcoal. Blow four times, pour, cool and hammer the reclaimed blank."
+      },
+      "chapter": "workshop"
+    },
+    {
+      "id": "hand_metal_remelting",
+      "name": "铜锡与青铜余料重熔",
+      "name_en": "Remelting Copper, Tin and Bronze Heels",
+      "era": "early_foundations",
+      "branch": "thermal",
+      "stage": "bootstrap",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "primitiveOnly": true,
+      "requiresAll": [],
+      "requiresAny": [
+        [
+          "first_copper_cast",
+          "first_tin_cast"
+        ]
+      ],
+      "inputs": [
+        "纯铜、纯锡或同种青铜余料，木炭、混合砂料"
+      ],
+      "outputs": [
+        "铜锭、锡锭或青铜杆坯，剩余金属、余碳、灰分和炉气"
+      ],
+      "equipment": [
+        "石片烧陶台、陶罐、陶风嘴、木棍"
+      ],
+      "recipes": [],
+      "structures": [
+        "pottery_hearth"
+      ],
+      "compatibility": [
+        "exact_material_contract"
+      ],
+      "notes": "把金属余料放在空烧陶台，依次加陶罐、混合砂料和一块木炭。下方营火点燃，台顶留空并避雨。用陶风嘴送风四次，每次 3 秒，用木棍浇铸，再等 5 秒。铜、锡每炉各出一枚锭；青铜按够量的杆坯出料，每炉最多四根。只加热本次浇铸用量，其余金属保持冷料。空手收取全部物料，潜行空手可中止回收。余料不足时先在合成格合并同种物料。",
+      "en": {
+        "inputs": [
+          "Pure copper, pure tin or matching bronze heels, charcoal and grit"
+        ],
+        "outputs": [
+          "Copper ingot, tin ingot or bronze blanks, cold metal, carbon, ash and flue gas"
+        ],
+        "equipment": [
+          "Hearth, pot, tuyere and stick"
+        ],
+        "notes": "Load metal on an empty hearth, then a pot, grit and one charcoal. Keep the campfire lit and the top clear and dry. Blow four times for 3s each, tip with a stick and wait 5s. Cast one copper or tin ingot per heat, or up to four whole bronze blanks. Only this pour is heated. The remaining metal stays cold. Collect all materials with an empty hand. Sneak with an empty hand to cancel and recover. Merge matching packets in the crafting grid if a heel is too small."
       },
       "chapter": "workshop"
     },
@@ -2071,10 +2119,10 @@
       ],
       "requiresAny": [],
       "inputs": [
-        "1,008 kg 铜、112 kg 锡、6,400 FE"
+        "20.16 kg 铜、2.24 kg 锡、6,400 FE"
       ],
       "outputs": [
-        "4 个 252 kg 青铜杆坯、112 kg 余青铜"
+        "4 个 5.04 kg 青铜杆坯、2.24 kg 余青铜"
       ],
       "equipment": [
         "电热冶金炉、成形机"
@@ -2090,10 +2138,10 @@
       "notes": "左槽放铜，右槽放锡。每个杆坯压 10 次得一根青铜杆，再用三根杆和两个铁锭装配传动轴。",
       "en": {
         "inputs": [
-          "1,008 kg copper, 112 kg tin and 6,400 FE"
+          "20.16 kg copper, 2.24 kg tin and 6,400 FE"
         ],
         "outputs": [
-          "4 bronze rod blanks of 252 kg each and 112 kg residual bronze"
+          "4 bronze rod blanks of 5.04 kg each and 2.24 kg residual bronze"
         ],
         "equipment": [
           "Metallurgical retort and press"

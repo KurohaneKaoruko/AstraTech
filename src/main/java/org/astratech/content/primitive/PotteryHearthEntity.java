@@ -60,6 +60,14 @@ public final class PotteryHearthEntity extends BlockEntity {
         }
     }
     private Stage stage = Stage.EMPTY;
+    // Reuse the corresponding metal's rendering states without changing any legacy stage id.
+    private HearthRemelt.Metal remelt = HearthRemelt.Metal.NONE;
+    private static final List<Stage> COPPER_REMELT = List.of(Stage.SORTED, Stage.CRUCIBLE, Stage.MOULD,
+            Stage.SMELT, Stage.LIQUID, Stage.COOL, Stage.CAST);
+    private static final List<Stage> TIN_REMELT = List.of(Stage.TIN_SORTED, Stage.TIN_POT, Stage.TIN_MOULD,
+            Stage.TIN_FIRE, Stage.TIN_LIQUID, Stage.TIN_COOL, Stage.TIN_CAST);
+    private static final List<Stage> BRONZE_REMELT = List.of(Stage.ALLOY_CU, Stage.ALLOY_POT, Stage.ALLOY_MOULD,
+            Stage.ALLOY_FIRE, Stage.ALLOY_LIQUID, Stage.ALLOY_COOL, Stage.ALLOY_CAST);
     // Keep all forty-five legacy rendering states, including the placer stages and their original IDs.
     private Mode retort = Mode.SINGLE;
     private long retortHeat;
@@ -90,12 +98,13 @@ public final class PotteryHearthEntity extends BlockEntity {
         var held = player.getMainHandItem();
         if (lastUse == level.getGameTime()) return true;
         boolean enabled = PrimitiveStartConfig.enabled();
-        if (held.isEmpty() && (!enabled || stage.ready() || retort == Mode.RECOVER || player.isShiftKeyDown())) {
+        if (held.isEmpty() && (!enabled || stage.ready() || retort == Mode.RECOVER
+                || remelt == HearthRemelt.Metal.RECOVER || player.isShiftKeyDown())) {
             if (slots.stream().allMatch(ItemStack::isEmpty) && retort == Mode.SINGLE) return false;
             lastUse = level.getGameTime();
-            boolean bulk = retort != Mode.SINGLE;
+            boolean bulk = retort != Mode.SINGLE || remelt != HearthRemelt.Metal.NONE;
             if (bulk && !HearthRetort.room(player, slots)) {
-                retortMessage(player, "retort_room", 0);
+                retortMessage(player, remelt != HearthRemelt.Metal.NONE ? "remelt_room" : "retort_room", 0);
                 return true;
             }
             var contents = drain();
@@ -118,6 +127,7 @@ public final class PotteryHearthEntity extends BlockEntity {
         if (stage.metal()) {
             workMetal(player, held);
         } else if (stage == Stage.EMPTY && slots.stream().allMatch(ItemStack::isEmpty)) {
+            var remelting = HearthRemelt.prepare(held);
             if (HearthMaterials.dry(held).isPresent() || HearthMaterials.dryBody(held)) {
                 slots.set(BODY, held.split(1));
                 change(Stage.MUD);
@@ -145,6 +155,13 @@ public final class PotteryHearthEntity extends BlockEntity {
             } else if (HearthCopper.concentrate(held)) {
                 slots.set(CHARGE, held.split(1));
                 change(Stage.SORTED);
+            } else if (remelting != null) {
+                // Partition before paying heat. Only the next pour enters the crucible.
+                held.shrink(1);
+                slots.set(CHARGE, remelting.hot());
+                slots.set(DRIP, remelting.cold());
+                remelt = remelting.metal();
+                change(remeltStages().get(0));
             } else {
                 var load = HearthCopper.load(held);
                 if (load != null && held.getCount() >= load.pieces()) {
@@ -370,6 +387,7 @@ public final class PotteryHearthEntity extends BlockEntity {
     }
 
     private void workMetal(Player player, ItemStack held) {
+        if (remelt != HearthRemelt.Metal.NONE) { workRemelt(player, held); return; }
         switch (stage) {
             case PLACER_DRY -> {
                 if (!placerPot() || !free(DRIP) || CassiteritePlacer.prepare(slots.get(CHARGE), held) == null) return;
@@ -532,7 +550,114 @@ public final class PotteryHearthEntity extends BlockEntity {
         return HearthBronze.cast(bronze, slots.get(CHARGE), slots.get(CONDENSATE), slots.get(GAS), slots.get(FINES), slots.get(OXIDE));
     }
 
+    private List<Stage> remeltStages() {
+        return switch (remelt) {
+            case COPPER -> COPPER_REMELT;
+            case TIN -> TIN_REMELT;
+            case BRONZE -> BRONZE_REMELT;
+            default -> List.of();
+        };
+    }
+
+    private boolean remeltValid() {
+        int step = remeltStages().indexOf(stage);
+        if (step < 0 || retort != Mode.SINGLE || !free(OXIDE) || !HearthRemelt.cold(remelt, slots.get(DRIP))) return false;
+        if (step >= 1) {
+            var pot = slots.get(BODY);
+            if (pot.getCount() != 1 || !pot.is(PrimitiveStartContent.CLAY_RETORT.get()) || !MaterialProfiles.isUnmodifiedFeed(pot)) return false;
+        } else if (!free(BODY)) return false;
+        if (step >= 2 ? !mould() : !free(GRIT)) return false;
+        if (step < 3 ? !free(GAS, CONDENSATE, FINES) : !bronzePaid()) return false;
+        if (step < 6) return free(INGOT) && HearthRemelt.cast(remelt, slots.get(CHARGE)) != null;
+        if (!free(CHARGE)) return false;
+        var product = slots.get(INGOT);
+        return !product.isEmpty() && MaterialProfiles.isUnmodifiedFeed(product)
+                && product.getCount() <= product.getMaxStackSize()
+                && switch (remelt) {
+                    case COPPER -> product.is(Items.COPPER_INGOT) && product.getCount() == 1;
+                    case TIN -> product.is(TinBronzeContent.TIN_INGOT.get()) && product.getCount() == 1;
+                    case BRONZE -> product.is(TinBronzeContent.BRONZE_ROD_BLANK.get()) && product.getCount() <= 4;
+                    default -> false;
+                };
+    }
+
+    private void workRemelt(Player player, ItemStack held) {
+        if (!remeltValid()) return;
+        int step = remeltStages().indexOf(stage);
+        if (step == 0 && held.getCount() == 1 && held.is(PrimitiveStartContent.CLAY_RETORT.get())
+                && MaterialProfiles.isUnmodifiedFeed(held)) {
+            slots.set(BODY, held.split(1));
+            change(remeltStages().get(1));
+        } else if (step == 1 && held.getCount() == 1 && HearthMaterials.sand(held)) {
+            slots.set(GRIT, held.split(1));
+            change(remeltStages().get(2));
+            sound(SoundEvents.SAND_PLACE);
+        } else if (step == 2 && fire() && vent() && held.getCount() <= held.getMaxStackSize() && HearthCopper.fuel(held)) {
+            var gas = ImpurityMaterials.create(HearthCopper.FLUE);
+            var carbon = ImpurityMaterials.create(HearthCopper.REDUCTANT);
+            var ash = ImpurityMaterials.create(HearthCopper.ASH);
+            held.shrink(1);
+            slots.set(GAS, gas);
+            slots.set(CONDENSATE, carbon);
+            slots.set(FINES, ash);
+            change(remeltStages().get(3));
+            sound(SoundEvents.FIRECHARGE_USE);
+        } else if (step == 3 && draft == 0 && fire() && vent() && HearthRetort.tuyere(held)) {
+            draft = 60;
+            player.causeFoodExhaustion(.4F);
+            sound(SoundEvents.FIRE_AMBIENT);
+            setChanged();
+        } else if (step == 4 && held.is(Items.STICK) && MaterialProfiles.isUnmodifiedFeed(held)) {
+            change(remeltStages().get(5));
+            sound(SoundEvents.BUCKET_EMPTY_LAVA);
+        }
+    }
+
+    private void tickRemelt() {
+        int step = remeltStages().indexOf(stage);
+        if ((step != 3 && step != 5) || !live() || !PrimitiveStartConfig.enabled()
+                || lastTick == level.getGameTime() || !remeltValid()) return;
+        if (step == 3 && (draft == 0 || !fire() || !vent())) return;
+        lastTick = level.getGameTime();
+        if (step == 3) draft--;
+        progress++;
+        setChanged();
+        if (progress < (step == 3 ? HearthRemelt.HEAT : HearthRemelt.COOL)) return;
+        if (step == 3) {
+            change(remeltStages().get(4));
+            sound(SoundEvents.LAVA_POP);
+        } else {
+            var product = HearthRemelt.cast(remelt, slots.get(CHARGE));
+            if (product == null) return;
+            slots.set(CHARGE, ItemStack.EMPTY);
+            slots.set(INGOT, product);
+            change(remeltStages().get(6));
+            sound(SoundEvents.METAL_PLACE);
+        }
+    }
+
+    private void readRemelt(CompoundTag tag) {
+        remelt = HearthRemelt.Metal.NONE;
+        if (!tag.contains("RemeltMetal")) return;
+        remelt = HearthRemelt.Metal.RECOVER;
+        if (!tag.contains("RemeltMetal", net.minecraft.nbt.Tag.TAG_STRING)
+                || !tag.contains("Progress", net.minecraft.nbt.Tag.TAG_INT)
+                || !tag.contains("Draft", net.minecraft.nbt.Tag.TAG_INT)
+                || !tag.contains("LastUse", net.minecraft.nbt.Tag.TAG_LONG)
+                || !tag.contains("LastTick", net.minecraft.nbt.Tag.TAG_LONG)) return;
+        HearthRemelt.Metal selected;
+        try { selected = HearthRemelt.Metal.valueOf(tag.getString("RemeltMetal")); }
+        catch (IllegalArgumentException invalid) { return; }
+        if (selected == HearthRemelt.Metal.NONE || selected == HearthRemelt.Metal.RECOVER) return;
+        remelt = selected;
+        int step = remeltStages().indexOf(stage);
+        int limit = step == 3 ? HearthRemelt.HEAT : step == 5 ? HearthRemelt.COOL : 0;
+        if (!remeltValid() || tag.getInt("Progress") < 0 || tag.getInt("Progress") > limit
+                || tag.getInt("Draft") < 0 || tag.getInt("Draft") > (step == 3 ? 60 : 0)) remelt = HearthRemelt.Metal.RECOVER;
+    }
+
     private void tickMetal() {
+        if (remelt != HearthRemelt.Metal.NONE) { tickRemelt(); return; }
         if (!stage.melting() && !stage.cooling() || !live() || !PrimitiveStartConfig.enabled()
                 || lastTick == level.getGameTime() || !mould() || !free(INGOT)) return;
         if (stage.melting() && (draft == 0 || !vent() || !fire() || !free(OXIDE))) return;
@@ -600,6 +725,17 @@ public final class PotteryHearthEntity extends BlockEntity {
     }
 
     private void hint(Player player) {
+        if (remelt != HearthRemelt.Metal.NONE) {
+            int step = remeltStages().indexOf(stage);
+            String key = !remeltValid() ? "retort_recover"
+                    : step == 0 ? "pot" : step == 1 ? (remelt == HearthRemelt.Metal.BRONZE ? "rod_mould" : "mould")
+                    : step == 2 || step == 3 ? (!vent() ? "vent" : !fire() ? "light"
+                    : step == 2 ? "charcoal" : draft == 0 ? "blow" : "remelt_heat")
+                    : step == 4 ? "pour_metal" : step == 5 ? "cool" : "collect";
+            int duration = step == 5 ? HearthRemelt.COOL : HearthRemelt.HEAT;
+            player.displayClientMessage(Component.translatable("message.astratech.hearth." + key, progress * 100 / duration), true);
+            return;
+        }
         String key = switch (stage) {
             case EMPTY -> "load";
             case ORE -> "crush";
@@ -717,6 +853,7 @@ public final class PotteryHearthEntity extends BlockEntity {
         slots.clear();
         progress = draft = 0;
         stage = Stage.EMPTY;
+        remelt = HearthRemelt.Metal.NONE;
         retort = Mode.SINGLE;
         retortVerified = false;
         retortHeat = 0;
@@ -729,6 +866,7 @@ public final class PotteryHearthEntity extends BlockEntity {
         super.saveAdditional(tag);
         ContainerHelper.saveAllItems(tag, slots);
         tag.putString("Hearth", stage.name());
+        if (remelt != HearthRemelt.Metal.NONE) tag.putString("RemeltMetal", remelt.name());
         if (stage == Stage.ORE) tag.putString("OreIdentity", oreIdentity);
         tag.putInt("Progress", progress);
         tag.putInt("Draft", draft);
@@ -755,5 +893,6 @@ public final class PotteryHearthEntity extends BlockEntity {
         lastTick = tag.contains("LastTick") ? tag.getLong("LastTick") : Long.MIN_VALUE;
         lastUse = tag.contains("LastUse") ? tag.getLong("LastUse") : Long.MIN_VALUE;
         readRetort(tag);
+        readRemelt(tag);
     }
 }

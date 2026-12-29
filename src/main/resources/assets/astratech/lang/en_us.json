@@ -48,7 +48,7 @@
   "tooltip.astratech.pottery_hearth.shape": "Shape by hand or use a stick for a tuyere. Sneak empty-handed to unload.",
   "tooltip.astratech.clay_retort": "Load the hearth with this pot, the separated grit and three logs.",
   "tooltip.astratech.clay_tuyere": "Blow for 3 seconds. Repeat to melt copper.",
-  "message.astratech.hearth.load": "Mud, pot, cuprite, native Cu, tin ore, Cu ingot, bronze blank",
+  "message.astratech.hearth.load": "Load clay, a pot, ore, copper ingot, bronze blank or metal heel",
   "message.astratech.hearth.shape": "Use an empty hand for a pot or a stick for a tuyere",
   "message.astratech.hearth.drying": "Drying %s%% · Add one log when dry",
   "message.astratech.hearth.vent": "Leave one air block above the hearth and shelter it from rain",
@@ -3401,5 +3401,7 @@
   "gui.astratech.technology.graph_controls": "Drag to pan · Ctrl+wheel to zoom · Home to focus · %s%%",
   "gui.astratech.technology.search": "Find technology…",
   "book.astratech.field_notes.tin.thermal_casting": "Thermal casting\n\nClear both inputs.\nChoose ingots,\nnuggets or blocks\non the retort panel.\nLoad metal as feed.\n400 ticks, 6400 FE.\n\nCast up to 64 items.\nKeep the full heel.\nIron and gold have\nnuggets. Copper does\nnot. Blocks are 1 m3.",
-  "message.astratech.bloomery.consolidate": "Consolidating %s/6 · Strike with a stone or iron hammer, %s s left"
+  "message.astratech.bloomery.consolidate": "Consolidating %s/6 · Strike with a stone or iron hammer, %s s left",
+  "message.astratech.hearth.remelt_heat": "Remelting %s%%",
+  "message.astratech.hearth.remelt_room": "Make room in your inventory, then collect with an empty hand"
 }

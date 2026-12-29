@@ -48,7 +48,7 @@
   "tooltip.astratech.pottery_hearth.shape": "空手捏罐，木棍制风嘴。潜行空手取回。",
   "tooltip.astratech.clay_retort": "将罐放上烧陶台，加分出的混合砂料，再放三根原木。",
   "tooltip.astratech.clay_tuyere": "对加热中的烧陶台送风3秒。熔铜时需反复送风。",
-  "message.astratech.hearth.load": "放泥巴、陶罐、赤铜矿、自然铜矿、锡石矿、铜锭或青铜杆坯",
+  "message.astratech.hearth.load": "放入泥料、陶罐、矿料、铜锭、青铜杆坯或金属余料",
   "message.astratech.hearth.shape": "空手右击捏罐，持木棍右击制风嘴",
   "message.astratech.hearth.drying": "阴干 %s%% · 干透后加一根原木",
   "message.astratech.hearth.vent": "台顶留一格空气，遮雨后再加工",
@@ -3401,5 +3401,7 @@
   "gui.astratech.technology.graph_controls": "拖动平移 · Ctrl+滚轮缩放 · Home定位 · %s%%",
   "gui.astratech.technology.search": "搜索科技或设备…",
   "book.astratech.field_notes.tin.thermal_casting": "金属热浇铸\n\n清空冶金炉两格进料。\n在面板选择锭、粒或块，\n主料放金属料或旧金属件。\n每炉 400 步、6400 FE。\n\n一炉最多铸 64 件，\n全部余金属留成料包。\n铁和金可铸粒，\n铜没有粒形态。\n金属块体积为 1 m³。",
-  "message.astratech.bloomery.consolidate": "锻锭 %s/6 · 用石矿锤或铁锻锤敲打，余 %s 秒"
+  "message.astratech.bloomery.consolidate": "锻锭 %s/6 · 用石矿锤或铁锻锤敲打，余 %s 秒",
+  "message.astratech.hearth.remelt_heat": "余料重熔 %s%%",
+  "message.astratech.hearth.remelt_room": "背包空间不足，整理后再空手收取"
 }
