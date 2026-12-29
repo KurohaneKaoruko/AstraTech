@@ -32,7 +32,11 @@ public final class EngineeringComponentProcess {
         GAS_PATH_PRESS(80, 20), GAS_PATH_FIRE(240, 1300), GAS_PATH_WATER(60, 20),
         VESSEL_PRESS(120, 20), VESSEL_FIRE(300, 1300), VESSEL_WATER(60, 20),
         COOLER_FORM(200, 1200), COOLER_WATER(60, 20), QUARTZ_GLASS(320, 2000), LINING_BLEND(100, 20), COPPER_CAST(160, 1150),
-        LINING_FIRE(240, 1200), ALUMINIUM_CAST(200, 750), ALUMINIUM_DRAW(160, 20);
+        LINING_FIRE(240, 1200), ALUMINIUM_CAST(200, 750), ALUMINIUM_DRAW(160, 20),
+        LEAD_GRID_CAST(120, 350), BATTERY_GLASS_FUSE(320, 2000), SILICA_FIBER_DRAW(240, 2000),
+        SILICA_SEPARATOR_FORM(120, 20), BATTERY_VESSEL_FORM(240, 2000), LEAD_PASTE_MIX(160, 40),
+        LEAD_PLATE_PASTE(120, 20), LEAD_PLATE_CURE(600, 40), LEAD_PLATE_DRY(240, 60),
+        LEAD_CELL_FILL(240, 20), LEAD_CELL_ASSEMBLE(160, 20);
         public final int ticks;
         /** Prescribed ideal program setpoint, not measured by a fictitious thermocouple. */
         public final int programCelsius;
@@ -44,6 +48,7 @@ public final class EngineeringComponentProcess {
     public static boolean isProduct(ItemStack stack) {
         if (stack == null || stack.isEmpty() || stack.getCount() < 1 || stack.getCount() > stack.getMaxStackSize()) return false;
         try {
+            if (org.astratech.content.batteries.LeadAcidManufacturing.isProduct(stack)) return true;
             if (wetCeramic(stack)) return retainedWater(stack.copyWithCount(1)) != null;
             if (stack.is(org.astratech.content.aluminium.AluminiumContent.WIRE_ROD.get())
                     || stack.is(org.astratech.content.aluminium.AluminiumContent.WIRE.get())) return !stack.hasTag();
@@ -73,6 +78,8 @@ public final class EngineeringComponentProcess {
     }
 
     public static boolean accepts(Mode mode, int slot, ItemStack stack) {
+        if (org.astratech.content.batteries.LeadAcidManufacturing.handles(mode))
+            return org.astratech.content.batteries.LeadAcidManufacturing.accepts(mode, slot, stack);
         if (mode == Mode.ALUMINIUM_CAST) return slot == 0 && org.astratech.content.aluminium.AluminiumWireProcess.cast(stack) != null;
         if (mode == Mode.ALUMINIUM_DRAW) return slot == 0 && org.astratech.content.aluminium.AluminiumWireProcess.draw(stack) != null;
         if (mode != Mode.LINING_FIRE) return accepts(slot, stack);
@@ -107,6 +114,8 @@ public final class EngineeringComponentProcess {
     }
 
     public static Plan prepare(Mode mode, ItemStack feed, ItemStack binder, ItemStack water, RegistryAccess registries) {
+        if (org.astratech.content.batteries.LeadAcidManufacturing.handles(mode))
+            return org.astratech.content.batteries.LeadAcidManufacturing.prepare(mode, feed, binder, water);
         if (mode == null || !accepts(mode, 0, feed) || !binder.isEmpty() && !accepts(mode, 1, binder)
                 || !water.isEmpty() && !accepts(mode, 2, water)) return null;
         List<Use> uses = new ArrayList<>();

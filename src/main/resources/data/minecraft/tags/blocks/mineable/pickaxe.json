@@ -181,6 +181,7 @@
     "astratech:aluminium_electrolysis_controller",
     "astratech:carbon_cathode_lining",
     "astratech:aluminium_cell_hood",
-    "astratech:porcelain_aluminium_conduit"
+    "astratech:porcelain_aluminium_conduit",
+    "astratech:lead_acid_battery_rack"
   ]
 }

@@ -2148,6 +2148,32 @@
         "aluminium": 27000000,
         "fluorine": 56995209
       }
+    },
+    "lead_dioxide": {
+      "formula": "PbO2",
+      "atoms": {
+        "lead": 1,
+        "oxygen": 2
+      },
+      "masses": {
+        "lead": 207040000,
+        "oxygen": 32000000
+      }
+    },
+    "tribasic_lead_sulfate": {
+      "formula": "3PbO.PbSO4.H2O",
+      "atoms": {
+        "lead": 4,
+        "sulfur": 1,
+        "oxygen": 8,
+        "hydrogen": 2
+      },
+      "masses": {
+        "lead": 828160000,
+        "sulfur": 32000000,
+        "oxygen": 128000000,
+        "hydrogen": 2000000
+      }
     }
   },
   "deposits": [

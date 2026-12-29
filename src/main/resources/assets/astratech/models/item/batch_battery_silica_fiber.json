@@ -1,0 +1,180 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "iron": "minecraft:block/iron_block",
+    "lead": "astratech:block/battery_lead_surface",
+    "glass": "minecraft:block/glass",
+    "ceramic": "minecraft:block/quartz_block_side",
+    "wood": "minecraft:block/spruce_planks",
+    "dark": "minecraft:block/gray_terracotta",
+    "copper": "minecraft:block/copper_block",
+    "paste": "minecraft:block/yellow_terracotta",
+    "cured": "minecraft:block/white_terracotta",
+    "sulfate": "minecraft:block/calcite",
+    "water": "minecraft:block/light_blue_stained_glass",
+    "fiber": "minecraft:block/white_wool"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        2,
+        4
+      ],
+      "to": [
+        14,
+        4,
+        6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fiber"
+        },
+        "down": {
+          "texture": "#fiber"
+        },
+        "north": {
+          "texture": "#fiber"
+        },
+        "south": {
+          "texture": "#fiber"
+        },
+        "east": {
+          "texture": "#fiber"
+        },
+        "west": {
+          "texture": "#fiber"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        5,
+        3
+      ],
+      "to": [
+        13,
+        7,
+        5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fiber"
+        },
+        "down": {
+          "texture": "#fiber"
+        },
+        "north": {
+          "texture": "#fiber"
+        },
+        "south": {
+          "texture": "#fiber"
+        },
+        "east": {
+          "texture": "#fiber"
+        },
+        "west": {
+          "texture": "#fiber"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        8,
+        4
+      ],
+      "to": [
+        15,
+        10,
+        6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fiber"
+        },
+        "down": {
+          "texture": "#fiber"
+        },
+        "north": {
+          "texture": "#fiber"
+        },
+        "south": {
+          "texture": "#fiber"
+        },
+        "east": {
+          "texture": "#fiber"
+        },
+        "west": {
+          "texture": "#fiber"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        11,
+        3
+      ],
+      "to": [
+        14,
+        13,
+        5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fiber"
+        },
+        "down": {
+          "texture": "#fiber"
+        },
+        "north": {
+          "texture": "#fiber"
+        },
+        "south": {
+          "texture": "#fiber"
+        },
+        "east": {
+          "texture": "#fiber"
+        },
+        "west": {
+          "texture": "#fiber"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        1,
+        2
+      ],
+      "to": [
+        8,
+        14,
+        3
+      ],
+      "faces": {
+        "up": {
+          "texture": "#ceramic"
+        },
+        "down": {
+          "texture": "#ceramic"
+        },
+        "north": {
+          "texture": "#ceramic"
+        },
+        "south": {
+          "texture": "#ceramic"
+        },
+        "east": {
+          "texture": "#ceramic"
+        },
+        "west": {
+          "texture": "#ceramic"
+        }
+      }
+    }
+  ]
+}

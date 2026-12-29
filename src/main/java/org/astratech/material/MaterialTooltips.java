@@ -43,6 +43,7 @@ public final class MaterialTooltips {
         if (stack.isEmpty()) return;
         org.astratech.content.geology.ores.MineralDeposits.hint(stack, tooltip);
         org.astratech.content.geology.NaturalFeedstockProcessing.hint(stack, tooltip);
+        org.astratech.content.batteries.LeadAcidManufacturing.hint(stack, tooltip);
         if (BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals("astratech:carbonated_lime_mortar")) {
             tooltip.add(Component.translatable("block.astratech.carbonated_lime_mortar.help"));
         }

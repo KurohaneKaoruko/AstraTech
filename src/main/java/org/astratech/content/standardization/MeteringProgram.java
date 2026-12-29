@@ -63,7 +63,14 @@ public enum MeteringProgram implements ScaleSetting {
     ALUMINIUM_CRYOLITE(org.astratech.content.aluminium.AluminiumProcess.CRYOLITE, org.astratech.content.aluminium.AluminiumProcess.CRYOLITE_MASS),
     ALUMINIUM_FLUORIDE(org.astratech.content.aluminium.AluminiumProcess.ALUMINIUM_FLUORIDE, org.astratech.content.aluminium.AluminiumProcess.FLUORIDE_MASS),
     ALUMINIUM_ALUMINA(MaterialCatalog.ALUMINIUM_OXIDE, org.astratech.content.aluminium.AluminiumProcess.ALUMINA_MASS),
-    ALUMINIUM_CASTING(org.astratech.content.aluminium.AluminiumProcess.ALUMINIUM, org.astratech.content.aluminium.AluminiumProcess.WIRE_ROD_MASS);
+    ALUMINIUM_CASTING(org.astratech.content.aluminium.AluminiumProcess.ALUMINIUM, org.astratech.content.aluminium.AluminiumProcess.WIRE_ROD_MASS),
+    BATTERY_GRID(org.astratech.content.batteries.LeadAcidMaterials.LEAD, org.astratech.content.batteries.LeadAcidMaterials.GRID_MASS),
+    BATTERY_QUARTZ(MaterialCatalog.QUARTZ, org.astratech.content.batteries.LeadAcidMaterials.SEPARATOR_MASS + org.astratech.content.batteries.LeadAcidMaterials.VESSEL_MASS),
+    BATTERY_OXIDE(org.astratech.content.batteries.LeadAcidMaterials.LEAD_OXIDE, org.astratech.content.batteries.LeadAcidMaterials.OXIDE_MASS),
+    BATTERY_PASTE_ACID(org.astratech.content.batteries.LeadAcidMaterials.SULFURIC_ACID, org.astratech.content.batteries.LeadAcidMaterials.PASTE_ACID_MASS),
+    BATTERY_PASTE_WATER(MaterialCatalog.WATER, org.astratech.content.batteries.LeadAcidMaterials.PASTE_WATER_MASS),
+    BATTERY_FILL_ACID(org.astratech.content.batteries.LeadAcidMaterials.SULFURIC_ACID, org.astratech.content.batteries.LeadAcidMaterials.FILL_ACID_MASS),
+    BATTERY_FILL_WATER(MaterialCatalog.WATER, org.astratech.content.batteries.LeadAcidMaterials.FILL_WATER_MASS);
 
     private final MaterialIdentity identity;
     private final long first, second;

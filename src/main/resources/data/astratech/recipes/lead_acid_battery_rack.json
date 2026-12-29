@@ -1,0 +1,23 @@
+{
+  "type": "astratech:mass_shaped",
+  "category": "misc",
+  "pattern": [
+    "WPW",
+    "I I",
+    "WPW"
+  ],
+  "key": {
+    "W": {
+      "item": "astratech:copper_wire"
+    },
+    "P": {
+      "item": "astratech:iron_plate"
+    },
+    "I": {
+      "item": "astratech:porcelain_insulator"
+    }
+  },
+  "result": {
+    "item": "astratech:lead_acid_battery_rack"
+  }
+}

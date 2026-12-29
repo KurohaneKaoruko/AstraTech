@@ -1,0 +1,244 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "iron": "minecraft:block/iron_block",
+    "lead": "astratech:block/battery_lead_surface",
+    "glass": "minecraft:block/glass",
+    "ceramic": "minecraft:block/quartz_block_side",
+    "wood": "minecraft:block/spruce_planks",
+    "dark": "minecraft:block/gray_terracotta",
+    "copper": "minecraft:block/copper_block",
+    "paste": "minecraft:block/yellow_terracotta",
+    "cured": "minecraft:block/white_terracotta",
+    "sulfate": "minecraft:block/calcite",
+    "water": "minecraft:block/light_blue_stained_glass",
+    "fiber": "minecraft:block/white_wool"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        5,
+        13,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#lead"
+        },
+        "down": {
+          "texture": "#lead"
+        },
+        "north": {
+          "texture": "#lead"
+        },
+        "south": {
+          "texture": "#lead"
+        },
+        "east": {
+          "texture": "#lead"
+        },
+        "west": {
+          "texture": "#lead"
+        }
+      }
+    },
+    {
+      "from": [
+        2.75,
+        2,
+        4
+      ],
+      "to": [
+        5.25,
+        11,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cured"
+        },
+        "down": {
+          "texture": "#cured"
+        },
+        "north": {
+          "texture": "#cured"
+        },
+        "south": {
+          "texture": "#cured"
+        },
+        "east": {
+          "texture": "#cured"
+        },
+        "west": {
+          "texture": "#cured"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        13,
+        10
+      ],
+      "to": [
+        5,
+        16,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#lead"
+        },
+        "down": {
+          "texture": "#lead"
+        },
+        "north": {
+          "texture": "#lead"
+        },
+        "south": {
+          "texture": "#lead"
+        },
+        "east": {
+          "texture": "#lead"
+        },
+        "west": {
+          "texture": "#lead"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        0,
+        3
+      ],
+      "to": [
+        12,
+        13,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#lead"
+        },
+        "down": {
+          "texture": "#lead"
+        },
+        "north": {
+          "texture": "#lead"
+        },
+        "south": {
+          "texture": "#lead"
+        },
+        "east": {
+          "texture": "#lead"
+        },
+        "west": {
+          "texture": "#lead"
+        }
+      }
+    },
+    {
+      "from": [
+        9.75,
+        2,
+        4
+      ],
+      "to": [
+        12.25,
+        11,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cured"
+        },
+        "down": {
+          "texture": "#cured"
+        },
+        "north": {
+          "texture": "#cured"
+        },
+        "south": {
+          "texture": "#cured"
+        },
+        "east": {
+          "texture": "#cured"
+        },
+        "west": {
+          "texture": "#cured"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        13,
+        10
+      ],
+      "to": [
+        12,
+        16,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#lead"
+        },
+        "down": {
+          "texture": "#lead"
+        },
+        "north": {
+          "texture": "#lead"
+        },
+        "south": {
+          "texture": "#lead"
+        },
+        "east": {
+          "texture": "#lead"
+        },
+        "west": {
+          "texture": "#lead"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0,
+        3
+      ],
+      "to": [
+        9,
+        1,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#water"
+        },
+        "down": {
+          "texture": "#water"
+        },
+        "north": {
+          "texture": "#water"
+        },
+        "south": {
+          "texture": "#water"
+        },
+        "east": {
+          "texture": "#water"
+        },
+        "west": {
+          "texture": "#water"
+        }
+      }
+    }
+  ]
+}

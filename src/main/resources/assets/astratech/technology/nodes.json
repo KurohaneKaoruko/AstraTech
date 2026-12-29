@@ -812,6 +812,28 @@
         "L": "astratech:porcelain_copper_conduit[facing=east]",
         "R": "astratech:porcelain_copper_conduit[facing=west]"
       }
+    },
+    {
+      "id": "lead_acid_battery_rack",
+      "name": "铅酸蓄电池架",
+      "name_en": "Lead-Acid Battery Rack",
+      "layers": [
+        [
+          "IBI",
+          "I0I"
+        ],
+        [
+          "IGI",
+          "I.I"
+        ]
+      ],
+      "mapping": {
+        "0": "astratech:lead_acid_battery_rack[facing=north]",
+        "I": "minecraft:iron_bars",
+        "B": "astratech:mullite_bricks",
+        "G": "minecraft:glass",
+        ".": "minecraft:air"
+      }
     }
   ],
   "runtimeExport": "科技树和教程共用本文件。配方 ID 应与实际配方一致，结构图应与机器检查一致。",
@@ -3174,40 +3196,39 @@
       "era": "electricity_chemistry",
       "branch": "electrical",
       "stage": "industrial",
-      "status": "planned",
-      "designState": "macro_designed",
+      "status": "in_progress",
+      "designState": "partial_implementation",
       "requiresAll": [
-        "electrochemistry",
-        "electrical_materials",
-        "basic_acids_bases"
+        "lead_acid_storage",
+        "electrical_materials"
       ],
       "requiresAny": [],
       "inputs": [
-        "电极、隔膜、电解液"
+        "已化成铅酸电池、电力"
       ],
       "outputs": [
-        "电池与稳定电源"
+        "可逆铅酸储能，后续扩展电源调理"
       ],
       "equipment": [
-        "电池装配和测试设备"
+        "铅酸蓄电池架、瓷管配电"
       ],
       "compatibility": [
         "standalone",
         "energy_contract",
         "exact_material_contract"
       ],
-      "notes": "早期储电可先使用电力缓冲器。",
+      "notes": "铅酸储能与设备供电已可用。稳压、电源调理及其他电池路线继续开发。",
       "en": {
         "inputs": [
-          "Electrodes, separators and electrolyte"
+          "Formed lead-acid cells and power"
         ],
         "outputs": [
-          "Cells and conditioned power"
+          "Reversible lead-acid storage, with power conditioning to follow"
         ],
         "equipment": [
-          "Cell assembly and testing equipment"
+          "Lead-acid rack and porcelain distribution"
         ],
-        "notes": "Use the power buffer for early energy storage."
+        "notes": "Lead-acid storage can supply machines. Regulation, power conditioning and other cell chemistries remain in development."
       },
       "chapter": "workshop"
     },
@@ -7760,6 +7781,175 @@
         "astratech:porcelain_aluminium_conduit"
       ],
       "structures": []
+    },
+    {
+      "id": "lead_battery_feedstocks",
+      "name": "方铅矿、铅与硫酸",
+      "name_en": "Galena, Lead and Sulfuric Acid",
+      "era": "electricity_chemistry",
+      "branch": "resources",
+      "stage": "industrial",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": [
+        "crushing_screening",
+        "electrical_distribution",
+        "water_treatment"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "方铅矿精矿、氧气、碳和水"
+      ],
+      "outputs": [
+        "氧化铅、铅、硫酸，以及保留的尾矿和一氧化碳"
+      ],
+      "equipment": [
+        "颚式破碎机、矿物分选台、矿物电炉、工艺秤"
+      ],
+      "notes": "在碳酸盐矿带 Y -12 至 64 寻找方铅矿。颚破后重选，保留尾矿。封闭矿物电炉中，每 478.08 g 方铅矿加 96 g 氧气焙烧得 446.08 g 氧化铅和 128 g 二氧化硫。每 223.04 g 氧化铅用 12 g 碳还原，得 207.04 g 铅和 28 g 一氧化碳。留出制膏用氧化铅。每 128 g 二氧化硫加 32 g 氧气得 160 g 三氧化硫，再加 36 g 水制成 196 g 硫酸。纯水在矿物电炉分解，每 36 g 水得 4 g 氢和 32 g 氧。用原料样品点击工艺秤分装头，选择对应电池用料档位，再计量分装。",
+      "en": {
+        "inputs": [
+          "Galena concentrate, oxygen, carbon and water"
+        ],
+        "outputs": [
+          "Lead oxide, lead, sulfuric acid, retained tailings and carbon monoxide"
+        ],
+        "equipment": [
+          "Jaw crusher, mineral sorting bench, closed mineral furnace and process scale"
+        ],
+        "notes": "Find galena in carbonate deposits from Y -12 to 64. Crush, gravity-sort and retain the tailings. Roast 478.08 g of galena with 96 g of oxygen in the closed mineral furnace for 446.08 g of lead oxide and 128 g of sulfur dioxide. Reduce 223.04 g of oxide with 12 g of carbon for 207.04 g of lead and 28 g of carbon monoxide. Reserve oxide for paste. Oxidize 128 g of sulfur dioxide with 32 g of oxygen to 160 g of sulfur trioxide, then add 36 g of water for 196 g of sulfuric acid. Split pure water in the mineral furnace for 4 g hydrogen and 32 g oxygen per 36 g water. Use a feed sample on the process-scale head to select a battery dose, then meter the actual products."
+      },
+      "chapter": "workshop",
+      "structures": [
+        "jaw_crusher",
+        "residue_sorting_bench",
+        "mineral_furnace"
+      ],
+      "recipes": []
+    },
+    {
+      "id": "lead_plate_manufacture",
+      "name": "铅栅、涂膏与极板固化",
+      "name_en": "Lead Grids, Pasting and Plate Curing",
+      "era": "electricity_chemistry",
+      "branch": "electrical",
+      "stage": "industrial",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": [
+        "lead_battery_feedstocks",
+        "glass_ceramics"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "103.52 g 铅、892.16 g 氧化铅、49 g 硫酸、90 g 水"
+      ],
+      "outputs": [
+        "两片铅栅与固化极板，回收 90 g 干燥水"
+      ],
+      "equipment": [
+        "工程零件加工台"
+      ],
+      "notes": "先清空加工台输入，潜行空手切换工序。铅栅铸造每次用 51.76 g 铅，350 °C 程序 120 刻，共铸两片。湿混 892.16 g 氧化铅、49 g 硫酸和 90 g 水，40 °C 程序 160 刻。涂膏时输入铅膏与两片铅栅，加工 120 刻。再湿固化 600 刻，形成三碱式硫酸铅与剩余氧化铅。最后 60 °C 干燥 240 刻，单独收回全部工艺水。每刻消耗 16 FE。",
+      "en": {
+        "inputs": [
+          "103.52 g lead, 892.16 g lead oxide, 49 g sulfuric acid and 90 g water"
+        ],
+        "outputs": [
+          "Two grids and cured plates, with 90 g of recovered drying water"
+        ],
+        "equipment": [
+          "Component workstation"
+        ],
+        "notes": "Clear all inputs and sneak-use with an empty hand to change programs. Cast two grids separately, each with 51.76 g of lead under the 350 °C program for 120 ticks. Mix 892.16 g of oxide, 49 g of sulfuric acid and 90 g of water for 160 ticks at 40 °C. Paste the wet mix onto the two grids for 120 ticks. Moist-cure for 600 ticks to form tribasic lead sulfate with residual oxide. Dry for 240 ticks at 60 °C and recover all process water separately. Each work tick costs 16 FE."
+      },
+      "chapter": "workshop",
+      "structures": [],
+      "recipes": []
+    },
+    {
+      "id": "silica_battery_components",
+      "name": "石英纤维隔板与电槽",
+      "name_en": "Silica Fiber Separator and Ribbed Vessel",
+      "era": "electricity_chemistry",
+      "branch": "thermal",
+      "stage": "industrial",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": [
+        "glass_ceramics"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "560 g 分离石英、电力"
+      ],
+      "outputs": [
+        "60 g 石英纤维隔板、500 g 带槽电槽"
+      ],
+      "equipment": [
+        "工程零件加工台"
+      ],
+      "notes": "选择电池石英玻璃熔制，以 560 g 石英加工 320 刻。选择石英玻璃拉丝，用预制坯拉出 60 g 纤维，耗时 240 刻，收回剩余 500 g 预制坯。纤维再经 120 刻干法铺网制隔板。将余坯热成形 240 刻制成带槽电槽。熔制、拉丝和热成形采用 2000 °C 程序，每刻消耗 16 FE。",
+      "en": {
+        "inputs": [
+          "560 g separated quartz and power"
+        ],
+        "outputs": [
+          "60 g silica fiber separator and 500 g ribbed cell vessel"
+        ],
+        "equipment": [
+          "Component workstation"
+        ],
+        "notes": "Select Cell silica glass melting and process 560 g of quartz for 320 ticks. Select Silica fiber drawing and draw 60 g of fibers in 240 ticks, retaining a 500 g preform. Lay the fibers into a dry mat for 120 ticks. Hot-form the remaining preform into a ribbed vessel for 240 ticks. Melting, drawing and vessel forming use the 2000 °C program. Each work tick costs 16 FE."
+      },
+      "chapter": "workshop",
+      "structures": [],
+      "recipes": []
+    },
+    {
+      "id": "lead_acid_storage",
+      "name": "铅酸蓄电与负载供电",
+      "name_en": "Lead-Acid Storage and Machine Supply",
+      "era": "electricity_chemistry",
+      "branch": "electrical",
+      "stage": "industrial",
+      "status": "implemented",
+      "designState": "implemented_baseline",
+      "requiresAll": [
+        "lead_plate_manufacture",
+        "silica_battery_components",
+        "porcelain_power_lines"
+      ],
+      "requiresAny": [],
+      "inputs": [
+        "固化极板、539 g 硫酸、1.176 kg 水、隔板、电槽"
+      ],
+      "outputs": [
+        "3.31968 kg 待化成电池、可逆储能与实际设备供电"
+      ],
+      "equipment": [
+        "工程零件加工台、3×2×2 铅酸蓄电池架、瓷管导线"
+      ],
+      "notes": "极板浸酸程序以固化极板、539 g 硫酸和 1.176 kg 水加工 240 刻。再加入隔板与电槽装配 160 刻。将电池放入完整电池架，潜行空手右键选充电，先供给 400000 FE 完成首次化成。可用容量 288000 FE，放空后仍保留反应余量。日常充满需 360000 FE，其中 72000 FE 散热。充放电全侧共享 128 FE/t，放电向正面设备或导线供电。隔离模式暂停交换，拆机保留电池与电量。",
+      "en": {
+        "inputs": [
+          "Cured plates, 539 g sulfuric acid, 1.176 kg water, separator and vessel"
+        ],
+        "outputs": [
+          "3.31968 kg unformed cell, reversible storage and machine power"
+        ],
+        "equipment": [
+          "Component workstation, 3×2×2 lead-acid rack and porcelain conduits"
+        ],
+        "notes": "Acid-soak the cured plates with 539 g of sulfuric acid and 1.176 kg of water for 240 ticks. Assemble with the separator and vessel for 160 ticks. Install the cell in a complete rack and sneak-empty to select Charge. First formation takes 400000 FE. Usable capacity is 288000 FE, retaining a reaction reserve when depleted. A later full usable recharge takes 360000 FE and dissipates 72000 FE as heat. All sides share 128 FE/t. Discharge supplies the front machine or conduit. Isolate pauses exchange. Dismantling retains the cell and charge."
+      },
+      "chapter": "workshop",
+      "structures": [
+        "lead_acid_battery_rack"
+      ],
+      "recipes": [
+        "astratech:lead_acid_battery_rack"
+      ]
     }
   ],
   "chapters": [
