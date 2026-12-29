@@ -31,16 +31,16 @@ public final class BloomeryEntity extends BlockEntity {
     private enum Stage {
         EMPTY, ORE, BROKEN, SORTED, REDUCE, HOT, DONE, COLD, REHEAT, REHEATED,
         IRON, PACKED, CARBURIZE, STEEL, HEAT_STEEL, HOT_STEEL, RECOVER,
-        SPONGE, HEAT_SPONGE, HOT_SPONGE;
+        SPONGE, HEAT_SPONGE, HOT_SPONGE, SMALL_IRON, HEAT_SMALL_IRON, HOT_SMALL_IRON, COLD_SMALL_IRON;
         int duration() {
             return switch (this) {
                 case REDUCE -> 8 * BLAST;
                 case CARBURIZE -> 6 * BLAST;
-                case REHEAT, HEAT_STEEL, HEAT_SPONGE -> 2 * BLAST;
+                case REHEAT, HEAT_STEEL, HEAT_SPONGE, HEAT_SMALL_IRON -> 2 * BLAST;
                 default -> 0;
             };
         }
-        boolean hot() { return this == HOT || this == REHEATED || this == HOT_STEEL || this == HOT_SPONGE; }
+        boolean hot() { return this == HOT || this == REHEATED || this == HOT_STEEL || this == HOT_SPONGE || this == HOT_SMALL_IRON; }
         boolean ready() { return this == DONE || this == RECOVER; }
     }
     private Stage stage = Stage.EMPTY;
@@ -76,6 +76,10 @@ public final class BloomeryEntity extends BlockEntity {
         boolean enabled = PrimitiveStartConfig.enabled();
         if (held.isEmpty() && (!enabled || stage.ready() || player.isShiftKeyDown())) {
             if (slots.stream().allMatch(ItemStack::isEmpty)) return false;
+            if ((smallIron() || slots.get(PRODUCT).is(Items.IRON_NUGGET)) && !HearthRetort.room(player, slots)) {
+                player.displayClientMessage(Component.translatable("message.astratech.bloomery.room"), true);
+                return true;
+            }
             lastUse = now;
             var contents = drain();
             change(Stage.EMPTY);
@@ -105,6 +109,7 @@ public final class BloomeryEntity extends BlockEntity {
                     else if (BloomeryProcess.broken(held)) next = Stage.BROKEN;
                     else if (BloomeryProcess.concentrate(held)) next = Stage.SORTED;
                     else if (BloomeryProcess.sponge(held)) next = Stage.SPONGE;
+                    else if (BloomeryIron.prepare(held) != null) next = Stage.SMALL_IRON;
                     else {
                         int worked = BloomeryProcess.worked(held);
                         if (worked < 0) break;
@@ -136,6 +141,8 @@ public final class BloomeryEntity extends BlockEntity {
                 sound(SoundEvents.GRAVEL_BREAK);
             }
             case IRON -> {
+                if (held.is(Items.STICK) && MaterialProfiles.isUnmodifiedFeed(held) && free(TAILS, CARBON, GAS, ASH, SLAG, PRODUCT, POT)
+                        && BloomeryIron.prepare(slots.get(STOCK)) != null) { change(Stage.SMALL_IRON); break; }
                 if (!free(POT) || !single(held, PrimitiveStartContent.CLAY_RETORT.get())) break;
                 slots.set(POT, held.split(1));
                 change(Stage.PACKED);
@@ -148,19 +155,55 @@ public final class BloomeryEntity extends BlockEntity {
             case SORTED -> { if (free(SLAG, POT) && blows == 0 && BloomeryProcess.concentrate(slots.get(STOCK))) charge(player, held, Stage.REDUCE); }
             case PACKED -> { if (free(SLAG, TAILS) && pot() && single(slots.get(STOCK), Items.IRON_INGOT)) charge(player, held, Stage.CARBURIZE); }
             case STEEL -> { if (free(SLAG, POT, TAILS) && steel()) charge(player, held, Stage.HEAT_STEEL); }
-            case SPONGE -> { if (free(SLAG, POT, TAILS) && BloomeryProcess.sponge(slots.get(STOCK))) charge(player, held, Stage.HEAT_SPONGE); }
-            case REDUCE, REHEAT, CARBURIZE, HEAT_STEEL, HEAT_SPONGE -> {
+            case SPONGE -> {
+                if (held.is(Items.STICK) && MaterialProfiles.isUnmodifiedFeed(held) && free(TAILS, CARBON, GAS, ASH, SLAG, PRODUCT, POT)
+                        && BloomeryIron.prepare(slots.get(STOCK)) != null) { change(Stage.SMALL_IRON); break; }
+                if (free(SLAG, POT, TAILS) && BloomeryProcess.sponge(slots.get(STOCK))) charge(player, held, Stage.HEAT_SPONGE);
+            }
+            case SMALL_IRON -> {
+                if (!free(TAILS, CARBON, GAS, ASH, SLAG, PRODUCT, POT)) break;
+                if (held.is(Items.STICK) && MaterialProfiles.isUnmodifiedFeed(held)) {
+                    if (single(slots.get(STOCK), Items.IRON_INGOT)) change(Stage.IRON);
+                    else if (BloomeryProcess.sponge(slots.get(STOCK))) change(Stage.SPONGE);
+                } else chargeSmallIron(player, held, false);
+            }
+            case COLD_SMALL_IRON -> chargeSmallIron(player, held, true);
+            case REDUCE, REHEAT, CARBURIZE, HEAT_STEEL, HEAT_SPONGE, HEAT_SMALL_IRON -> {
                 if (draft != 0 || !single(held, PrimitiveStartContent.CLAY_TUYERE.get()) || !canHeat()) break;
                 draft = BLAST;
                 player.causeFoodExhaustion(.4F);
                 sound(SoundEvents.FIRE_AMBIENT);
                 display();
             }
-            case HOT, REHEATED, HOT_STEEL, HOT_SPONGE -> strike(player, held, now);
+            case HOT, REHEATED, HOT_STEEL, HOT_SPONGE, HOT_SMALL_IRON -> strike(player, held, now);
             default -> { }
         }
         hint(player);
         return true;
+    }
+
+    private boolean smallIron() {
+        return stage == Stage.SMALL_IRON || stage == Stage.HEAT_SMALL_IRON
+                || stage == Stage.HOT_SMALL_IRON || stage == Stage.COLD_SMALL_IRON;
+    }
+
+    private void chargeSmallIron(Player player, ItemStack held, boolean reheat) {
+        if (!free(SLAG, POT, PRODUCT) || !vent() || !lit() || !HearthCopper.fuel(held)
+                || held.getCount() > held.getMaxStackSize()) return;
+        var cut = reheat ? null : BloomeryIron.prepare(slots.get(STOCK));
+        if (reheat ? !paid() || BloomeryIron.product(slots.get(STOCK), slots.get(TAILS)) == null
+                : cut == null || !free(TAILS, CARBON, GAS, ASH)) return;
+        var previous = List.of(slots.get(CARBON), slots.get(GAS), slots.get(ASH));
+        if (reheat && !HearthRetort.room(player, previous)) return;
+        var carbon = ImpurityMaterials.create(HearthCopper.REDUCTANT);
+        var gas = ImpurityMaterials.create(HearthCopper.FLUE);
+        var ash = ImpurityMaterials.create(HearthCopper.ASH);
+        held.shrink(1);
+        if (!reheat) { slots.set(STOCK, cut.hot()); slots.set(TAILS, cut.cold()); }
+        slots.set(CARBON, carbon); slots.set(GAS, gas); slots.set(ASH, ash);
+        change(Stage.HEAT_SMALL_IRON);
+        sound(SoundEvents.FIRECHARGE_USE);
+        for (var stack : previous) if (!stack.isEmpty()) PrimitiveGathering.give(player, stack);
     }
 
     private void charge(Player player, ItemStack held, Stage next) {
@@ -192,6 +235,7 @@ public final class BloomeryEntity extends BlockEntity {
             case CARBURIZE -> free(SLAG, TAILS) && pot() && single(slots.get(STOCK), Items.IRON_INGOT) && paid();
             case HEAT_STEEL -> free(SLAG, POT, TAILS) && steel() && paid();
             case HEAT_SPONGE -> free(SLAG, POT, TAILS) && BloomeryProcess.sponge(slots.get(STOCK)) && paid();
+            case HEAT_SMALL_IRON -> free(SLAG, POT) && BloomeryIron.product(slots.get(STOCK), slots.get(TAILS)) != null && paid();
             case REHEAT -> free(POT) && bloom() && paid();
             default -> false;
         };
@@ -236,6 +280,7 @@ public final class BloomeryEntity extends BlockEntity {
             }
             case HEAT_STEEL -> change(Stage.HOT_STEEL);
             case HEAT_SPONGE -> change(Stage.HOT_SPONGE);
+            case HEAT_SMALL_IRON -> change(Stage.HOT_SMALL_IRON);
             case REHEAT -> change(Stage.REHEATED);
             default -> throw new IllegalStateException("Not heating");
         }
@@ -244,7 +289,8 @@ public final class BloomeryEntity extends BlockEntity {
 
     private void cool(long now) {
         if (stage.hot() && (hotUntil <= now || hotUntil - now > HOT_TICKS)) {
-            change(stage == Stage.HOT_STEEL ? Stage.STEEL : stage == Stage.HOT_SPONGE ? Stage.SPONGE : Stage.COLD);
+            change(stage == Stage.HOT_STEEL ? Stage.STEEL : stage == Stage.HOT_SPONGE ? Stage.SPONGE
+                    : stage == Stage.HOT_SMALL_IRON ? Stage.COLD_SMALL_IRON : Stage.COLD);
             sound(SoundEvents.FIRE_EXTINGUISH);
         }
     }
@@ -260,7 +306,16 @@ public final class BloomeryEntity extends BlockEntity {
     private void strike(Player player, ItemStack held, long now) {
         if (!tool(held) || !free(PRODUCT, POT) || lastStrike != Long.MIN_VALUE && now - lastStrike < STRIKE_INTERVAL) return;
         boolean hammer = held.is(PrimitiveStartContent.FORGE_HAMMER.get());
-        if (stage == Stage.HOT_SPONGE) {
+        if (stage == Stage.HOT_SMALL_IRON) {
+            if (!hammer || !free(SLAG) || !paid()) return;
+            var product = BloomeryIron.product(slots.get(STOCK), slots.get(TAILS));
+            if (product == null) return;
+            if (++blows == BloomeryProcess.BLOWS) {
+                slots.set(STOCK, ItemStack.EMPTY);
+                slots.set(PRODUCT, product);
+                change(Stage.DONE);
+            }
+        } else if (stage == Stage.HOT_SPONGE) {
             if ((!hammer && !held.is(PrimitiveStartContent.STONE_HAMMER.get())) || !free(SLAG, TAILS) || !paid()) return;
             var plan = BloomeryProcess.consolidate(slots.get(STOCK));
             if (plan == null) return;
@@ -311,12 +366,14 @@ public final class BloomeryEntity extends BlockEntity {
             case ORE -> "break";
             case BROKEN -> "sort";
             case IRON -> "pot";
+            case SMALL_IRON, COLD_SMALL_IRON -> !vent() ? "vent" : !lit() ? "light" : "small_iron";
             case COLD -> !bloom() ? "slag" : !vent() ? "vent" : !lit() ? "light" : "reheat";
             case SORTED, PACKED, STEEL, SPONGE -> !vent() ? "vent" : !lit() ? "light" : stage == Stage.SORTED ? "fuel" : "coal";
-            case REDUCE, CARBURIZE, HEAT_STEEL, REHEAT, HEAT_SPONGE -> !vent() ? "vent" : !lit() ? "light" : draft == 0 ? "blow" : "heat";
+            case REDUCE, CARBURIZE, HEAT_STEEL, REHEAT, HEAT_SPONGE, HEAT_SMALL_IRON -> !vent() ? "vent" : !lit() ? "light" : draft == 0 ? "blow" : "heat";
             case HOT, REHEATED -> "hammer";
             case HOT_SPONGE -> "consolidate";
             case HOT_STEEL -> "forge";
+            case HOT_SMALL_IRON -> "small_iron_hammer";
             default -> "collect";
         };
         player.displayClientMessage(Component.translatable("message.astratech.bloomery." + key,
@@ -335,16 +392,19 @@ public final class BloomeryEntity extends BlockEntity {
             case BROKEN -> 2;
             case SORTED -> 3;
             case REDUCE -> draft == 0 && progress == 0 ? 4 : 5;
-            case REHEAT, HEAT_STEEL, HEAT_SPONGE -> 5;
+            case REHEAT, HEAT_STEEL, HEAT_SPONGE, HEAT_SMALL_IRON -> 5;
             case HOT, REHEATED -> blows == 0 ? 6 : blows < 4 ? 7 : 8;
             case HOT_SPONGE -> 14;
+            case SMALL_IRON, COLD_SMALL_IRON -> 9;
+            case HOT_SMALL_IRON -> 14;
             case IRON -> 9;
             case COLD, SPONGE -> 10;
             case PACKED -> 11;
             case CARBURIZE -> 12;
             case STEEL -> 13;
             case HOT_STEEL -> 14;
-            case DONE -> slots.get(PRODUCT).is(Items.IRON_INGOT) ? 9 : SteelForgingProcess.isProduct(slots.get(PRODUCT)) ? 15 : 13;
+            case DONE -> slots.get(PRODUCT).is(Items.IRON_INGOT) || slots.get(PRODUCT).is(Items.IRON_NUGGET) ? 9
+                    : SteelForgingProcess.isProduct(slots.get(PRODUCT)) ? 15 : 13;
         };
         setChanged();
         var state = getBlockState();
@@ -390,6 +450,11 @@ public final class BloomeryEntity extends BlockEntity {
                 || progress < 0 || progress >= Math.max(1, stage.duration()) || draft < 0 || draft > BLAST
                 || draft > stage.duration() - progress || draft != 0 && (draft + progress) % BLAST != 0
                 || draft == 0 && progress % BLAST != 0 || stage == Stage.EMPTY && slots.stream().anyMatch(stack -> !stack.isEmpty())) {
+            stage = Stage.RECOVER;
+        }
+        if (smallIron() && (stage == Stage.SMALL_IRON
+                ? !free(TAILS, CARBON, GAS, ASH, SLAG, PRODUCT, POT) || blows != 0 || BloomeryIron.prepare(slots.get(STOCK)) == null
+                : !free(SLAG, PRODUCT, POT) || !paid() || BloomeryIron.product(slots.get(STOCK), slots.get(TAILS)) == null)) {
             stage = Stage.RECOVER;
         }
     }
