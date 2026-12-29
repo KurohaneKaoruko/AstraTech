@@ -44,7 +44,7 @@ public final class CeramicWorkshopGameTests {
         for (var stack : stacks) if (!stack.isEmpty()) result = result.plus(MaterialProfiles.require(stack).times(stack.getCount()));
         return result;
     }
-    private static CeramicWorkshopEntity place(GameTestHelper h, BlockPos p, boolean kiln) {
+    static CeramicWorkshopEntity place(GameTestHelper h, BlockPos p, boolean kiln) {
         if (kiln) {
             for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) for (int z = 0; z <= 2; z++)
                 h.setBlock(p.offset(x,y,z), ModContent.KILN_BRICKS.get());
@@ -70,7 +70,7 @@ public final class CeramicWorkshopGameTests {
             var item=machine.items().extractItem(slot,64,false);if(!item.isEmpty())result.add(item);
         }return result;
     }
-    private static List<ItemStack> run(GameTestHelper h,CeramicWorkshopEntity machine,CeramicProcess.Mode mode,ItemStack... inputs) {
+    static List<ItemStack> run(GameTestHelper h,CeramicWorkshopEntity machine,CeramicProcess.Mode mode,ItemStack... inputs) {
         h.assertTrue(machine.selectMode(mode),"Select empty ceramic station mode "+mode);
         var all=new ArrayList<ItemStack>();for(int i=0;i<3;i++)all.add(i<inputs.length?inputs[i]:ItemStack.EMPTY);
         var plan=CeramicProcess.prepare(mode,all);h.assertTrue(plan!=null,"Actual sources supply "+mode);

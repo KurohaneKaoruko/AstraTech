@@ -41,9 +41,9 @@ public final class NaturalFeedstockGameTests {
 
     @GameTest(template = "empty")
     public static void explicitNaturalAssaysPreserveExistingCalibrationsAndDoNotCreateRawItems(GameTestHelper h) {
-        h.assertTrue(NaturalFeedstockProcessing.feedstocks().size() == 4, "Exactly four reviewed natural feedstocks");
+        h.assertTrue(NaturalFeedstockProcessing.feedstocks().size() == 5, "Five reviewed natural feedstocks including feldspathic granite");
         Map<String, Long> masses = Map.of("dirt", 1_500_000_000_000L, "gravel", 2_000_000_000_000L,
-                "coarse_dirt", 1_750_000_000_000L, "mud", 1_806_000_000_000L);
+                "coarse_dirt", 1_750_000_000_000L, "mud", 1_806_000_000_000L, "granite", 2_632_000_000_000L);
         for (var source : NaturalFeedstockProcessing.feedstocks()) {
             var raw = new ItemStack(BuiltInRegistries.ITEM.get(source.item()));
             h.assertTrue(source.massMicrograms() == masses.get(source.item().getPath())
@@ -64,15 +64,15 @@ public final class NaturalFeedstockGameTests {
         for (var item : List.of(Items.BEDROCK, Items.ROOTED_DIRT, Items.PACKED_MUD, Items.STONE, Items.SAND, Items.IRON_HELMET)) {
             h.assertTrue(MineralProcessingContent.findRecipe(new ItemStack(item)).isEmpty(), "Unreviewed source or finished good accepted " + item);
         }
-        h.assertTrue(MaterialProfiles.IRON_INGOT_MICROGRAMS == 873_000_000_000L
-                && MaterialProfiles.COPPER_INGOT_MICROGRAMS == 1_008_000_000_000L
-                && MaterialProfiles.GOLD_INGOT_MICROGRAMS == 2_160_000_000_000L
+        h.assertTrue(MaterialProfiles.IRON_INGOT_MICROGRAMS == 17_716_500_000L
+                && MaterialProfiles.COPPER_INGOT_MICROGRAMS == 20_160_000_000L
+                && MaterialProfiles.GOLD_INGOT_MICROGRAMS == 43_470_000_000L
                 && MaterialProfiles.identity(new ItemStack(Items.CLAY)).isEmpty(), "Old metal and structural-only anchors changed");
         h.succeed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 120)
-    public static void realCrusherAndSeparatorRecoverAllFourNaturalBatches(GameTestHelper h) {
+    public static void realCrusherAndSeparatorRecoverAllFiveNaturalBatches(GameTestHelper h) {
         var crusher = JawCrusherModuleGameTests.buildCrusher(h, CRUSHER, Direction.SOUTH);
         var separator = separator(h);
         var sources = NaturalFeedstockProcessing.feedstocks();
@@ -94,7 +94,7 @@ public final class NaturalFeedstockGameTests {
                         && recovered.elementalComposition().equals(read(raw.copyWithCount(1)).elementalComposition()), "Source lots changed in separation");
             });
         }
-        h.runAfterDelay(88, h::succeed);
+        h.runAfterDelay(sources.size() * 21 + 4, h::succeed);
     }
 
     @GameTest(template = "empty")

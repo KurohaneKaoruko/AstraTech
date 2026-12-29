@@ -164,7 +164,8 @@ public final class MineralDoseGameTests {
         var original = state(scale);
         var stops = List.of("ABSORBER", "BRINE", "STEAM", "CHARCOAL", "SALT", "CALCITE", "ELECTRODE", "FLOW_TEST", "CERAMIC", "VESSEL",
                 "SOLVENT", "QUARTZ", "CARBON", "MOTHER", "GLASS_QUARTZ", "LINING_QUARTZ", "LINING_ALUMINA", "CASTING_COPPER", "CHARCOAL_32", "CHARCOAL_40",
-                "WASH_WATER", "CERAMIC_KAOLINITE", "CERAMIC_METAKAOLIN", "CERAMIC_MULLITE", "CERAMIC_SILICA");
+                "WASH_WATER", "CERAMIC_KAOLINITE", "CERAMIC_METAKAOLIN", "CERAMIC_MULLITE", "CERAMIC_SILICA",
+                "PORCELAIN_KAOLIN", "PORCELAIN_QUARTZ", "PORCELAIN_FELDSPAR", "PORCELAIN_WATER");
         h.assertTrue(original.getInt("Version")==1 && MeteringProgram.values().length == stops.size(), "Preserve the saved version and all old positions, then append ceramic stops");
         try (var players = new GameTestPlayers(h)) {
             var player = players.create();
