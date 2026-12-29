@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "ceramic": "minecraft:block/smooth_quartz",
+    "ceramic": "minecraft:block/quartz_block_bottom",
     "shade": "minecraft:block/quartz_pillar",
     "hole": "minecraft:block/light_gray_terracotta",
-    "particle": "minecraft:block/smooth_quartz",
+    "particle": "minecraft:block/quartz_block_bottom",
     "copper": "minecraft:block/copper_block",
     "dark": "minecraft:block/exposed_cut_copper"
   },
