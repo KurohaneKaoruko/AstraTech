@@ -330,15 +330,19 @@ public final class CupriteReclaimGameTests {
             var player = players.create();
             player.setPos(scale.getBlockPos().getCenter().add(0, 0, 2));
             for (int mode = 0; mode < MeteringProgram.CASTING_COPPER.ordinal(); mode++) scale.select(player);
-            for (var scrap : scraps) deposit(h, scale.items(null), 0, scrap);
-            for (int i = 0; i < recovered.size(); i++) {
-                deposit(h, scale.items(null), 0, recovered.get(i));
-                h.assertTrue(scale.signal() == (i == 8 ? 15 : 3), "The ninth addition reaches casting mass");
-            }
+            deposit(h, scale.items(null), 0, recovered.get(0));
+            h.assertTrue(scale.signal() == 15, "One actual recovered lot already exceeds the current casting charge");
+            var ready = scale.saveWithFullMetadata();
+            var extra = recovered.get(1);
+            h.assertTrue(ItemStack.matches(extra, scale.items(null).insertItem(0, extra, true))
+                    && ItemStack.matches(extra, scale.items(null).insertItem(0, extra, false))
+                    && ready.equals(scale.saveWithFullMetadata()), "Ready scale retains further lots outside until its current charge is used");
         }
-        var combined = read(scale.items(null).getStackInSlot(0));
-        h.assertTrue(combined.equals(sum(scraps).plus(sum(recovered))) && combined.totalMicrograms() == 1_088_640_000_000L,
-                "Join 259.2 kg of returns and 829.44 kg of recovered copper");
+        var held = sum(scraps).plus(sum(recovered.subList(1, recovered.size())));
+        var combined = read(scale.items(null).getStackInSlot(0)).plus(held);
+        h.assertTrue(combined.equals(sum(scraps).plus(sum(recovered)))
+                && combined.totalMicrograms() == 9 * (1_036_800_000_000L - RecoveredCopperCastingProcess.CHARGE_MICROGRAMS) + 829_440_000_000L,
+                "Retain all nine current-calibration casting returns and 829.44 kg of actual recovered copper");
         advance(h);
         var side = scale.facing().getOpposite();
         var snapshot = scale.saveWithFullMetadata();
@@ -346,8 +350,9 @@ public final class CupriteReclaimGameTests {
                 && scale.receiveWork(1, side, false) == 1 && scale.receiveWork(1, side, false) == 0,
                 "One effective rear-shaft stroke cuts one charge");
         var dose = scale.items(Direction.DOWN).extractItem(1, 1, false);
-        var rest = read(scale.items(null).getStackInSlot(0));
-        h.assertTrue(read(dose).equals(amount("copper", 1_008_000_000_000L)) && rest.equals(amount("copper", 80_640_000_000L))
+        var rest = read(scale.items(null).getStackInSlot(0)).plus(held);
+        h.assertTrue(read(dose).equals(amount("copper", RecoveredCopperCastingProcess.CHARGE_MICROGRAMS))
+                && rest.equals(amount("copper", combined.totalMicrograms() - RecoveredCopperCastingProcess.CHARGE_MICROGRAMS))
                 && read(dose).plus(rest).equals(combined), "Preserve the entire remainder in the scale");
         var station = new BlockPos(6, 1, 1);
         h.setBlock(station, EngineeringComponentContent.COMPONENT_WORKSTATION.get());
@@ -380,7 +385,8 @@ public final class CupriteReclaimGameTests {
                 var melt = HearthCopper.melt(create(sorted.concentrate()), create(HearthCopper.REDUCTANT),
                         create(HearthCopper.FLUE), create(HearthCopper.ASH));
                 var poured = RecoveredCopperCastingProcess.prepare(create(melt.metal()));
-                h.assertTrue(poured != null && poured.remainder().equals(amount("copper", 28_800_000_000L))
+                h.assertTrue(poured != null && melt.metal().equals(amount("copper", 1_036_800_000_000L))
+                        && poured.remainder().equals(amount("copper", 1_036_800_000_000L - RecoveredCopperCastingProcess.CHARGE_MICROGRAMS))
                         && melt.carbon().equals(amount("carbon", 28_800_000_000L)), "Use the actual poured copper and reduction carbon remnants");
                 scraps.add(create(poured.remainder()));
                 retained = retained.plus(melt.gas()).plus(HearthCopper.ASH).plus(read(new ItemStack(Items.COPPER_INGOT)));
