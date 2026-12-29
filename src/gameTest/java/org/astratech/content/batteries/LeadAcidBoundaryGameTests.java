@@ -23,7 +23,7 @@ import org.astratech.material.MaterialLedger;
 import org.astratech.material.MaterialLot;
 import org.astratech.material.StandardMaterials;
 
-/** Independent manufacture boundaries supplied as a draft for coordinator integration. */
+/** Manufacture boundaries for actual lots, paid transactions and saved products. */
 @GameTestHolder("astratech")
 @PrefixGameTestTemplate(false)
 public final class LeadAcidBoundaryGameTests {
@@ -250,4 +250,169 @@ public final class LeadAcidBoundaryGameTests {
         }
         h.succeed();
     }
+
+    private static void reloadCompletedWorkstation(GameTestHelper h, ComponentWorkstationBlockEntity machine) {
+        var saved = machine.saveWithFullMetadata();
+        var before = new ArrayList<ItemStack>();
+        for (int slot = 0; slot < ComponentWorkstationBlockEntity.SLOTS; slot++)
+            before.add(machine.items().getStackInSlot(slot).copy());
+        machine.loadCustomOnly(saved.copy(), h.getLevel().registryAccess());
+        h.assertTrue(!machine.quarantined() && saved.get(ComponentWorkstationBlockEntity.STATE_KEY)
+                        .equals(machine.saveWithFullMetadata().get(ComponentWorkstationBlockEntity.STATE_KEY)),
+                "Completed paid work reloads its exact physical outputs and energy without quarantine");
+        for (int slot = 0; slot < before.size(); slot++)
+            h.assertTrue(ItemStack.matches(before.get(slot), machine.items().getStackInSlot(slot)),
+                    "Reload retains every completed-stage inventory slot");
+    }
+
+    private static List<ItemStack> extractCompletedProducts(GameTestHelper h, ComponentWorkstationBlockEntity machine) {
+        var outputs = new ArrayList<ItemStack>();
+        for (int slot = 0; slot < ComponentWorkstationBlockEntity.OUTPUT; slot++)
+            h.assertTrue(machine.items().getStackInSlot(slot).isEmpty(), "Paid work consumes its reserved inputs exactly once");
+        for (int slot = ComponentWorkstationBlockEntity.OUTPUT; slot < ComponentWorkstationBlockEntity.SLOTS; slot++) {
+            var expected = machine.items().getStackInSlot(slot).copy();
+            if (!expected.isEmpty()) h.assertTrue(EngineeringComponentProcess.isProduct(expected),
+                    "Every actual paid product and physical tail is a supported saved product");
+            var extracted = machine.items().extractItem(slot, 64, false);
+            h.assertTrue(ItemStack.matches(expected, extracted) && machine.items().extractItem(slot, 64, false).isEmpty(),
+                    "Each completed physical output is recovered exactly once");
+            if (!extracted.isEmpty()) outputs.add(extracted);
+        }
+        return outputs;
+    }
+
+    private static ItemStack physicalProduct(List<ItemStack> outputs, MaterialIdentity identity) {
+        return outputs.stream().filter(stack -> !read(stack).amountsMicrograms().isEmpty()
+                        && read(stack).amountsMicrograms().keySet().stream().allMatch(lot -> lot.identity().equals(identity)))
+                .findFirst().orElseThrow();
+    }
+
+    @GameTest(template = "empty", batch = "lead_acid_boundary_natural", timeoutTicks = 500)
+    public static void threeActualAcidRootsRemainUsableThroughPaidFillingAssemblyFormationAndReload(GameTestHelper h) {
+        var acid = LeadAcidMaterials.SULFURIC_ACID;
+        var acid49 = amount(acid, 98 * G).partition(49 * G).portion();
+        var acid147 = amount(acid, 196 * G).partition(49 * G).remainder();
+        var acid490 = amount(acid, 490 * G);
+        var originalFeed = acid49.plus(acid147).plus(acid490);
+        h.assertTrue(originalFeed.totalMicrograms() == 686 * G && originalFeed.amountsMicrograms().size() == 3,
+                "Ordinary reaction products and actual metering form three different physical source roots");
+        var setting = org.astratech.content.standardization.MeteringProgram.BATTERY_FILL_ACID;
+        var feed = ItemStack.EMPTY;
+        var accumulated = MaterialLedger.EMPTY;
+        for (var source : List.of(acid49, acid147, acid490)) {
+            var offered = packet(source);
+            var before = offered.copy();
+            feed = setting.accumulate(feed, offered);
+            accumulated = accumulated.plus(source);
+            h.assertTrue(!feed.isEmpty() && read(feed).equals(accumulated) && ItemStack.matches(offered, before),
+                    "The real metering entry accepts each packet and preserves all source roots");
+        }
+        var returned = setting.returnFeed(feed);
+        h.assertTrue(returned.size() == 1 && ItemStack.matches(returned.get(0), feed) && read(feed).equals(originalFeed),
+                "The existing scale unload route returns the complete unprocessed 686 g feed");
+        final var actualFeed = feed.copy();
+        var cured = product(h, dry(h, amount(LeadAcidMaterials.WATER, LeadAcidMaterials.PASTE_WATER_MASS)),
+                LeadAcidMaterials.CURED_PLATES);
+        var water = packet(LeadAcidMaterials.WATER, LeadAcidMaterials.FILL_WATER_MASS);
+        var glassParts = glass(h);
+        var allInput = total(List.of(cured, actualFeed, water, glassParts[0], glassParts[1]));
+        var fillPlan = plan(h, EngineeringComponentProcess.Mode.LEAD_CELL_FILL, cured, actualFeed, water);
+        h.assertTrue(fillPlan != null && ItemStack.matches(feed, actualFeed),
+                "The reachable three-root feed provides a real fill plan without changing its source");
+        for (var output : fillPlan.products()) h.assertTrue(EngineeringComponentProcess.isProduct(output),
+                "Every quoted fill product is persistable before paid progress");
+
+        var taken343From490 = acid490.partition(343 * G);
+        var expectedExternal147 = taken343From490.remainder();
+        var expectedInternal196 = taken343From490.portion().partition(147 * G).remainder();
+        h.assertTrue(expectedExternal147.totalMicrograms() == 147 * G && expectedInternal196.totalMicrograms() == 196 * G
+                        && !expectedInternal196.equals(amount(acid, 196 * G)),
+                "The expected internal reserve is an actual complementary root distinct from a regenerated fixed formula lot");
+        var quotedFilled = product(h, fillPlan, LeadAcidMaterials.FILLED_PLATES);
+        var quotedInside = LeadAcidManufacturing.unwrap(read(quotedFilled), LeadAcidMaterials.FILLED_PLATES);
+        h.assertTrue(LeadAcidManufacturing.select(quotedInside, acid).equals(expectedInternal196),
+                "The quoted 196 g electrolyte reserve retains its actual complementary source root");
+
+        var position = new net.minecraft.core.BlockPos(3, 2, 3);
+        h.setBlock(position, org.astratech.content.electrochemistry.engineering.EngineeringComponentContent.COMPONENT_WORKSTATION.get());
+        var machine = (ComponentWorkstationBlockEntity) h.getBlockEntity(position);
+        h.assertTrue(machine.selectMode(EngineeringComponentProcess.Mode.LEAD_CELL_FILL), "Select actual filling");
+        int fillCost = EngineeringComponentProcess.Mode.LEAD_CELL_FILL.ticks * EngineeringComponentProcess.FE_PER_TICK;
+        int assemblyCost = EngineeringComponentProcess.Mode.LEAD_CELL_ASSEMBLE.ticks * EngineeringComponentProcess.FE_PER_TICK;
+        for (int supplied = 0; supplied < fillCost + assemblyCost;) {
+            int accepted = machine.energyStorage().receiveEnergy(fillCost + assemblyCost - supplied, false);
+            h.assertTrue(accepted > 0, "Fund exactly the real filling and assembly work");
+            supplied += accepted;
+        }
+        h.assertTrue(machine.items().insertItem(0, cured.copy(), false).isEmpty()
+                        && machine.items().insertItem(1, actualFeed.copy(), false).isEmpty()
+                        && machine.items().insertItem(2, water.copy(), false).isEmpty(),
+                "The actual workstation accepts all three physical fill inputs");
+        int[] stage = { 0 };
+        MaterialLedger[] recoveredAcid = { MaterialLedger.EMPTY };
+        h.onEachTick(() -> {
+            if (stage[0] >= 2 || machine.result() != org.astratech.content.processing.ProcessingBatch.TickResult.COMPLETED) return;
+            if (stage[0] == 0) {
+                h.assertTrue(machine.energyStorage().getEnergyStored() == assemblyCost && machine.progress() == 0,
+                        "Natural filling spends exactly its paid work budget");
+                reloadCompletedWorkstation(h, machine);
+                var outputs = extractCompletedProducts(h, machine);
+                h.assertTrue(outputs.size() == 2, "Filling returns physical plates and every gram of surplus acid");
+                var actualFilled = physicalProduct(outputs, LeadAcidMaterials.FILLED_PLATES);
+                recoveredAcid[0] = read(physicalProduct(outputs, acid));
+                h.assertTrue(recoveredAcid[0].equals(expectedExternal147),
+                        "All 147 g external surplus retains the actual complementary source ledger");
+                var inside = LeadAcidManufacturing.unwrap(read(actualFilled), LeadAcidMaterials.FILLED_PLATES);
+                h.assertTrue(LeadAcidManufacturing.select(inside, acid).equals(expectedInternal196),
+                        "The paid plates retain the exact internal 196 g source tail");
+                h.assertTrue(total(outputs).elementalComposition().equals(total(List.of(cured, actualFeed, water)).elementalComposition()),
+                        "Paid filling preserves every input element across all physical outputs");
+                var assembly = plan(h, EngineeringComponentProcess.Mode.LEAD_CELL_ASSEMBLE, actualFilled, glassParts[0], glassParts[1]);
+                h.assertTrue(assembly != null, "The actual paid plates remain assemblable");
+                for (var output : assembly.products()) h.assertTrue(EngineeringComponentProcess.isProduct(output),
+                        "The completed cell is a supported saved product before assembly is paid");
+                h.assertTrue(machine.selectMode(EngineeringComponentProcess.Mode.LEAD_CELL_ASSEMBLE), "Select actual assembly");
+                h.assertTrue(machine.items().insertItem(0, actualFilled, false).isEmpty()
+                                && machine.items().insertItem(1, glassParts[0].copy(), false).isEmpty()
+                                && machine.items().insertItem(2, glassParts[1].copy(), false).isEmpty(),
+                        "The paid plates, actual separator and vessel enter real assembly");
+                stage[0] = 1;
+                return;
+            }
+            h.assertTrue(machine.energyStorage().getEnergyStored() == 0 && machine.progress() == 0,
+                    "Natural assembly spends the remaining exact work budget");
+            reloadCompletedWorkstation(h, machine);
+            var outputs = extractCompletedProducts(h, machine);
+            h.assertTrue(outputs.size() == 1, "Assembly emits one complete physical cell");
+            var cell = physicalProduct(outputs, LeadAcidMaterials.CELL);
+            var installation = LeadAcidManufacturing.install(cell);
+            h.assertTrue(installation != null && LeadAcidManufacturing.validFixed(installation.fixed()),
+                    "The paid and reloaded cell installs with all actual fixed parts");
+            var state = installation.charge();
+            h.assertTrue(state.phase(LeadAcidChargeState.Phase.ACID).equals(expectedInternal196),
+                    "Installation retains the actual 196 g acid reserve");
+            h.assertTrue(state.activeMaterial().plus(installation.fixed()).plus(recoveredAcid[0]).elementalComposition()
+                            .equals(allInput.elementalComposition())
+                            && state.activeMaterial().totalMicrograms() + installation.fixed().totalMicrograms()
+                                + recoveredAcid[0].totalMicrograms() == allInput.totalMicrograms(),
+                    "The installed cell and external tail close every input element and microgram");
+            var sourceReceipts = state.save().getCompound("Sources").copy();
+            h.assertTrue(state.receiveEnergy(400_000L, false) == 400_000L && state.formed()
+                            && state.chemicalFe() == LeadAcidChargeState.CHEMICAL_CAPACITY_FE
+                            && state.storedFe() == LeadAcidChargeState.CAPACITY_FE,
+                    "The actual three-root cell completes full paid formation and offers its usable capacity");
+            h.assertTrue(state.save().getCompound("Sources").equals(sourceReceipts)
+                            && state.activeMaterial().plus(installation.fixed()).plus(recoveredAcid[0]).elementalComposition()
+                                .equals(allInput.elementalComposition()),
+                    "Formation preserves original source receipts and every source element");
+            var saved = state.save();
+            var loaded = LeadAcidChargeState.load(saved);
+            h.assertTrue(loaded.valid() && loaded.state().save().equals(saved)
+                            && loaded.state().formed() && loaded.state().storedFe() == LeadAcidChargeState.CAPACITY_FE,
+                    "Fully formed actual chemistry reloads canonically without rejected matter or energy");
+            stage[0] = 2;
+            h.succeed();
+        });
+    }
+
 }

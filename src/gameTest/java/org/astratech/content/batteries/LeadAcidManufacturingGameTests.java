@@ -18,6 +18,7 @@ import org.astratech.content.electrochemistry.engineering.EngineeringComponentPr
 import org.astratech.content.processing.MaterialProcessAudit;
 import org.astratech.content.processing.MaterialStackPacking;
 import org.astratech.content.processing.ProcessingBatch;
+import org.astratech.content.primitive.PrimitiveStartConfig;
 import org.astratech.gametest.TestStackData;
 import org.astratech.material.ImpurityMaterials;
 import org.astratech.material.MaterialCatalog;
@@ -35,6 +36,16 @@ public final class LeadAcidManufacturingGameTests {
             Mode.LEAD_PLATE_PASTE, Mode.LEAD_PLATE_CURE, Mode.LEAD_PLATE_DRY, Mode.LEAD_CELL_FILL, Mode.LEAD_CELL_ASSEMBLE };
     private static final BlockPos POS = new BlockPos(3, 2, 3);
     private LeadAcidManufacturingGameTests() { }
+
+    @GameTest(template="empty", batch="lead_acid_manufacturing")
+    public static void actualServerOpeningRuleMatchesTheRequestedSetting(GameTestHelper h) {
+        var expected = System.getProperty("astratech.test.primitiveExpected",
+                System.getProperty("astratech.primitiveExpected", "true"));
+        h.assertTrue(expected.equals("true") || expected.equals("false"), "The requested server rule is an explicit boolean");
+        h.assertTrue(PrimitiveStartConfig.serverActive() && PrimitiveStartConfig.enabled() == Boolean.parseBoolean(expected),
+                "The active server has latched the requested primitive opening rule");
+        h.succeed();
+    }
 
     @GameTest(template="empty", batch="lead_acid_manufacturing")
     public static void everyManufacturingProgramClosesWithAllSurplusAndDryingWater(GameTestHelper h) {
@@ -104,8 +115,11 @@ public final class LeadAcidManufacturingGameTests {
                 h.assertTrue(inlet.isItemValid(0,gram) && inlet.insertItem(0,gram,true).isEmpty()
                         && before.equals(machine.saveWithFullMetadata()) && ItemStack.matches(gram,originalGram),
                         "A single standard lead gram is accepted by simulation without changing any machine or input state");
-                h.assertTrue(inlet.insertItem(0,gram,false).isEmpty() && ItemStack.matches(gram,originalGram),
-                        "The standard item capability accepts one actual lead gram at a time");
+                var actualGram=gram.copy();
+                var actualBefore=actualGram.copy();
+                h.assertTrue(inlet.insertItem(0,actualGram,false).isEmpty()
+                        && ItemStack.matches(actualGram,actualBefore) && ItemStack.matches(gram,originalGram),
+                        "The standard item capability accepts a fresh actual lead gram while the current offer and original template stay unchanged");
                 inserted[0]++;
                 var held=inlet.getStackInSlot(0);
                 h.assertTrue(ItemStack.matches(held,gram.copyWithCount(inserted[0])),

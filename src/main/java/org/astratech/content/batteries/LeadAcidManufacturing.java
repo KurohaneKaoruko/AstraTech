@@ -91,8 +91,8 @@ public final class LeadAcidManufacturing {
                     add(products, enclosed(SEPARATOR, fiber));
                 }
                 case LEAD_PASTE_MIX -> {
-                    var oxide = take(stacks, 0, OXIDE_MASS, uses, products);
-                    var acid = take(stacks, 1, PASTE_ACID_MASS, uses, products);
+                    var oxide = takeCompound(stacks, 0, LEAD_OXIDE, OXIDE_MASS, uses, products);
+                    var acid = takeCompound(stacks, 1, SULFURIC_ACID, PASTE_ACID_MASS, uses, products);
                     var water = take(stacks, 2, PASTE_WATER_MASS, uses, products);
                     requireFormula(oxide, LEAD_OXIDE, OXIDE_MASS);
                     requireFormula(acid, SULFURIC_ACID, PASTE_ACID_MASS);
@@ -110,7 +110,7 @@ public final class LeadAcidManufacturing {
                     var wetPaste = unwrap(select(plates, WET_PASTE), WET_PASTE);
                     requireFormula(select(wetPaste, LEAD_OXIDE), LEAD_OXIDE, OXIDE_MASS);
                     requireFormula(select(wetPaste, SULFURIC_ACID), SULFURIC_ACID, PASTE_ACID_MASS);
-                    var oxideCut = select(wetPaste, LEAD_OXIDE).partition(OXIDE_MASS / 2);
+                    var oxideCut = partitionCompound(select(wetPaste, LEAD_OXIDE), LEAD_OXIDE, OXIDE_MASS / 2);
                     requireFormula(oxideCut.portion(), LEAD_OXIDE, OXIDE_MASS / 2);
                     add(products, enclosed(CURED_WET_PLATES, select(plates, GRID)
                             .plus(amount(TRIBASIC_LEAD_SULFATE, TRIBASIC_MASS / 2))
@@ -126,9 +126,9 @@ public final class LeadAcidManufacturing {
                 }
                 case LEAD_CELL_FILL -> {
                     var cured = unwrap(use(stacks, 0, uses), CURED_PLATES);
-                    var acid = take(stacks, 1, FILL_ACID_MASS, uses, products);
+                    var acid = takeCompound(stacks, 1, SULFURIC_ACID, FILL_ACID_MASS, uses, products);
                     var water = take(stacks, 2, FILL_WATER_MASS, uses, products);
-                    var acidCut = acid.partition(343 * G);
+                    var acidCut = partitionCompound(acid, SULFURIC_ACID, 343 * G);
                     requireFormula(acidCut.portion(), SULFURIC_ACID, 343 * G);
                     var sulfate = amount(LEAD_SULFATE, ELECTRODE_SULFATE_MASS);
                     var immersed = select(cured, GRID).plus(enclosed(NEGATIVE_PLATE, sulfate))
@@ -143,6 +143,7 @@ public final class LeadAcidManufacturing {
                 }
                 default -> { return null; }
             }
+            if (products.stream().anyMatch(product -> !isProduct(product))) return null;
             var input = MaterialLedger.EMPTY;
             for (var use : uses) input = input.plus(use.ledger());
             var definition = new MaterialProcessDefinition(ResourceLocation.fromNamespaceAndPath("astratech",
@@ -244,6 +245,51 @@ public final class LeadAcidManufacturing {
         return split.portion();
     }
 
+    /** Keeps an exact proportional cut or takes whole chemical slices from the actual source lots. */
+    private static MaterialLedger.Partition partitionCompound(MaterialLedger source, MaterialIdentity identity, long mass) {
+        if (!pure(source, identity, mass)) throw new IllegalArgumentException("Insufficient actual reaction feed");
+        try {
+            var split = source.partition(mass);
+            if (matchesFormula(split.portion(), identity, mass)) return split;
+        } catch (IllegalArgumentException unsupportedProportion) {
+            // A complementary cut can still exist at whole chemical formula slices.
+        }
+        long common = 0;
+        for (long element : amount(identity, mass).elementalComposition().elements().values()) {
+            long next = element;
+            while (next != 0) { long remainder = common % next; common = next; next = remainder; }
+        }
+        if (common <= 0) throw new IllegalArgumentException("Missing reaction formula vector");
+        long quantum = mass / common;
+        long missing = mass;
+        var portion = MaterialLedger.EMPTY;
+        var remainder = MaterialLedger.EMPTY;
+        for (var entry : source.amountsMicrograms().entrySet()) {
+            var actual = MaterialLedger.of(entry.getKey(), entry.getValue());
+            long wanted = Math.min(missing, entry.getValue() / quantum * quantum);
+            var split = actual.partition(wanted);
+            if (wanted > 0) requireFormula(split.portion(), identity, wanted);
+            portion = portion.plus(split.portion());
+            remainder = remainder.plus(split.remainder());
+            missing -= wanted;
+        }
+        if (missing != 0) throw new IllegalArgumentException("Actual lots cannot supply a complete formula dose");
+        requireFormula(portion, identity, mass);
+        MaterialProcessAudit.requireConserved(source, List.of(portion, remainder), MaterialProcessAudit.Rule.EXPLICIT_TRANSFORMATION);
+        return new MaterialLedger.Partition(portion, remainder);
+    }
+
+    private static MaterialLedger takeCompound(List<ItemStack> stacks, int slot, MaterialIdentity identity, long mass,
+            List<EngineeringComponentProcess.Use> uses, List<ItemStack> products) {
+        var split = partitionCompound(use(stacks, slot, uses), identity, mass);
+        add(products, split.remainder());
+        return split.portion();
+    }
+
+    private static boolean matchesFormula(MaterialLedger value, MaterialIdentity identity, long mass) {
+        return value.elementalComposition().equals(amount(identity, mass).elementalComposition());
+    }
+
     private static void add(List<ItemStack> products, MaterialLedger actual) {
         if (!actual.amountsMicrograms().isEmpty()) products.add(ImpurityMaterials.create(actual));
     }
@@ -325,6 +371,7 @@ public final class LeadAcidManufacturing {
                 && validShape(positive, POSITIVE_PLATE, LEAD_SULFATE, ELECTRODE_SULFATE_MASS)
                 && water.totalMicrograms() == DISCHARGED_WATER_MASS
                 && acid.totalMicrograms() == RESERVE_ACID_MASS
+                && matchesFormula(acid, SULFURIC_ACID, RESERVE_ACID_MASS)
                 && inside.equals(grids.plus(negative).plus(positive).plus(water).plus(acid));
     }
     private static boolean validGrids(MaterialLedger grids) {
