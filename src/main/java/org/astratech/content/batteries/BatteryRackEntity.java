@@ -169,7 +169,7 @@ public final class BatteryRackEntity extends BlockEntity {
                 if (!live() || !inventory.isItemValid(0, stack)) return stack;
                 if (simulate) return inventory.insertItem(0, stack, true);
                 busy = true;
-                try { return inventory.insertItem(0, stack, false); }
+                try { return inventory.insertItem(0, stack.copy(), false); }
                 finally { busy = false; flushChanged(); }
             }
             @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {

@@ -130,6 +130,61 @@ public final class BatteryRackGameTests {
     }
 
     @GameTest(template = "empty", batch = "battery_rack_contract")
+    public static void realPlayerUseAndCallerMutationRetainOneWholeManufacturedCell(GameTestHelper h) {
+        var rack = build(h, POS, Direction.NORTH);
+        var original = LeadAcidManufacturingGameTests.manufacturedCell(h);
+        var installation = LeadAcidManufacturing.install(original);
+        var caller = original.copy();
+        h.assertTrue(rack.items().insertItem(0, caller, false).isEmpty(), "Accept the external caller's cell");
+        caller.setCount(0);
+        h.assertTrue(ItemStack.matches(rack.items().getStackInSlot(0), original),
+                "The stored material owns its copy after the caller updates the accepted input");
+        var returned = rack.items().extractItem(0, 1, false);
+        h.assertTrue(ItemStack.matches(returned, original) && rack.items().getStackInSlot(0).isEmpty(),
+                "Return exactly the actual uninstalled input once");
+        try (var players = new GameTestPlayers(h)) {
+            var player = players.create();
+            player.setPos(rack.getBlockPos().getCenter().add(0, 0, -2));
+            var hit = new BlockHitResult(rack.getBlockPos().getCenter(), Direction.NORTH, rack.getBlockPos(), false);
+            player.setItemInHand(InteractionHand.MAIN_HAND, returned);
+            h.assertTrue(rack.getBlockState().use(h.getLevel(), player, InteractionHand.MAIN_HAND, hit).consumesAction()
+                            && returned.isEmpty() && player.getMainHandItem().isEmpty()
+                            && ItemStack.matches(rack.items().getStackInSlot(0), original) && !rack.hasCell(),
+                    "Actual block use consumes the hand and retains the complete manufactured material in the input");
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_INGOT));
+            rack.getBlockState().use(h.getLevel(), player, InteractionHand.MAIN_HAND, hit);
+            h.assertTrue(player.getMainHandItem().is(Items.IRON_INGOT) && player.getMainHandItem().getCount() == 1
+                            && ItemStack.matches(rack.items().getStackInSlot(0), original),
+                    "A rejected hand leaves the original cell and the held metal untouched");
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            rack.getBlockState().use(h.getLevel(), player, InteractionHand.MAIN_HAND, hit);
+            h.assertTrue(rack.items().getStackInSlot(0).isEmpty() && !rack.hasCell()
+                            && player.getInventory().items.stream().filter(s -> ItemStack.matches(s, original)).count() == 1,
+                    "Actual empty-hand use returns the sole pending cell to the player");
+            int returnedSlot = -1;
+            for (int slot = 0; slot < player.getInventory().items.size(); slot++)
+                if (ItemStack.matches(player.getInventory().getItem(slot), original)) returnedSlot = slot;
+            h.assertTrue(returnedSlot >= 0, "The withdrawn cell is present in its real inventory slot");
+            player.setItemInHand(InteractionHand.MAIN_HAND, player.getInventory().removeItemNoUpdate(returnedSlot));
+            rack.getBlockState().use(h.getLevel(), player, InteractionHand.MAIN_HAND, hit);
+            h.assertTrue(player.getMainHandItem().isEmpty()
+                            && ItemStack.matches(rack.items().getStackInSlot(0), original),
+                    "Reinsertion moves that same recovered cell without erasing or duplicating it");
+            rack.processTick();
+            h.assertTrue(rack.hasCell() && !rack.formed() && rack.storedFe() == 0
+                            && rack.items().getStackInSlot(0).isEmpty()
+                            && rack.fixedMaterial().equals(installation.fixed())
+                            && rack.activeMaterial().equals(installation.charge().activeMaterial()),
+                    "Installation retains every original fixed and active lot after real player transfer");
+            rack.getBlockState().use(h.getLevel(), player, InteractionHand.MAIN_HAND, hit);
+            h.assertTrue(player.getInventory().items.stream().noneMatch(s -> s.is(original.getItem()))
+                            && rack.hasCell() && rack.chemicalFe() == 0,
+                    "An installed cell cannot also be withdrawn as an unformed second item");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "battery_rack_contract")
     public static void inputAndOutputAcrossEverySideAndUnsidedShareOneBudgetThroughModesAndReload(GameTestHelper h) {
         var rack = paidFixture(h, POS, Direction.NORTH);
         h.assertTrue(rack.setMode(Mode.DISCHARGE), "Select output");
